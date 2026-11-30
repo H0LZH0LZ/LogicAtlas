@@ -43,8 +43,8 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   Schaltbilder per Screenshot ansehen.
 - Nach dem Push den Pages-Lauf prüfen: `https://api.github.com/repos/H0LZH0LZ/LogicAtlas/actions/runs?per_page=1`.
 
-## Nächtliche Aufgabe: ein Datenblatt pro Nacht
-1. Ersten Chip in `CHIPS` ohne `v` wählen (Reihenfolge der Datei).
+## Nächtliche Aufgabe: fünf Datenblätter pro Nacht
+1. Die ersten fünf Chips in `CHIPS` ohne `v` wählen (Reihenfolge der Datei), jeden einzeln abarbeiten (Schritte 2–4, 7).
 2. Datenblatt des Herstellers suchen (TI, Nexperia, onsemi, Microchip, ST, Analog Devices, Renesas, WDC, Zilog …).
    Gut lesbar: TI-HTML-Datenblätter (`ti.com/document-viewer/...`, Tabelle „Pin Functions“) und PDFs mit Textebene.
    Pinbilder als Grafik reichen nicht – dann anderes Datenblatt derselben Funktion (z. B. 74HC statt 74LS) nehmen,
@@ -53,7 +53,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
    bei Blöcken die Anschlüsse. Beschreibung kurz auf Fakten prüfen. Fehler korrigieren (auch Simulation).
 4. `v` setzen, Eintrag in `PRUEFPROTOKOLL.md` (Datum, Chip, Quelle, Ergebnis, Änderungen).
 5. Lässt sich ein Chip nicht abschließend prüfen: im Protokoll vermerken und den nächsten nehmen.
-6. **Haben alle Chips ein `v`:** einen neuen, gängigen Chip ergänzen (Ideen unten) – vollständig: Pinbelegung,
+6. **Haben alle Chips ein `v`:** bis zu fünf neue, gängige Chips ergänzen (Ideen unten) – vollständig: Pinbelegung,
    `g` oder `e`, `t/d/u` zweisprachig, `SIM` wenn digital, und gleich gegen das Datenblatt geprüft (`v`).
 7. Bauen, testen, committen, pushen, Pages-Lauf prüfen.
 

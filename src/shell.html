@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LogicAtlas v1.0</title>
+<meta name="description" content="Anschlussbilder mit Innenschaltung klassischer Logik-ICs – 74xx, 4000er-CMOS, Analog, Treiber, Speicher und Prozessoren. Pinout diagrams with internal logic of classic ICs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='26' rx='1' fill='%231c1c1e' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3C/svg%3E">
+<!-- Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen -->
+<script>try{let m=localStorage.getItem('theme');if(m!=='light'&&m!=='dark'&&m!=='auto')m='dark';   // Standard: dunkel
+ if(m!=='auto'){document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m}
+ if(localStorage.getItem('navoff')==='1')document.documentElement.classList.add('navoff');
+ const l=localStorage.getItem('lang');document.documentElement.lang=l==='de'||l==='en'?l:((navigator.language||'de').slice(0,2)==='de'?'de':'en')}catch(e){}
+try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentElement.lang=q[1]}catch(e){}   // ?lang=en hat Vorrang, wird nicht gespeichert</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard dunkel */
+:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--rad:4px;
+ --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158}
+*{box-sizing:border-box}
+b,strong{font-weight:600}
+html{background:var(--card)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:300 16px/1.45 var(--sans);letter-spacing:.01em;font-variant-numeric:lining-nums;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* Sprache: jeweils die andere ausblenden */
+html[lang="de"] [data-l="en"],html[lang="en"] [data-l="de"]{display:none!important}
+
+main{max-width:640px;margin:0 auto;padding:calc(80px + env(safe-area-inset-top)) 16px 32px}
+@media (min-width:1000px){main{max-width:760px}}
+/* Kopfleiste über die volle Breite, Titel links, Versions-Badge */
+h1{position:fixed;inset:0 0 auto;top:env(safe-area-inset-top);z-index:22;height:64px;margin:0;display:flex;align-items:center;
+ padding:0 16px 0 calc(env(safe-area-inset-left) + 68px);background:var(--card);border-bottom:1px solid var(--line);font-size:17px;font-weight:600;letter-spacing:.01em}
+h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
+h1 .ver{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:var(--rad);background:var(--acc);color:var(--accfg);font-size:12px;font-weight:600;letter-spacing:.02em;vertical-align:2px}
+#prog{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:3px;z-index:36;background:var(--acc);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
+
+/* Abschnitte: fette Überschrift, Inhalt als Karte, aufklappbar */
+h2{display:flex;align-items:center;min-height:52px;margin:0;padding:0;font-size:18px;font-weight:700;scroll-margin-top:calc(env(safe-area-inset-top) + 64px)}
+h2.coll{cursor:pointer;justify-content:space-between;user-select:none;-webkit-tap-highlight-color:transparent}
+h2.coll::after{content:"";flex:none;width:8px;height:8px;margin:0 10px 4px 0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
+.grp.closed>h2.coll::after{transform:rotate(45deg)}
+.grp.closed>section{display:none}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin:0 0 20px;padding:6px 16px}
+#allBtn{margin-left:auto;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--acc);font:600 13px var(--sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+#allBtn:hover{background:var(--hov)}
+#allBtn .ic{width:14px;height:14px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:360px){#allBtn{width:40px;padding:0}#allBtn .tx{display:none}#allBtn .ic{margin:0}}
+
+/* Einstieg als Hero-Karte */
+.intro{padding:20px;border-top:4px solid var(--acc)}
+.intro .hero{background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 8px 6px}
+.intro .hero svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+.intro .cap{font-size:12.5px;color:var(--mute);text-align:center;margin:4px 0 0}
+.intro b.lead{display:block;font-size:22px;line-height:1.2;margin:16px 0 8px}
+.intro p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.stats div{background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px;font-size:12.5px;color:var(--mute)}
+.stats b{display:block;font-size:20px;font-weight:700;color:var(--fg)}
+/* Suche */
+#find{display:flex;gap:8px;margin:14px 0 2px}
+#q{flex:1;min-width:0;min-height:44px;font:400 16px var(--sans);padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg)}
+#q:focus{outline:2px solid var(--acc);outline-offset:0}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:var(--rad);background:var(--acc);color:var(--accfg);font:600 15px var(--sans);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+#findmsg{font-size:13px;color:var(--mute);min-height:1.2em;margin:4px 0 0}
+
+/* Links & Dokumente als Kacheln */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;border:0;background:transparent}
+.grp.closed>.tiles{display:none}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px;padding:12px 14px;
+ border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);background:var(--card);color:var(--fg);text-decoration:none;font-size:15px;font-weight:700}
+.row:hover{background:var(--hov)}
+.row .note{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);margin-top:2px;font-weight:400}
+.row>span:last-child{color:var(--acc);font-size:18px;flex:none}
+
+/* Inhalte */
+.doc{font-size:15px;line-height:1.5;padding:4px 16px 10px}
+.doc p,.doc ul,.doc ol{margin:10px 0}.doc ul,.doc ol{padding-left:20px}.doc li{margin:3px 0}
+.doc h3{font-size:16px;font-weight:700;padding-left:10px;border-left:3px solid var(--acc);margin:34px 0 6px;scroll-margin-top:calc(env(safe-area-inset-top) + 76px)}
+.doc>h3:first-child,.doc>.lead+h3{margin-top:16px}
+.doc table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.35}
+.doc th{font-weight:600;text-align:left;color:var(--fg);background:var(--card2);padding:8px}
+.doc td{border-top:1px solid var(--line);padding:8px;vertical-align:top}
+.doc .tw{overflow-x:auto;margin:10px 0}
+.doc code{font:12px var(--mono);background:var(--card2);padding:1px 4px;border-radius:var(--rad)}
+.doc .note,.doc .warn{border-left:3px solid var(--acc);background:var(--card2);border-radius:0 var(--rad) var(--rad) 0;padding:8px 12px;margin:10px 0;font-size:13px}
+.doc .warn{border-left-color:#b45309}
+.doc .step{display:flex;gap:10px;margin:10px 0}
+.doc .step b.n{flex:none;width:24px;height:24px;border-radius:var(--rad);background:var(--acc);color:var(--accfg);display:flex;align-items:center;justify-content:center;font-size:12px}
+.doc .small{font-size:12.5px;color:var(--mute)}
+.doc .lead{color:var(--mute);font-size:14px}
+kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--rad);padding:0 5px;background:var(--card2)}
+.leg td:first-child{width:76px}
+.leg svg{display:block;width:64px;height:auto}
+
+/* Ein Chip */
+.chip{padding:18px 0 16px;border-top:1px solid var(--line);scroll-margin-top:calc(env(safe-area-inset-top) + 76px)}
+.doc h3+.chip{border-top:0;padding-top:8px}
+.chip.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,40%{background:var(--hov)}100%{background:transparent}}
+.chd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cid{font-size:22px;font-weight:700;letter-spacing:0}
+.pk{font:600 12px var(--sans);padding:1px 7px;border:1px solid var(--line);border-radius:var(--rad);color:var(--mute)}
+.ct{margin:2px 0 10px!important;font-weight:600}
+.fig{background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:10px 6px 4px;margin:0 0 10px}
+.fig svg{display:block;width:100%;height:auto;margin:0 auto}
+.fig .hint{font-size:12px;color:var(--mute);text-align:center;margin:2px 0 4px}
+.chip p{margin:6px 0}
+.use{font-size:14px;color:var(--mute)}
+.vf{font-size:12.5px;color:var(--mute)}
+.chip details{margin:8px 0 0}
+.chip summary{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:var(--rad);
+ background:var(--card2);color:var(--fg);font:600 13px/1 var(--sans);cursor:pointer;list-style:none;user-select:none}
+.chip summary::-webkit-details-marker{display:none}
+.chip summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.chip details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.chip summary:hover{background:var(--hov)}
+.pins td{font:12.5px var(--mono);padding:5px 8px}
+.pins td.n{color:var(--mute);width:2.5em}
+.pins td.r{text-align:right}
+.ol{text-decoration:overline}
+.ds{display:inline-flex;align-items:center;min-height:34px;margin:8px 0 0 8px;font-size:14px;font-weight:600;text-decoration:none}
+.ds:hover{text-decoration:underline}
+
+/* Schaltbild: Farben aus den Variablen, Pegel 1 in --hi */
+.chipsvg .body{fill:var(--card);stroke:var(--fg);stroke-width:2}
+.chipsvg .pin{fill:var(--mute);opacity:.55}
+.chipsvg .dot{fill:var(--fg)}
+.chipsvg .pnum{font:9px var(--mono);fill:var(--mute)}
+.chipsvg .pn,.chipsvg .ep{font-family:var(--mono);fill:var(--fg)}
+.chipsvg .ovl{stroke:var(--fg);stroke-width:.8}
+.chipsvg .w{fill:none;stroke:var(--fg);stroke-width:1.1;stroke-linejoin:round}
+.chipsvg .w.bus{stroke-width:2.6}
+.chipsvg .gate,.chipsvg .eb{fill:var(--card);stroke:var(--fg);stroke-width:1.4}
+.chipsvg .eb{stroke-width:1.1}
+.chipsvg .gsym{font-family:var(--sans);font-weight:700;fill:var(--fg)}
+.chipsvg .et{font:700 8px var(--sans);fill:var(--fg);letter-spacing:.02em}
+.chipsvg .gsign{font:700 9px var(--sans);fill:var(--fg)}
+.chipsvg .bub{fill:var(--card);stroke:var(--fg);stroke-width:1.1}
+.chipsvg .mark,.chipsvg .clk{fill:none;stroke:var(--fg);stroke-width:.9}
+.chipsvg .hit{fill:transparent;cursor:pointer}
+.chipsvg .inp{cursor:pointer}
+.chipsvg.live .w.hi{stroke:var(--hi);stroke-width:2}
+.chipsvg.live .pin.hi{fill:var(--hi);opacity:1}
+.chipsvg.live .w.z{stroke-dasharray:2 2;stroke:var(--mute)}
+
+/* Seitenmenü */
+#menuBtn{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:calc(env(safe-area-inset-left) + 10px);z-index:30;width:44px;height:44px;padding:0;margin:0;
+ border:0;border-radius:var(--rad);background:transparent;color:var(--fg);font:600 22px/1 var(--sans);cursor:pointer}
+#menuBtn:hover{background:var(--hov)}
+#nav{position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(78vw,280px);background:var(--card);border-right:1px solid var(--line);
+ padding:calc(env(safe-area-inset-top) + 16px) 12px 16px calc(env(safe-area-inset-left) + 12px);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto}
+#nav.open{transform:none}
+#nav h3{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:4px 8px 12px}
+#nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--rad);color:var(--fg);text-decoration:none;font-weight:400}
+#nav a.subnav{min-height:34px;padding-left:28px;font-size:14px;color:var(--mute)}
+#nav a:hover,#nav a.cur{background:var(--hov)}#nav a.cur{color:var(--acc)}
+#nav .navopt{margin:0 12px 10px}
+#nav .navopt+h3{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#nav label{display:block;color:var(--mute);font-size:14px;margin:0 0 6px}
+#nav select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;margin-bottom:6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg)}
+#shade{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+#shade.open{opacity:1;pointer-events:auto}
+#navClose{position:absolute;top:calc(env(safe-area-inset-top) + 3px);right:6px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:var(--rad);background:transparent;color:var(--fg);font:22px/1 var(--sans);cursor:pointer}
+#navClose:hover{background:var(--hov)}
+/* Breite Bildschirme: Menü bleibt links stehen (mit ☰ einklappbar) */
+@media (min-width:1100px){
+ #nav{transform:none;width:280px;z-index:20;top:calc(env(safe-area-inset-top) + 64px);padding-top:16px;transition:transform .25s ease,visibility 0s}
+ main,footer.copy{transition:margin-left .25s ease}
+ html.navoff #nav{transform:translateX(-105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+ html.navoff main,html.navoff footer.copy{margin-left:0}
+ main{margin-left:280px;max-width:none;padding:calc(80px + env(safe-area-inset-top)) 40px 40px}
+ main>*:not(h1){max-width:900px;margin-left:auto;margin-right:auto}
+ #shade,#navClose{display:none}
+ footer.copy{margin-left:280px}}
+/* Fußzeile */
+footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:8px 16px calc(24px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="prog" aria-hidden="true"></div>
+<button id="menuBtn" aria-label="Menü / Menu" aria-controls="nav" aria-expanded="false">☰</button>
+<nav id="nav" aria-hidden="true">
+ <button type="button" id="navClose" aria-label="Menü schließen / Close menu">✕</button>
+ <div class="navopt"><label for="sLang"><span data-l="de">Sprache</span><span data-l="en">Language</span></label>
+  <select id="sLang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+ <div class="navopt"><label for="sTheme"><span data-l="de">Darstellung</span><span data-l="en">Appearance</span></label>
+  <select id="sTheme"><option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
+ <h3><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></h3>
+ <a href="#projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span></a>
+ <a href="#links-h"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></a>
+ <a href="#kap1"><span data-l="de">1 Schaltbilder lesen</span><span data-l="en">1 Reading the diagrams</span></a>
+ <!--NAV-->
+ <a href="#kap8"><span data-l="de">8 Herkunft und Hinweise</span><span data-l="en">8 Origin and notes</span></a>
+</nav>
+<div id="shade"></div>
+
+<main>
+<h1><span>LogicAtlas<span class="ver">v1.0</span></span></h1>
+
+<div class="grp"><h2 id="projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span>
+ <button type="button" id="allBtn" data-open=""></button></h2>
+<section class="intro">
+ <div class="hero" id="hero"></div>
+ <p class="cap"><span data-l="de">Live-Schaltung: Tippe auf die Eingänge 1A, 1B … – Leitungen mit Pegel 1 leuchten.</span><span data-l="en">Live circuit: tap the inputs 1A, 1B … – lines at logic 1 light up.</span></p>
+ <b class="lead"><span data-l="de">Ein Nachschlagewerk für klassische Chips – mit Blick ins Innere.</span><span data-l="en">A reference for classic chips – with a look inside.</span></b>
+ <p data-l="de">Jeder Baustein als Anschlussbild in der Draufsicht: Pinbelegung, Innenschaltung mit Gattersymbolen nach DIN EN 60617 bzw. Funktionsblöcken, dazu Beschreibung und typischer Einsatz. Gatter, Flipflops, Zähler, Dekoder und Schieberegister lassen sich direkt ausprobieren.</p>
+ <p data-l="en">Every device as a top-view pinout: pin assignment, internal logic with ANSI/IEEE Std 91 gate symbols or function blocks, plus a description and typical use. Gates, flip-flops, counters, decoders and shift registers can be tried out right here.</p>
+ <div class="stats" id="stats"></div>
+ <form id="find" role="search">
+  <input id="q" type="search" list="chiplist" autocomplete="off" enterkeyhint="search">
+  <datalist id="chiplist"></datalist>
+  <button class="btn" type="submit"><span data-l="de">Suchen</span><span data-l="en">Search</span></button>
+ </form>
+ <p id="findmsg" role="status"></p>
+</section></div>
+
+<div class="grp"><h2 id="links-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></h2>
+<section class="tiles">
+ <a class="row" href="https://github.com/H0LZH0LZ/LogicAtlas" target="_blank" rel="noopener"><span>GitHub<span class="note"><span data-l="de">Quelltext dieser Seite</span><span data-l="en">Source of this page</span></span></span><span>↗</span></a>
+ <a class="row" href="https://de.wikipedia.org/wiki/Liste_der_integrierten_Schaltkreise_der_74xx-Familie" target="_blank" rel="noopener" data-l="de"><span>74xx-Liste<span class="note">Wikipedia: alle Typen der Familie</span></span><span>↗</span></a>
+ <a class="row" href="https://en.wikipedia.org/wiki/List_of_7400-series_integrated_circuits" target="_blank" rel="noopener" data-l="en"><span>7400 list<span class="note">Wikipedia: every part of the family</span></span><span>↗</span></a>
+ <a class="row" href="https://de.wikipedia.org/wiki/Liste_der_integrierten_Schaltkreise_der_4000er-Familie" target="_blank" rel="noopener" data-l="de"><span>4000er-Liste<span class="note">Wikipedia: CMOS-Reihe</span></span><span>↗</span></a>
+ <a class="row" href="https://en.wikipedia.org/wiki/List_of_4000-series_integrated_circuits" target="_blank" rel="noopener" data-l="en"><span>4000 list<span class="note">Wikipedia: CMOS family</span></span><span>↗</span></a>
+ <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Galerie, die zu dieser Seite angeregt hat</span><span data-l="en">Gallery that inspired this page</span></span></span><span>↗</span></a>
+ <a class="row" href="https://h0lzh0lz.github.io/esp32-mini-cpu/" target="_blank" rel="noopener"><span>ESP32 Mini CPU<span class="note"><span data-l="de">Animierte CPU aus solchen Bausteinen</span><span data-l="en">Animated CPU built from such parts</span></span></span><span>↗</span></a>
+</section></div>
+
+<div class="grp"><h2 id="kap1" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">1 Schaltbilder lesen</span><span data-l="en">1 Reading the diagrams</span></h2>
+<section class="doc">
+ <p data-l="de">Alle Chips sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617); in der englischen Fassung erscheinen die in den USA üblichen Kennformen nach ANSI/IEEE Std 91. Dicke Linien sind Busse.</p>
+ <p data-l="en">All chips are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets; the German version shows the rectangular symbols of IEC 60617. Thick lines are buses.</p>
+ <div class="tw"><table class="leg" id="legend"></table></div>
+ <p class="note" data-l="de">Bei allen Chips mit dem Hinweis „Eingänge antippen“ läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, alle Leitungen mit Pegel 1 werden farbig. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. Low-aktive Eingänge (Überstrich) starten auf 1. Freigabeeingänge der Bustreiber 74240/244/541 gelten als aktiv, Zeitglieder und Analogbausteine werden nicht simuliert.</p>
+ <p class="note" data-l="en">Every chip marked “Tap the inputs” runs a simulation: tapping an input toggles it between 0 and 1, and every line at logic 1 is coloured. Clock inputs react to edges – two taps make one clock pulse. Active-low inputs (overline) start at 1. The enable inputs of the 74240/244/541 bus drivers are assumed active; timers and analogue parts are not simulated.</p>
+</section></div>
+
+<!--SECTIONS-->
+
+<div class="grp"><h2 id="kap8" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">8 Herkunft und Hinweise</span><span data-l="en">8 Origin and notes</span></h2>
+<section class="doc">
+ <p data-l="de">Alle Schaltbilder sind selbst gezeichnet und entstehen im Browser als SVG – es werden keine Datenblatt-Scans verwendet. Herstellernamen und Marken gehören ihren Inhabern.</p>
+ <p data-l="en">All diagrams are original drawings generated in the browser as SVG – no datasheet scans are used. Manufacturer names and trademarks belong to their owners.</p>
+ <p class="warn" data-l="de">Angaben ohne Gewähr. Pinbelegungen können je nach Hersteller und Gehäuse abweichen – maßgeblich ist immer das Datenblatt.</p>
+ <p class="warn" data-l="en">No warranty. Pinouts may differ between manufacturers and packages – the datasheet always takes precedence.</p>
+ <p class="small" data-l="de">Schrift: Raleway (SIL Open Font License) über Google Fonts.</p>
+ <p class="small" data-l="en">Typeface: Raleway (SIL Open Font License) via Google Fonts.</p>
+</section></div>
+</main>
+<footer class="copy">© Christian Holz</footer>
+
+<script>
+/*DATA*/
+/*RENDER*/
+/*SIM*/
+/*APP*/
+</script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+# CLAUDE.md – LogicAtlas
+
+Nachschlagewerk für klassische Chips: Anschlussbild (Draufsicht) mit Innenschaltung, zweisprachig DE/EN,
+mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages über `.github/workflows/pages.yml`).
+
+## Aufbau
+| Datei | Inhalt |
+|---|---|
+| `index.html` | **Erzeugt** – nie direkt bearbeiten. Eine Datei, CSS und JS inline |
+| `src/shell.html` | Seitengerüst, CSS, statische Abschnitte (Projekt, Links, 1 Schaltbilder lesen, 8 Herkunft) |
+| `src/data.js` | `SERIES`, `CATS`, `CHIPS` – alle Chipdaten (Format steht oben in der Datei) |
+| `src/render.js` | SVG-Zeichner: verdrahtete Gatter (`g`), Funktionsblöcke (`e`) mit Leitungen zu den Pins, Busse |
+| `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
+| `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche |
+| `src/build.py` | `python3 src/build.py` → schreibt `index.html` |
+| `PRUEFPROTOKOLL.md` | Ein Eintrag pro Prüfung bzw. neuem Chip |
+
+Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit committen.
+
+## Chipdaten (Kurzfassung, Details in `src/data.js`)
+- `p`: Pinnamen ab Pin 1, `|`-getrennt, `~` = low-aktiv (Überstrich). Gehäuse immer DIP, Draufsicht.
+- `g`: verdrahtete Gatter `[typ, [eingangspins], ausgangspin, {st, oc, tri, en, low}]` – nur wenn jedes Gatter
+  seine Eingänge auf einer Gehäuseseite hat, sonst automatisch als Block gezeichnet.
+- `e`: Funktionsblöcke `[titel "de§en", [eingänge], [ausgänge], [textzeilen]]`. Anschlussnamen = Pinnamen,
+  dann wird automatisch zum Pin verdrahtet (auch „RXD“ in „P3.0 RXD“, Bereiche „D0–D7“, Gruppen „P0“ → Bus).
+  Präfix `>` = Takt, `!` = Negation. Nicht passende Namen sind interne Signale (nur beschriftet).
+- `t/d/u`: Titel, Beschreibung, Einsatz als `[de, en]`. Fakten nur, wenn sicher belegt.
+- `v`: Prüfvermerk `{n: "Hersteller Typ (Dokumentnummer)", q: "URL", d: "JJJJ-MM-TT"}` – **nur setzen, wenn alle
+  Pins (Nummer, Name, Funktion) und die Gatter-/Blockzuordnung mit dem Datenblatt übereinstimmen.**
+- Digitale Chips bekommen nach Möglichkeit einen Eintrag in `SIM` (low-aktive Eingänge starten auf 1).
+
+## Gestaltung (verbindlich, wie ESP32 Mini CPU / Oscilloscope Clock, Vorlage Siemens iX)
+- Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --rad`),
+  Akzent grau (#5f6368 / #a1a1aa), Standard dunkel, Schrift Raleway (Google Fonts) 300/400/600/700.
+- Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).
+- Symbole: Deutsch DIN EN 60617 (Rechteck), Englisch ANSI/IEEE Std 91 (Kennform) – beides in `gateBox()`.
+- Keine externen Quellen außer Google Fonts, keine Frameworks.
+
+## Arbeitsweise
+- Commit-Messages auf Deutsch. **Keine Links zu Claude-Sitzungen in Commits, Dateien oder PR-Texten.**
+- Vor dem Push prüfen: `node` Syntax-Check des Skripts in `index.html` und Seite im Headless-Chrome
+  (`python3 -m http.server`, Playwright mit `/usr/bin/google-chrome`) ohne Konsolenfehler; neue/geänderte
+  Schaltbilder per Screenshot ansehen.
+- Nach dem Push den Pages-Lauf prüfen: `https://api.github.com/repos/H0LZH0LZ/LogicAtlas/actions/runs?per_page=1`.
+
+## Nächtliche Aufgabe: ein Datenblatt pro Nacht
+1. Ersten Chip in `CHIPS` ohne `v` wählen (Reihenfolge der Datei).
+2. Datenblatt des Herstellers suchen (TI, Nexperia, onsemi, Microchip, ST, Analog Devices, Renesas, WDC, Zilog …).
+   Gut lesbar: TI-HTML-Datenblätter (`ti.com/document-viewer/...`, Tabelle „Pin Functions“) und PDFs mit Textebene.
+   Pinbilder als Grafik reichen nicht – dann anderes Datenblatt derselben Funktion (z. B. 74HC statt 74LS) nehmen,
+   sofern es ausdrücklich pinkompatibel ist.
+3. Alle Pins vergleichen: Nummer, Name, Funktion, aktiv-low; bei Gattern die Zuordnung Eingänge → Ausgang;
+   bei Blöcken die Anschlüsse. Beschreibung kurz auf Fakten prüfen. Fehler korrigieren (auch Simulation).
+4. `v` setzen, Eintrag in `PRUEFPROTOKOLL.md` (Datum, Chip, Quelle, Ergebnis, Änderungen).
+5. Lässt sich ein Chip nicht abschließend prüfen: im Protokoll vermerken und den nächsten nehmen.
+6. **Haben alle Chips ein `v`:** einen neuen, gängigen Chip ergänzen (Ideen unten) – vollständig: Pinbelegung,
+   `g` oder `e`, `t/d/u` zweisprachig, `SIM` wenn digital, und gleich gegen das Datenblatt geprüft (`v`).
+7. Bauen, testen, committen, pushen, Pages-Lauf prüfen.
+
+Ideen für neue Chips: 74HC4067, 74HC4094, 74LS367, 74LS390, 74HC4020, 74HC14-Varianten, CD4026, CD4033,
+CD4510, CD4516, CD4543, CD4541, ICM7555, LM317 (TO-220 → nur wenn Gehäuseart unterstützt), TL431, LM555,
+MAX485, SN75176, ULN2004, TPIC6B595, 74HC165-Varianten, 23LC1024, AT28C64, 8255, 8253, Z80 PIO/CTC, 6551,
+AY-3-8910, SID 6581, ATmega8, ATtiny2313, PIC12F675.
+
+Hilfsmittel für einen Vorabgleich: KiCad-Symbolbibliothek (Spiegel `github.com/KiCad/kicad-symbols`, Format
+KiCad 5 `.lib`, z. B. `74xx.lib`, `4xxx.lib`) – sparse klonen. Sie ersetzt das Datenblatt nicht.

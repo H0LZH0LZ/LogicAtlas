@@ -1,0 +1,130 @@
+// ───────────── Seite aufbauen und bedienen ─────────────
+const $=id=>document.getElementById(id),root=document.documentElement;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const two=(de,en,tag="span",cls="")=>`<${tag}${cls?` class="${cls}"`:""} data-l="de">${esc(de)}</${tag}><${tag}${cls?` class="${cls}"`:""} data-l="en">${esc(en)}</${tag}>`;
+const ol=name=>esc(name).split(" ").map(t=>{const k=t.indexOf("~");return k<0?t:t.slice(0,k)+`<span class="ol">${t.slice(k+1).replace(/~/g,"")}</span>`}).join(" ");
+const ttl=x=>x.replace(/^~/,"");
+const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="opamp"||x[0]==="cmp"));
+
+// Inhalte: Abschnitte je Baureihe, Unterabschnitte je Funktionsgruppe
+{let navH="",secH="";
+ for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
+  const cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)),sub=cats.length>1;
+  navH+=`<a href="#kap${s.n}"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></a>`;
+  let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
+  cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=CATS[k];
+   if(sub){navH+=`<a class="subnav" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="subnav" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
+    body+=`<h3 id="${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</h3>`}
+   for(const c of list.filter(c=>c.c===k))body+=chipHTML(c)});
+  secH+=`<div class="grp closed"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="false"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
+ $("nav").querySelector('a[href="#kap8"]').insertAdjacentHTML("beforebegin",navH);
+ $("kap1").parentNode.insertAdjacentHTML("afterend",secH)}
+
+function chipHTML(c){const nm=pinNames(c),n=nm.length,rows=n/2;
+ let pins="";for(let r=0;r<rows;r++){const L=r+1,Rr=n-r;pins+=`<tr><td class="n">${L}</td><td>${ol(nm[L-1])}</td><td class="r">${ol(nm[Rr-1])}</td><td class="n r">${Rr}</td></tr>`}
+ const q=encodeURIComponent((c.s==="ttl"?"74LS"+c.id.slice(2):c.s==="cmos"?"CD"+c.id+"B":c.id)+" datasheet");
+ const live=isLive(c);
+ return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
+ ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
+ ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
+ ${c.v?`<p class="vf">✓ ${two("Pinbelegung geprüft gegen","Pinout checked against")} <a href="${esc(c.v.q)}" target="_blank" rel="noopener">${esc(c.v.n)}</a> (${esc(c.v.d)})</p>`:`<p class="vf">${two("Pinbelegung noch nicht gegen ein Datenblatt geprüft","Pinout not yet checked against a datasheet")}</p>`}
+ <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details><a class="ds" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${two("Datenblatt suchen ↗","Find datasheet ↗")}</a></article>`}
+
+// Schaltbilder einsetzen
+document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);
+ const svg=drawChip(c);svg.setAttribute("aria-label",`${c.id}: ${c.t[0]} / ${c.t[1]}`);
+ const vb=svg.viewBox.baseVal;svg.style.maxWidth=Math.round(vb.width*1.7)+"px";f.prepend(svg)});
+{const svg=drawChip(CHIPS.find(c=>c.id==="7400"));svg.setAttribute("aria-label","7400 – interaktiv / interactive");$("hero").append(svg)}
+
+// Legende der Symbole
+{const rows=[["&",["UND (AND)","AND"],["Ausgang 1, wenn alle Eingänge 1 sind","Output 1 when all inputs are 1"]],
+  ["≥1",["ODER (OR)","OR"],["Ausgang 1, wenn mindestens ein Eingang 1 ist","Output 1 when at least one input is 1"]],
+  ["=1",["Exklusiv-ODER (XOR)","Exclusive OR (XOR)"],["Ausgang 1, wenn genau ein Eingang 1 ist","Output 1 when exactly one input is 1"]],
+  ["1",["Puffer / Treiber","Buffer / driver"],["gibt den Eingang verstärkt weiter","passes the input on, amplified"]],
+  ["o",["Negation (Kreis)","Negation (circle)"],["kehrt das Signal um: NAND, NOR, Inverter","inverts the signal: NAND, NOR, inverter"]],
+  ["st",["Schmitt-Trigger","Schmitt trigger"],["Eingang mit Hysterese","input with hysteresis"]],
+  ["oc",["Open Collector","Open collector"],["Ausgang zieht nur nach Masse, Pull-up nötig","output only pulls low, needs a pull-up"]],
+  ["tri",["Tri-State","3-state"],["Ausgang kann hochohmig werden","output can go high-impedance"]],
+  ["clk",["Takteingang","Clock input"],["reagiert auf die Flanke, mit Kreis auf die fallende","edge-triggered; with a circle on the falling edge"]],
+  ["ovl",["Überstrich","Overline"],["Signal ist low-aktiv, z. B. CLR","signal is active low, e.g. CLR"]]];
+ let h=`<tr><th>${two("DIN EN 60617","ANSI/IEEE 91")}</th><th>${two("Bedeutung","Meaning")}</th></tr>`;
+ rows.forEach(([k,a,b])=>h+=`<tr><td data-s="${k}"></td><td><b>${two(a[0],a[1])}</b><br><span class="small">${two(b[0],b[1])}</span></td></tr>`);
+ $("legend").innerHTML=h;
+ $("legend").querySelectorAll("td[data-s]").forEach(td=>{const k=td.dataset.s;
+  const s=el("svg",{viewBox:"0 0 64 34",class:"chipsvg"}),g=el("g",{},s);
+  if(k==="ovl"){label(g,"~CLR",14,22,"start",11)}
+  else if(k==="clk"){el("rect",{x:20,y:4,width:30,height:26,class:"gate"},g);el("path",{d:"M20,10 l6,4 l-6,4",class:"clk"},g);el("line",{x1:6,y1:14,x2:20,y2:14,class:"w"},g);
+   el("circle",{cx:17.5,cy:25,r:2.5,class:"bub"},g);el("path",{d:"M20,21 l6,4 l-6,4",class:"clk"},g);el("line",{x1:6,y1:25,x2:15,y2:25,class:"w"},g)}
+  else{const t=k==="o"?"nand":k==="st"?"buf":k==="oc"?"buf":k==="tri"?"tri":k==="1"?"buf":k==="&"?"and":k==="≥1"?"or":"xor";
+   const o={st:k==="st",oc:k==="oc"};el("line",{x1:4,y1:12,x2:20,y2:12,class:"w"},g);if(!["1","st","oc","tri"].includes(k))el("line",{x1:4,y1:24,x2:20,y2:24,class:"w"},g);
+   gateBox(g,t,20,4,30,26,o,true);if(k==="o")el("circle",{cx:52.5,cy:17,r:2.5,class:"bub"},g);el("line",{x1:k==="o"?55:50,y1:17,x2:62,y2:17,class:"w"},g)}
+  td.append(s)})}
+
+// Kennzahlen und Suchliste
+$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(c=>c.v).length}</b>${two("mit Datenblatt geprüft","checked against datasheet")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
+$("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}">`).join("");
+
+// Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –
+// dort klappt ☰ es ein und aus (html.navoff, gemerkt in localStorage)
+const wideNav=matchMedia('(min-width:1100px)');
+function syncNav(){const w=wideNav.matches,on=w?!root.classList.contains('navoff'):$('nav').classList.contains('open');
+ $('menuBtn').setAttribute('aria-expanded',on);$('nav').setAttribute('aria-hidden',!on);$('menuBtn').textContent=!w&&on?'✕':'☰'}
+function menu(o){$('nav').classList.toggle('open',o);$('shade').classList.toggle('open',o);syncNav()}
+wideNav.addEventListener('change',syncNav);syncNav();
+$('menuBtn').onclick=()=>{if(wideNav.matches){const off=root.classList.toggle('navoff');try{localStorage.setItem('navoff',off?'1':'0')}catch(x){}syncNav()}
+ else menu(!$('nav').classList.contains('open'))};
+$('shade').onclick=()=>menu(false);$('navClose').onclick=()=>{menu(false);$('menuBtn').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+// Abschnitte auf-/zuklappen (Überschrift antippen); Sprünge klappen das Ziel auf
+const grps=()=>[...document.querySelectorAll('.grp')].filter(g=>g.firstElementChild.classList.contains('coll'));
+function openSec(g,o){g.classList.toggle('closed',!o);g.firstElementChild.setAttribute('aria-expanded',String(o));allLabel()}
+function allLabel(){const b=$('allBtn'),open=grps().every(g=>!g.classList.contains('closed'));b.dataset.open=open?'1':'';
+ b.innerHTML=(open?'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 8 8l4.5 4.5M3.5 7.5 8 3l4.5 4.5"/></svg><span class="tx"><span data-l="de">Alle einklappen</span><span data-l="en">Collapse all</span></span>'
+  :'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 8 8l4.5-4.5M3.5 8.5 8 13l4.5-4.5"/></svg><span class="tx"><span data-l="de">Alle aufklappen</span><span data-l="en">Expand all</span></span>');
+ b.title=root.lang==='en'?(open?'Collapse all':'Expand all'):(open?'Alle einklappen':'Alle aufklappen')}
+$('allBtn').onclick=e=>{e.stopPropagation();const o=!$('allBtn').dataset.open;grps().forEach(g=>openSec(g,o));spy()};
+document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
+ h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
+const openFor=t=>{const g=t&&t.closest('.grp');if(g&&g.classList.contains('closed'))openSec(g,true)};
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>openFor(document.querySelector(a.getAttribute('href')))));
+{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){openFor(t);requestAnimationFrame(()=>t.scrollIntoView())}}
+allLabel();
+
+// Menü: aktuellen Abschnitt markieren, Fortschrittsbalken oben
+const navA=[...document.querySelectorAll('#nav a[href^="#"]')],navT=navA.map(a=>document.querySelector(a.getAttribute('href')));
+let jumped=-1,jumpAt=0;
+navA.forEach((a,i)=>a.addEventListener('click',()=>{menu(false);jumped=i;jumpAt=Date.now();setTimeout(spy,50)}));
+const scroller=()=>document.body.scrollHeight>document.body.clientHeight&&getComputedStyle(document.body).overflowY!=='visible'?document.body:document.scrollingElement;
+function spy(){const lim=document.querySelector('h1').getBoundingClientRect().bottom+100;let k=-1,last=-1;
+ navT.forEach((t,i)=>{if(!t||!t.offsetParent||!navA[i].offsetParent)return;last=i;if(t.getBoundingClientRect().top<=lim)k=i});
+ const se=scroller();if(se.scrollTop+se.clientHeight>=se.scrollHeight-2)k=last;
+ if(k<0)k=0;if(jumped>=0&&Date.now()-jumpAt<800)k=jumped;
+ navA.forEach((a,i)=>a.classList.toggle('cur',i===k));
+ const max=se.scrollHeight-se.clientHeight;$('prog').style.transform='scaleX('+(max>0?Math.min(1,se.scrollTop/max):0)+')'}
+addEventListener('scroll',e=>{if(e.target&&e.target.id==='nav')return;spy()},{capture:true,passive:true});
+addEventListener('resize',spy);spy();
+document.addEventListener('click',()=>setTimeout(spy,350));
+
+// Sprache und Darstellung (im Browser gemerkt)
+const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']};
+function langTexts(){const en=root.lang==='en';[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
+ $('q').placeholder=en?'Find a chip, e.g. 555 or 74595':'Chip suchen, z. B. 555 oder 74595';$('q').setAttribute('aria-label',en?'Find a chip':'Chip suchen');
+ $('menuBtn').setAttribute('aria-label',en?'Menu':'Menü');$('navClose').setAttribute('aria-label',en?'Close menu':'Menü schließen');allLabel()}
+$('sLang').value=root.lang;langTexts();
+$('sLang').onchange=e=>{root.lang=e.target.value;langTexts();spy();try{localStorage.setItem('lang',root.lang)}catch(x){}};
+$('sTheme').value=root.dataset.theme||'auto';
+$('sTheme').onchange=e=>{const m=e.target.value;if(m==='auto'){delete root.dataset.theme;root.style.colorScheme=''}else{root.dataset.theme=m;root.style.colorScheme=m}
+ try{localStorage.setItem('theme',m)}catch(x){}};   // Schaltbilder nutzen CSS-Variablen und färben sich selbst um
+
+// Suche: springt zum Chip und klappt seinen Abschnitt auf
+function findChip(q){q=q.trim().toLowerCase().replace(/^(sn|cd|hef|mc1)/,"").replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74").replace(/b$/,"");if(!q)return null;
+ const id=c=>c.id.toLowerCase();
+ return CHIPS.find(c=>id(c)===q)||CHIPS.find(c=>id(c).replace(/^(lm|ne|tl)/,"")===q)||CHIPS.find(c=>id(c).startsWith(q))
+  ||CHIPS.find(c=>[...c.t,...c.d].some(s=>s.toLowerCase().includes(q)))}
+$('find').onsubmit=e=>{e.preventDefault();const c=findChip($('q').value),m=$('findmsg');
+ if(!c){m.textContent=root.lang==='en'?`No device found for “${$('q').value}”.`:`Kein Baustein zu „${$('q').value}“ gefunden.`;return}
+ m.textContent="";const a=$('c-'+c.id);openFor(a);$('q').blur();
+ requestAnimationFrame(()=>{a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');history.replaceState(null,'','#c-'+c.id);setTimeout(spy,600)})};
+$('q').oninput=()=>$('findmsg').textContent="";

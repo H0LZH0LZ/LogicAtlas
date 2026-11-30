@@ -1,0 +1,257 @@
+// ───────────── Zeichnen: Anschlussbild mit Innenleben (SVG) ─────────────
+// Gattersymbole nach DIN EN 60617 (Rechteck mit Funktionszeichen), Farben aus CSS-Variablen
+const NS="http://www.w3.org/2000/svg";
+const PIN_LEN=14, MONO=0.6;            // Pinlänge, Zeichenbreite Monospace (em)
+let P=24;                              // Rasterabstand der Pins, je Chip angepasst
+function el(tag,a={},parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
+const pinNames=c=>c.p.split("|");
+const plain=s=>s.replace(/[~!>]/g,"");
+// Text mit Überstrich für low-aktive Signale ("~CLR", "SH/~LD"), Monospace für exakte Breite
+function label(g,name,x,y,anchor,fs,cls="pn",extra={}){
+  name=name.replace(/[!>]/g,"");const txt=plain(name),cw=fs*MONO,w=txt.length*cw;
+  const x0=anchor==="end"?x-w:anchor==="middle"?x-w/2:x;
+  el("text",{x:x0,y,class:cls,"font-size":fs,...extra},g).textContent=txt;
+  let i=0,o=0;
+  while(i<name.length){
+    if(name[i]==="~"){let j=i+1;while(j<name.length&&name[j]!==" ")j++;const len=j-i-1;
+      el("line",{x1:x0+o*cw,x2:x0+(o+len)*cw,y1:y-fs*.8,y2:y-fs*.8,class:"ovl",...extra},g);o+=len;i=j}
+    else{o++;i++}}
+  return w}
+// zweisprachiger Text ("de§en")
+function bi(g,t,attrs){const [de,en]=t.includes("§")?t.split("§"):[t,EN_SYM[t]||t];
+  if(de===en){el("text",attrs,g).textContent=de;return Math.max(de.length,0)}
+  el("text",{...attrs,"data-l":"de"},g).textContent=de;el("text",{...attrs,"data-l":"en"},g).textContent=en;
+  return Math.max(de.length,en.length)}
+const titleLen=t=>Math.max(...(t.includes("§")?t.split("§"):[t,EN_SYM[t]||t]).map(s=>s.length));
+
+const SYM={and:"&",nand:"&",or:"≥1",nor:"≥1",xor:"=1",xnor:"=1",inv:"1",buf:"1",tri:"1",darl:"1",opamp:"▷∞",cmp:"▷",bidir:"⇄"};
+const NEG={nand:1,nor:1,inv:1,darl:1,xnor:1};
+function pinPos(pin,n){const rows=n/2;return pin<=rows?{side:"L",row:pin-1}:{side:"R",row:n-pin}}
+// Gatter lassen sich verdrahtet zeichnen, wenn jedes Gatter seine Eingänge auf einer Seite hat
+function wired(chip,n){if(!chip.g)return false;
+  return chip.g.every(([,ins,,o={}])=>{const s=new Set(ins.map(p=>pinPos(p,n).side));if(o.en)s.add(pinPos(o.en,n).side);return s.size===1})}
+// Gatter ohne Verdrahtung werden zu Funktionsblöcken
+function gatesAsBlocks(chip){const nm=pinNames(chip);
+  return chip.g.map(([t,ins,out])=>[SYM[t],ins.map(p=>nm[p-1]),[(NEG[t]?"!":"")+nm[out-1]]])}
+
+// ── Funktionsblöcke: Anschlüsse liegen auf der Seite ihres Pins und werden verdrahtet
+const EF=7.5, ECW=EF*MONO, EPITCH=11, ETITLE=14, EGAP=10;
+// Anschlussname im Block: Einheitennummer vorn weglassen (1CLK → CLK, ~1PRE → PRE)
+const portText=s=>s.replace(/^([~!>]*)\d(?=[A-Za-z~])/,"$1");
+// Pins zu einem Anschluss finden: exakt, als Namensteil ("RXD" in "P3.0 RXD"), als Bereich ("D0–D7") oder Gruppe ("P0" → P0.0 … P0.7)
+function pinMatcher(names){
+  const nm=names.map(plain),tok=nm.map(s=>s.split(" "));
+  const all=f=>nm.map((s,i)=>f(s,tok[i])?i+1:0).filter(Boolean);
+  return x=>{x=plain(x);if(!x)return [];
+    let m=all(s=>s===x);if(m.length)return m.length===1?m:[];
+    m=all((s,t)=>t.includes(x));if(m.length===1)return m;
+    const r=/^([A-Z/]+)(\d+)–([A-Z/]+)(\d+)$/.exec(x);
+    if(r&&r[1]===r[3]){const set=new Set();for(let k=+r[2];k<=+r[4];k++)set.add(r[1]+k);return all((s,t)=>t.some(u=>set.has(u)))}
+    if(/^[A-Z]{1,2}\d?$/.test(x)&&x.length>1){const re=new RegExp("^"+x.replace(".","\\.")+"\\.?\\d+$");m=all((s,t)=>t.some(u=>re.test(u)));if(m.length>1)return m}
+    return []}}
+function prepBlocks(es,names,n){
+  const match=pinMatcher(names);
+  const B=es.map(([t,ins,outs,lines=[]],ord)=>{
+    const ports=[];
+    [...ins.map(r=>({r,def:"L"})),...outs.map(r=>({r,def:"R"}))].forEach(p=>{
+      const m=match(p.r),base={...p,txt:portText(p.r),clk:p.r.includes(">"),neg:p.r.includes("!")};
+      if(m.length===1)ports.push({...base,pin:m[0],side:pinPos(m[0],n).side,row:pinPos(m[0],n).row});
+      else if(m.length>1){// Bus: je Gehäuseseite ein Anschluss
+        for(const sd of ["L","R"]){const ps=m.filter(q=>pinPos(q,n).side===sd);if(!ps.length)continue;
+          const rs=ps.map(q=>pinPos(q,n).row);ports.push({...base,bus:ps,pin:ps[0],side:sd,row:rs.reduce((a,b)=>a+b,0)/rs.length})}}
+      else ports.push({...base,pin:null,side:p.def,row:null})});
+    const rows=ports.filter(p=>p.pin).map(p=>p.row);
+    return {t,lines,ord,ports,key:rows.length?rows.reduce((a,b)=>a+b,0)/rows.length:null}});
+  // Blöcke nach der Lage ihrer Pins sortieren; Blöcke ohne Pins behalten ihren Platz
+  let last=-1;B.forEach(b=>{if(b.key==null)b.key=last+.01;last=b.key});
+  B.sort((a,b)=>a.key-b.key||a.ord-b.ord);
+  for(const b of B){
+    const side=s=>b.ports.filter(p=>p.side===s).sort((p,q)=>(p.row??99)-(q.row??99));
+    b.L=side("L");b.R=side("R");
+    const ml=Math.max(0,...b.L.map(p=>plain(p.txt).length)),mr=Math.max(0,...b.R.map(p=>plain(p.txt).length));
+    const ll=Math.max(0,...b.lines.map(s=>s.length));
+    b.w=Math.max(titleLen(b.t)*8*.62+14,(ml+mr)*ECW+(ml&&mr?16:10)+(b.ports.some(p=>p.clk)?7:0),ll*ECW+14,44);
+    b.n=Math.max(b.L.length,b.R.length,b.lines.length);
+    b.h=ETITLE+b.n*EPITCH+(b.n?4:3)}
+  return B}
+
+function drawBlocks(g,B,x0,x1,lw,rw,yRow,y0,bh,cL,cR,s,n){
+  B.n=n;
+  const EW=Math.max(...B.map(b=>b.w))*s;
+  const ex=x0+lw+10+cL;                      // linke Blockkante
+  // senkrecht: jeden Block möglichst auf Höhe seiner Pins, ohne Überlappung
+  const top=y0+8,bot=y0+bh-8;
+  B.forEach(b=>{const ys=b.ports.filter(p=>p.pin).map(p=>yRow(p.row));
+    b.want=ys.length?(Math.min(...ys)+Math.max(...ys))/2-b.h*s/2:null});
+  let y=top;B.forEach(b=>{b.y=Math.max(y,b.want??y);y=b.y+b.h*s+EGAP});
+  let lim=bot;for(let i=B.length-1;i>=0;i--){const b=B[i];if(b.y+b.h*s>lim)b.y=lim-b.h*s;lim=b.y-EGAP}
+  if(B[0].y<top){let y=top;B.forEach(b=>{b.y=y;y+=b.h*s+EGAP})}
+  const wires={L:[],R:[]};
+  B.forEach(b=>{const gg=el("g",{transform:`translate(${ex},${b.y}) scale(${s})`},g),w=EW/s;
+    el("rect",{x:0,y:0,width:w,height:b.h,class:"eb"},gg);
+    bi(gg,b.t,{x:w/2,y:10.5,"text-anchor":"middle",class:"et"});
+    for(const sd of ["L","R"])b[sd].forEach((p,k)=>{const yy=ETITLE+k*EPITCH+8,L=sd==="L";
+      let x=L?4:w-4;
+      if(p.neg)el("circle",{cx:L?-2.2:w+2.2,cy:yy-2.6,r:2.2,class:"bub"},gg);
+      if(p.clk){el("path",{d:L?`M0,${yy-6} l5,3.4 l-5,3.4`:`M${w},${yy-6} l-5,3.4 l5,3.4`,class:"clk"},gg);x+=L?6:-6}
+      label(gg,p.txt,x,yy,L?"start":"end",EF,"ep");
+      if(p.pin)wires[sd].push({a:yRow(p.row),b:b.y+(yy-2.6)*s,pin:p.pin,end:L?ex-(p.neg?4.4*s:0):ex+EW+(p.neg?4.4*s:0),
+        bus:p.bus&&p.bus.map(q=>({pin:q,y:yRow(pinPos(q,B.n).row)}))})});
+    b.lines.forEach((t,k)=>el("text",{x:w/2,y:ETITLE+k*EPITCH+8,"text-anchor":"middle",class:"ep","font-size":EF},gg).textContent=t)});
+  route(g,wires.L,x0,ex,cL,lw,1);route(g,wires.R,x1,ex+EW,cR,rw,-1);
+  return EW}
+
+// Leitungen im Kanal zwischen Pinreihe und Blöcken, kreuzungsarm:
+// abwärts laufende Leitungen links (später = näher am Rand), aufwärts laufende rechts davon
+function route(g,ws,edge,end,ch,lab,sgn){
+  ws.forEach(w=>{if(w.bus)w.a=w.bus.reduce((t,q)=>t+q.y,0)/w.bus.length});
+  ws.sort((p,q)=>p.a-q.a||p.b-q.b);
+  const bus=ws.filter(w=>w.bus),nb=ws.filter(w=>!w.bus);
+  const dn=nb.filter(w=>w.b-w.a>.5),upw=nb.filter(w=>w.a-w.b>.5);
+  const order=[...bus,...dn.slice().reverse(),...upw],k=order.length;
+  const c0=edge+sgn*(lab+8),c1=end-sgn*6;
+  order.forEach((w,i)=>w.x=c0+(c1-c0)*(i+1)/(k+1));
+  const seen={};
+  ws.forEach(w=>{const x=w.x;
+    if(w.bus){const ys=[...w.bus.map(q=>q.y),w.b],xb=x??(edge+end)/2;
+      w.bus.forEach(q=>el("line",{x1:edge,y1:q.y,x2:xb,y2:q.y,class:"w","data-n":q.pin},g));
+      el("line",{x1:xb,y1:Math.min(...ys),x2:xb,y2:Math.max(...ys),class:"w bus"},g);
+      el("line",{x1:xb,y1:w.b,x2:w.end,y2:w.b,class:"w bus"},g);return}
+    el("polyline",{points:x==null?`${edge},${w.a} ${w.end},${w.a}`:`${edge},${w.a} ${x},${w.a} ${x},${w.b} ${w.end},${w.b}`,class:"w","data-n":w.pin},g);
+    (seen[w.pin]=seen[w.pin]||[]).push(w)});
+  // Abzweigpunkte bei Pins, die mehrere Blöcke versorgen
+  Object.values(seen).forEach(l=>{if(l.length<2)return;
+    const xs=l.map(w=>w.x??w.end).sort((p,q)=>sgn*(p-q));xs.slice(0,-1).forEach(x=>el("circle",{cx:x,cy:l[0].a,r:1.8,class:"dot"},g))})}
+
+// ── Chip zeichnen; gibt das SVG zurück
+function drawChip(chip,opt={}){
+  const names=pinNames(chip),n=names.length,rows=n/2;
+  const isW=wired(chip,n);
+  const es=chip.e||(chip.g&&!isW?gatesAsBlocks(chip):null);
+  const fs=8.5;
+  const lw=Math.max(...names.slice(0,rows).map(s=>plain(s).length))*fs*MONO;
+  const rw=Math.max(...names.slice(rows).map(s=>plain(s).length))*fs*MONO;
+  let center=120,B=null,cL=0,cR=0,s=1;P=24;
+  if(isW){if(new Set(chip.g.map(x=>pinPos(x[1][0],n).side)).size>1)center=168;
+    if(chip.g.some(x=>pinPos(x[1][0],n).side!==pinPos(x[2],n).side))center=110}
+  else if(es){B=prepBlocks(es,names,n);
+    const cnt=sd=>B.reduce((a,b)=>a+b[sd].filter(p=>p.pin).length,0);
+    cL=Math.max(12,cnt("L")*4.5+10);cR=Math.max(12,cnt("R")*4.5+10);
+    const H=B.reduce((a,b)=>a+b.h+EGAP,0)-EGAP+16;
+    P=Math.max(24,Math.min(rows<=4?66:44,(H+P*.5)/rows));
+    const bhh=rows*P+P*.5;s=Math.min(1,(bhh-16)/(H-16));
+    center=Math.max(...B.map(b=>b.w))*s+cL+cR+10}
+  const bw=Math.max(rows<=2?130:150,Math.round(lw+rw+center+22));
+  const bh=rows*P+P*.5, M=PIN_LEN+20;
+  const W=bw+2*M, Hh=bh+16;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"});
+  const g=el("g",{},svg);
+  const x0=M,x1=M+bw,y0=8,yRow=r=>y0+P*.75+r*P;
+  const io=isW?ioPins(chip):simInputs(chip);
+  // Pins und Nummern
+  for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),y=yRow(row),px=side==="L"?x0-PIN_LEN:x1,inp=io.has(i+1);
+    el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
+    el("text",{x:side==="L"?px-4:px+PIN_LEN+4,y:y+3,"text-anchor":side==="L"?"end":"start",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1}
+  // Gehäuse mit Kerbe und Pin-1-Punkt
+  const nr=9,cx=(x0+x1)/2;
+  el("path",{d:`M${x0},${y0} H${cx-nr} A${nr},${nr} 0 0 0 ${cx+nr},${y0} H${x1} V${y0+bh} H${x0} Z`,class:"body"},g);
+  el("circle",{cx:cx-nr-9,cy:y0+7,r:2.6,class:"dot"},g);
+  // Blöcke zuerst (Pinnamen danach über den Leitungen)
+  const used=new Set();
+  if(B){B.forEach(b=>b.ports.forEach(p=>{if(p.bus)p.bus.forEach(q=>used.add(q));else if(p.pin)used.add(p.pin)}));
+    // Blockspalte mittig zwischen den Kanälen
+    drawBlocks(g,B,x0,x1,lw+(bw-lw-rw-22-center)/2,rw,yRow,y0,bh,cL,cR,s,n)}
+  if(isW)drawGates(g,chip,n,x0,x1,yRow,lw,rw);
+  // Pinnamen: über der Leitung, sonst mittig zur Pinreihe
+  for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),inp=io.has(i+1),onWire=isW||used.has(i+1);
+    const y=yRow(row)+(onWire?-3:fs*.35);
+    label(g,names[i],side==="L"?x0+5:x1-5,y,side==="L"?"start":"end",fs,"pn"+(inp?" inp":""),inp?{"data-p":i+1}:{})}
+  // große Trefferflächen für antippbare Eingänge
+  io.forEach(p=>{const {side,row}=pinPos(p,n),y=yRow(row),wl=plain(names[p-1]).length*fs*MONO;
+    el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit","data-p":p},g)});
+  if(opt.interactive!==false){if(isW)makeLive(svg,chip,n);else if(SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id])}
+  return svg}
+
+function ioPins(chip){const s=new Set();if(!chip.g||chip.g.some(x=>x[0]==="opamp"||x[0]==="cmp"))return s;
+  chip.g.forEach(([,ins,,o={}])=>{ins.forEach(p=>s.add(p));if(o.en)s.add(o.en)});return s}
+
+function drawGates(g,chip,n,x0,x1,yRow,lw,rw){
+  const GW=30;
+  chip.g.forEach(([type,ins,out,o={}])=>{
+    const sIn=pinPos(ins[0],n).side,sOut=pinPos(out,n).side,rIn=ins.map(p=>pinPos(p,n).row),rOut=pinPos(out,n).row;
+    const dirR=sIn==="L",edgeIn=dirR?x0:x1,edgeOut=sOut==="L"?x0:x1,sgn=dirR?1:-1,neg=NEG[type];
+    const W=(pts,net)=>el("polyline",{points:pts,class:"w","data-n":net},g);
+    if(sIn===sOut){
+      // Gatter auf einer Seite: Eingänge direkt, Ausgang läuft zum Pin zurück
+      const minR=Math.min(...rIn),maxR=Math.max(...rIn),yc=(yRow(minR)+yRow(maxR))/2;
+      const h=Math.max((maxR-minR)*P+P*.62,P*.9);
+      const gx=edgeIn+sgn*(Math.max(dirR?lw:rw,22)+14),gxa=dirR?gx:gx-GW;
+      ins.forEach(p=>{const y=yRow(pinPos(p,n).row);W(`${edgeIn},${y} ${gx},${y}`,p)});
+      if(o.en){const ye=yRow(pinPos(o.en,n).row),xm=gxa+GW/2,up=ye<yc,yb=up?yc-h/2:yc+h/2;
+        W(`${edgeIn},${ye} ${xm},${ye} ${xm},${yb+(up?-1:1)*(o.low?5:0)}`,o.en);
+        if(o.low)el("circle",{cx:xm,cy:up?yb-2.5:yb+2.5,r:2.5,class:"bub"},g)}
+      gateBox(g,type,gxa,yc-h/2,GW,h,o,dirR);
+      const xo=dirR?gxa+GW:gxa,xs=xo+sgn*(neg?5:0);
+      if(neg)el("circle",{cx:xo+sgn*2.5,cy:yc,r:2.5,class:"bub"},g);
+      const yo=yRow(rOut),xj=xs+sgn*10;
+      W(`${xs},${yc} ${xj},${yc} ${xj},${yo} ${edgeOut},${yo}`,out);
+      if(type==="opamp"||type==="cmp")signs(g,ins,n,dirR,gxa,GW,yRow);
+    }else{
+      // Durchfluss: Eingänge auf einer Seite, Ausgang auf der anderen
+      const yIs=rIn.map(r=>yRow(r)),yO=yRow(rOut),multi=ins.length>1;
+      const yc=multi?(Math.min(...yIs)+Math.max(...yIs))/2:(yIs[0]+yO)/2;
+      const h=multi?(Math.max(...yIs)-Math.min(...yIs))+P*.62:Math.min(P*.72,18);
+      const gxa=(x0+x1)/2-GW/2,a1=edgeIn+sgn*(Math.max(dirR?lw:rw,16)+6),a2=a1+sgn*10,gin=dirR?gxa:gxa+GW;
+      ins.forEach((p,k)=>{const yI=yIs[k];W(multi?`${edgeIn},${yI} ${gin},${yI}`:`${edgeIn},${yI} ${a1},${yI} ${a2},${yc} ${gin},${yc}`,p)});
+      gateBox(g,type,gxa,yc-h/2,GW,h,o,dirR);
+      const xo=dirR?gxa+GW:gxa;
+      if(neg)el("circle",{cx:xo+sgn*2.5,cy:yc,r:2.5,class:"bub"},g);
+      const b1=edgeOut-sgn*(Math.max(dirR?rw:lw,16)+6),b2=b1-sgn*10;
+      W(`${xo+sgn*(neg?5:0)},${yc} ${b2},${yc} ${b1},${yO} ${edgeOut},${yO}`,out);
+      if(type==="opamp"||type==="cmp")signs(g,ins,n,dirR,gxa,GW,yRow);
+    }});
+}
+function signs(g,ins,n,dirR,gxa,GW,yRow){const xt=dirR?gxa+5:gxa+GW-5;
+  [["−",ins[0]],["+",ins[1]]].forEach(([t,p])=>el("text",{x:xt,y:yRow(pinPos(p,n).row)+3.5,"text-anchor":dirR?"start":"end",class:"gsign"},g).textContent=t)}
+// Gattersymbol: Deutsch nach DIN EN 60617 (Rechteck), Englisch nach ANSI/IEEE Std 91 (Kennform)
+const EN_SYM={"&":"AND","≥1":"OR","=1":"XOR","1":"BUF","▷":"CMP"};
+function gateBox(g,type,x,y,w,h,o,dirR){
+  const de=el("g",{"data-l":"de"},g),en=el("g",{"data-l":"en"},g);
+  // IEC: Rechteck mit Funktionszeichen
+  el("rect",{x,y,width:w,height:h,class:"gate"},de);
+  const sym=SYM[type];
+  if(type==="opamp"||type==="cmp")el("text",{x:x+w/2+(dirR?4:-4),y:y+h/2+3.5,"text-anchor":"middle",class:"gsym","font-size":9},de).textContent=sym;
+  else el("text",{x:x+w/2,y:y+Math.min(h/2+4,13),"text-anchor":"middle",class:"gsym","font-size":sym.length>1?10:11},de).textContent=sym;
+  // ANSI: Form zeichnen (für Signalfluss nach links gespiegelt)
+  const m=el("g",dirR?{}:{transform:`translate(${2*x+w},0) scale(-1,1)`},en);
+  const r=Math.min(w*.55,h/2),cy=y+h/2;
+  const orP=(dx=0)=>`M${x+dx},${y} Q${x+w*.55},${y} ${x+w},${cy} Q${x+w*.55},${y+h} ${x+dx},${y+h} Q${x+dx+w*.22},${cy} ${x+dx},${y} Z`;
+  switch(type){
+    case"and":case"nand":el("path",{d:`M${x},${y} H${x+w-r} A${r},${h/2} 0 0 1 ${x+w-r},${y+h} H${x} Z`,class:"gate"},m);break;
+    case"or":case"nor":el("path",{d:orP(),class:"gate"},m);break;
+    case"xor":case"xnor":el("path",{d:orP(3),class:"gate"},m);el("path",{d:`M${x-1},${y} Q${x+w*.22-1},${cy} ${x-1},${y+h}`,class:"w"},m);break;
+    case"bidir":el("path",{d:`M${x},${y} L${x+w/2},${y+h/2} L${x},${y+h} Z M${x+w},${y} L${x+w/2},${y+h/2} L${x+w},${y+h} Z`,class:"gate"},m);break;
+    default:{const t=type==="opamp"||type==="cmp"?0:Math.max(0,(h-w*1.1)/2);
+      el("path",{d:`M${x},${y+t} L${x+w},${cy} L${x},${y+h-t} Z`,class:"gate"},m)}}
+  if(o.st){const cx=x+w/2,yy=y+h-6;el("path",{d:`M${cx-7},${yy+2} H${cx+2} V${yy-3} M${cx-2},${yy+2} V${yy-3} H${cx+7}`,class:"mark"},de);
+    el("path",{d:`M${x+3},${cy+2} H${x+9} V${cy-3} M${x+6},${cy+2} V${cy-3} H${x+12}`,class:"mark"},m)}
+  const xo=dirR?x+w-6:x+6;
+  if(o.oc||type==="darl")el("path",{d:`M${xo},${y+2.5} l3,3 l-3,3 l-3,-3 Z M${xo-3},${y+8.5} h6`,class:"mark"},de);
+  if(o.oc||type==="darl")el("path",{d:`M${x+w*.35},${cy-9} l2.5,2.5 l-2.5,2.5 l-2.5,-2.5 Z`,class:"mark"},m);
+  if(o.tri||type==="tri")el("path",{d:`M${xo-3},${y+3} h6 l-3,5 Z`,class:"mark"},de)}
+
+// ── Interaktiv: Eingänge antippen, Pegel werden berechnet und eingefärbt
+function evalGate(t,v,en){
+  const a=v.every(Boolean),any=v.some(Boolean),x=v.filter(Boolean).length%2===1;
+  switch(t){case"and":return +a;case"nand":return +!a;case"or":return +any;case"nor":return +!any;
+    case"xor":return +x;case"xnor":return +!x;case"inv":case"darl":return +!v[0];
+    case"tri":return en?v[0]:"z";default:return v[0]}}
+function makeLive(svg,chip,n){
+  const lv=new Array(n+1).fill(0);
+  const upd=()=>{chip.g.forEach(([t,ins,out,o={}])=>{
+      let en=true;if(o.en)en=o.low?!lv[o.en]:!!lv[o.en];
+      let r=evalGate(t,ins.map(p=>lv[p]),en);if(t==="inv"&&o.tri)r=+!lv[ins[0]];lv[out]=r});
+    svg.querySelectorAll("[data-n]").forEach(e=>{const v=lv[+e.dataset.n];e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")})};
+  svg.classList.add("live");
+  svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p;lv[p]=lv[p]?0:1;upd()});
+  upd()}

@@ -114,6 +114,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .fig .hint{font-size:12px;color:var(--mute);text-align:center;margin:2px 0 4px}
 .chip p{margin:6px 0}
 .use{font-size:14px;color:var(--mute)}
+.vf{font-size:12.5px;color:var(--mute)}
 .chip details{margin:8px 0 0}
 .chip summary{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:var(--rad);
  background:var(--card2);color:var(--fg);font:600 13px/1 var(--sans);cursor:pointer;list-style:none;user-select:none}
@@ -261,6 +262,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 // e: Funktionsblöcke [titel, [eingänge], [ausgänge], [textzeilen]]; Titel "de§en";
 //    Präfix ">" = Takteingang, "!" = Negation am Blockrand
 // t/d/u: Titel, Beschreibung, Einsatz – jeweils [de, en]
+// v: Prüfvermerk {n: Datenblatt (Hersteller, Typ, Dokumentnummer), q: URL, d: Datum JJJJ-MM-TT} – nur nach Abgleich aller Pins mit dem Datenblatt
 const SERIES = [
  {id:"ttl", n:2, de:"74xx-Logik", en:"74xx logic",
   ide:"TTL und CMOS mit gleicher Pinbelegung: 74LS, 74HC, 74HCT, 74F … Die Nummer nach der Familie bestimmt die Funktion.",
@@ -362,6 +364,7 @@ const CHIPS = [
  d:["Inverter mit Hysterese: Langsame oder verrauschte Flanken werden zu sauberen Rechtecksignalen.","Inverters with hysteresis: slow or noisy edges become clean square waves."],
  u:["Tasterentprellung, RC-Oszillatoren, Signalaufbereitung.","Switch debouncing, RC oscillators, signal conditioning."]},
 {id:"7420",s:"ttl",c:"gate",p:D4,g:D4G("nand"),
+ v:{n:"Texas Instruments SN74HC20 (SCLS086G)",q:"https://www.ti.com/lit/gpn/sn74hc20",d:"2026-12-01"},
  t:["2 NAND-Gatter, je 4 Eingänge","Dual 4-input NAND gate"],
  d:["Zwei NAND-Gatter mit je vier Eingängen. Pins 3 und 11 sind nicht belegt.","Two NAND gates with four inputs each. Pins 3 and 11 are not connected."],
  u:["Dekodierung von 4-Bit-Zuständen.","Decoding 4-bit states."]},
@@ -1460,6 +1463,7 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,rows=n/2;
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
+ ${c.v?`<p class="vf">✓ ${two("Pinbelegung geprüft gegen","Pinout checked against")} <a href="${esc(c.v.q)}" target="_blank" rel="noopener">${esc(c.v.n)}</a> (${esc(c.v.d)})</p>`:`<p class="vf">${two("Pinbelegung noch nicht gegen ein Datenblatt geprüft","Pinout not yet checked against a datasheet")}</p>`}
  <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details><a class="ds" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${two("Datenblatt suchen ↗","Find datasheet ↗")}</a></article>`}
 
 // Schaltbilder einsetzen
@@ -1493,7 +1497,7 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
   td.append(s)})}
 
 // Kennzahlen und Suchliste
-$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${SERIES.length}</b>${two("Gruppen","groups")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
+$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(c=>c.v).length}</b>${two("mit Datenblatt geprüft","checked against datasheet")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
 $("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}">`).join("");
 
 // Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –

@@ -2,56 +2,1223 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>LogicAtlas – Anschlussbilder klassischer Logik-ICs</title>
-<meta name="description" content="Zoombarer Atlas mit Anschlussbildern und Innenschaltungen von 74xx-, 4000er-, Analog- und Prozessor-Chips.">
-<link rel="preload" href="assets/fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/style.css">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='26' fill='%23fff' stroke='%2316324F' stroke-width='2.5'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%2316324F' stroke-width='2.5'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LogicAtlas v1.0</title>
+<meta name="description" content="Anschlussbilder mit Innenschaltung klassischer Logik-ICs – 74xx, 4000er-CMOS, Analog, Treiber, Speicher und Prozessoren. Pinout diagrams with internal logic of classic ICs.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='26' rx='1' fill='%231c1c1e' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3C/svg%3E">
+<!-- Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen -->
+<script>try{let m=localStorage.getItem('theme');if(m!=='light'&&m!=='dark'&&m!=='auto')m='dark';   // Standard: dunkel
+ if(m!=='auto'){document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m}
+ if(localStorage.getItem('navoff')==='1')document.documentElement.classList.add('navoff');
+ const l=localStorage.getItem('lang');document.documentElement.lang=l==='de'||l==='en'?l:((navigator.language||'de').slice(0,2)==='de'?'de':'en')}catch(e){}
+try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentElement.lang=q[1]}catch(e){}   // ?lang=en hat Vorrang, wird nicht gespeichert</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard dunkel */
+:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--rad:4px;
+ --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158}
+*{box-sizing:border-box}
+b,strong{font-weight:600}
+html{background:var(--card)}
+body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:300 16px/1.45 var(--sans);letter-spacing:.01em;font-variant-numeric:lining-nums;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;
+ padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+a{color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+/* Sprache: jeweils die andere ausblenden */
+html[lang="de"] [data-l="en"],html[lang="en"] [data-l="de"]{display:none!important}
+
+main{max-width:640px;margin:0 auto;padding:calc(80px + env(safe-area-inset-top)) 16px 32px}
+@media (min-width:1000px){main{max-width:760px}}
+/* Kopfleiste über die volle Breite, Titel links, Versions-Badge */
+h1{position:fixed;inset:0 0 auto;top:env(safe-area-inset-top);z-index:22;height:64px;margin:0;display:flex;align-items:center;
+ padding:0 16px 0 calc(env(safe-area-inset-left) + 68px);background:var(--card);border-bottom:1px solid var(--line);font-size:17px;font-weight:600;letter-spacing:.01em}
+h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
+h1 .ver{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:var(--rad);background:var(--acc);color:var(--accfg);font-size:12px;font-weight:600;letter-spacing:.02em;vertical-align:2px}
+#prog{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:3px;z-index:36;background:var(--acc);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
+
+/* Abschnitte: fette Überschrift, Inhalt als Karte, aufklappbar */
+h2{display:flex;align-items:center;min-height:52px;margin:0;padding:0;font-size:18px;font-weight:700;scroll-margin-top:calc(env(safe-area-inset-top) + 64px)}
+h2.coll{cursor:pointer;justify-content:space-between;user-select:none;-webkit-tap-highlight-color:transparent}
+h2.coll::after{content:"";flex:none;width:8px;height:8px;margin:0 10px 4px 0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
+.grp.closed>h2.coll::after{transform:rotate(45deg)}
+.grp.closed>section{display:none}
+section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin:0 0 20px;padding:6px 16px}
+#allBtn{margin-left:auto;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--acc);font:600 13px var(--sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+#allBtn:hover{background:var(--hov)}
+#allBtn .ic{width:14px;height:14px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:360px){#allBtn{width:40px;padding:0}#allBtn .tx{display:none}#allBtn .ic{margin:0}}
+
+/* Einstieg als Hero-Karte */
+.intro{padding:20px;border-top:4px solid var(--acc)}
+.intro .hero{background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 8px 6px}
+.intro .hero svg{display:block;width:100%;max-width:460px;height:auto;margin:0 auto}
+.intro .cap{font-size:12.5px;color:var(--mute);text-align:center;margin:4px 0 0}
+.intro b.lead{display:block;font-size:22px;line-height:1.2;margin:16px 0 8px}
+.intro p{margin:0 0 10px;font-size:14px;color:var(--mute)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.stats div{background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px;font-size:12.5px;color:var(--mute)}
+.stats b{display:block;font-size:20px;font-weight:700;color:var(--fg)}
+/* Suche */
+#find{display:flex;gap:8px;margin:14px 0 2px}
+#q{flex:1;min-width:0;min-height:44px;font:400 16px var(--sans);padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg)}
+#q:focus{outline:2px solid var(--acc);outline-offset:0}
+.btn{min-height:44px;padding:0 16px;border:0;border-radius:var(--rad);background:var(--acc);color:var(--accfg);font:600 15px var(--sans);cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+#findmsg{font-size:13px;color:var(--mute);min-height:1.2em;margin:4px 0 0}
+
+/* Links & Dokumente als Kacheln */
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;border:0;background:transparent}
+.grp.closed>.tiles{display:none}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px;padding:12px 14px;
+ border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);background:var(--card);color:var(--fg);text-decoration:none;font-size:15px;font-weight:700}
+.row:hover{background:var(--hov)}
+.row .note{display:block;font-size:12.5px;line-height:1.35;color:var(--mute);margin-top:2px;font-weight:400}
+.row>span:last-child{color:var(--acc);font-size:18px;flex:none}
+
+/* Inhalte */
+.doc{font-size:15px;line-height:1.5;padding:4px 16px 10px}
+.doc p,.doc ul,.doc ol{margin:10px 0}.doc ul,.doc ol{padding-left:20px}.doc li{margin:3px 0}
+.doc h3{font-size:16px;font-weight:700;padding-left:10px;border-left:3px solid var(--acc);margin:34px 0 6px;scroll-margin-top:calc(env(safe-area-inset-top) + 76px)}
+.doc>h3:first-child,.doc>.lead+h3{margin-top:16px}
+.doc table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.35}
+.doc th{font-weight:600;text-align:left;color:var(--fg);background:var(--card2);padding:8px}
+.doc td{border-top:1px solid var(--line);padding:8px;vertical-align:top}
+.doc .tw{overflow-x:auto;margin:10px 0}
+.doc code{font:12px var(--mono);background:var(--card2);padding:1px 4px;border-radius:var(--rad)}
+.doc .note,.doc .warn{border-left:3px solid var(--acc);background:var(--card2);border-radius:0 var(--rad) var(--rad) 0;padding:8px 12px;margin:10px 0;font-size:13px}
+.doc .warn{border-left-color:#b45309}
+.doc .step{display:flex;gap:10px;margin:10px 0}
+.doc .step b.n{flex:none;width:24px;height:24px;border-radius:var(--rad);background:var(--acc);color:var(--accfg);display:flex;align-items:center;justify-content:center;font-size:12px}
+.doc .small{font-size:12.5px;color:var(--mute)}
+.doc .lead{color:var(--mute);font-size:14px}
+kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2px;border-radius:var(--rad);padding:0 5px;background:var(--card2)}
+.leg td:first-child{width:76px}
+.leg svg{display:block;width:64px;height:auto}
+
+/* Ein Chip */
+.chip{padding:18px 0 16px;border-top:1px solid var(--line);scroll-margin-top:calc(env(safe-area-inset-top) + 76px)}
+.doc h3+.chip{border-top:0;padding-top:8px}
+.chip.flash{animation:flash 1.6s ease-out}
+@keyframes flash{0%,40%{background:var(--hov)}100%{background:transparent}}
+.chd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.cid{font-size:22px;font-weight:700;letter-spacing:0}
+.pk{font:600 12px var(--sans);padding:1px 7px;border:1px solid var(--line);border-radius:var(--rad);color:var(--mute)}
+.ct{margin:2px 0 10px!important;font-weight:600}
+.fig{background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:10px 6px 4px;margin:0 0 10px}
+.fig svg{display:block;width:100%;height:auto;margin:0 auto}
+.fig .hint{font-size:12px;color:var(--mute);text-align:center;margin:2px 0 4px}
+.chip p{margin:6px 0}
+.use{font-size:14px;color:var(--mute)}
+.chip details{margin:8px 0 0}
+.chip summary{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:var(--rad);
+ background:var(--card2);color:var(--fg);font:600 13px/1 var(--sans);cursor:pointer;list-style:none;user-select:none}
+.chip summary::-webkit-details-marker{display:none}
+.chip summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.chip details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.chip summary:hover{background:var(--hov)}
+.pins td{font:12.5px var(--mono);padding:5px 8px}
+.pins td.n{color:var(--mute);width:2.5em}
+.pins td.r{text-align:right}
+.ol{text-decoration:overline}
+.ds{display:inline-flex;align-items:center;min-height:34px;margin:8px 0 0 8px;font-size:14px;font-weight:600;text-decoration:none}
+.ds:hover{text-decoration:underline}
+
+/* Schaltbild: Farben aus den Variablen, Pegel 1 in --hi */
+.chipsvg .body{fill:var(--card);stroke:var(--fg);stroke-width:2}
+.chipsvg .pin{fill:var(--mute);opacity:.55}
+.chipsvg .dot{fill:var(--fg)}
+.chipsvg .pnum{font:9px var(--mono);fill:var(--mute)}
+.chipsvg .pn,.chipsvg .ep{font-family:var(--mono);fill:var(--fg)}
+.chipsvg .ovl{stroke:var(--fg);stroke-width:.8}
+.chipsvg .w{fill:none;stroke:var(--fg);stroke-width:1.1;stroke-linejoin:round}
+.chipsvg .gate,.chipsvg .eb{fill:var(--card);stroke:var(--fg);stroke-width:1.4}
+.chipsvg .eb{stroke-width:1.1}
+.chipsvg .gsym{font-family:var(--sans);font-weight:700;fill:var(--fg)}
+.chipsvg .et{font:700 8px var(--sans);fill:var(--fg);letter-spacing:.02em}
+.chipsvg .gsign{font:700 9px var(--sans);fill:var(--fg)}
+.chipsvg .bub{fill:var(--card);stroke:var(--fg);stroke-width:1.1}
+.chipsvg .mark,.chipsvg .clk{fill:none;stroke:var(--fg);stroke-width:.9}
+.chipsvg .hit{fill:transparent;cursor:pointer}
+.chipsvg .inp{cursor:pointer}
+.chipsvg.live .w.hi{stroke:var(--hi);stroke-width:2}
+.chipsvg.live .pin.hi{fill:var(--hi);opacity:1}
+.chipsvg.live .w.z{stroke-dasharray:2 2;stroke:var(--mute)}
+
+/* Seitenmenü */
+#menuBtn{position:fixed;top:calc(env(safe-area-inset-top) + 10px);left:calc(env(safe-area-inset-left) + 10px);z-index:30;width:44px;height:44px;padding:0;margin:0;
+ border:0;border-radius:var(--rad);background:transparent;color:var(--fg);font:600 22px/1 var(--sans);cursor:pointer}
+#menuBtn:hover{background:var(--hov)}
+#nav{position:fixed;top:0;bottom:0;left:0;z-index:40;width:min(78vw,280px);background:var(--card);border-right:1px solid var(--line);
+ padding:calc(env(safe-area-inset-top) + 16px) 12px 16px calc(env(safe-area-inset-left) + 12px);transform:translateX(-105%);transition:transform .25s ease;overflow-y:auto}
+#nav.open{transform:none}
+#nav h3{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:4px 8px 12px}
+#nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--rad);color:var(--fg);text-decoration:none;font-weight:400}
+#nav a.subnav{min-height:34px;padding-left:28px;font-size:14px;color:var(--mute)}
+#nav a:hover,#nav a.cur{background:var(--hov)}#nav a.cur{color:var(--acc)}
+#nav .navopt{margin:0 12px 10px}
+#nav .navopt+h3{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+#nav label{display:block;color:var(--mute);font-size:14px;margin:0 0 6px}
+#nav select{font:inherit;font-size:16px;width:100%;min-height:44px;padding:0 10px;margin-bottom:6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg)}
+#shade{position:fixed;inset:0;z-index:35;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .25s}
+#shade.open{opacity:1;pointer-events:auto}
+#navClose{position:absolute;top:calc(env(safe-area-inset-top) + 3px);right:6px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:var(--rad);background:transparent;color:var(--fg);font:22px/1 var(--sans);cursor:pointer}
+#navClose:hover{background:var(--hov)}
+/* Breite Bildschirme: Menü bleibt links stehen (mit ☰ einklappbar) */
+@media (min-width:1100px){
+ #nav{transform:none;width:280px;z-index:20;top:calc(env(safe-area-inset-top) + 64px);padding-top:16px;transition:transform .25s ease,visibility 0s}
+ main,footer.copy{transition:margin-left .25s ease}
+ html.navoff #nav{transform:translateX(-105%);visibility:hidden;transition:transform .25s ease,visibility 0s .25s}
+ html.navoff main,html.navoff footer.copy{margin-left:0}
+ main{margin-left:280px;max-width:none;padding:calc(80px + env(safe-area-inset-top)) 40px 40px}
+ main>*:not(h1){max-width:900px;margin-left:auto;margin-right:auto}
+ #shade,#navClose{display:none}
+ footer.copy{margin-left:280px}}
+/* Fußzeile */
+footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:8px 16px calc(24px + env(safe-area-inset-bottom))}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
 </head>
 <body>
-<svg id="atlas" role="application" aria-label="Zoombare Wand mit Chip-Anschlussbildern"></svg>
+<div id="prog" aria-hidden="true"></div>
+<button id="menuBtn" aria-label="Menü / Menu" aria-controls="nav" aria-expanded="false">☰</button>
+<nav id="nav" aria-hidden="true">
+ <button type="button" id="navClose" aria-label="Menü schließen / Close menu">✕</button>
+ <div class="navopt"><label for="sLang"><span data-l="de">Sprache</span><span data-l="en">Language</span></label>
+  <select id="sLang"><option value="de">Deutsch</option><option value="en">English</option></select></div>
+ <div class="navopt"><label for="sTheme"><span data-l="de">Darstellung</span><span data-l="en">Appearance</span></label>
+  <select id="sTheme"><option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
+ <h3><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></h3>
+ <a href="#projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span></a>
+ <a href="#links-h"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></a>
+ <a href="#kap1"><span data-l="de">1 Schaltbilder lesen</span><span data-l="en">1 Reading the diagrams</span></a>
+  <a href="#kap8"><span data-l="de">8 Herkunft und Hinweise</span><span data-l="en">8 Origin and notes</span></a>
+</nav>
+<div id="shade"></div>
 
-<header class="tools">
-  <form id="searchform" role="search">
-    <label for="search" class="vh">Baustein suchen</label>
-    <input id="search" list="chiplist" type="search" placeholder="Chip suchen, z. B. 555 oder 74595" autocomplete="off" enterkeyhint="search">
-    <datalist id="chiplist"></datalist>
-    <button type="submit">Suchen</button>
-  </form>
-  <p id="searchmsg" role="status"></p>
-  <nav id="series" aria-label="Baureihen">
-    <button type="button" id="overview">Übersicht</button>
-  </nav>
-</header>
+<main>
+<h1><span>LogicAtlas<span class="ver">v1.0</span></span></h1>
 
-<aside class="titleblock" aria-label="Schriftfeld">
-  <div class="tb-name"><span class="k">Benennung</span><strong>LogicAtlas</strong></div>
-  <div class="tb-what"><span class="k">Inhalt</span>Anschlussbilder klassischer Logik-ICs</div>
-  <div><span class="k">Bausteine</span><b id="tb-count"></b></div>
-  <div><span class="k">Maßstab</span><b id="tb-scale">1 : 1</b></div>
-  <div class="tb-sheet"><span class="k">Blatt</span><b id="tb-sheet"></b></div>
-  <div class="tb-help">Ziehen zum Verschieben, Mausrad oder zwei Finger zum Zoomen. Tippe auf einen Chip für Details.</div>
-</aside>
+<div class="grp"><h2 id="projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span>
+ <button type="button" id="allBtn" data-open=""></button></h2>
+<section class="intro">
+ <div class="hero" id="hero"></div>
+ <p class="cap"><span data-l="de">Live-Schaltung: Tippe auf die Eingänge 1A, 1B … – Leitungen mit Pegel 1 leuchten.</span><span data-l="en">Live circuit: tap the inputs 1A, 1B … – lines at logic 1 light up.</span></p>
+ <b class="lead"><span data-l="de">Ein Nachschlagewerk für klassische Chips – mit Blick ins Innere.</span><span data-l="en">A reference for classic chips – with a look inside.</span></b>
+ <p data-l="de">Jeder Baustein als Anschlussbild in der Draufsicht: Pinbelegung, Innenschaltung mit Gattersymbolen nach DIN EN 60617 bzw. Funktionsblöcken, dazu Beschreibung und typischer Einsatz. Gatter-Chips lassen sich direkt ausprobieren.</p>
+ <p data-l="en">Every device as a top-view pinout: pin assignment, internal logic with DIN EN 60617 gate symbols or function blocks, plus a description and typical use. Gate chips can be tried out right here.</p>
+ <div class="stats" id="stats"></div>
+ <form id="find" role="search">
+  <input id="q" type="search" list="chiplist" autocomplete="off" enterkeyhint="search">
+  <datalist id="chiplist"></datalist>
+  <button class="btn" type="submit"><span data-l="de">Suchen</span><span data-l="en">Search</span></button>
+ </form>
+ <p id="findmsg" role="status"></p>
+</section></div>
 
-<aside id="panel" aria-label="Chip-Details">
-  <div class="p-bar">
-    <button type="button" class="p-prev" aria-label="Vorheriger Chip">‹</button>
-    <button type="button" class="p-next" aria-label="Nächster Chip">›</button>
-    <button type="button" class="p-close" aria-label="Details schließen">×</button>
-  </div>
-  <h1 class="p-id"></h1>
-  <p class="p-title"></p>
-  <p class="p-meta"></p>
-  <p class="p-desc"></p>
-  <h2>Typischer Einsatz</h2>
-  <p class="p-use"></p>
-  <h2>Pinbelegung, Draufsicht</h2>
-  <table class="p-pins"><tbody></tbody></table>
-  <a class="p-ds" target="_blank" rel="noopener">Datenblatt suchen</a>
-  <p class="p-note">Überstrich = low-aktiv. Alle Angaben ohne Gewähr – maßgeblich ist das Datenblatt des Herstellers.</p>
-</aside>
+<div class="grp"><h2 id="links-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></h2>
+<section class="tiles">
+ <a class="row" href="https://github.com/H0LZH0LZ/LogicAtlas" target="_blank" rel="noopener"><span>GitHub<span class="note"><span data-l="de">Quelltext dieser Seite</span><span data-l="en">Source of this page</span></span></span><span>↗</span></a>
+ <a class="row" href="https://de.wikipedia.org/wiki/Liste_der_integrierten_Schaltkreise_der_74xx-Familie" target="_blank" rel="noopener" data-l="de"><span>74xx-Liste<span class="note">Wikipedia: alle Typen der Familie</span></span><span>↗</span></a>
+ <a class="row" href="https://en.wikipedia.org/wiki/List_of_7400-series_integrated_circuits" target="_blank" rel="noopener" data-l="en"><span>7400 list<span class="note">Wikipedia: every part of the family</span></span><span>↗</span></a>
+ <a class="row" href="https://de.wikipedia.org/wiki/Liste_der_integrierten_Schaltkreise_der_4000er-Familie" target="_blank" rel="noopener" data-l="de"><span>4000er-Liste<span class="note">Wikipedia: CMOS-Reihe</span></span><span>↗</span></a>
+ <a class="row" href="https://en.wikipedia.org/wiki/List_of_4000-series_integrated_circuits" target="_blank" rel="noopener" data-l="en"><span>4000 list<span class="note">Wikipedia: CMOS family</span></span><span>↗</span></a>
+ <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Galerie, die zu dieser Seite angeregt hat</span><span data-l="en">Gallery that inspired this page</span></span></span><span>↗</span></a>
+ <a class="row" href="https://h0lzh0lz.github.io/esp32-mini-cpu/" target="_blank" rel="noopener"><span>ESP32 Mini CPU<span class="note"><span data-l="de">Animierte CPU aus solchen Bausteinen</span><span data-l="en">Animated CPU built from such parts</span></span></span><span>↗</span></a>
+</section></div>
 
-<script type="module" src="js/app.js"></script>
+<div class="grp"><h2 id="kap1" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">1 Schaltbilder lesen</span><span data-l="en">1 Reading the diagrams</span></h2>
+<section class="doc">
+ <p data-l="de">Alle Chips sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Innenschaltung nutzt die Rechtecksymbole nach DIN EN 60617 (IEC 60617).</p>
+ <p data-l="en">All chips are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. The internal logic uses the rectangular symbols of IEC 60617.</p>
+ <div class="tw"><table class="leg" id="legend"></table></div>
+ <p class="note" data-l="de">Bei Gatter-Chips sind die Eingänge antippbar. Ein Tipp schaltet zwischen 0 und 1; alle Leitungen mit Pegel 1 werden farbig. Freigabeeingänge (EN, OE) der Bustreiber gelten als aktiv.</p>
+ <p class="note" data-l="en">On gate chips the inputs can be tapped. Each tap toggles between 0 and 1; every line at logic 1 is coloured. Enable inputs (EN, OE) of bus drivers are assumed active.</p>
+</section></div>
+
+
+<div class="grp"><h2 id="kap8" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">8 Herkunft und Hinweise</span><span data-l="en">8 Origin and notes</span></h2>
+<section class="doc">
+ <p data-l="de">Alle Schaltbilder sind selbst gezeichnet und entstehen im Browser als SVG – es werden keine Datenblatt-Scans verwendet. Herstellernamen und Marken gehören ihren Inhabern.</p>
+ <p data-l="en">All diagrams are original drawings generated in the browser as SVG – no datasheet scans are used. Manufacturer names and trademarks belong to their owners.</p>
+ <p class="warn" data-l="de">Angaben ohne Gewähr. Pinbelegungen können je nach Hersteller und Gehäuse abweichen – maßgeblich ist immer das Datenblatt.</p>
+ <p class="warn" data-l="en">No warranty. Pinouts may differ between manufacturers and packages – the datasheet always takes precedence.</p>
+ <p class="small" data-l="de">Schrift: Raleway (SIL Open Font License) über Google Fonts.</p>
+ <p class="small" data-l="en">Typeface: Raleway (SIL Open Font License) via Google Fonts.</p>
+</section></div>
+</main>
+<footer class="copy">© Christian Holz</footer>
+
+<script>
+// ───────────── Chipdaten ─────────────
+// p: Pinnamen ab Pin 1, getrennt durch "|"; "~" = low-aktiv (Überstrich)
+// g: verdrahtete Gatter [typ, [eingänge], ausgang, {st: Schmitt, oc: Open Collector, tri, en: Enable-Pin, low}]
+// e: Funktionsblöcke [titel, [eingänge], [ausgänge], [textzeilen]]; Titel "de§en";
+//    Präfix ">" = Takteingang, "!" = Negation am Blockrand
+// t/d/u: Titel, Beschreibung, Einsatz – jeweils [de, en]
+const SERIES = [
+ {id:"ttl", n:2, de:"74xx-Logik", en:"74xx logic",
+  ide:"TTL und CMOS mit gleicher Pinbelegung: 74LS, 74HC, 74HCT, 74F … Die Nummer nach der Familie bestimmt die Funktion.",
+  ien:"TTL and CMOS with identical pinouts: 74LS, 74HC, 74HCT, 74F … The number after the family defines the function."},
+ {id:"cmos", n:3, de:"4000er-CMOS", en:"4000 series CMOS",
+  ide:"Die klassische CMOS-Reihe für 3 bis 15 V – sparsam, langsamer als 74HC und ideal für Batteriegeräte.",
+  ien:"The classic CMOS family for 3 to 15 V – low power, slower than 74HC and ideal for battery devices."},
+ {id:"analog", n:4, de:"Analog", en:"Analog",
+  ide:"Timer, Operationsverstärker und Komparatoren.", ien:"Timers, operational amplifiers and comparators."},
+ {id:"iface", n:5, de:"Treiber und Schnittstellen", en:"Drivers and interfaces",
+  ide:"Leistungstreiber, Pegelwandler und Optokoppler.", ien:"Power drivers, level shifters and optocouplers."},
+ {id:"mem", n:6, de:"Speicher und I²C-Bausteine", en:"Memory and I²C devices",
+  ide:"Statischer RAM, EEPROM und Bausteine am I²C-Bus.", ien:"Static RAM, EEPROM and devices on the I²C bus."},
+ {id:"cpu", n:7, de:"Prozessoren und Mikrocontroller", en:"Processors and microcontrollers",
+  ide:"Vom Z80 bis zum ATmega328P des Arduino Uno.", ien:"From the Z80 to the ATmega328P of the Arduino Uno."},
+];
+const CATS = {
+ gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],
+ cnt:["Zähler","Counters"], dec:["Dekoder, Encoder und Multiplexer","Decoders, encoders and multiplexers"],
+ reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
+ bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"], misc:["Sonstige","Other"],
+};
+
+const Q2="1A|1B|1Y|2A|2B|2Y|GND|3Y|3A|3B|4Y|4A|4B|VCC";
+const Q2G=(t,o={})=>[[t,[1,2],3,o],[t,[4,5],6,o],[t,[9,10],8,o],[t,[12,13],11,o]];
+const HEX="1A|1Y|2A|2Y|3A|3Y|GND|4Y|4A|5Y|5A|6Y|6A|VCC";
+const HEXG=(t,o={})=>[[t,[1],2,o],[t,[3],4,o],[t,[5],6,o],[t,[9],8,o],[t,[11],10,o],[t,[13],12,o]];
+const T3="1A|1B|2A|2B|2C|2Y|GND|3Y|3A|3B|3C|1Y|1C|VCC";
+const T3G=t=>[[t,[1,2,13],12],[t,[3,4,5],6],[t,[9,10,11],8]];
+const D4="1A|1B|NC|1C|1D|1Y|GND|2Y|2A|2B|NC|2C|2D|VCC";
+const D4G=t=>[[t,[1,2,4,5],6],[t,[9,10,12,13],8]];
+const C4="1A|1B|1Y|2Y|2A|2B|VSS|3A|3B|3Y|4Y|4A|4B|VDD";
+const C4G=(t,o={})=>[[t,[1,2],3,o],[t,[5,6],4,o],[t,[8,9],10,o],[t,[12,13],11,o]];
+const C6="1A|1Y|2A|2Y|3A|3Y|VSS|4Y|4A|5Y|5A|6Y|6A|VDD";
+const OCT=(c11,p1)=>`${p1}|1Q|1D|2D|2Q|3Q|3D|4D|4Q|GND|${c11}|5Q|5D|6D|6Q|7Q|7D|8D|8Q|VCC`;
+const BUFO="~1G|1A1|2Y4|1A2|2Y3|1A3|2Y2|1A4|2Y1|GND|2A1|1Y4|2A2|1Y3|2A3|1Y2|2A4|1Y1|~2G|VCC";
+const BUFOG=(t,o={})=>[[t,[2],18,o],[t,[4],16,o],[t,[6],14,o],[t,[8],12,o],[t,[11],9,o],[t,[13],7,o],[t,[15],5,o],[t,[17],3,o]];
+const CNT161="~CLR|CLK|A|B|C|D|ENP|GND|~LOAD|ENT|QD|QC|QB|QA|RCO|VCC";
+const DOP="1OUT|1IN−|1IN+|V−|2IN+|2IN−|2OUT|V+";
+const DOPG=t=>[[t,[2,3],1],[t,[6,5],7]];
+const QOP="1OUT|1IN−|1IN+|V+|2IN+|2IN−|2OUT|3OUT|3IN−|3IN+|V−|4IN+|4IN−|4OUT";
+const QOPG=t=>[[t,[2,3],1],[t,[6,5],7],[t,[9,10],8],[t,[13,12],14]];
+const R=(a,b,f)=>{const o=[];for(let i=a;i<=b;i++)o.push(f(i));return o};
+// Funktionsblock-Helfer
+const DFF=(n,pre,clr)=>["D-FF",[...(pre?[pre]:[]),`${n}D`,`>${n}CLK`,...(clr?[clr]:[])],[`${n}Q`,`~${n}Q`]];
+const OCTFF=(clk,ctl,lat)=>[["STEUERUNG§CONTROL",[lat?clk:">"+clk,ctl],[]],...R(1,8,i=>[lat?"D-LATCH":"D-FF",[`${i}D`],[`${i}Q`]])];
+const OCTFF2=(clk,lat)=>[["STEUERUNG§CONTROL",[lat?clk:">"+clk,"~OE"],[]],...R(1,8,i=>[lat?"D-LATCH":"D-FF",[`D${i}`],[`Q${i}`]])];
+const CTRL4=(ins,outs,t)=>[["STEUERUNG§CONTROL",ins,outs],[t,["A","B","C","D"],["QA","QB","QC","QD"]]];
+const MCU=(...l)=>l.map(x=>Array.isArray(x)?x:[x,[],[]]);
+
+const CHIPS = [
+// ═════════ 74xx ═════════
+{id:"7400",s:"ttl",c:"gate",p:Q2,g:Q2G("nand"),
+ t:["4 NAND-Gatter, je 2 Eingänge","Quad 2-input NAND gate"],
+ d:["Der Urvater der TTL-Logik: Aus NAND-Gattern lässt sich jede andere Logikfunktion aufbauen. Die 74er-Reihe startete Mitte der 1960er bei Texas Instruments.",
+    "The ancestor of TTL logic: any other logic function can be built from NAND gates. The 74 series started at Texas Instruments in the mid-1960s."],
+ u:["Gatter, einfache Flipflops und Taktgeneratoren.","Gates, simple flip-flops and clock generators."]},
+{id:"7402",s:"ttl",c:"gate",p:"1Y|1A|1B|2Y|2A|2B|GND|3A|3B|3Y|4A|4B|4Y|VCC",
+ g:[["nor",[2,3],1],["nor",[5,6],4],["nor",[8,9],10],["nor",[11,12],13]],
+ t:["4 NOR-Gatter, je 2 Eingänge","Quad 2-input NOR gate"],
+ d:["Vier NOR-Gatter. Wie NAND ist auch NOR universell. Achtung: Die Pinbelegung weicht vom 7400 ab, hier liegt der Ausgang vorn.",
+    "Four NOR gates. Like NAND, NOR is universal. Note: the pinout differs from the 7400 – the output comes first."],
+ u:["RS-Flipflops, Verknüpfung aktiv-high-Signale.","RS flip-flops, combining active-high signals."]},
+{id:"7403",s:"ttl",c:"gate",p:Q2,g:Q2G("nand",{oc:true}),
+ t:["4 NAND-Gatter, Open Collector","Quad 2-input NAND, open collector"],
+ d:["Wie der 7400, aber mit offenen Kollektor-Ausgängen. Mehrere Ausgänge dürfen parallel an einen Pull-up-Widerstand (Wired-AND).",
+    "Like the 7400 but with open-collector outputs. Several outputs may share one pull-up resistor (wired AND)."],
+ u:["Busleitungen, Pegelanpassung, LED-Ansteuerung.","Bus lines, level matching, driving LEDs."]},
+{id:"7404",s:"ttl",c:"gate",p:HEX,g:HEXG("inv"),
+ t:["6 Inverter","Hex inverter"],
+ d:["Sechs NICHT-Gatter in einem Gehäuse – einer der meistverbauten Logik-ICs überhaupt.","Six NOT gates in one package – one of the most widely used logic ICs of all."],
+ u:["Signale invertieren, Quarzoszillatoren, Pufferstufen.","Inverting signals, crystal oscillators, buffer stages."]},
+{id:"7405",s:"ttl",c:"gate",p:HEX,g:HEXG("inv",{oc:true}),
+ t:["6 Inverter, Open Collector","Hex inverter, open collector"],
+ d:["Sechs Inverter mit offenem Kollektor. Benötigt externe Pull-up-Widerstände.","Six inverters with open collector. Needs external pull-up resistors."],
+ u:["Wired-OR, Lasten mit eigener Spannung.","Wired OR, loads with their own supply."]},
+{id:"7406",s:"ttl",c:"gate",p:HEX,g:HEXG("inv",{oc:true}),
+ t:["6 Inverter-Treiber, OC, 30 V","Hex inverter driver, OC, 30 V"],
+ d:["Inverter mit Open-Collector-Ausgängen, die bis 30 V und 40 mA vertragen.","Inverters with open-collector outputs rated up to 30 V and 40 mA."],
+ u:["Relais, Lampen, LEDs, Pegelwandlung auf höhere Spannungen.","Relays, lamps, LEDs, level shifting to higher voltages."]},
+{id:"7407",s:"ttl",c:"gate",p:HEX,g:HEXG("buf",{oc:true}),
+ t:["6 Treiber, OC, 30 V","Hex buffer driver, OC, 30 V"],
+ d:["Nicht invertierende Variante des 7406 mit hochspannungsfesten Open-Collector-Ausgängen.","Non-inverting version of the 7406 with high-voltage open-collector outputs."],
+ u:["Pegelwandler, Treiber für Lasten bis 30 V.","Level shifters, drivers for loads up to 30 V."]},
+{id:"7408",s:"ttl",c:"gate",p:Q2,g:Q2G("and"),
+ t:["4 UND-Gatter, je 2 Eingänge","Quad 2-input AND gate"],
+ d:["Vier UND-Gatter: Der Ausgang ist nur 1, wenn beide Eingänge 1 sind.","Four AND gates: the output is 1 only when both inputs are 1."],
+ u:["Freigabe-Logik, Adressdekodierung, Torschaltungen.","Enable logic, address decoding, gating."]},
+{id:"7410",s:"ttl",c:"gate",p:T3,g:T3G("nand"),
+ t:["3 NAND-Gatter, je 3 Eingänge","Triple 3-input NAND gate"],
+ d:["Drei NAND-Gatter mit je drei Eingängen. Gatter 1 verteilt sich auf beide Gehäuseseiten.","Three NAND gates with three inputs each. Gate 1 spans both sides of the package."],
+ u:["Dekodierlogik mit drei Bedingungen.","Decoding logic with three conditions."]},
+{id:"7411",s:"ttl",c:"gate",p:T3,g:T3G("and"),
+ t:["3 UND-Gatter, je 3 Eingänge","Triple 3-input AND gate"],
+ d:["Drei UND-Gatter mit je drei Eingängen, Pinbelegung wie beim 7410.","Three AND gates with three inputs each, same pinout as the 7410."],
+ u:["Verknüpfung von drei Freigabesignalen.","Combining three enable signals."]},
+{id:"7414",s:"ttl",c:"gate",p:HEX,g:HEXG("inv",{st:true}),
+ t:["6 Schmitt-Trigger-Inverter","Hex Schmitt-trigger inverter"],
+ d:["Inverter mit Hysterese: Langsame oder verrauschte Flanken werden zu sauberen Rechtecksignalen.","Inverters with hysteresis: slow or noisy edges become clean square waves."],
+ u:["Tasterentprellung, RC-Oszillatoren, Signalaufbereitung.","Switch debouncing, RC oscillators, signal conditioning."]},
+{id:"7420",s:"ttl",c:"gate",p:D4,g:D4G("nand"),
+ t:["2 NAND-Gatter, je 4 Eingänge","Dual 4-input NAND gate"],
+ d:["Zwei NAND-Gatter mit je vier Eingängen. Pins 3 und 11 sind nicht belegt.","Two NAND gates with four inputs each. Pins 3 and 11 are not connected."],
+ u:["Dekodierung von 4-Bit-Zuständen.","Decoding 4-bit states."]},
+{id:"7421",s:"ttl",c:"gate",p:D4,g:D4G("and"),
+ t:["2 UND-Gatter, je 4 Eingänge","Dual 4-input AND gate"],
+ d:["Zwei UND-Gatter mit je vier Eingängen, Pinbelegung wie beim 7420.","Two AND gates with four inputs each, same pinout as the 7420."],
+ u:["Erkennen bestimmter Zählerstände.","Detecting specific counter states."]},
+{id:"7427",s:"ttl",c:"gate",p:T3,g:T3G("nor"),
+ t:["3 NOR-Gatter, je 3 Eingänge","Triple 3-input NOR gate"],
+ d:["Drei NOR-Gatter mit je drei Eingängen, Pinbelegung wie beim 7410.","Three NOR gates with three inputs each, same pinout as the 7410."],
+ u:["Null-Erkennung, Verknüpfung dreier Signale.","Zero detection, combining three signals."]},
+{id:"7430",s:"ttl",c:"gate",p:"A|B|C|D|E|F|GND|Y|NC|NC|G|H|NC|VCC",g:[["nand",[1,2,3,4,5,6,11,12],8]],
+ t:["NAND-Gatter mit 8 Eingängen","8-input NAND gate"],
+ d:["Ein einziges NAND mit acht Eingängen: Der Ausgang wird nur 0, wenn alle acht Eingänge 1 sind.","A single NAND with eight inputs: the output goes 0 only when all eight inputs are 1."],
+ u:["Erkennung eines bestimmten 8-Bit-Wertes.","Detecting a specific 8-bit value."]},
+{id:"7432",s:"ttl",c:"gate",p:Q2,g:Q2G("or"),
+ t:["4 ODER-Gatter, je 2 Eingänge","Quad 2-input OR gate"],
+ d:["Vier ODER-Gatter: Der Ausgang ist 1, sobald mindestens ein Eingang 1 ist.","Four OR gates: the output is 1 as soon as at least one input is 1."],
+ u:["Signale zusammenführen, Interrupt-Logik.","Merging signals, interrupt logic."]},
+{id:"7486",s:"ttl",c:"gate",p:Q2,g:Q2G("xor"),
+ t:["4 XOR-Gatter, je 2 Eingänge","Quad 2-input XOR gate"],
+ d:["Vier Exklusiv-ODER-Gatter: Der Ausgang ist 1, wenn genau ein Eingang 1 ist.","Four exclusive-OR gates: the output is 1 when exactly one input is 1."],
+ u:["Paritätsbildung, Addierer, steuerbare Inverter.","Parity, adders, controllable inverters."]},
+{id:"74132",s:"ttl",c:"gate",p:Q2,g:Q2G("nand",{st:true}),
+ t:["4 Schmitt-Trigger-NAND","Quad Schmitt-trigger NAND"],
+ d:["NAND-Gatter mit Hysterese an den Eingängen. Pinbelegung wie beim 7400.","NAND gates with input hysteresis. Same pinout as the 7400."],
+ u:["Oszillatoren mit Freigabe, Entprellen.","Gated oscillators, debouncing."]},
+
+{id:"7473",s:"ttl",c:"ff",p:"1CLK|~1CLR|1K|VCC|2CLK|~2CLR|2J|~2Q|2Q|2K|GND|1Q|~1Q|1J",
+ e:[["JK-FF",["1J",">!1CLK","1K","~1CLR"],["1Q","~1Q"]],["JK-FF",["2J",">!2CLK","2K","~2CLR"],["2Q","~2Q"]]],
+ t:["2 JK-Flipflops mit Clear","Dual JK flip-flop with clear"],
+ d:["Zwei JK-Flipflops. Ungewöhnlich: Die Versorgung liegt an Pin 4 und 11, nicht an den Ecken.","Two JK flip-flops. Unusual: power is on pins 4 and 11, not at the corners."],
+ u:["Frequenzteiler, Zähler, Steuerwerke.","Frequency dividers, counters, sequencers."]},
+{id:"7474",s:"ttl",c:"ff",p:"~1CLR|1D|1CLK|~1PRE|1Q|~1Q|GND|~2Q|2Q|~2PRE|2CLK|2D|~2CLR|VCC",
+ e:[DFF("1","~1PRE","~1CLR"),DFF("2","~2PRE","~2CLR")],
+ t:["2 D-Flipflops mit Preset und Clear","Dual D flip-flop with preset and clear"],
+ d:["Zwei flankengesteuerte D-Flipflops: Bei steigender Taktflanke wird D nach Q übernommen. Ein Klassiker schlechthin.","Two edge-triggered D flip-flops: on the rising clock edge D is copied to Q. A true classic."],
+ u:["Teiler durch 2, Synchronisieren, einzelne Bits speichern.","Divide-by-2, synchronising, storing single bits."]},
+{id:"7475",s:"ttl",c:"ff",p:"~1Q|1D|2D|EN34|VCC|3D|4D|~4Q|4Q|3Q|~3Q|GND|EN12|~2Q|2Q|1Q",
+ e:[["D-LATCH",["1D","EN12"],["1Q","~1Q"]],["D-LATCH",["2D","EN12"],["2Q","~2Q"]],["D-LATCH",["3D","EN34"],["3Q","~3Q"]],["D-LATCH",["4D","EN34"],["4Q","~4Q"]]],
+ t:["4-Bit-Latch","4-bit bistable latch"],
+ d:["Vier transparente D-Latches in zwei Paaren mit je einem Freigabeeingang: Solange EN = 1 ist, folgt Q dem Eingang D.","Four transparent D latches in two pairs, each pair with one enable: while EN = 1, Q follows D."],
+ u:["Zwischenspeicher für Anzeigen und Zählerstände.","Holding display data and counter values."]},
+{id:"7476",s:"ttl",c:"ff",p:"1CLK|~1PRE|~1CLR|1J|VCC|2CLK|~2PRE|~2CLR|2J|~2Q|2Q|2K|GND|~1Q|1Q|1K",
+ e:[["JK-FF",["~1PRE","1J",">!1CLK","1K","~1CLR"],["1Q","~1Q"]],["JK-FF",["~2PRE","2J",">!2CLK","2K","~2CLR"],["2Q","~2Q"]]],
+ t:["2 JK-Flipflops mit Preset und Clear","Dual JK flip-flop with preset and clear"],
+ d:["Zwei JK-Flipflops mit Setz- und Rücksetzeingang. Auch hier liegt die Versorgung an Pin 5 und 13.","Two JK flip-flops with set and reset. Power is again on pins 5 and 13."],
+ u:["Zähler, Teiler, Schieberegister.","Counters, dividers, shift registers."]},
+{id:"74121",s:"ttl",c:"mono",p:"~Q|NC|~A1|~A2|B|Q|GND|NC|RINT|CEXT|REXT/CEXT|NC|NC|VCC",
+ e:[["TRIGGER",["~A1","~A2","B"],["T"]],["MONOFLOP",["T","RINT","CEXT","REXT/CEXT"],["Q","~Q"]]],
+ t:["Monoflop","Monostable multivibrator"],
+ d:["Erzeugt bei einer Triggerflanke einen Impuls fester Länge, die ein RC-Glied bestimmt. Der B-Eingang hat einen Schmitt-Trigger.","Produces a pulse of fixed length, set by an RC network, on a trigger edge. Input B has a Schmitt trigger."],
+ u:["Impulsverlängerung, Verzögerung, Entprellen.","Pulse stretching, delays, debouncing."]},
+{id:"74123",s:"ttl",c:"mono",p:"~1A|1B|~1CLR|~1Q|2Q|2CEXT|2REXT/CEXT|GND|~2A|2B|~2CLR|~2Q|1Q|1CEXT|1REXT/CEXT|VCC",
+ e:[["MONOFLOP",["~1A","1B","~1CLR","1CEXT","1REXT/CEXT"],["1Q","~1Q"]],["MONOFLOP",["~2A","2B","~2CLR","2CEXT","2REXT/CEXT"],["2Q","~2Q"]]],
+ t:["2 nachtriggerbare Monoflops","Dual retriggerable monostable"],
+ d:["Zwei Monoflops, die sich während des Impulses erneut triggern lassen – damit eignen sie sich zur Ausfallerkennung.","Two monostables that can be retriggered during the pulse – useful for detecting missing signals."],
+ u:["Watchdog-Schaltungen, Impulsformung.","Watchdog circuits, pulse shaping."]},
+
+{id:"7490",s:"ttl",c:"cnt",p:"CKB|R0(1)|R0(2)|NC|VCC|R9(1)|R9(2)|QC|QB|GND|QD|QA|NC|CKA",
+ e:[["&",["R0(1)","R0(2)"],["R0"]],["&",["R9(1)","R9(2)"],["R9"]],["÷2",[">!CKA","R0","R9"],["QA"]],["÷5",[">!CKB","R0","R9"],["QB","QC","QD"]]],
+ t:["Dezimalzähler (Teiler 2 und 5)","Decade counter (divide by 2 and 5)"],
+ d:["Asynchroner Zähler aus einem Teiler durch 2 und einem durch 5. Mit QA an CKB entsteht ein BCD-Zähler 0–9.","Ripple counter made of a divide-by-2 and a divide-by-5 stage. With QA tied to CKB it counts BCD 0–9."],
+ u:["Frequenzzähler, Uhren, Dekadenteiler.","Frequency counters, clocks, decade dividers."]},
+{id:"7493",s:"ttl",c:"cnt",p:"CKB|R0(1)|R0(2)|NC|VCC|NC|NC|QC|QB|GND|QD|QA|NC|CKA",
+ e:[["&",["R0(1)","R0(2)"],["R0"]],["÷2",[">!CKA","R0"],["QA"]],["÷8",[">!CKB","R0"],["QB","QC","QD"]]],
+ t:["4-Bit-Binärzähler","4-bit binary counter"],
+ d:["Asynchroner Zähler aus einem Teiler durch 2 und einem durch 8 – zusammen zählt er von 0 bis 15.","Ripple counter made of a divide-by-2 and a divide-by-8 stage – together it counts 0 to 15."],
+ u:["Frequenzteiler, einfache Adressgeneratoren.","Frequency dividers, simple address generators."]},
+{id:"74160",s:"ttl",c:"cnt",p:CNT161,e:CTRL4(["~CLR",">CLK","~LOAD","ENP","ENT"],["RCO"],"BCD 0–9"),
+ t:["Synchroner Dezimalzähler","Synchronous decade counter"],
+ d:["Synchroner BCD-Zähler mit Ladeeingang und asynchronem Reset. Pinbelegung wie beim 74161.","Synchronous BCD counter with parallel load and asynchronous reset. Same pinout as the 74161."],
+ u:["Dezimale Zählerketten, programmierbare Teiler.","Decimal counter chains, programmable dividers."]},
+{id:"74161",s:"ttl",c:"cnt",p:CNT161,e:CTRL4(["~CLR",">CLK","~LOAD","ENP","ENT"],["RCO"],"4 BIT 0–15"),
+ t:["Synchroner 4-Bit-Binärzähler","Synchronous 4-bit binary counter"],
+ d:["Zählt synchron von 0 bis 15, lässt sich parallel laden und asynchron zurücksetzen. Über RCO werden mehrere kaskadiert.","Counts synchronously 0 to 15, can be loaded in parallel and reset asynchronously. RCO cascades several."],
+ u:["Programmzähler in Eigenbau-CPUs, Teiler, Adresszähler.","Program counters in homebrew CPUs, dividers, address counters."]},
+{id:"74163",s:"ttl",c:"cnt",p:CNT161,e:CTRL4(["~CLR",">CLK","~LOAD","ENP","ENT"],["RCO"],"4 BIT 0–15"),
+ t:["Synchroner 4-Bit-Zähler, synchroner Reset","Synchronous 4-bit counter, synchronous reset"],
+ d:["Wie der 74161, aber der Reset wirkt synchron mit dem Takt – ideal für programmierbare Teiler.","Like the 74161, but the reset acts synchronously with the clock – ideal for programmable dividers."],
+ u:["Teiler mit beliebigem Teilerverhältnis.","Dividers with any ratio."]},
+{id:"74191",s:"ttl",c:"cnt",p:"B|QB|QA|~CTEN|D/~U|QC|QD|GND|D|C|~LOAD|MAX/MIN|~RCO|CLK|A|VCC",
+ e:CTRL4(["~CTEN","D/~U",">CLK","~LOAD"],["MAX/MIN","~RCO"],"4 BIT ±"),
+ t:["Synchroner Vor-/Rückwärtszähler","Synchronous up/down counter"],
+ d:["4-Bit-Binärzähler mit wählbarer Zählrichtung und Ladefunktion.","4-bit binary counter with selectable direction and parallel load."],
+ u:["Positionszähler, Vor-/Rückwärtszählung.","Position counters, up/down counting."]},
+{id:"74192",s:"ttl",c:"cnt",p:"B|QB|QA|DOWN|UP|QC|QD|GND|D|C|~LOAD|~CO|~BO|CLR|A|VCC",
+ e:CTRL4([">UP",">DOWN","~LOAD","CLR"],["~CO","~BO"],"BCD ±"),
+ t:["Dezimal-Vor-/Rückwärtszähler, 2 Takte","Decade up/down counter, dual clock"],
+ d:["BCD-Zähler mit getrennten Takteingängen für vorwärts und rückwärts.","BCD counter with separate clock inputs for up and down."],
+ u:["Ereigniszähler, Sollwertsteller.","Event counters, set-point selectors."]},
+{id:"74193",s:"ttl",c:"cnt",p:"B|QB|QA|DOWN|UP|QC|QD|GND|D|C|~LOAD|~CO|~BO|CLR|A|VCC",
+ e:CTRL4([">UP",">DOWN","~LOAD","CLR"],["~CO","~BO"],"4 BIT ±"),
+ t:["Binär-Vor-/Rückwärtszähler, 2 Takte","Binary up/down counter, dual clock"],
+ d:["Binäre Variante des 74192 mit gleicher Pinbelegung.","Binary version of the 74192 with the same pinout."],
+ u:["Drehgeber-Auswertung, Zähler mit Richtung.","Rotary encoder decoding, bidirectional counting."]},
+{id:"74393",s:"ttl",c:"cnt",p:"1CLK|1CLR|1QA|1QB|1QC|1QD|GND|2QD|2QC|2QB|2QA|2CLR|2CLK|VCC",
+ e:[["CTR 4",[">!1CLK","1CLR"],["1QA","1QB","1QC","1QD"]],["CTR 4",[">!2CLK","2CLR"],["2QA","2QB","2QC","2QD"]]],
+ t:["2 × 4-Bit-Binärzähler","Dual 4-bit binary counter"],
+ d:["Zwei asynchrone 4-Bit-Zähler, die sich zu einem 8-Bit-Zähler verbinden lassen.","Two 4-bit ripple counters that can be chained into an 8-bit counter."],
+ u:["Frequenzteiler bis 256, Adresszähler.","Dividers up to 256, address counters."]},
+
+{id:"7442",s:"ttl",c:"dec",p:"~0|~1|~2|~3|~4|~5|~6|GND|~7|~8|~9|D|C|B|A|VCC",
+ e:[["BCD → DEZ§BCD → DEC",["A","B","C","D"],R(0,9,i=>"~"+i)]],
+ t:["BCD-zu-Dezimal-Dekoder","BCD-to-decimal decoder"],
+ d:["Setzt eine BCD-Zahl (0–9) an A–D in einen von zehn low-aktiven Ausgängen um.","Converts a BCD number (0–9) on A–D into one of ten active-low outputs."],
+ u:["Nixie-Ansteuerung über Treiber, Auswahl von 10 Kanälen.","Driving Nixie tubes via drivers, selecting 10 channels."]},
+{id:"7447",s:"ttl",c:"dec",p:"B|C|~LT|~BI/RBO|~RBI|D|A|GND|~e|~d|~c|~b|~a|~g|~f|VCC",
+ e:[["BCD → 7SEG",["A","B","C","D","~LT","~RBI"],["~a","~b","~c","~d","~e","~f","~g","~BI/RBO"]]],
+ t:["BCD-zu-7-Segment-Dekoder/Treiber","BCD-to-7-segment decoder/driver"],
+ d:["Wandelt eine BCD-Ziffer in die Segmentsignale a–g um. Die Open-Collector-Ausgänge treiben Anzeigen mit gemeinsamer Anode direkt.","Converts a BCD digit into segment signals a–g. The open-collector outputs drive common-anode displays directly."],
+ u:["Zähleranzeigen, Uhren, Messgeräte.","Counter displays, clocks, meters."]},
+{id:"7448",s:"ttl",c:"dec",p:"B|C|~LT|~BI/RBO|~RBI|D|A|GND|e|d|c|b|a|g|f|VCC",
+ e:[["BCD → 7SEG",["A","B","C","D","~LT","~RBI"],["a","b","c","d","e","f","g","~BI/RBO"]]],
+ t:["BCD-zu-7-Segment-Dekoder","BCD-to-7-segment decoder"],
+ d:["Wie der 7447, aber mit aktiv-high-Ausgängen und internen Pull-ups für Anzeigen mit gemeinsamer Kathode.","Like the 7447 but with active-high outputs and internal pull-ups for common-cathode displays."],
+ u:["7-Segment-Anzeigen mit gemeinsamer Kathode.","Common-cathode 7-segment displays."]},
+{id:"74138",s:"ttl",c:"dec",p:"A|B|C|~G2A|~G2B|G1|~Y7|GND|~Y6|~Y5|~Y4|~Y3|~Y2|~Y1|~Y0|VCC",
+ e:[["&",["G1","!~G2A","!~G2B"],["EN"]],["3 → 8",["A","B","C","EN"],R(0,7,i=>"~Y"+i)]],
+ t:["3-zu-8-Dekoder","3-to-8 line decoder"],
+ d:["Aktiviert abhängig von der 3-Bit-Adresse genau einen von acht low-aktiven Ausgängen. Drei Freigabeeingänge erleichtern das Kaskadieren.","Activates exactly one of eight active-low outputs depending on the 3-bit address. Three enable inputs ease cascading."],
+ u:["Adressdekodierung in Mikroprozessorsystemen, Chip-Select.","Address decoding in microprocessor systems, chip select."]},
+{id:"74139",s:"ttl",c:"dec",p:"~1G|1A|1B|~1Y0|~1Y1|~1Y2|~1Y3|GND|~2Y3|~2Y2|~2Y1|~2Y0|2B|2A|~2G|VCC",
+ e:[["2 → 4",["1A","1B","~1G"],R(0,3,i=>"~1Y"+i)],["2 → 4",["2A","2B","~2G"],R(0,3,i=>"~2Y"+i)]],
+ t:["2 × 2-zu-4-Dekoder","Dual 2-to-4 line decoder"],
+ d:["Zwei unabhängige Dekoder, die eine 2-Bit-Adresse auf einen von vier Ausgängen umsetzen.","Two independent decoders turning a 2-bit address into one of four outputs."],
+ u:["Speicher- und Peripherie-Auswahl.","Memory and peripheral selection."]},
+{id:"74148",s:"ttl",c:"dec",p:"~4|~5|~6|~7|~EI|~A2|~A1|GND|~A0|~0|~1|~2|~3|~GS|~EO|VCC",
+ e:[["PRIO 8 → 3",[...R(0,7,i=>"~"+i),"~EI"],["~A0","~A1","~A2","~GS","~EO"]]],
+ t:["8-zu-3-Prioritätsencoder","8-to-3 priority encoder"],
+ d:["Gibt die Nummer des höchstwertigen aktiven Eingangs als 3-Bit-Code aus.","Outputs the number of the highest active input as a 3-bit code."],
+ u:["Interrupt-Priorisierung, Tastaturkodierung.","Interrupt priority, keyboard encoding."]},
+{id:"74151",s:"ttl",c:"dec",p:"D3|D2|D1|D0|Y|~W|~G|GND|C|B|A|D7|D6|D5|D4|VCC",
+ e:[["MUX 8:1",["A","B","C","~G",...R(0,7,i=>"D"+i)],["Y","~W"]]],
+ t:["8-zu-1-Multiplexer","8-to-1 multiplexer"],
+ d:["Schaltet einen von acht Dateneingängen auf den Ausgang, ausgewählt über A, B und C. W ist der invertierte Ausgang.","Routes one of eight data inputs to the output, selected by A, B and C. W is the inverted output."],
+ u:["Datenauswahl, Parallel-Seriell-Wandlung, Logik per Tabelle.","Data selection, parallel-to-serial, table-driven logic."]},
+{id:"74153",s:"ttl",c:"dec",p:"~1G|B|1C3|1C2|1C1|1C0|1Y|GND|2Y|2C0|2C1|2C2|2C3|A|~2G|VCC",
+ e:[["MUX 4:1",["A","B","~1G","1C0","1C1","1C2","1C3"],["1Y"]],["MUX 4:1",["A","B","~2G","2C0","2C1","2C2","2C3"],["2Y"]]],
+ t:["2 × 4-zu-1-Multiplexer","Dual 4-to-1 multiplexer"],
+ d:["Zwei 4-zu-1-Multiplexer mit gemeinsamer Auswahl A/B.","Two 4-to-1 multiplexers with shared select A/B."],
+ u:["Datenwege umschalten, Multiplex-Anzeigen.","Switching data paths, multiplexed displays."]},
+{id:"74154",s:"ttl",c:"dec",p:"~0|~1|~2|~3|~4|~5|~6|~7|~8|~9|~10|GND|~11|~12|~13|~14|~15|~G1|~G2|D|C|B|A|VCC",
+ e:[["&",["!~G1","!~G2"],["EN"]],["4 → 16",["A","B","C","D","EN"],R(0,15,i=>"~"+i)]],
+ t:["4-zu-16-Dekoder","4-to-16 line decoder"],
+ d:["Setzt eine 4-Bit-Adresse auf einen von 16 low-aktiven Ausgängen um. Breites 24-Pin-Gehäuse.","Turns a 4-bit address into one of 16 active-low outputs. Wide 24-pin package."],
+ u:["Adressdekodierung, Lauflicht mit Zähler.","Address decoding, chaser with a counter."]},
+{id:"74157",s:"ttl",c:"dec",p:"A/~B|1A|1B|1Y|2A|2B|2Y|GND|3Y|3B|3A|4Y|4B|4A|~G|VCC",
+ e:[["STEUERUNG§CONTROL",["A/~B","~G"],[]],...R(1,4,i=>["MUX 2:1",[`${i}A`,`${i}B`],[`${i}Y`]])],
+ t:["4 × 2-zu-1-Multiplexer","Quad 2-to-1 multiplexer"],
+ d:["Wählt per Steuereingang zwischen zwei 4-Bit-Wörtern.","Selects between two 4-bit words with one control input."],
+ u:["Adress-Multiplexing für DRAMs, Datenquellen umschalten.","Address multiplexing for DRAMs, switching data sources."]},
+
+{id:"74164",s:"ttl",c:"reg",p:"A|B|QA|QB|QC|QD|GND|CLK|~CLR|QE|QF|QG|QH|VCC",
+ e:[["&",["A","B"],["SER"]],["SRG 8",["SER",">CLK","~CLR"],["QA","QB","QC","QD","QE","QF","QG","QH"]]],
+ t:["8-Bit-Schieberegister, seriell → parallel","8-bit shift register, serial in parallel out"],
+ d:["Schiebt mit jedem Takt ein Bit weiter und stellt alle acht Bits parallel bereit. A und B sind UND-verknüpft.","Shifts one bit per clock and presents all eight bits in parallel. Inputs A and B are ANDed."],
+ u:["Porterweiterung, LED-Ansteuerung.","Port expansion, driving LEDs."]},
+{id:"74165",s:"ttl",c:"reg",p:"SH/~LD|CLK|E|F|G|H|~QH|GND|QH|SER|A|B|C|D|CLK INH|VCC",
+ e:[["≥1",["CLK","CLK INH"],["T"]],["SRG 8",["SH/~LD",">T","SER","A","B","C","D","E","F","G","H"],["QH","~QH"]]],
+ t:["8-Bit-Schieberegister, parallel → seriell","8-bit shift register, parallel in serial out"],
+ d:["Lädt acht Bits parallel und gibt sie danach seriell aus – das Gegenstück zum 74164.","Loads eight bits in parallel and shifts them out serially – the counterpart of the 74164."],
+ u:["Viele Taster mit wenigen Leitungen einlesen.","Reading many buttons with few wires."]},
+{id:"74174",s:"ttl",c:"reg",p:"~CLR|1Q|1D|2D|2Q|3D|3Q|GND|CLK|4Q|4D|5Q|5D|6D|6Q|VCC",
+ e:[["STEUERUNG§CONTROL",[">CLK","~CLR"],[]],...R(1,6,i=>["D-FF",[`${i}D`],[`${i}Q`]])],
+ t:["6 D-Flipflops mit Clear","Hex D flip-flop with clear"],
+ d:["Sechs D-Flipflops mit gemeinsamem Takt und gemeinsamem Reset.","Six D flip-flops with common clock and common reset."],
+ u:["Register, Zustandsspeicher.","Registers, state storage."]},
+{id:"74175",s:"ttl",c:"reg",p:"~CLR|1Q|~1Q|1D|2D|~2Q|2Q|GND|CLK|3Q|~3Q|3D|4D|~4Q|4Q|VCC",
+ e:[["STEUERUNG§CONTROL",[">CLK","~CLR"],[]],...R(1,4,i=>["D-FF",[`${i}D`],[`${i}Q`,`~${i}Q`]])],
+ t:["4 D-Flipflops, Q und Q̄","Quad D flip-flop, Q and Q̄"],
+ d:["Vier D-Flipflops mit gemeinsamem Takt; jeder Ausgang liegt auch invertiert vor.","Four D flip-flops with common clock; each output is also available inverted."],
+ u:["Register, Synchronisierer.","Registers, synchronisers."]},
+{id:"74194",s:"ttl",c:"reg",p:"~CLR|SR SER|A|B|C|D|SL SER|GND|S0|S1|CLK|QD|QC|QB|QA|VCC",
+ e:[["STEUERUNG§CONTROL",["S0","S1",">CLK","~CLR"],[]],["SRG 4 ⇄",["SR SER","A","B","C","D","SL SER"],["QA","QB","QC","QD"]]],
+ t:["4-Bit-Universal-Schieberegister","4-bit bidirectional universal shift register"],
+ d:["Schiebt nach links oder rechts, lädt parallel oder hält – je nach S0/S1.","Shifts left or right, loads in parallel or holds – depending on S0/S1."],
+ u:["Lauflichter, Rotation, serielle Wandler.","Chasers, rotation, serial converters."]},
+{id:"74273",s:"ttl",c:"reg",p:OCT("CLK","~CLR"),e:OCTFF("CLK","~CLR"),
+ t:["8 D-Flipflops mit Clear","Octal D flip-flop with clear"],
+ d:["Acht D-Flipflops mit gemeinsamem Takt und Reset.","Eight D flip-flops with common clock and reset."],
+ u:["Ausgaberegister, Zwischenspeicher.","Output registers, buffers."]},
+{id:"74373",s:"ttl",c:"reg",p:OCT("LE","~OE"),e:OCTFF("LE","~OE",true),
+ t:["8-Bit-Latch, Tri-State","Octal transparent latch, 3-state"],
+ d:["Acht transparente Latches mit Tri-State-Ausgängen.","Eight transparent latches with 3-state outputs."],
+ u:["Adresse und Daten trennen, z. B. beim 8051 und 8085.","Demultiplexing address and data, e.g. on the 8051 and 8085."]},
+{id:"74374",s:"ttl",c:"reg",p:OCT("CLK","~OE"),e:OCTFF("CLK","~OE"),
+ t:["8 D-Flipflops, Tri-State","Octal D flip-flop, 3-state"],
+ d:["Flankengesteuerte Version des 74373 mit gleicher Pinbelegung.","Edge-triggered version of the 74373 with the same pinout."],
+ u:["Ausgabeports, Busregister.","Output ports, bus registers."]},
+{id:"74573",s:"ttl",c:"reg",p:"~OE|D1|D2|D3|D4|D5|D6|D7|D8|GND|LE|Q8|Q7|Q6|Q5|Q4|Q3|Q2|Q1|VCC",e:OCTFF2("LE",true),
+ t:["8-Bit-Latch, Durchfluss-Pinout","Octal latch, flow-through pinout"],
+ d:["Wie der 74373, aber mit Eingängen auf der einen und Ausgängen auf der anderen Seite.","Like the 74373 but with inputs on one side and outputs on the other."],
+ u:["Adresslatch, Ausgabeport.","Address latch, output port."]},
+{id:"74574",s:"ttl",c:"reg",p:"~OE|D1|D2|D3|D4|D5|D6|D7|D8|GND|CLK|Q8|Q7|Q6|Q5|Q4|Q3|Q2|Q1|VCC",e:OCTFF2("CLK"),
+ t:["8 D-Flipflops, Durchfluss-Pinout","Octal D flip-flop, flow-through pinout"],
+ d:["Flankengesteuerte Version des 74573.","Edge-triggered version of the 74573."],
+ u:["Register in Eigenbau-Computern.","Registers in homebrew computers."]},
+{id:"74595",s:"ttl",c:"reg",p:"QB|QC|QD|QE|QF|QG|QH|GND|QH'|~SRCLR|SRCLK|RCLK|~OE|SER|QA|VCC",
+ e:[["SRG 8",["SER",">SRCLK","~SRCLR"],["QH'","8 BIT"]],["LATCH 8",["8 BIT",">RCLK"],["8 BIT"]],["TRI-STATE",["8 BIT","~OE"],["QA","QB","QC","QD","QE","QF","QG","QH"]]],
+ t:["8-Bit-Schieberegister mit Ausgangslatch","8-bit shift register with output latch"],
+ d:["Seriell rein, parallel raus – mit Ausgangsregister: Erst RCLK übernimmt die Daten auf einmal. Über QH' lassen sich beliebig viele kaskadieren. Bei Arduino-Projekten sehr beliebt.",
+    "Serial in, parallel out – with an output register: RCLK updates all outputs at once. QH' cascades any number of them. Very popular in Arduino projects."],
+ u:["LED-Matrizen, Porterweiterung am Mikrocontroller.","LED matrices, port expansion for microcontrollers."]},
+
+{id:"7483",s:"ttl",c:"arith",p:"A4|Σ3|A3|B3|VCC|Σ2|B2|A2|Σ1|A1|B1|GND|C0|C4|Σ4|B4",
+ e:[["Σ",["A1","A2","A3","A4","B1","B2","B3","B4","C0"],["Σ1","Σ2","Σ3","Σ4","C4"]]],
+ t:["4-Bit-Volladdierer","4-bit binary full adder"],
+ d:["Addiert zwei 4-Bit-Zahlen samt Übertrag. Über C0/C4 lassen sich breitere Addierer bauen.","Adds two 4-bit numbers plus carry. C0/C4 chain them into wider adders."],
+ u:["Rechenwerke, BCD-Addition, Adressberechnung.","Arithmetic units, BCD addition, address calculation."]},
+{id:"74283",s:"ttl",c:"arith",p:"Σ2|B2|A2|Σ1|A1|B1|C0|GND|C4|Σ4|B4|A4|Σ3|A3|B3|VCC",
+ e:[["Σ",["A1","A2","A3","A4","B1","B2","B3","B4","C0"],["Σ1","Σ2","Σ3","Σ4","C4"]]],
+ t:["4-Bit-Volladdierer, Ecken-Versorgung","4-bit full adder, corner power pins"],
+ d:["Funktion wie der 7483, aber mit der üblichen Versorgung an Pin 8 und 16.","Same function as the 7483 but with the usual power pins 8 and 16."],
+ u:["Addierer, Subtrahierer mit XOR-Gattern.","Adders, subtractors with XOR gates."]},
+{id:"7485",s:"ttl",c:"arith",p:"B3|A<Bin|A=Bin|A>Bin|A>Bout|A=Bout|A<Bout|GND|B0|A0|B1|A1|A2|B2|A3|VCC",
+ e:[["COMP",["A0","A1","A2","A3","B0","B1","B2","B3","A<Bin","A=Bin","A>Bin"],["A<Bout","A=Bout","A>Bout"]]],
+ t:["4-Bit-Größenvergleicher","4-bit magnitude comparator"],
+ d:["Vergleicht zwei 4-Bit-Zahlen und meldet A>B, A=B oder A<B. Kaskadierbar für breitere Wörter.","Compares two 4-bit numbers and signals A>B, A=B or A<B. Cascadable for wider words."],
+ u:["Grenzwerterkennung, Sortierlogik.","Limit detection, sorting logic."]},
+{id:"74181",s:"ttl",c:"arith",p:"~B0|~A0|S3|S2|S1|S0|Cn|M|~F0|~F1|~F2|GND|~F3|A=B|~P|Cn+4|~G|~B3|~A3|~B2|~A2|~B1|~A1|VCC",
+ e:[["ALU",["~A0","~A1","~A2","~A3","~B0","~B1","~B2","~B3","S0","S1","S2","S3","M","Cn"],["~F0","~F1","~F2","~F3","A=B","~P","~G","Cn+4"]]],
+ t:["4-Bit-ALU","4-bit arithmetic logic unit"],
+ d:["Eine komplette Rechen- und Logikeinheit: 16 logische und 16 arithmetische Funktionen für 4-Bit-Wörter. Sie steckte in Rechnern wie der PDP-11 und dem Xerox Alto.",
+    "A complete arithmetic logic unit: 16 logic and 16 arithmetic functions on 4-bit words. It was used in machines such as the PDP-11 and the Xerox Alto."],
+ u:["Eigenbau-CPUs, Rechenwerke in Minicomputern.","Homebrew CPUs, ALUs in minicomputers."]},
+{id:"74688",s:"ttl",c:"arith",p:"~G|P0|Q0|P1|Q1|P2|Q2|P3|Q3|GND|P4|Q4|P5|Q5|P6|Q6|P7|Q7|~P=Q|VCC",
+ e:[["P = Q",[...R(0,7,i=>"P"+i),...R(0,7,i=>"Q"+i),"~G"],["~P=Q"]]],
+ t:["8-Bit-Identitätsvergleicher","8-bit identity comparator"],
+ d:["Meldet, ob zwei 8-Bit-Wörter gleich sind.","Signals whether two 8-bit words are equal."],
+ u:["Adressdekodierung mit DIP-Schaltern, z. B. auf ISA-Karten.","Address decoding with DIP switches, e.g. on ISA cards."]},
+
+{id:"74125",s:"ttl",c:"bus",p:"~1OE|1A|1Y|~2OE|2A|2Y|GND|3Y|3A|~3OE|4Y|4A|~4OE|VCC",
+ g:[["tri",[2],3,{en:1,low:true}],["tri",[5],6,{en:4,low:true}],["tri",[9],8,{en:10,low:true}],["tri",[12],11,{en:13,low:true}]],
+ t:["4 Tri-State-Puffer, Enable low","Quad 3-state buffer, active-low enable"],
+ d:["Vier Puffer, deren Ausgang hochohmig wird, wenn OE auf 1 liegt – so teilen sich mehrere Treiber eine Busleitung.","Four buffers whose output goes high-impedance when OE is 1 – letting several drivers share a bus line."],
+ u:["Busankopplung, Signalquellen umschalten.","Bus interfacing, switching signal sources."]},
+{id:"74126",s:"ttl",c:"bus",p:"1OE|1A|1Y|2OE|2A|2Y|GND|3Y|3A|3OE|4Y|4A|4OE|VCC",
+ g:[["tri",[2],3,{en:1}],["tri",[5],6,{en:4}],["tri",[9],8,{en:10}],["tri",[12],11,{en:13}]],
+ t:["4 Tri-State-Puffer, Enable high","Quad 3-state buffer, active-high enable"],
+ d:["Wie der 74125, aber mit aktiv-high-Freigabe.","Like the 74125 but with active-high enable."],
+ u:["Busankopplung.","Bus interfacing."]},
+{id:"74240",s:"ttl",c:"bus",p:BUFO,g:BUFOG("inv",{tri:true}),
+ t:["8 invertierende Bustreiber, Tri-State","Octal inverting buffer, 3-state"],
+ d:["Acht invertierende Treiber in zwei Gruppen mit je einem Freigabeeingang. Ein- und Ausgänge liegen verschränkt.","Eight inverting drivers in two groups, each with one enable. Inputs and outputs are interleaved."],
+ u:["Bustreiber, LEDs und Leitungen ansteuern.","Bus drivers, driving LEDs and lines."]},
+{id:"74244",s:"ttl",c:"bus",p:BUFO,g:BUFOG("buf",{tri:true}),
+ t:["8 Bustreiber, Tri-State","Octal buffer, 3-state"],
+ d:["Nicht invertierende Variante des 74240 – ein Standardbaustein für Adress- und Datenbusse.","Non-inverting version of the 74240 – a standard part for address and data buses."],
+ u:["Busverstärkung in Mikroprozessorsystemen.","Bus buffering in microprocessor systems."]},
+{id:"74245",s:"ttl",c:"bus",p:"DIR|A1|A2|A3|A4|A5|A6|A7|A8|GND|B8|B7|B6|B5|B4|B3|B2|B1|~OE|VCC",
+ g:[2,3,4,5,6,7,8,9].map((a,i)=>["bidir",[a],18-i]),
+ t:["8-Bit-Bus-Transceiver","Octal bus transceiver"],
+ d:["Acht bidirektionale Treiber: DIR bestimmt die Richtung, OE schaltet alles hochohmig.","Eight bidirectional drivers: DIR sets the direction, OE switches everything to high impedance."],
+ u:["Datenbus zwischen CPU und Peripherie, Pegelwandlung (74LVC245).","Data bus between CPU and peripherals, level shifting (74LVC245)."]},
+{id:"74541",s:"ttl",c:"bus",p:"~OE1|A1|A2|A3|A4|A5|A6|A7|A8|GND|Y8|Y7|Y6|Y5|Y4|Y3|Y2|Y1|~OE2|VCC",
+ g:[2,3,4,5,6,7,8,9].map((a,i)=>["buf",[a],18-i,{tri:true}]),
+ t:["8 Bustreiber, Durchfluss-Pinout","Octal buffer, flow-through pinout"],
+ d:["Funktion wie der 74244, aber mit Eingängen auf der einen und Ausgängen auf der anderen Seite – das erleichtert das Platinenlayout.","Same function as the 74244 but with inputs on one side and outputs on the other – easier PCB layout."],
+ u:["Bustreiber.","Bus drivers."]},
+
+// ═════════ 4000 ═════════
+{id:"4001",s:"cmos",c:"gate",p:C4,g:C4G("nor"),
+ t:["4 NOR-Gatter, je 2 Eingänge","Quad 2-input NOR gate"],
+ d:["Vier CMOS-NOR-Gatter für 3 bis 15 V. Achtung: Pinbelegung anders als beim 7402.","Four CMOS NOR gates for 3 to 15 V. Note: pinout differs from the 7402."],
+ u:["Flipflops, Oszillatoren, Logik bei 9–12 V.","Flip-flops, oscillators, logic at 9–12 V."]},
+{id:"4002",s:"cmos",c:"gate",p:"1Y|1A|1B|1C|1D|NC|VSS|NC|2A|2B|2C|2D|2Y|VDD",g:[["nor",[2,3,4,5],1],["nor",[9,10,11,12],13]],
+ t:["2 NOR-Gatter, je 4 Eingänge","Dual 4-input NOR gate"],
+ d:["Zwei NOR-Gatter mit je vier Eingängen.","Two NOR gates with four inputs each."],
+ u:["Null-Erkennung von 4-Bit-Werten.","Zero detection of 4-bit values."]},
+{id:"4011",s:"cmos",c:"gate",p:C4,g:C4G("nand"),
+ t:["4 NAND-Gatter, je 2 Eingänge","Quad 2-input NAND gate"],
+ d:["Vier CMOS-NAND-Gatter – ein Klassiker in Elektronik-Baukästen.","Four CMOS NAND gates – a classic in electronics kits."],
+ u:["Blinker, Tongeneratoren, Logik.","Flashers, tone generators, logic."]},
+{id:"4012",s:"cmos",c:"gate",p:"1Y|1A|1B|1C|1D|NC|VSS|NC|2A|2B|2C|2D|2Y|VDD",g:[["nand",[2,3,4,5],1],["nand",[9,10,11,12],13]],
+ t:["2 NAND-Gatter, je 4 Eingänge","Dual 4-input NAND gate"],
+ d:["Zwei NAND-Gatter mit je vier Eingängen, Pinbelegung wie beim 4002.","Two NAND gates with four inputs each, same pinout as the 4002."],
+ u:["Zustandserkennung bei Zählern.","Detecting counter states."]},
+{id:"4069",s:"cmos",c:"gate",p:C6,g:HEXG("inv"),
+ t:["6 Inverter","Hex inverter"],
+ d:["Sechs ungepufferte CMOS-Inverter. Durch ihr lineares Verhalten taugen sie auch als einfache Verstärker.","Six unbuffered CMOS inverters. Their linear behaviour also makes them usable as simple amplifiers."],
+ u:["Quarz- und RC-Oszillatoren.","Crystal and RC oscillators."]},
+{id:"40106",s:"cmos",c:"gate",p:C6,g:HEXG("inv",{st:true}),
+ t:["6 Schmitt-Trigger-Inverter","Hex Schmitt-trigger inverter"],
+ d:["Das CMOS-Gegenstück zum 7414: sechs Inverter mit Hysterese.","The CMOS counterpart of the 7414: six inverters with hysteresis."],
+ u:["RC-Oszillatoren, Entprellen, Rechteckformung.","RC oscillators, debouncing, squaring signals."]},
+{id:"4049",s:"cmos",c:"gate",p:"VDD|1Y|1A|2Y|2A|3Y|3A|VSS|4A|4Y|5A|5Y|NC|6A|6Y|NC",
+ g:[["inv",[3],2],["inv",[5],4],["inv",[7],6],["inv",[9],10],["inv",[11],12],["inv",[14],15]],
+ t:["6 invertierende Puffer","Hex inverting buffer"],
+ d:["Sechs Inverter mit hohem Ausgangsstrom. Ungewöhnlich: VDD an Pin 1. Die Eingänge vertragen mehr als VDD – gut zur Pegelwandlung.","Six inverters with high output current. Unusual: VDD on pin 1. Inputs tolerate more than VDD – good for level shifting."],
+ u:["Pegelwandlung nach unten, Treiber, Oszillatoren.","Down-level shifting, drivers, oscillators."]},
+{id:"4050",s:"cmos",c:"gate",p:"VDD|1Y|1A|2Y|2A|3Y|3A|VSS|4A|4Y|5A|5Y|NC|6A|6Y|NC",
+ g:[["buf",[3],2],["buf",[5],4],["buf",[7],6],["buf",[9],10],["buf",[11],12],["buf",[14],15]],
+ t:["6 nicht invertierende Puffer","Hex non-inverting buffer"],
+ d:["Nicht invertierende Variante des 4049 mit gleicher Pinbelegung.","Non-inverting version of the 4049 with the same pinout."],
+ u:["Pegelwandlung von 5 V auf 3,3 V.","Level shifting from 5 V to 3.3 V."]},
+{id:"4070",s:"cmos",c:"gate",p:C4,g:C4G("xor"),
+ t:["4 XOR-Gatter","Quad XOR gate"],d:["Vier CMOS-Exklusiv-ODER-Gatter.","Four CMOS exclusive-OR gates."],
+ u:["Phasenvergleich, Paritätsprüfung.","Phase comparison, parity checking."]},
+{id:"4071",s:"cmos",c:"gate",p:C4,g:C4G("or"),
+ t:["4 ODER-Gatter","Quad OR gate"],d:["Vier CMOS-ODER-Gatter.","Four CMOS OR gates."],u:["Signale verknüpfen.","Combining signals."]},
+{id:"4077",s:"cmos",c:"gate",p:C4,g:C4G("xnor"),
+ t:["4 XNOR-Gatter","Quad XNOR gate"],
+ d:["Vier Äquivalenz-Gatter: Der Ausgang ist 1, wenn beide Eingänge gleich sind.","Four equivalence gates: the output is 1 when both inputs are equal."],
+ u:["Bitvergleich, Gleichheitserkennung.","Bit comparison, equality detection."]},
+{id:"4081",s:"cmos",c:"gate",p:C4,g:C4G("and"),
+ t:["4 UND-Gatter","Quad AND gate"],d:["Vier CMOS-UND-Gatter.","Four CMOS AND gates."],u:["Freigabelogik.","Enable logic."]},
+{id:"4093",s:"cmos",c:"gate",p:C4,g:C4G("nand",{st:true}),
+ t:["4 Schmitt-Trigger-NAND","Quad Schmitt-trigger NAND"],
+ d:["NAND-Gatter mit Hysterese – ideal für Oszillatoren mit nur einem Widerstand und einem Kondensator.","NAND gates with hysteresis – ideal for oscillators with just one resistor and one capacitor."],
+ u:["Taktgeber, Entprellen, Signalaufbereitung.","Clock generators, debouncing, signal conditioning."]},
+{id:"4013",s:"cmos",c:"ff",p:"Q1|~Q1|CLK1|R1|D1|S1|VSS|S2|D2|R2|CLK2|~Q2|Q2|VDD",
+ e:[["D-FF",["S1","D1",">CLK1","R1"],["Q1","~Q1"]],["D-FF",["S2","D2",">CLK2","R2"],["Q2","~Q2"]]],
+ t:["2 D-Flipflops mit Set/Reset","Dual D flip-flop with set/reset"],
+ d:["Zwei D-Flipflops mit aktiv-high Set und Reset.","Two D flip-flops with active-high set and reset."],
+ u:["Teiler durch 2, Ein/Aus mit einem Taster.","Divide-by-2, push-on/push-off with one button."]},
+{id:"4027",s:"cmos",c:"ff",p:"Q2|~Q2|CLK2|R2|K2|J2|S2|VSS|S1|J1|K1|R1|CLK1|~Q1|Q1|VDD",
+ e:[["JK-FF",["S1","J1",">CLK1","K1","R1"],["Q1","~Q1"]],["JK-FF",["S2","J2",">CLK2","K2","R2"],["Q2","~Q2"]]],
+ t:["2 JK-Flipflops mit Set/Reset","Dual JK flip-flop with set/reset"],
+ d:["Zwei JK-Flipflops mit aktiv-high Set und Reset, getriggert auf die steigende Flanke.","Two JK flip-flops with active-high set and reset, triggered on the rising edge."],
+ u:["Zähler, Teiler, Steuerungen.","Counters, dividers, control logic."]},
+{id:"4538",s:"cmos",c:"mono",p:"CX1|RX1CX1|~CD1|+TR1|−TR1|Q1|~Q1|VSS|~Q2|Q2|−TR2|+TR2|~CD2|RX2CX2|CX2|VDD",
+ e:[["MONOFLOP",["+TR1","−TR1","~CD1","CX1","RX1CX1"],["Q1","~Q1"]],["MONOFLOP",["+TR2","−TR2","~CD2","CX2","RX2CX2"],["Q2","~Q2"]]],
+ t:["2 Präzisions-Monoflops","Dual precision monostable"],
+ d:["Zwei nachtriggerbare Monoflops mit getrennten Eingängen für steigende und fallende Flanke.","Two retriggerable monostables with separate inputs for rising and falling edges."],
+ u:["Impulsdehnung, Zeitverzögerung, Fehlimpulserkennung.","Pulse stretching, time delays, missing-pulse detection."]},
+{id:"4017",s:"cmos",c:"cnt",p:"Q5|Q1|Q0|Q2|Q6|Q7|Q3|VSS|Q8|Q4|Q9|CO|~EN|CLK|RST|VDD",
+ e:[["JOHNSON 5",[">CLK","~EN","RST"],["5 BIT"]],["DEK 1 AUS 10§DEC 1 OF 10",["5 BIT"],[...R(0,9,i=>"Q"+i),"CO"]]],
+ t:["Dezimalzähler mit 10 Ausgängen","Decade counter with 10 outputs"],
+ d:["Johnson-Zähler: Mit jedem Takt wird der nächste von zehn Ausgängen aktiv. Zusammen mit dem 555 das Lauflicht-Duo schlechthin.","Johnson counter: each clock activates the next of ten outputs. Together with the 555 it is the classic chaser duo."],
+ u:["Lauflichter, Sequenzer, Würfel.","Chasers, sequencers, dice."]},
+{id:"4020",s:"cmos",c:"cnt",p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|Q1|CLK|RST|Q9|Q8|Q10|Q11|VDD",
+ e:[["CTR 14",[">!CLK","RST"],["Q1",...R(4,14,i=>"Q"+i)]]],
+ t:["14-stufiger Binärzähler","14-stage binary counter"],
+ d:["Asynchroner Binärzähler mit 14 Stufen. Q2 und Q3 sind nicht herausgeführt.","14-stage ripple counter. Q2 and Q3 are not brought out."],
+ u:["Lange Zeitverzögerungen, Frequenzteiler.","Long delays, frequency dividers."]},
+{id:"4029",s:"cmos",c:"cnt",p:"PE|Q4|P4|P1|~CI|Q1|~CO|VSS|B/~D|U/~D|Q2|P2|P3|Q3|CLK|VDD",
+ e:[["STEUERUNG§CONTROL",[">CLK","U/~D","B/~D","PE","~CI"],["~CO"]],["4 BIT ±",["P1","P2","P3","P4"],["Q1","Q2","Q3","Q4"]]],
+ t:["Vor-/Rückwärtszähler, binär oder dezimal","Up/down counter, binary or decade"],
+ d:["Synchroner Zähler, umschaltbar zwischen binär und BCD sowie zwischen vorwärts und rückwärts, mit Ladeeingang.","Synchronous counter switchable between binary and BCD and between up and down, with preset."],
+ u:["Vorwahlzähler, Countdown-Timer.","Preset counters, countdown timers."]},
+{id:"4040",s:"cmos",c:"cnt",p:"Q12|Q6|Q5|Q7|Q4|Q3|Q2|VSS|Q1|CLK|RST|Q9|Q8|Q10|Q11|VDD",
+ e:[["CTR 12",[">!CLK","RST"],R(1,12,i=>"Q"+i)]],
+ t:["12-stufiger Binärzähler","12-stage binary counter"],
+ d:["Asynchroner Binärzähler mit 12 Stufen, alle Ausgänge herausgeführt.","12-stage ripple counter with all outputs brought out."],
+ u:["Adresszähler für EPROMs, Teiler.","Address counters for EPROMs, dividers."]},
+{id:"4060",s:"cmos",c:"cnt",p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|φO|~φO|φI|RST|Q9|Q8|Q10|VDD",
+ e:[["OSZILLATOR§OSCILLATOR",["φI"],["φO","~φO","T"]],["CTR 14",[">!T","RST"],[...R(4,10,i=>"Q"+i),"Q12","Q13","Q14"]]],
+ t:["14-stufiger Zähler mit Oszillator","14-stage counter with oscillator"],
+ d:["Binärzähler mit eingebautem Oszillator für Quarz oder RC-Glied. Q1–Q3 und Q11 sind nicht herausgeführt.","Binary counter with built-in oscillator for a crystal or RC network. Q1–Q3 and Q11 are not brought out."],
+ u:["Zeitgeber, Uhren-Vorteiler, Langzeit-Timer.","Timers, clock prescalers, long-period timers."]},
+{id:"4518",s:"cmos",c:"cnt",p:"1CLK|1EN|1Q0|1Q1|1Q2|1Q3|1RST|VSS|2CLK|2EN|2Q0|2Q1|2Q2|2Q3|2RST|VDD",
+ e:[["BCD 0–9",[">1CLK","1EN","1RST"],["1Q0","1Q1","1Q2","1Q3"]],["BCD 0–9",[">2CLK","2EN","2RST"],["2Q0","2Q1","2Q2","2Q3"]]],
+ t:["2 synchrone BCD-Zähler","Dual synchronous BCD counter"],
+ d:["Zwei Dezimalzähler, die wahlweise auf die steigende oder fallende Flanke zählen.","Two decade counters that count on either the rising or the falling edge."],
+ u:["Mehrstellige Zähler mit 4511-Anzeigen.","Multi-digit counters with 4511 displays."]},
+{id:"4015",s:"cmos",c:"reg",p:"CLKB|Q4B|Q3A|Q2A|Q1A|RSTA|DA|VSS|CLKA|Q4A|Q3B|Q2B|Q1B|RSTB|DB|VDD",
+ e:[["SRG 4",["DA",">CLKA","RSTA"],["Q1A","Q2A","Q3A","Q4A"]],["SRG 4",["DB",">CLKB","RSTB"],["Q1B","Q2B","Q3B","Q4B"]]],
+ t:["2 × 4-Bit-Schieberegister","Dual 4-bit shift register"],
+ d:["Zwei unabhängige 4-Bit-Schieberegister mit seriellem Eingang und parallelen Ausgängen.","Two independent 4-bit shift registers with serial input and parallel outputs."],
+ u:["Verzögerungsketten, Lauflichter.","Delay lines, chasers."]},
+{id:"4094",s:"cmos",c:"reg",p:"STR|D|CP|QP0|QP1|QP2|QP3|VSS|QS1|QS2|QP7|QP6|QP5|QP4|OE|VDD",
+ e:[["SRG 8",["D",">CP"],["QS1","QS2","8 BIT"]],["LATCH 8",["8 BIT","STR"],["8 BIT"]],["TRI-STATE",["8 BIT","OE"],R(0,7,i=>"QP"+i)]],
+ t:["8-Bit-Schieberegister mit Latch","8-bit shift register with latch"],
+ d:["Schieberegister mit Ausgangsregister und Tri-State-Ausgängen – das CMOS-Pendant zum 74595.","Shift register with output register and 3-state outputs – the CMOS counterpart of the 74595."],
+ u:["Anzeigetreiber, Porterweiterung.","Display drivers, port expansion."]},
+{id:"4028",s:"cmos",c:"dec",p:"Q4|Q2|Q0|Q7|Q9|Q5|Q6|VSS|Q8|A|D|C|B|Q1|Q3|VDD",
+ e:[["BCD → DEZ§BCD → DEC",["A","B","C","D"],R(0,9,i=>"Q"+i)]],
+ t:["BCD-zu-Dezimal-Dekoder","BCD-to-decimal decoder"],
+ d:["Setzt eine BCD-Zahl in einen von zehn aktiv-high Ausgängen um.","Converts a BCD number into one of ten active-high outputs."],
+ u:["Kanalauswahl, Lauflichter mit Zähler.","Channel selection, chasers with a counter."]},
+{id:"4511",s:"cmos",c:"dec",p:"B|C|~LT|~BL|LE|D|A|VSS|e|d|c|b|a|g|f|VDD",
+ e:[["LATCH 4",["A","B","C","D","LE"],["4 BIT"]],["BCD → 7SEG",["4 BIT","~LT","~BL"],["a","b","c","d","e","f","g"]]],
+ t:["BCD-zu-7-Segment mit Latch","BCD-to-7-segment latch/decoder/driver"],
+ d:["Dekoder mit Zwischenspeicher, dessen Ausgänge Anzeigen mit gemeinsamer Kathode direkt treiben.","Decoder with latch whose outputs drive common-cathode displays directly."],
+ u:["Ziffernanzeigen mit 4518 oder 4029.","Digit displays with the 4518 or 4029."]},
+{id:"4016",s:"cmos",c:"sw",p:"1Y|1Z|2Z|2Y|2E|3E|VSS|3Y|3Z|4Z|4Y|4E|1E|VDD",
+ e:R(1,4,i=>["SCHALTER§SWITCH",[`${i}Y`,`${i}E`],[`${i}Z`]]),
+ t:["4 Analogschalter","Quad bilateral switch"],
+ d:["Vorgänger des 4066 mit höherem Durchgangswiderstand, gleiche Pinbelegung.","Predecessor of the 4066 with higher on-resistance, same pinout."],
+ u:["Signalumschaltung, Abtastschaltungen.","Signal switching, sampling circuits."]},
+{id:"4066",s:"cmos",c:"sw",p:"1Y|1Z|2Z|2Y|2E|3E|VSS|3Y|3Z|4Z|4Y|4E|1E|VDD",
+ e:R(1,4,i=>["SCHALTER§SWITCH",[`${i}Y`,`${i}E`],[`${i}Z`]]),
+ t:["4 Analogschalter","Quad bilateral switch"],
+ d:["Vier elektronische Schalter, die analoge und digitale Signale in beide Richtungen durchlassen.","Four electronic switches passing analogue and digital signals in both directions."],
+ u:["Audio-Umschalter, Sample-and-Hold, Tasten simulieren.","Audio switching, sample-and-hold, simulating key presses."]},
+{id:"4051",s:"cmos",c:"sw",p:"4|6|COM|7|5|~INH|VEE|VSS|C|B|A|3|0|1|2|VDD",
+ e:[["DEKODER§DECODER",["A","B","C","~INH"],["S"]],["8 SCHALTER§8 SWITCHES",["S",...R(0,7,String)],["COM"]]],
+ t:["8-Kanal-Analogmultiplexer","8-channel analogue multiplexer"],
+ d:["Analoger Umschalter: verbindet COM mit einem von acht Kanälen – in beide Richtungen. Auch als 74HC4051.","Analogue selector: connects COM to one of eight channels – in both directions. Also available as 74HC4051."],
+ u:["Mehrere Sensoren an einem ADC, Audio-Umschaltung.","Several sensors on one ADC, audio switching."]},
+{id:"4052",s:"cmos",c:"sw",p:"Y0|Y2|Y|Y3|Y1|~INH|VEE|VSS|B|A|X3|X0|X|X1|X2|VDD",
+ e:[["DEKODER§DECODER",["A","B","~INH"],["S"]],["4 SCHALTER§4 SWITCHES",["S","X0","X1","X2","X3"],["X"]],["4 SCHALTER§4 SWITCHES",["S","Y0","Y1","Y2","Y3"],["Y"]]],
+ t:["2 × 4-Kanal-Analogmultiplexer","Dual 4-channel analogue multiplexer"],
+ d:["Zwei 4-zu-1-Analogumschalter mit gemeinsamer Auswahl – praktisch für Stereosignale.","Two 4-to-1 analogue selectors with shared select – handy for stereo signals."],
+ u:["Stereo-Quellenwahl, differenzielle Signale.","Stereo source selection, differential signals."]},
+{id:"4053",s:"cmos",c:"sw",p:"by|bx|cy|c|cx|~INH|VEE|VSS|C|B|A|ax|ay|a|b|VDD",
+ e:[["SCHALTER§SWITCH",["A","ax","ay","~INH"],["a"]],["SCHALTER§SWITCH",["B","bx","by","~INH"],["b"]],["SCHALTER§SWITCH",["C","cx","cy","~INH"],["c"]]],
+ t:["3 × 2-Kanal-Analogumschalter","Triple 2-channel analogue switch"],
+ d:["Drei Umschalter, jeder mit eigenem Steuereingang.","Three changeover switches, each with its own control input."],
+ u:["Signalwege umschalten, Polaritätswender.","Switching signal paths, polarity reversal."]},
+{id:"4046",s:"cmos",c:"misc",p:"PCP OUT|PC1 OUT|COMP IN|VCO OUT|INH|C1A|C1B|VSS|VCO IN|SF OUT|R1|R2|PC2 OUT|SIG IN|ZENER|VDD",
+ e:[["PC1 (XOR)",["SIG IN","COMP IN"],["PC1 OUT"]],["PC2",["SIG IN","COMP IN"],["PC2 OUT","PCP OUT"]],["VCO",["VCO IN","INH","C1A","C1B","R1","R2"],["VCO OUT"]],["PUFFER§FOLLOWER",["VCO IN"],["SF OUT"]]],
+ t:["Phasenregelkreis (PLL)","Phase-locked loop (PLL)"],
+ d:["Enthält einen spannungsgesteuerten Oszillator und zwei Phasenvergleicher.","Contains a voltage-controlled oscillator and two phase comparators."],
+ u:["Frequenzvervielfacher, FM-Demodulation, Tondecoder.","Frequency multipliers, FM demodulation, tone decoders."]},
+
+// ═════════ Analog ═════════
+{id:"555",s:"analog",c:"misc",p:"GND|TRIG|OUT|~RESET|CTRL|THR|DIS|VCC",
+ e:[["KOMP > ⅔§COMP > ⅔",["THR","CTRL"],["R"]],["KOMP < ⅓§COMP < ⅓",["TRIG"],["S"]],["RS-FF",["S","R","~RESET"],["Q"]],["AUSGANG§OUTPUT",["Q"],["OUT"]],["ENTLADUNG§DISCHARGE",["~Q"],["DIS"]]],
+ t:["Timer","Timer"],
+ d:["Der wohl meistverkaufte Chip der Geschichte: zwei Komparatoren, ein Flipflop und ein Entladetransistor. Hans Camenzind entwarf ihn 1971 für Signetics.","Probably the best-selling chip in history: two comparators, a flip-flop and a discharge transistor. Hans Camenzind designed it for Signetics in 1971."],
+ u:["Blinker, Monoflop, PWM, Tongeneratoren.","Flashers, monostables, PWM, tone generators."]},
+{id:"556",s:"analog",c:"misc",p:"1DIS|1THR|1CTRL|~1RESET|1OUT|1TRIG|GND|2TRIG|2OUT|~2RESET|2CTRL|2THR|2DIS|VCC",
+ e:[["TIMER 1",["1TRIG","1THR","1CTRL","~1RESET"],["1OUT","1DIS"]],["TIMER 2",["2TRIG","2THR","2CTRL","~2RESET"],["2OUT","2DIS"]]],
+ t:["Doppel-Timer","Dual timer"],
+ d:["Zwei 555-Timer in einem 14-Pin-Gehäuse mit gemeinsamer Versorgung.","Two 555 timers in one 14-pin package with shared supply."],
+ u:["Ton mit Unterbrechung, zwei Zeitstufen.","Interrupted tones, two timing stages."]},
+{id:"741",s:"analog",c:"misc",p:"OFFSET N1|IN−|IN+|V−|OFFSET N2|OUT|V+|NC",g:[["opamp",[2,3],6]],
+ t:["Operationsverstärker","Operational amplifier"],
+ d:["Der klassische Operationsverstärker von 1968, intern frequenzkompensiert und deshalb leicht zu benutzen – heute ein Lehrbuch-Standard.","The classic op-amp of 1968, internally compensated and therefore easy to use – today a textbook standard."],
+ u:["Verstärker, Filter, Komparatoren im Unterricht.","Amplifiers, filters, comparators in teaching."]},
+{id:"LM358",s:"analog",c:"misc",p:DOP,g:DOPG("opamp"),
+ t:["2 Operationsverstärker","Dual operational amplifier"],
+ d:["Zwei Operationsverstärker für eine einzige Versorgungsspannung; der Eingangsbereich reicht bis zur Masse.","Two op-amps for a single supply; the input range includes ground."],
+ u:["Sensorverstärker, Batteriegeräte.","Sensor amplifiers, battery devices."]},
+{id:"LM324",s:"analog",c:"misc",p:QOP,g:QOPG("opamp"),
+ t:["4 Operationsverstärker","Quad operational amplifier"],
+ d:["Vierfach-Version des LM358. Achtung: Hier liegt V+ an Pin 4 und Masse an Pin 11.","Quad version of the LM358. Note: V+ is on pin 4 and ground on pin 11."],
+ u:["Aktive Filter, Fensterkomparatoren.","Active filters, window comparators."]},
+{id:"LM311",s:"analog",c:"misc",p:"GND|IN+|IN−|V−|BAL|BAL/STRB|OUT|V+",g:[["cmp",[3,2],7]],
+ t:["Komparator","Comparator"],
+ d:["Schneller Komparator mit Open-Collector-Ausgang und eigenem Masse-Anschluss für den Ausgang.","Fast comparator with open-collector output and a separate ground for the output stage."],
+ u:["Schwellwertschalter, Nulldurchgangserkennung.","Threshold switches, zero-crossing detection."]},
+{id:"LM339",s:"analog",c:"misc",p:"2OUT|1OUT|V+|1IN−|1IN+|2IN−|2IN+|3IN−|3IN+|4IN−|4IN+|GND|4OUT|3OUT",
+ e:R(1,4,i=>["▷",[`${i}IN+`,`${i}IN−`],[`${i}OUT`]]),
+ t:["4 Komparatoren","Quad comparator"],
+ d:["Vier Komparatoren mit Open-Collector-Ausgängen. Die Pinbelegung weicht deutlich vom LM324 ab.","Four comparators with open-collector outputs. The pinout differs considerably from the LM324."],
+ u:["Spannungsüberwachung, Fensterkomparator.","Voltage monitoring, window comparators."]},
+{id:"LM386",s:"analog",c:"misc",p:"GAIN|IN−|IN+|GND|VOUT|VS|BYPASS|GAIN",g:[["opamp",[2,3],5]],
+ t:["NF-Leistungsverstärker","Audio power amplifier"],
+ d:["Kleiner Audioverstärker für Lautsprecher bis etwa 1 W. Verstärkung 20, mit Kondensator zwischen den GAIN-Pins bis 200.","Small audio amplifier for speakers up to about 1 W. Gain 20, up to 200 with a capacitor between the GAIN pins."],
+ u:["Mini-Lautsprecher, Radios, Gitarren-Kleinverstärker.","Small speakers, radios, practice guitar amps."]},
+{id:"LM393",s:"analog",c:"misc",p:"1OUT|1IN−|1IN+|GND|2IN+|2IN−|2OUT|V+",g:DOPG("cmp"),
+ t:["2 Komparatoren","Dual comparator"],
+ d:["Zwei Komparatoren mit Open-Collector-Ausgang und der Pinbelegung des LM358.","Two open-collector comparators with the pinout of the LM358."],
+ u:["Lichtschranken, Grenzwertschalter.","Light barriers, threshold switches."]},
+{id:"NE5532",s:"analog",c:"misc",p:DOP,g:DOPG("opamp"),
+ t:["2 rauscharme Operationsverstärker","Dual low-noise op-amp"],
+ d:["Ein Audio-Klassiker mit sehr geringem Rauschen, verbaut in unzähligen Mischpulten.","An audio classic with very low noise, found in countless mixing desks."],
+ u:["Mikrofonvorverstärker, Audio-Filter.","Microphone preamps, audio filters."]},
+{id:"TL072",s:"analog",c:"misc",p:DOP,g:DOPG("opamp"),
+ t:["2 JFET-Operationsverstärker","Dual JFET op-amp"],
+ d:["Operationsverstärker mit JFET-Eingängen: sehr hochohmig und mit hoher Anstiegsrate.","Op-amp with JFET inputs: very high input impedance and high slew rate."],
+ u:["Audio, Effektgeräte, Integratoren.","Audio, effects pedals, integrators."]},
+{id:"TL074",s:"analog",c:"misc",p:QOP,g:QOPG("opamp"),
+ t:["4 JFET-Operationsverstärker","Quad JFET op-amp"],
+ d:["Vierfach-Version des TL072 mit der Pinbelegung des LM324.","Quad version of the TL072 with the pinout of the LM324."],
+ u:["Synthesizer, aktive Filter.","Synthesizers, active filters."]},
+
+// ═════════ Treiber ═════════
+{id:"ULN2003",s:"iface",c:"misc",p:"IN1|IN2|IN3|IN4|IN5|IN6|IN7|GND|COM|OUT7|OUT6|OUT5|OUT4|OUT3|OUT2|OUT1",
+ g:[1,2,3,4,5,6,7].map(n=>["darl",[n],17-n]),
+ t:["7 Darlington-Treiber","7-channel Darlington driver"],
+ d:["Sieben Darlington-Transistoren mit Freilaufdioden, je bis 500 mA und 50 V. COM kommt an die Lastspannung.","Seven Darlington transistors with flyback diodes, each up to 500 mA and 50 V. COM goes to the load supply."],
+ u:["Relais, Schrittmotoren (28BYJ-48), Lampen.","Relays, stepper motors (28BYJ-48), lamps."]},
+{id:"ULN2803",s:"iface",c:"misc",p:"IN1|IN2|IN3|IN4|IN5|IN6|IN7|IN8|GND|COM|OUT8|OUT7|OUT6|OUT5|OUT4|OUT3|OUT2|OUT1",
+ g:[1,2,3,4,5,6,7,8].map(n=>["darl",[n],19-n]),
+ t:["8 Darlington-Treiber","8-channel Darlington driver"],
+ d:["Acht-Kanal-Version des ULN2003 im 18-Pin-Gehäuse.","Eight-channel version of the ULN2003 in an 18-pin package."],
+ u:["LED-Matrizen, Relaiskarten.","LED matrices, relay boards."]},
+{id:"L293D",s:"iface",c:"misc",p:"EN1,2|1A|1Y|GND|GND|2Y|2A|VCC2|EN3,4|3A|3Y|GND|GND|4Y|4A|VCC1",
+ e:R(1,4,i=>["TREIBER§DRIVER",[`${i}A`,i<3?"EN1,2":"EN3,4"],[`${i}Y`]]),
+ t:["4-fach-Halbbrücke für Motoren","Quad half-H motor driver"],
+ d:["Vier Halbbrücken mit Freilaufdioden, je 600 mA. Paarweise ergeben sie zwei H-Brücken. Die Masse-Pins in der Mitte dienen als Kühlfläche.","Four half bridges with flyback diodes, 600 mA each. In pairs they form two H bridges. The centre ground pins act as a heat sink."],
+ u:["Gleichstrom- und Schrittmotoren, Roboterbausätze.","DC and stepper motors, robot kits."]},
+{id:"MAX232",s:"iface",c:"misc",p:"C1+|VS+|C1−|C2+|C2−|VS−|T2OUT|R2IN|R2OUT|T2IN|T1IN|R1OUT|R1IN|T1OUT|GND|VCC",
+ e:[["LADUNGSPUMPE§CHARGE PUMP",["C1+","C1−","C2+","C2−"],["VS+","VS−"]],["SENDER§DRIVER",["T1IN"],["!T1OUT"]],["SENDER§DRIVER",["T2IN"],["!T2OUT"]],["EMPFÄNGER§RECEIVER",["R1IN"],["!R1OUT"]],["EMPFÄNGER§RECEIVER",["R2IN"],["!R2OUT"]]],
+ t:["RS-232-Pegelwandler","RS-232 line driver/receiver"],
+ d:["Erzeugt aus 5 V mit vier Kondensatoren die ±10 V für RS-232 und enthält je zwei Sender und Empfänger.","Generates ±10 V for RS-232 from 5 V using four capacitors and contains two drivers and two receivers."],
+ u:["Serielle Schnittstelle zwischen Mikrocontroller und PC.","Serial link between microcontroller and PC."]},
+{id:"PC817",s:"iface",c:"misc",p:"ANODE|KATHODE|EMITTER|KOLLEKTOR",
+ e:[["LED",["ANODE"],["KATHODE"]],["FOTOTRANSISTOR§PHOTOTRANSISTOR",["KOLLEKTOR"],["EMITTER"]]],
+ t:["Optokoppler","Optocoupler"],
+ d:["LED und Fototransistor in einem 4-Pin-Gehäuse – damit werden Stromkreise galvanisch getrennt.","LED and phototransistor in a 4-pin package – for galvanic isolation between circuits."],
+ u:["Netzteil-Regelung, potentialfreie Eingänge.","Power supply feedback, isolated inputs."]},
+{id:"4N35",s:"iface",c:"misc",p:"ANODE|KATHODE|NC|EMITTER|KOLLEKTOR|BASIS",
+ e:[["LED",["ANODE"],["KATHODE"]],["FOTOTRANSISTOR§PHOTOTRANSISTOR",["KOLLEKTOR","BASIS"],["EMITTER"]]],
+ t:["Optokoppler mit Basisanschluss","Optocoupler with base pin"],
+ d:["Optokoppler im 6-Pin-Gehäuse, bei dem auch die Basis des Fototransistors zugänglich ist.","Optocoupler in a 6-pin package with access to the phototransistor's base."],
+ u:["Galvanische Trennung, MIDI-Eingänge.","Galvanic isolation, MIDI inputs."]},
+
+// ═════════ Speicher ═════════
+{id:"24C02",s:"mem",c:"misc",p:"A0|A1|A2|GND|SDA|SCL|WP|VCC",
+ e:[["I²C",["SCL","SDA","A0","A1","A2"],["ADR"]],["EEPROM 256 × 8",["ADR","WP"],[]]],
+ t:["I²C-EEPROM, 256 Byte","I²C EEPROM, 256 bytes"],
+ d:["Kleiner nichtflüchtiger Speicher am I²C-Bus. Mit A0–A2 laufen bis zu acht am selben Bus.","Small non-volatile memory on the I²C bus. A0–A2 allow up to eight on one bus."],
+ u:["Einstellungen, Seriennummern, Kalibrierdaten.","Settings, serial numbers, calibration data."]},
+{id:"DS1307",s:"mem",c:"misc",p:"X1|X2|VBAT|GND|SDA|SCL|SQW/OUT|VCC",
+ e:[["OSZ 32 kHz§OSC 32 kHz",["X1","X2"],["1 Hz"]],["UHR + KALENDER§CLOCK + CALENDAR",["1 Hz","VBAT"],["ZEIT§TIME"]],["I²C",["SCL","SDA"],["SQW/OUT"]]],
+ t:["Echtzeituhr (RTC)","Real-time clock (RTC)"],
+ d:["Uhr mit Kalender am I²C-Bus. Ein 32,768-kHz-Quarz und eine Knopfzelle halten die Zeit auch ohne Strom.","Clock and calendar on the I²C bus. A 32.768 kHz crystal and a coin cell keep time without power."],
+ u:["Datenlogger, Uhren mit Arduino.","Data loggers, Arduino clocks."]},
+{id:"PCF8574",s:"mem",c:"misc",p:"A0|A1|A2|P0|P1|P2|P3|VSS|P4|P5|P6|P7|~INT|SCL|SDA|VDD",
+ e:[["I²C",["SCL","SDA","A0","A1","A2"],["~INT"]],["8 BIT E/A§8 BIT I/O",[],R(0,7,i=>"P"+i)]],
+ t:["8-Bit-I/O-Erweiterung, I²C","8-bit I/O expander, I²C"],
+ d:["Acht zusätzliche Ein- und Ausgänge über nur zwei Leitungen.","Eight extra inputs and outputs over just two wires."],
+ u:["Bekannt von den I²C-Adaptern für LCD-Textdisplays.","Known from I²C adapters for character LCDs."]},
+{id:"6116",s:"mem",c:"misc",p:"A7|A6|A5|A4|A3|A2|A1|A0|D0|D1|D2|GND|D3|D4|D5|D6|D7|~CE|A10|~OE|~WE|A9|A8|VCC",
+ e:[["ADRESSDEKODER§ADDRESS DECODER",["A0–A10"],[]],["SPEICHER§MEMORY",[],[],["2048 × 8 BIT"]],["E/A-STEUERUNG§I/O CONTROL",["~CE","~OE","~WE"],["D0–D7"]]],
+ t:["Statischer RAM, 2 KB","Static RAM, 2 KB"],
+ d:["2048 × 8 Bit statischer Speicher mit der Pinbelegung des EPROMs 2716.","2048 × 8-bit static memory with the pinout of the 2716 EPROM."],
+ u:["Arbeitsspeicher in 8-Bit-Computern.","Main memory in 8-bit computers."]},
+{id:"62256",s:"mem",c:"misc",p:"A14|A12|A7|A6|A5|A4|A3|A2|A1|A0|D0|D1|D2|GND|D3|D4|D5|D6|D7|~CE|A10|~OE|A11|A9|A8|A13|~WE|VCC",
+ e:[["ADRESSDEKODER§ADDRESS DECODER",["A0–A14"],[]],["SPEICHER§MEMORY",[],[],["32768 × 8 BIT"]],["E/A-STEUERUNG§I/O CONTROL",["~CE","~OE","~WE"],["D0–D7"]]],
+ t:["Statischer RAM, 32 KB","Static RAM, 32 KB"],
+ d:["32768 × 8 Bit statischer Speicher – Standard in Z80- und 6502-Eigenbauten.","32768 × 8-bit static memory – standard in Z80 and 6502 homebrew computers."],
+ u:["Arbeitsspeicher für Retro-Computer.","Main memory for retro computers."]},
+
+// ═════════ Prozessoren ═════════
+{id:"Z80",s:"cpu",c:"misc",p:"A11|A12|A13|A14|A15|CLK|D4|D3|D5|D6|+5V|D2|D7|D0|D1|~INT|~NMI|~HALT|~MREQ|~IORQ|~RD|~WR|~BUSACK|~WAIT|~BUSREQ|~RESET|~M1|~RFSH|GND|A0|A1|A2|A3|A4|A5|A6|A7|A8|A9|A10",
+ e:MCU(["STEUERWERK§CONTROL UNIT",["CLK","~RESET","~INT","~NMI","~WAIT","~BUSREQ"],["~M1","~MREQ","~IORQ","~RD","~WR","~RFSH","~HALT","~BUSACK"]],
+  ["REGISTER",[],[],["A F  B C  D E  H L","A' F' B' C' D' E' H' L'","IX  IY  SP  PC  I  R"]],["ALU 8 BIT",[],[]],["ADRESSBUS§ADDRESS BUS",[],["A0–A15"]],["DATENBUS§DATA BUS",[],["D0–D7"]]),
+ t:["8-Bit-Mikroprozessor","8-bit microprocessor"],
+ d:["Zilogs 8-Bit-Prozessor von 1976, befehlskompatibel zum 8080. Er steckte im ZX Spectrum, in einer Abwandlung im Game Boy und in unzähligen Steuerungen.","Zilog's 8-bit processor of 1976, instruction-compatible with the 8080. It powered the ZX Spectrum, in modified form the Game Boy, and countless controllers."],
+ u:["Heimcomputer, Industriesteuerungen, Retro-Projekte (RC2014).","Home computers, industrial controllers, retro projects (RC2014)."]},
+{id:"6502",s:"cpu",c:"misc",p:"VSS|RDY|φ1 OUT|~IRQ|NC|~NMI|SYNC|VCC|A0|A1|A2|A3|A4|A5|A6|A7|A8|A9|A10|A11|VSS|A12|A13|A14|A15|D7|D6|D5|D4|D3|D2|D1|D0|R/~W|NC|NC|φ0 IN|SO|φ2 OUT|~RES",
+ e:MCU(["STEUERWERK§CONTROL UNIT",["φ0 IN","~RES","~IRQ","~NMI","RDY","SO"],["φ1 OUT","φ2 OUT","SYNC","R/~W"]],
+  ["REGISTER",[],[],["A  X  Y","S  P  PC"]],["ALU 8 BIT",[],[]],["ADRESSBUS§ADDRESS BUS",[],["A0–A15"]],["DATENBUS§DATA BUS",[],["D0–D7"]]),
+ t:["8-Bit-Mikroprozessor","8-bit microprocessor"],
+ d:["MOS Technology brachte ihn 1975 für nur 25 Dollar heraus – das Herz von Apple II, BBC Micro und, in Abwandlungen, von C64 und NES.","MOS Technology launched it in 1975 for just 25 dollars – the heart of the Apple II, BBC Micro and, in variants, the C64 and NES."],
+ u:["Heimcomputer, Spielkonsolen, Breadboard-Computer.","Home computers, game consoles, breadboard computers."]},
+{id:"8051",s:"cpu",c:"misc",p:"P1.0|P1.1|P1.2|P1.3|P1.4|P1.5|P1.6|P1.7|RST|P3.0 RXD|P3.1 TXD|P3.2 ~INT0|P3.3 ~INT1|P3.4 T0|P3.5 T1|P3.6 ~WR|P3.7 ~RD|XTAL2|XTAL1|GND|P2.0|P2.1|P2.2|P2.3|P2.4|P2.5|P2.6|P2.7|~PSEN|ALE|~EA|P0.7|P0.6|P0.5|P0.4|P0.3|P0.2|P0.1|P0.0|VCC",
+ e:MCU(["CPU 8 BIT",["XTAL1","XTAL2","RST","~EA"],["ALE","~PSEN"]],["ROM 4 KB",[],[]],["RAM 128 B",[],[]],["TIMER 0/1",["T0","T1"],[]],["UART",["RXD"],["TXD"]],["PORTS",[],["P0","P1","P2","P3"]]),
+ t:["8-Bit-Mikrocontroller","8-bit microcontroller"],
+ d:["Intels Mikrocontroller von 1980 mit vier Ports, Timern und UART. Die Architektur wird bis heute in Varianten gefertigt.","Intel's microcontroller of 1980 with four ports, timers and a UART. The architecture is still made in many variants."],
+ u:["Industriesteuerungen, Tastaturen, Lehrsysteme.","Industrial controllers, keyboards, training systems."]},
+{id:"ATmega328P",s:"cpu",c:"misc",p:"PC6 ~RESET|PD0 RXD|PD1 TXD|PD2|PD3|PD4|VCC|GND|PB6 XTAL1|PB7 XTAL2|PD5|PD6|PD7|PB0|PB1|PB2|PB3 MOSI|PB4 MISO|PB5 SCK|AVCC|AREF|GND|PC0 ADC0|PC1 ADC1|PC2 ADC2|PC3 ADC3|PC4 SDA|PC5 SCL",
+ e:MCU(["AVR CPU",["XTAL1","XTAL2","~RESET"],[]],["FLASH 32 KB",[],[]],["SRAM 2 KB",[],[]],["EEPROM 1 KB",[],[]],["ADC 10 BIT",["AREF"],[]],["USART SPI TWI",[],[]],["PORTS",[],["PB","PC","PD"]]),
+ t:["8-Bit-AVR-Mikrocontroller","8-bit AVR microcontroller"],
+ d:["Der Chip des Arduino Uno: 32 KB Flash, 2 KB RAM, ADC, UART, SPI und I²C im schmalen 28-Pin-Gehäuse.","The chip of the Arduino Uno: 32 KB flash, 2 KB RAM, ADC, UART, SPI and I²C in a narrow 28-pin package."],
+ u:["Arduino-Projekte, eigenständige Schaltungen ohne Board.","Arduino projects, standalone circuits without a board."]},
+{id:"ATtiny85",s:"cpu",c:"misc",p:"PB5 ~RESET|PB3|PB4|GND|PB0|PB1|PB2|VCC",
+ e:MCU(["AVR CPU",["~RESET"],[]],["FLASH 8 KB",[],[]],["SRAM 512 B",[],[]],["ADC TIMER USI",[],[]],["PORT B",[],["PB0–PB5"]]),
+ t:["8-Bit-AVR im 8-Pin-Gehäuse","8-bit AVR in an 8-pin package"],
+ d:["Ein kompletter Mikrocontroller mit 8 KB Flash auf acht Pins; fünf davon sind frei nutzbar.","A complete microcontroller with 8 KB flash on eight pins; five of them are freely usable."],
+ u:["Kleine Steuerungen, Digispark, LED-Effekte.","Small controllers, Digispark, LED effects."]},
+{id:"PIC16F84A",s:"cpu",c:"misc",p:"RA2|RA3|RA4 T0CKI|~MCLR|VSS|RB0 INT|RB1|RB2|RB3|RB4|RB5|RB6|RB7|VDD|OSC2|OSC1|RA0|RA1",
+ e:MCU(["PIC CPU",["OSC1","OSC2","~MCLR"],[]],["FLASH 1 K",[],[]],["RAM 68 B",[],[]],["EEPROM 64 B",[],[]],["TIMER0",["T0CKI"],[]],["PORTS",[],["RA0–RA4","RB0–RB7"]]),
+ t:["8-Bit-PIC-Mikrocontroller","8-bit PIC microcontroller"],
+ d:["Einer der ersten Mikrocontroller mit Flash, der bei Bastlern populär wurde: 1 K Befehlswörter und 13 I/O-Pins.","One of the first flash microcontrollers to become popular with hobbyists: 1 K instruction words and 13 I/O pins."],
+ u:["Einsteigerprojekte der 1990er und 2000er.","Beginner projects of the 1990s and 2000s."]},
+];
+// ───────────── Zeichnen: Anschlussbild mit Innenleben (SVG) ─────────────
+// Gattersymbole nach DIN EN 60617 (Rechteck mit Funktionszeichen), Farben aus CSS-Variablen
+const NS="http://www.w3.org/2000/svg";
+const PIN_LEN=14, MONO=0.6;            // Pinlänge, Zeichenbreite Monospace (em)
+let P=24;                              // Rasterabstand der Pins, je Chip angepasst
+function el(tag,a={},parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
+const pinNames=c=>c.p.split("|");
+const plain=s=>s.replace(/[~!>]/g,"");
+// Text mit Überstrich für low-aktive Signale ("~CLR", "SH/~LD"), Monospace für exakte Breite
+function label(g,name,x,y,anchor,fs,cls="pn",extra={}){
+  name=name.replace(/[!>]/g,"");const txt=plain(name),cw=fs*MONO,w=txt.length*cw;
+  const x0=anchor==="end"?x-w:anchor==="middle"?x-w/2:x;
+  el("text",{x:x0,y,class:cls,"font-size":fs,...extra},g).textContent=txt;
+  let i=0,o=0;
+  while(i<name.length){
+    if(name[i]==="~"){let j=i+1;while(j<name.length&&name[j]!==" ")j++;const len=j-i-1;
+      el("line",{x1:x0+o*cw,x2:x0+(o+len)*cw,y1:y-fs*.8,y2:y-fs*.8,class:"ovl",...extra},g);o+=len;i=j}
+    else{o++;i++}}
+  return w}
+// zweisprachiger Text ("de§en")
+function bi(g,t,attrs){const [de,en]=t.includes("§")?t.split("§"):[t,t];
+  if(de===en){el("text",attrs,g).textContent=de;return Math.max(de.length,0)}
+  el("text",{...attrs,"data-l":"de"},g).textContent=de;el("text",{...attrs,"data-l":"en"},g).textContent=en;
+  return Math.max(de.length,en.length)}
+const titleLen=t=>Math.max(...t.split("§").map(s=>s.length));
+
+const SYM={and:"&",nand:"&",or:"≥1",nor:"≥1",xor:"=1",xnor:"=1",inv:"1",buf:"1",tri:"1",darl:"1",opamp:"▷∞",cmp:"▷",bidir:"⇄"};
+const NEG={nand:1,nor:1,inv:1,darl:1,xnor:1};
+function pinPos(pin,n){const rows=n/2;return pin<=rows?{side:"L",row:pin-1}:{side:"R",row:n-pin}}
+// Gatter lassen sich verdrahtet zeichnen, wenn jedes Gatter seine Eingänge auf einer Seite hat
+function wired(chip,n){if(!chip.g)return false;
+  return chip.g.every(([,ins,,o={}])=>{const s=new Set(ins.map(p=>pinPos(p,n).side));if(o.en)s.add(pinPos(o.en,n).side);return s.size===1})}
+// Gatter ohne Verdrahtung werden zu Funktionsblöcken
+function gatesAsBlocks(chip){const nm=pinNames(chip);
+  return chip.g.map(([t,ins,out])=>[SYM[t],ins.map(p=>nm[p-1]),[(NEG[t]?"!":"")+nm[out-1]]])}
+
+// ── Funktionsblöcke anordnen (Maße bei Schrift 7.5)
+const EF=7.5, ECW=EF*MONO, EPITCH=10, ETITLE=14;
+function measure(e){const [t,ins,outs,lines=[]]=e;
+  const li=Math.max(0,...ins.map(s=>plain(s).length)),lo=Math.max(0,...outs.map(s=>plain(s).length));
+  const ll=Math.max(0,...lines.map(s=>s.length));
+  const w=Math.max(titleLen(t)*8*.62+12,(li+lo)*ECW+(li&&lo?14:10)+(ins.some(s=>s.includes(">"))?6:0),ll*ECW+12,40);
+  const rows=Math.max(ins.length,outs.length,lines.length);
+  return {w,h:ETITLE+rows*EPITCH+(rows?5:4)}}
+function layout(es,cols){const m=es.map(measure);
+  if(cols===1){const w=Math.max(...m.map(x=>x.w));let y=0;const pos=m.map(x=>{const p={x:0,y,w,h:x.h};y+=x.h+6;return p});return {pos,W:w,H:y-6}}
+  // zwei Spalten: der Reihe nach, Spalte mit weniger Höhe bekommt den nächsten Block
+  const w=Math.max(...m.map(x=>x.w)),hc=[0,0];
+  const pos=m.map(x=>{const c=hc[0]<=hc[1]?0:1;const p={x:c*(w+8),y:hc[c],w,h:x.h};hc[c]+=x.h+6;return p});
+  return {pos,W:2*w+8,H:Math.max(...hc)-6}}
+function drawElements(g,es,X,Y,W,H){
+  let best=null;
+  for(const cols of es.length>1&&H/W<3.2?[1,2]:[1]){const L=layout(es,cols);const s=Math.min(1.5,W/L.W,H/L.H);if(!best||s>best.s+.02)best={...L,s}}
+  const {pos,s}=best,ox=X+(W-best.W*s)/2,oy=Y+(H-best.H*s)/2;
+  const gg=el("g",{transform:`translate(${ox},${oy}) scale(${s})`},g);
+  es.forEach((e,i)=>{const [t,ins,outs,lines=[]]=e,p=pos[i];
+    el("rect",{x:p.x,y:p.y,width:p.w,height:p.h,class:"eb"},gg);
+    bi(gg,t,{x:p.x+p.w/2,y:p.y+10.5,"text-anchor":"middle",class:"et"});
+    ins.forEach((s,k)=>{const y=p.y+ETITLE+k*EPITCH+7.5;let x=p.x+4;
+      if(s.includes("!"))el("circle",{cx:p.x-2.2,cy:y-2.6,r:2.2,class:"bub"},gg);
+      if(s.includes(">")){el("path",{d:`M${p.x},${y-6} l5,3.4 l-5,3.4`,class:"clk"},gg);x+=6}
+      label(gg,s,x,y,"start",EF,"ep")});
+    outs.forEach((s,k)=>{const y=p.y+ETITLE+k*EPITCH+7.5;
+      if(s.includes("!"))el("circle",{cx:p.x+p.w+2.2,cy:y-2.6,r:2.2,class:"bub"},gg);
+      label(gg,s,p.x+p.w-4,y,"end",EF,"ep")});
+    lines.forEach((s,k)=>{el("text",{x:p.x+p.w/2,y:p.y+ETITLE+k*EPITCH+7.5,"text-anchor":"middle",class:"ep","font-size":EF},gg).textContent=s})});
+  return best}
+
+// ── Chip zeichnen; gibt das SVG zurück
+function drawChip(chip,opt={}){
+  const names=pinNames(chip),n=names.length,rows=n/2;
+  const isW=wired(chip,n);
+  const es=chip.e||(chip.g&&!isW?gatesAsBlocks(chip):null);
+  const fs=isW?8.5:9;
+  const lw=Math.max(...names.slice(0,rows).map(s=>plain(s).length))*fs*MONO;
+  const rw=Math.max(...names.slice(rows).map(s=>plain(s).length))*fs*MONO;
+  // Innenbreite und Pinabstand
+  let center=120;P=24;
+  if(isW){if(new Set(chip.g.map(x=>pinPos(x[1][0],n).side)).size>1)center=168;
+    if(chip.g.some(x=>pinPos(x[1][0],n).side!==pinPos(x[2],n).side))center=110}
+  else if(es){const L1=layout(es,1),L2=es.length>1&&rows>4?layout(es,2):L1;
+    center=Math.min(230,Math.max(90,Math.min(L1.W,L2.W)+10));
+    const need=Math.min(L1.H*Math.min(1,center/L1.W),L2.H*Math.min(1,center/L2.W))+P*.9;
+    P=Math.max(24,Math.min(rows<=4?66:44,need/rows))}
+  const bw=Math.max(rows<=2?130:150,Math.round(lw+rw+center+22));
+  const bh=rows*P+P*.5, M=PIN_LEN+20;
+  const W=bw+2*M, Hh=bh+16;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"});
+  const g=el("g",{},svg);
+  const x0=M,x1=M+bw,y0=8,yRow=r=>y0+P*.75+r*P;
+  const io=isW?ioPins(chip):new Set();
+  // Pins und Nummern
+  for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),y=yRow(row),px=side==="L"?x0-PIN_LEN:x1,inp=io.has(i+1);
+    el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
+    el("text",{x:side==="L"?px-4:px+PIN_LEN+4,y:y+3,"text-anchor":side==="L"?"end":"start",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1}
+  // Gehäuse mit Kerbe und Pin-1-Punkt
+  const nr=9,cx=(x0+x1)/2;
+  el("path",{d:`M${x0},${y0} H${cx-nr} A${nr},${nr} 0 0 0 ${cx+nr},${y0} H${x1} V${y0+bh} H${x0} Z`,class:"body"},g);
+  el("circle",{cx:cx-nr-9,cy:y0+7,r:2.6,class:"dot"},g);
+  // Pinnamen
+  for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),y=yRow(row)+(isW?-3:fs*.35),inp=io.has(i+1);
+    const ex=inp?{"data-p":i+1}:{};
+    label(g,names[i],side==="L"?x0+5:x1-5,y,side==="L"?"start":"end",fs,"pn"+(inp?" inp":""),ex)}
+  if(isW)drawGates(g,chip,n,x0,x1,yRow,lw,rw);
+  else if(es)drawElements(g,es,x0+lw+12,y0+P*.45,bw-lw-rw-24,bh-P*.9);
+  // große Trefferflächen für antippbare Eingänge
+  io.forEach(p=>{const {side,row}=pinPos(p,n),y=yRow(row),wl=plain(names[p-1]).length*fs*MONO;
+    el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit","data-p":p},g)});
+  if(isW&&opt.interactive!==false)makeLive(svg,chip,n);
+  return svg}
+
+function ioPins(chip){const s=new Set();if(!chip.g||chip.g.some(x=>x[0]==="opamp"||x[0]==="cmp"))return s;
+  chip.g.forEach(([,ins,,o={}])=>{ins.forEach(p=>s.add(p));if(o.en)s.add(o.en)});return s}
+
+function drawGates(g,chip,n,x0,x1,yRow,lw,rw){
+  const GW=30;
+  chip.g.forEach(([type,ins,out,o={}])=>{
+    const sIn=pinPos(ins[0],n).side,sOut=pinPos(out,n).side,rIn=ins.map(p=>pinPos(p,n).row),rOut=pinPos(out,n).row;
+    const dirR=sIn==="L",edgeIn=dirR?x0:x1,edgeOut=sOut==="L"?x0:x1,sgn=dirR?1:-1,neg=NEG[type];
+    const W=(pts,net)=>el("polyline",{points:pts,class:"w","data-n":net},g);
+    if(sIn===sOut){
+      // Gatter auf einer Seite: Eingänge direkt, Ausgang läuft zum Pin zurück
+      const minR=Math.min(...rIn),maxR=Math.max(...rIn),yc=(yRow(minR)+yRow(maxR))/2;
+      const h=Math.max((maxR-minR)*P+P*.62,P*.9);
+      const gx=edgeIn+sgn*(Math.max(dirR?lw:rw,22)+14),gxa=dirR?gx:gx-GW;
+      ins.forEach(p=>{const y=yRow(pinPos(p,n).row);W(`${edgeIn},${y} ${gx},${y}`,p)});
+      if(o.en){const ye=yRow(pinPos(o.en,n).row),xm=gxa+GW/2,up=ye<yc,yb=up?yc-h/2:yc+h/2;
+        W(`${edgeIn},${ye} ${xm},${ye} ${xm},${yb+(up?-1:1)*(o.low?5:0)}`,o.en);
+        if(o.low)el("circle",{cx:xm,cy:up?yb-2.5:yb+2.5,r:2.5,class:"bub"},g)}
+      gateBox(g,type,gxa,yc-h/2,GW,h,o,dirR);
+      const xo=dirR?gxa+GW:gxa,xs=xo+sgn*(neg?5:0);
+      if(neg)el("circle",{cx:xo+sgn*2.5,cy:yc,r:2.5,class:"bub"},g);
+      const yo=yRow(rOut),xj=xs+sgn*10;
+      W(`${xs},${yc} ${xj},${yc} ${xj},${yo} ${edgeOut},${yo}`,out);
+      if(type==="opamp"||type==="cmp")signs(g,ins,n,dirR,gxa,GW,yRow);
+    }else{
+      // Durchfluss: Eingänge auf einer Seite, Ausgang auf der anderen
+      const yIs=rIn.map(r=>yRow(r)),yO=yRow(rOut),multi=ins.length>1;
+      const yc=multi?(Math.min(...yIs)+Math.max(...yIs))/2:(yIs[0]+yO)/2;
+      const h=multi?(Math.max(...yIs)-Math.min(...yIs))+P*.62:Math.min(P*.72,18);
+      const gxa=(x0+x1)/2-GW/2,a1=edgeIn+sgn*(Math.max(dirR?lw:rw,16)+6),a2=a1+sgn*10,gin=dirR?gxa:gxa+GW;
+      ins.forEach((p,k)=>{const yI=yIs[k];W(multi?`${edgeIn},${yI} ${gin},${yI}`:`${edgeIn},${yI} ${a1},${yI} ${a2},${yc} ${gin},${yc}`,p)});
+      gateBox(g,type,gxa,yc-h/2,GW,h,o,dirR);
+      const xo=dirR?gxa+GW:gxa;
+      if(neg)el("circle",{cx:xo+sgn*2.5,cy:yc,r:2.5,class:"bub"},g);
+      const b1=edgeOut-sgn*(Math.max(dirR?rw:lw,16)+6),b2=b1-sgn*10;
+      W(`${xo+sgn*(neg?5:0)},${yc} ${b2},${yc} ${b1},${yO} ${edgeOut},${yO}`,out);
+      if(type==="opamp"||type==="cmp")signs(g,ins,n,dirR,gxa,GW,yRow);
+    }});
+}
+function signs(g,ins,n,dirR,gxa,GW,yRow){const xt=dirR?gxa+5:gxa+GW-5;
+  [["−",ins[0]],["+",ins[1]]].forEach(([t,p])=>el("text",{x:xt,y:yRow(pinPos(p,n).row)+3.5,"text-anchor":dirR?"start":"end",class:"gsign"},g).textContent=t)}
+function gateBox(g,type,x,y,w,h,o,dirR){
+  el("rect",{x,y,width:w,height:h,class:"gate"},g);
+  const sym=SYM[type];
+  if(type==="opamp"||type==="cmp")el("text",{x:x+w/2+(dirR?4:-4),y:y+h/2+3.5,"text-anchor":"middle",class:"gsym","font-size":9},g).textContent=sym;
+  else el("text",{x:x+w/2,y:y+Math.min(h/2+4,13),"text-anchor":"middle",class:"gsym","font-size":sym.length>1?10:11},g).textContent=sym;
+  if(o.st){const cx=x+w/2,cy=y+h-6;el("path",{d:`M${cx-7},${cy+2} H${cx+2} V${cy-3} M${cx-2},${cy+2} V${cy-3} H${cx+7}`,class:"mark"},g)}
+  const xo=dirR?x+w-6:x+6;
+  if(o.oc||type==="darl")el("path",{d:`M${xo},${y+2.5} l3,3 l-3,3 l-3,-3 Z M${xo-3},${y+8.5} h6`,class:"mark"},g);
+  if(o.tri||type==="tri")el("path",{d:`M${xo-3},${y+3} h6 l-3,5 Z`,class:"mark"},g)}
+
+// ── Interaktiv: Eingänge antippen, Pegel werden berechnet und eingefärbt
+function evalGate(t,v,en){
+  const a=v.every(Boolean),any=v.some(Boolean),x=v.filter(Boolean).length%2===1;
+  switch(t){case"and":return +a;case"nand":return +!a;case"or":return +any;case"nor":return +!any;
+    case"xor":return +x;case"xnor":return +!x;case"inv":case"darl":return +!v[0];
+    case"tri":return en?v[0]:"z";default:return v[0]}}
+function makeLive(svg,chip,n){
+  const lv=new Array(n+1).fill(0);
+  const upd=()=>{chip.g.forEach(([t,ins,out,o={}])=>{
+      let en=true;if(o.en)en=o.low?!lv[o.en]:!!lv[o.en];
+      let r=evalGate(t,ins.map(p=>lv[p]),en);if(t==="inv"&&o.tri)r=+!lv[ins[0]];lv[out]=r});
+    svg.querySelectorAll("[data-n]").forEach(e=>{const v=lv[+e.dataset.n];e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")})};
+  svg.classList.add("live");
+  svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p;lv[p]=lv[p]?0:1;upd()});
+  upd()}
+// ───────────── Seite aufbauen und bedienen ─────────────
+const $=id=>document.getElementById(id),root=document.documentElement;
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const two=(de,en,tag="span",cls="")=>`<${tag}${cls?` class="${cls}"`:""} data-l="de">${esc(de)}</${tag}><${tag}${cls?` class="${cls}"`:""} data-l="en">${esc(en)}</${tag}>`;
+const ol=name=>esc(name).split(" ").map(t=>{const k=t.indexOf("~");return k<0?t:t.slice(0,k)+`<span class="ol">${t.slice(k+1).replace(/~/g,"")}</span>`}).join(" ");
+const ttl=x=>x.replace(/^~/,"");
+
+// Inhalte: Abschnitte je Baureihe, Unterabschnitte je Funktionsgruppe
+{let navH="",secH="";
+ for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
+  const cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)),sub=cats.length>1;
+  navH+=`<a href="#kap${s.n}"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></a>`;
+  let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
+  cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=CATS[k];
+   if(sub){navH+=`<a class="subnav" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="subnav" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
+    body+=`<h3 id="${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</h3>`}
+   for(const c of list.filter(c=>c.c===k))body+=chipHTML(c)});
+  secH+=`<div class="grp closed"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="false"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
+ $("nav").querySelector('a[href="#kap8"]').insertAdjacentHTML("beforebegin",navH);
+ $("kap1").parentNode.insertAdjacentHTML("afterend",secH)}
+
+function chipHTML(c){const nm=pinNames(c),n=nm.length,rows=n/2;
+ let pins="";for(let r=0;r<rows;r++){const L=r+1,Rr=n-r;pins+=`<tr><td class="n">${L}</td><td>${ol(nm[L-1])}</td><td class="r">${ol(nm[Rr-1])}</td><td class="n r">${Rr}</td></tr>`}
+ const q=encodeURIComponent((c.s==="ttl"?"74LS"+c.id.slice(2):c.s==="cmos"?"CD"+c.id+"B":c.id)+" datasheet");
+ const live=wired(c,n)&&!c.g.some(x=>x[0]==="opamp"||x[0]==="cmp");
+ return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
+ ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten","Tap the inputs to toggle","p","hint"):""}</div>
+ ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
+ <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details><a class="ds" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${two("Datenblatt suchen ↗","Find datasheet ↗")}</a></article>`}
+
+// Schaltbilder einsetzen
+document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);
+ const svg=drawChip(c);svg.setAttribute("aria-label",`${c.id}: ${c.t[0]} / ${c.t[1]}`);
+ const vb=svg.viewBox.baseVal;svg.style.maxWidth=Math.round(vb.width*1.7)+"px";f.prepend(svg)});
+{const svg=drawChip(CHIPS.find(c=>c.id==="7400"));svg.setAttribute("aria-label","7400 – interaktiv / interactive");$("hero").append(svg)}
+
+// Legende der Symbole
+{const rows=[["&",["UND (AND)","AND"],["Ausgang 1, wenn alle Eingänge 1 sind","Output 1 when all inputs are 1"]],
+  ["≥1",["ODER (OR)","OR"],["Ausgang 1, wenn mindestens ein Eingang 1 ist","Output 1 when at least one input is 1"]],
+  ["=1",["Exklusiv-ODER (XOR)","Exclusive OR (XOR)"],["Ausgang 1, wenn genau ein Eingang 1 ist","Output 1 when exactly one input is 1"]],
+  ["1",["Puffer / Treiber","Buffer / driver"],["gibt den Eingang verstärkt weiter","passes the input on, amplified"]],
+  ["o",["Negation (Kreis)","Negation (circle)"],["kehrt das Signal um: NAND, NOR, Inverter","inverts the signal: NAND, NOR, inverter"]],
+  ["st",["Schmitt-Trigger","Schmitt trigger"],["Eingang mit Hysterese","input with hysteresis"]],
+  ["oc",["Open Collector","Open collector"],["Ausgang zieht nur nach Masse, Pull-up nötig","output only pulls low, needs a pull-up"]],
+  ["tri",["Tri-State","3-state"],["Ausgang kann hochohmig werden","output can go high-impedance"]],
+  ["clk",["Takteingang","Clock input"],["reagiert auf die Flanke, mit Kreis auf die fallende","edge-triggered; with a circle on the falling edge"]],
+  ["ovl",["Überstrich","Overline"],["Signal ist low-aktiv, z. B. CLR","signal is active low, e.g. CLR"]]];
+ let h=`<tr><th>${two("Symbol","Symbol")}</th><th>${two("Bedeutung","Meaning")}</th></tr>`;
+ rows.forEach(([k,a,b])=>h+=`<tr><td data-s="${k}"></td><td><b>${two(a[0],a[1])}</b><br><span class="small">${two(b[0],b[1])}</span></td></tr>`);
+ $("legend").innerHTML=h;
+ $("legend").querySelectorAll("td[data-s]").forEach(td=>{const k=td.dataset.s;
+  const s=el("svg",{viewBox:"0 0 64 34",class:"chipsvg"}),g=el("g",{},s);
+  if(k==="ovl"){label(g,"~CLR",14,22,"start",11)}
+  else if(k==="clk"){el("rect",{x:20,y:4,width:30,height:26,class:"gate"},g);el("path",{d:"M20,10 l6,4 l-6,4",class:"clk"},g);el("line",{x1:6,y1:14,x2:20,y2:14,class:"w"},g);
+   el("circle",{cx:17.5,cy:25,r:2.5,class:"bub"},g);el("path",{d:"M20,21 l6,4 l-6,4",class:"clk"},g);el("line",{x1:6,y1:25,x2:15,y2:25,class:"w"},g)}
+  else{const t=k==="o"?"nand":k==="st"?"buf":k==="oc"?"buf":k==="tri"?"tri":k==="1"?"buf":k==="&"?"and":k==="≥1"?"or":"xor";
+   const o={st:k==="st",oc:k==="oc"};el("line",{x1:4,y1:12,x2:20,y2:12,class:"w"},g);if(!["1","st","oc","tri"].includes(k))el("line",{x1:4,y1:24,x2:20,y2:24,class:"w"},g);
+   gateBox(g,t,20,4,30,26,o,true);if(k==="o")el("circle",{cx:52.5,cy:17,r:2.5,class:"bub"},g);el("line",{x1:k==="o"?55:50,y1:17,x2:62,y2:17,class:"w"},g)}
+  td.append(s)})}
+
+// Kennzahlen und Suchliste
+$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${SERIES.length}</b>${two("Gruppen","groups")}</div><div><b>${CHIPS.filter(c=>wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="opamp"||x[0]==="cmp")).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
+$("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}">`).join("");
+
+// Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –
+// dort klappt ☰ es ein und aus (html.navoff, gemerkt in localStorage)
+const wideNav=matchMedia('(min-width:1100px)');
+function syncNav(){const w=wideNav.matches,on=w?!root.classList.contains('navoff'):$('nav').classList.contains('open');
+ $('menuBtn').setAttribute('aria-expanded',on);$('nav').setAttribute('aria-hidden',!on);$('menuBtn').textContent=!w&&on?'✕':'☰'}
+function menu(o){$('nav').classList.toggle('open',o);$('shade').classList.toggle('open',o);syncNav()}
+wideNav.addEventListener('change',syncNav);syncNav();
+$('menuBtn').onclick=()=>{if(wideNav.matches){const off=root.classList.toggle('navoff');try{localStorage.setItem('navoff',off?'1':'0')}catch(x){}syncNav()}
+ else menu(!$('nav').classList.contains('open'))};
+$('shade').onclick=()=>menu(false);$('navClose').onclick=()=>{menu(false);$('menuBtn').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
+
+// Abschnitte auf-/zuklappen (Überschrift antippen); Sprünge klappen das Ziel auf
+const grps=()=>[...document.querySelectorAll('.grp')].filter(g=>g.firstElementChild.classList.contains('coll'));
+function openSec(g,o){g.classList.toggle('closed',!o);g.firstElementChild.setAttribute('aria-expanded',String(o));allLabel()}
+function allLabel(){const b=$('allBtn'),open=grps().every(g=>!g.classList.contains('closed'));b.dataset.open=open?'1':'';
+ b.innerHTML=(open?'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 8 8l4.5 4.5M3.5 7.5 8 3l4.5 4.5"/></svg><span class="tx"><span data-l="de">Alle einklappen</span><span data-l="en">Collapse all</span></span>'
+  :'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 8 8l4.5-4.5M3.5 8.5 8 13l4.5-4.5"/></svg><span class="tx"><span data-l="de">Alle aufklappen</span><span data-l="en">Expand all</span></span>');
+ b.title=root.lang==='en'?(open?'Collapse all':'Expand all'):(open?'Alle einklappen':'Alle aufklappen')}
+$('allBtn').onclick=e=>{e.stopPropagation();const o=!$('allBtn').dataset.open;grps().forEach(g=>openSec(g,o));spy()};
+document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
+ h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
+const openFor=t=>{const g=t&&t.closest('.grp');if(g&&g.classList.contains('closed'))openSec(g,true)};
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>openFor(document.querySelector(a.getAttribute('href')))));
+{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){openFor(t);requestAnimationFrame(()=>t.scrollIntoView())}}
+allLabel();
+
+// Menü: aktuellen Abschnitt markieren, Fortschrittsbalken oben
+const navA=[...document.querySelectorAll('#nav a[href^="#"]')],navT=navA.map(a=>document.querySelector(a.getAttribute('href')));
+let jumped=-1,jumpAt=0;
+navA.forEach((a,i)=>a.addEventListener('click',()=>{menu(false);jumped=i;jumpAt=Date.now();setTimeout(spy,50)}));
+const scroller=()=>document.body.scrollHeight>document.body.clientHeight&&getComputedStyle(document.body).overflowY!=='visible'?document.body:document.scrollingElement;
+function spy(){const lim=document.querySelector('h1').getBoundingClientRect().bottom+100;let k=-1,last=-1;
+ navT.forEach((t,i)=>{if(!t||!t.offsetParent||!navA[i].offsetParent)return;last=i;if(t.getBoundingClientRect().top<=lim)k=i});
+ const se=scroller();if(se.scrollTop+se.clientHeight>=se.scrollHeight-2)k=last;
+ if(k<0)k=0;if(jumped>=0&&Date.now()-jumpAt<800)k=jumped;
+ navA.forEach((a,i)=>a.classList.toggle('cur',i===k));
+ const max=se.scrollHeight-se.clientHeight;$('prog').style.transform='scaleX('+(max>0?Math.min(1,se.scrollTop/max):0)+')'}
+addEventListener('scroll',e=>{if(e.target&&e.target.id==='nav')return;spy()},{capture:true,passive:true});
+addEventListener('resize',spy);spy();
+document.addEventListener('click',()=>setTimeout(spy,350));
+
+// Sprache und Darstellung (im Browser gemerkt)
+const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']};
+function langTexts(){const en=root.lang==='en';[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
+ $('q').placeholder=en?'Find a chip, e.g. 555 or 74595':'Chip suchen, z. B. 555 oder 74595';$('q').setAttribute('aria-label',en?'Find a chip':'Chip suchen');
+ $('menuBtn').setAttribute('aria-label',en?'Menu':'Menü');$('navClose').setAttribute('aria-label',en?'Close menu':'Menü schließen');allLabel()}
+$('sLang').value=root.lang;langTexts();
+$('sLang').onchange=e=>{root.lang=e.target.value;langTexts();spy();try{localStorage.setItem('lang',root.lang)}catch(x){}};
+$('sTheme').value=root.dataset.theme||'auto';
+$('sTheme').onchange=e=>{const m=e.target.value;if(m==='auto'){delete root.dataset.theme;root.style.colorScheme=''}else{root.dataset.theme=m;root.style.colorScheme=m}
+ try{localStorage.setItem('theme',m)}catch(x){}};   // Schaltbilder nutzen CSS-Variablen und färben sich selbst um
+
+// Suche: springt zum Chip und klappt seinen Abschnitt auf
+function findChip(q){q=q.trim().toLowerCase().replace(/^(sn|cd|hef|mc1)/,"").replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74").replace(/b$/,"");if(!q)return null;
+ const id=c=>c.id.toLowerCase();
+ return CHIPS.find(c=>id(c)===q)||CHIPS.find(c=>id(c).replace(/^(lm|ne|tl)/,"")===q)||CHIPS.find(c=>id(c).startsWith(q))
+  ||CHIPS.find(c=>[...c.t,...c.d].some(s=>s.toLowerCase().includes(q)))}
+$('find').onsubmit=e=>{e.preventDefault();const c=findChip($('q').value),m=$('findmsg');
+ if(!c){m.textContent=root.lang==='en'?`No device found for “${$('q').value}”.`:`Kein Baustein zu „${$('q').value}“ gefunden.`;return}
+ m.textContent="";const a=$('c-'+c.id);openFor(a);$('q').blur();
+ requestAnimationFrame(()=>{a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
+  a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');history.replaceState(null,'','#c-'+c.id);setTimeout(spy,600)})};
+$('q').oninput=()=>$('findmsg').textContent="";
+</script>
 </body>
 </html>

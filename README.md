@@ -1,43 +1,33 @@
 # LogicAtlas
 
-Ein zoombarer Atlas mit Anschlussbildern klassischer Logik-ICs – von 7400 bis Z80.
-Inspiriert von der Galerie auf [everycircuit.com](https://everycircuit.com/gallery).
+Nachschlagewerk für klassische Chips – Anschlussbild in der Draufsicht mit Innenschaltung, zweisprachig (DE/EN).
 
 **Live:** https://h0lzh0lz.github.io/LogicAtlas/
 
-- Alle Chips sortiert nach Baureihe und Nummer auf einer großen Wand
-- Ziehen, Mausrad oder zwei Finger zum Zoomen
-- Klick auf einen Chip: Beschreibung, typischer Einsatz, Pinbelegung, Link zum Datenblatt
-- Gattersymbole nach DIN EN 60617 (&, ≥1, =1 …), Überstrich = low-aktiv
-- Direktlinks auf einzelne Chips, z. B. `…/LogicAtlas/#74595`
+- 126 Bausteine: 74xx-Logik, 4000er-CMOS, Analog, Treiber, Speicher, Prozessoren
+- Innenleben: Gatter nach DIN EN 60617 verdrahtet, komplexe Chips als Funktionsblöcke
+- Gatter-Chips zum Ausprobieren: Eingänge antippen, Leitungen mit Pegel 1 leuchten
+- Pinbelegung als Tabelle, Link zur Datenblatt-Suche, Suche nach Typnummer
+- Hell/Dunkel/Automatisch, Deutsch/Englisch (`?lang=en`)
+- Direktlinks auf Chips, z. B. `…/LogicAtlas/#c-74595`
 
-## Aufbau
+Eine einzige Datei (`index.html`) ohne Frameworks; einzige externe Quelle ist Google Fonts (Raleway).
+Design wie die Seiten [ESP32 Mini CPU](https://h0lzh0lz.github.io/esp32-mini-cpu/) und ESP32 Oscilloscope Clock, angelehnt an Siemens iX.
 
-Reine statische Seite ohne Build-Schritt. Die Zeichnungen entstehen im Browser als SVG.
+## Einen Chip ergänzen
 
-| Datei | Inhalt |
-|---|---|
-| `js/chips.js` | Chipdaten: Pinbelegung, Gatter, Beschreibungen |
-| `js/render.js` | Zeichnet ein Anschlussbild |
-| `js/app.js` | Wand-Layout, Zoom, Suche, Infopanel |
-| `css/style.css` | Gestaltung |
-
-### Einen Chip hinzufügen
-
-In `js/chips.js` einen Eintrag ergänzen:
+In `index.html` im Feld `CHIPS` einen Eintrag hinzufügen:
 
 ```js
-{ id:"7400", s:"ttl", t:"4 NAND-Gatter, je 2 Eingänge",
-  p:"1A|1B|1Y|2A|2B|2Y|GND|3Y|3A|3B|4Y|4A|4B|VCC",   // Pin 1 … n, "~" = low-aktiv
-  g:[["nand",[1,2],3], …],                           // optional: Gatter verdrahtet zeichnen
-  b:"CTR DIV16",                                     // sonst: Text im Funktionsblock
-  d:"Beschreibung …", u:"Typischer Einsatz …" }
+{id:"7400", s:"ttl", c:"gate",                        // Baureihe, Funktionsgruppe
+ p:"1A|1B|1Y|2A|2B|2Y|GND|3Y|3A|3B|4Y|4A|4B|VCC",    // Pin 1 … n, "~" = low-aktiv
+ g:[["nand",[1,2],3], …],                             // Gatter (verdrahtet, interaktiv)
+ e:[["D-FF",["1D",">1CLK"],["1Q","~1Q"]], …],          // oder Funktionsblöcke (">" = Takt, "!" = Negation)
+ t:["Titel","Title"], d:["Beschreibung","Description"], u:["Einsatz","Typical use"]}
 ```
-
-Lokal ansehen: `python3 -m http.server` im Ordner starten und `http://localhost:8000` öffnen.
 
 ## Hinweise
 
 Alle Zeichnungen sind selbst erstellt, keine Datenblatt-Scans. Angaben ohne Gewähr – maßgeblich ist immer das Datenblatt des Herstellers.
 
-Schrift: [Barlow](https://github.com/jpt/barlow) (SIL Open Font License).
+© Christian Holz

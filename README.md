@@ -4,9 +4,10 @@ Nachschlagewerk für klassische Chips – Anschlussbild in der Draufsicht mit In
 
 **Live:** https://h0lzh0lz.github.io/LogicAtlas/
 
-- 126 Bausteine: 74xx-Logik, 4000er-CMOS, Analog, Treiber, Speicher, Prozessoren
-- Innenleben: Gatter nach DIN EN 60617 verdrahtet, komplexe Chips als Funktionsblöcke
-- Gatter-Chips zum Ausprobieren: Eingänge antippen, Leitungen mit Pegel 1 leuchten
+- 140 Bausteine: 74xx-Logik, 4000er-CMOS, Analog, Treiber, Speicher, Prozessoren
+- Innenleben: Gatter verdrahtet, komplexe Chips als Funktionsblöcke – alle Anschlüsse mit den Pins verbunden, Busse als dicke Linien
+- Simulation zum Ausprobieren: Gatter, Flipflops, Zähler, Dekoder, Schieberegister – Eingänge antippen, Leitungen mit Pegel 1 leuchten
+- Symbole je Sprache: Deutsch nach DIN EN 60617, Englisch nach ANSI/IEEE Std 91
 - Pinbelegung als Tabelle, Link zur Datenblatt-Suche, Suche nach Typnummer
 - Hell/Dunkel/Automatisch, Deutsch/Englisch (`?lang=en`)
 - Direktlinks auf Chips, z. B. `…/LogicAtlas/#c-74595`

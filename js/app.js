@@ -197,7 +197,7 @@ function fillPanel(chip) {
   const i = ordered.indexOf(chip.id);
   panel.querySelector(".p-id").textContent = chip.id;
   panel.querySelector(".p-title").textContent = chip.t;
-  panel.querySelector(".p-meta").textContent = `${s.long} — DIP-${n}`;
+  panel.querySelector(".p-meta").textContent = `${s.long}, Gehäuse DIP-${n}`;
   panel.querySelector(".p-desc").textContent = chip.d;
   panel.querySelector(".p-use").textContent = chip.u || "";
   const tb = panel.querySelector(".p-pins tbody");

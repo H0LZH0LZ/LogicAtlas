@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LogicAtlas – Anschlussbilder klassischer Logik-ICs</title>
+<meta name="description" content="Zoombarer Atlas mit Anschlussbildern und Innenschaltungen von 74xx-, 4000er-, Analog- und Prozessor-Chips.">
+<link rel="preload" href="assets/fonts/barlow-condensed-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='26' fill='%23fff' stroke='%2316324F' stroke-width='2.5'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%2316324F' stroke-width='2.5'/%3E%3C/svg%3E">
+</head>
+<body>
+<svg id="atlas" role="application" aria-label="Zoombare Wand mit Chip-Anschlussbildern"></svg>
+
+<header class="tools">
+  <form id="searchform" role="search">
+    <label for="search" class="vh">Baustein suchen</label>
+    <input id="search" list="chiplist" type="search" placeholder="Chip suchen, z. B. 555 oder 74595" autocomplete="off" enterkeyhint="search">
+    <datalist id="chiplist"></datalist>
+    <button type="submit">Suchen</button>
+  </form>
+  <p id="searchmsg" role="status"></p>
+  <nav id="series" aria-label="Baureihen">
+    <button type="button" id="overview">Übersicht</button>
+  </nav>
+</header>
+
+<aside class="titleblock" aria-label="Schriftfeld">
+  <div class="tb-name"><span class="k">Benennung</span><strong>LogicAtlas</strong></div>
+  <div class="tb-what"><span class="k">Inhalt</span>Anschlussbilder klassischer Logik-ICs</div>
+  <div><span class="k">Bausteine</span><b id="tb-count"></b></div>
+  <div><span class="k">Maßstab</span><b id="tb-scale">1 : 1</b></div>
+  <div class="tb-sheet"><span class="k">Blatt</span><b id="tb-sheet"></b></div>
+  <div class="tb-help">Ziehen zum Verschieben, Mausrad oder zwei Finger zum Zoomen. Tippe auf einen Chip für Details.</div>
+</aside>
+
+<aside id="panel" aria-label="Chip-Details">
+  <div class="p-bar">
+    <button type="button" class="p-prev" aria-label="Vorheriger Chip">‹</button>
+    <button type="button" class="p-next" aria-label="Nächster Chip">›</button>
+    <button type="button" class="p-close" aria-label="Details schließen">×</button>
+  </div>
+  <h1 class="p-id"></h1>
+  <p class="p-title"></p>
+  <p class="p-meta"></p>
+  <p class="p-desc"></p>
+  <h2>Typischer Einsatz</h2>
+  <p class="p-use"></p>
+  <h2>Pinbelegung, Draufsicht</h2>
+  <table class="p-pins"><tbody></tbody></table>
+  <a class="p-ds" target="_blank" rel="noopener">Datenblatt suchen</a>
+  <p class="p-note">Überstrich = low-aktiv. Alle Angaben ohne Gewähr – maßgeblich ist das Datenblatt des Herstellers.</p>
+</aside>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

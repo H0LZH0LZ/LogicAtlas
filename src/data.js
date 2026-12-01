@@ -65,6 +65,7 @@ const CHIPS = [
  u:["Gatter, einfache Flipflops und Taktgeneratoren.","Gates, simple flip-flops and clock generators."]},
 {id:"7402",s:"ttl",c:"gate",p:"1Y|1A|1B|2Y|2A|2B|GND|3A|3B|3Y|4A|4B|4Y|VCC",
  g:[["nor",[2,3],1],["nor",[5,6],4],["nor",[8,9],10],["nor",[11,12],13]],
+ v:{n:"Texas Instruments SN74HC02 (SCLS076G)",q:"https://www.ti.com/lit/gpn/sn74hc02",d:"2026-12-01"},
  t:["4 NOR-Gatter, je 2 Eingänge","Quad 2-input NOR gate"],
  d:["Vier NOR-Gatter. Wie NAND ist auch NOR universell. Achtung: Die Pinbelegung weicht vom 7400 ab, hier liegt der Ausgang vorn.",
     "Four NOR gates. Like NAND, NOR is universal. Note: the pinout differs from the 7400 – the output comes first."],

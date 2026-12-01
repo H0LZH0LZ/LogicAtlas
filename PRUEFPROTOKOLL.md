@@ -8,3 +8,4 @@ Geprüfte Chips tragen in `src/data.js` den Vermerk `v` und zeigen ihn auf der S
 | 2026-12-01 | alle (Vorabgleich) | KiCad-Symbolbibliothek (GitHub-Spiegel, KiCad 5) | 106 von 140 Chips stimmen in Pinnummern, Namen/Funktion und – bei Gattern – der Zuordnung Eingänge → Ausgang mit KiCad überein. Keine Abweichung gefunden. Nicht in KiCad (DIP) vorhanden: 7420, 7421, 7430, 74121, 7490, 7493, 4015, 4043, 4060, 4094, 4511, 555, 6116, 6502, 6522, 8051, LM3914 (KiCad nur PLCC). Ersetzt keine Datenblattprüfung. |
 | 2026-12-01 | 7420 | Texas Instruments SN74HC20 (SCLS086G), Pin Functions | Alle 14 Pins stimmen überein. |
 | 2026-12-01 | 7400 | Texas Instruments SN74HC00 (SCLS181H), Pin Functions | Alle 14 Pins und die Zuordnung 1A,1B→1Y … 4A,4B→4Y stimmen überein. Keine Änderung. |
+| 2026-12-01 | 7402 | Texas Instruments SN74HC02 (SCLS076G), Pin Functions | Alle 14 Pins (Ausgang vorn: 1Y, 1A, 1B …) und die Zuordnung der vier NOR-Gatter stimmen überein. Keine Änderung. |

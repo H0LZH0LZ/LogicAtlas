@@ -133,10 +133,22 @@ function route(g,ws,edge,end,ch,lab,sgn){
   ws.sort((p,q)=>p.a-q.a||p.b-q.b);
   const bus=ws.filter(w=>w.bus),nb=ws.filter(w=>!w.bus);
   const dn=nb.filter(w=>w.b-w.a>.5),upw=nb.filter(w=>w.a-w.b>.5);
-  const order=[...bus,...dn.slice().reverse(),...upw],k=order.length;
-  // erster Knick in festem Abstand vor dem Block, alle weiteren nach außen im gleichen Abstand
-  const c0=edge+sgn*(lab+8),c1=end-sgn*10,G=k>1?Math.min(7,Math.abs(c1-c0)/(k-1)):0;
-  order.forEach((w,i)=>w.x=c1-sgn*G*(k-1-i));
+  // Reihenfolge von außen nach innen wie bisher (kreuzungsarm), Vergabe von innen nach außen
+  const order=[...bus,...dn.slice().reverse(),...upw].reverse();
+  // Spuren: Spur 0 liegt in festem Abstand vor dem Block, weitere nach außen im gleichen Abstand.
+  // Jede Leitung nimmt die blocknächste Spur, auf der sie keine andere Leitung überlappt und möglichst nichts kreuzt
+  order.forEach(w=>{const ys=w.bus?[...w.bus.map(q=>q.y),w.b]:[w.a,w.b];w.lo=Math.min(...ys);w.hi=Math.max(...ys);
+    w.pys=w.bus?w.bus.map(q=>q.y):[w.a];w.bys=[w.b]});
+  const ins=(y,u)=>y>u.lo+.5&&y<u.hi-.5,placed=[];
+  order.forEach(w=>{let best=0,bc=Infinity;
+    for(let ln=0;ln<order.length;ln++){let c=0;
+      for(const u of placed){if(u.ln===ln){if(w.lo<u.hi+3&&u.lo<w.hi+3)c+=1000;continue}
+        const [far,near]=ln>u.ln?[w,u]:[u,w];   // far = weiter außen
+        c+=far.bys.filter(y=>ins(y,near)).length+near.pys.filter(y=>ins(y,far)).length}
+      if(c<bc){bc=c;best=ln}if(c===0)break}
+    w.ln=best;placed.push(w)});
+  const nl=Math.max(0,...order.map(w=>w.ln)),c0=edge+sgn*(lab+8),c1=end-sgn*10,G=nl?Math.min(7,Math.abs(c1-c0)/nl):0;
+  order.forEach(w=>w.x=c1-sgn*G*w.ln);
   const seen={};
   ws.forEach(w=>{const x=w.x;
     if(w.bus){const ys=[...w.bus.map(q=>q.y),w.b],xb=x??(edge+end)/2;

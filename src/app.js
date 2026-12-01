@@ -21,13 +21,16 @@ const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="
  $("kap1").parentNode.insertAdjacentHTML("afterend",secH)}
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
- let pins=`<tr><th class="n">Pin</th><th>Name</th>${two("Funktion","Function","th")}</tr>`;
- nm.forEach((s,i)=>{pins+=`<tr><td class="n">${i+1}</td><td class="pnm">${ol(s)}</td>${two(fn[i][0],fn[i][1],"td","fn")}</tr>`});
+ // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)
+ const half=n/2,side=(list,de,en)=>`<table class="pins"><caption>${two(de,en)}</caption><tr><th class="n">Pin</th><th>Name</th>${two("Funktion","Function","th")}</tr>`
+  +list.map(i=>`<tr><td class="n">${i+1}</td><td class="pnm">${ol(nm[i])}</td>${two(fn[i][0],fn[i][1],"td","fn")}</tr>`).join("")+`</table>`;
+ const L=R(0,half-1,i=>i),Rr=R(0,half-1,i=>n-1-i);
+ const pins=side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c);
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details></article>`}
+ <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
 
 // Schaltbilder einsetzen
 document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);

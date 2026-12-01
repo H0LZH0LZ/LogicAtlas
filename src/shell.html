@@ -126,7 +126,10 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chip summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
 .chip details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 .chip summary:hover{background:var(--hov)}
+.pinwrap{display:grid;grid-template-columns:1fr;gap:8px 20px}
+@media (min-width:600px){.pinwrap{grid-template-columns:1fr 1fr}}
 .pins{border-collapse:collapse;width:100%}
+.pins caption{text-align:left;font:600 12px var(--sans);color:var(--mute);padding:4px 8px}
 .pins th{font:600 12px var(--sans);color:var(--mute);text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
 .pins td{font:12.5px var(--mono);padding:5px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
 .pins tr:last-child td{border-bottom:0}

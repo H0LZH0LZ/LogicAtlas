@@ -216,40 +216,36 @@ const sch={
   txt:(g,x,y,t,an="start",fs=7.5)=>label(g,t,x,y,an,fs,"ep")};
 
 DRAW["555"]=(g,x0,x1,yRow,yb)=>{
+  // Aufbau wie im Datenblatt-Blockschaltbild: Spannungsteiler und beide Komparatoren nebeneinander (rechts, bei VCC/THR/CTRL),
+  // Flipflop in der Mitte, invertierender Ausgangstreiber und Entladetransistor an Q̄
   const [y1,y2,y3,y4]=[0,1,2,3].map(yRow),W=x1-x0,X=r=>x0+r,w=sch.w;
-  const xd=X(W-84),xc=X(W-34);                 // Spannungsteiler, CTRL-Zuleitung
-  const n1=(y2+y3)/2,n2=y4+20;                  // Abgriffe ⅔ VCC und ⅓ VCC
-  // Spannungsteiler 3 × 5 kΩ zwischen VCC und Masse
-  w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y2-4,"5k",8,5);w(g,[[xd,y2-4],[xd,n1]],5);w(g,[[xd,n1],[xd,y3+10]],5);sch.res(g,xd,y3+10,n2,"5k",5,"n2");sch.res(g,xd,n2,yb-14,"5k","n2","gnd");sch.gnd(g,xd,yb-14);sch.dot(g,xd,n1);sch.dot(g,xd,n2);
-  sch.txt(g,xd-5,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-5,n2-5,"1/3 VCC","end",6.5);
-  // CTRL an den ⅔-Abgriff
-  w(g,[[x1,y4],[xc,y4],[xc,n1],[xd,n1]],5);
-  // Komparator 1: THR (+) gegen ⅔ VCC (−) → R
-  const c1b=X(W-122),c1t=X(W-160),c1y=(n1+y3)/2;
-  w(g,[[xd,n1],[c1b,n1]],5);w(g,[[x1,y3],[c1b,y3]],6);
-  sch.amp(g,c1b,c1t,n1-10,y3+10,"−","+",n1,y3,"▷");
-  // Flipflop
-  const fx1=X(W-226),fx2=X(W-182),ft=y2-24,fbm=y3+22;
-  el("rect",{x:fx1,y:ft,width:fx2-fx1,height:fbm-ft,class:"gate"},g);
-  el("text",{x:(fx1+fx2)/2,y:ft+10,"text-anchor":"middle",class:"et"},g).textContent="FF";
-  w(g,[[c1t,c1y],[fx2,c1y]]);sch.txt(g,fx2-3,c1y+3,"R","end");
-  // Komparator 2: ⅓ VCC (+) gegen TRIG (−) → S
-  const c2b=X(108),c2t=X(146),c2y=(y2+y2+30)/2;
-  w(g,[[x0,y2],[c2b,y2]],2);w(g,[[xd,n2],[X(96),n2],[X(96),y2+30],[c2b,y2+30]],"n2");
-  sch.amp(g,c2b,c2t,y2-10,y2+40,"−","+",y2,y2+30);
-  w(g,[[c2t,c2y],[fx1,c2y]]);sch.txt(g,fx1+3,c2y+3,"S");
-  // Ausgang: Q → Treiber → OUT
-  w(g,[[fx1,y3],[X(78),y3]]);sch.txt(g,fx1+3,y3+3,"Q");
-  sch.amp(g,X(78),X(48),y3-11,y3+11,"","","","","▷");w(g,[[X(48),y3],[x0,y3]],3);
-  // RESET (low-aktiv) an das Flipflop
-  const xr=(fx1+fx2)/2;w(g,[[x0,y4],[xr,y4],[xr,fbm+5]],4);el("circle",{cx:xr,cy:fbm+2.5,r:2.5,class:"bub"},g);
-  sch.txt(g,xr,fbm-4,"~R","middle");
+  const xd=X(W-62),xb=X(W-110),xa=X(W-158);          // Teiler, Komparator-Eingänge, Komparator-Ausgänge
+  const n1=y4,n2=y4+37;                               // Abgriffe ⅔ VCC (= CTRL) und ⅓ VCC
+  // Spannungsteiler 3 × 5 kΩ
+  w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y4,"5k",8,5);sch.res(g,xd,n1,n2,"5k",5,"n2");sch.res(g,xd,n2,yb-16,"5k","n2","gnd");sch.gnd(g,xd,yb-16);
+  sch.dot(g,xd,n1);sch.dot(g,xd,n2);sch.txt(g,xd-5,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-5,n2-5,"1/3 VCC","end",6.5);
+  w(g,[[x1,y4],[xd,y4]],5);
+  // Komparator 1 (Schwelle): + THR, − ⅔ VCC → R
+  const k1=(y3+n1)/2;w(g,[[x1,y3],[xb,y3]],6);w(g,[[xd,n1],[xb,n1]],5);sch.amp(g,xb,xa,y3-12,n1+12,"+","−",y3,n1);
+  // Komparator 2 (Trigger): + ⅓ VCC, − TRIG → S
+  const t2=n2+30,k2=(n2+t2)/2;w(g,[[xd,n2],[xb,n2]],"n2");sch.amp(g,xb,xa,n2-12,t2+12,"+","−",n2,t2);
+  w(g,[[x0,y2],[X(26),y2],[X(26),t2+30],[xb+12,t2+30],[xb+12,t2],[xb,t2]],2);
+  // RS-Flipflop
+  const f1=X(W-258),f2=X(W-202),ft=y3-24,fb=t2+8;
+  el("rect",{x:f1,y:ft,width:f2-f1,height:fb-ft,class:"gate"},g);
+  el("text",{x:(f1+f2)/2,y:ft+11,"text-anchor":"middle",class:"et"},g).textContent="RS-FF";
+  w(g,[[xa,k1],[f2,k1]]);sch.txt(g,f2-3,k1+3,"R","end");w(g,[[xa,k2],[f2,k2]]);sch.txt(g,f2-3,k2+3,"S","end");
+  // RESET (low-aktiv) direkt in das Flipflop
+  w(g,[[x0,y4],[f1-5,y4]],4);el("circle",{cx:f1-2.5,cy:y4,r:2.5,class:"bub"},g);sch.txt(g,f1+3,y4+3,"~R");
+  // Q̄ → invertierender Treiber → OUT
+  w(g,[[f1,y3],[X(84),y3]],"qn");sch.txt(g,f1+3,y3+3,"~Q");
+  sch.amp(g,X(84),X(52),y3-11,y3+11,"","","","","▷");el("circle",{cx:X(49.5),cy:y3,r:2.5,class:"bub"},g);w(g,[[X(47),y3],[x0,y3]],3);
   // Entladetransistor (NPN): Basis an Q̄, Kollektor an DIS, Emitter an Masse
-  const by=y2-12,bx=X(W-168);w(g,[[fx2,by],[bx,by]],"qn");sch.txt(g,fx2-3,by+3,"~Q","end");
+  const xq=X(112),by=y1+30,bx=X(126),kx=bx+13;sch.dot(g,xq,y3);w(g,[[xq,y3],[xq,by],[bx,by]],"qn");
   el("line",{x1:bx,y1:by-9,x2:bx,y2:by+9,class:"w","stroke-width":2,"data-n":"qn"},g);
-  const kx=bx+13;w(g,[[bx,by-4],[kx,by-12]],7);w(g,[[bx,by+4],[kx,by+12]],"gnd");
+  w(g,[[bx,by-4],[kx,by-12]],7);w(g,[[bx,by+4],[kx,by+12]],"gnd");
   el("path",{d:`M${kx},${by+12} l-5.5,-0.6 l2.6,-3.6 Z`,class:"dot"},g);sch.gnd(g,kx,by+12);
-  w(g,[[kx,by-12],[X(W-100),by-12],[X(W-100),y2],[x1,y2]],7);
+  w(g,[[kx,by-12],[X(W-120),by-12],[X(W-120),y2],[x1,y2]],7);
   // Masse-Pin
   w(g,[[x0,y1],[X(52),y1]],1);sch.gnd(g,X(52),y1)};
 
@@ -263,7 +259,7 @@ function drawChip(chip,opt={}){
   const rw=Math.max(...names.slice(rows).map(s=>plain(s).length))*fs*MONO;
   let center=120,B=null,cL=0,cR=0,s=1;P=24;
   const cust=DRAW[chip.id];let extra=0;
-  if(cust){center=430-lw-rw-22;P=60;extra=56}
+  if(cust){center=440-lw-rw-22;P=60;extra=104}
   else if(isW){if(new Set(chip.g.map(x=>pinPos(x[1][0],n).side)).size>1)center=168;
     if(chip.g.some(x=>pinPos(x[1][0],n).side!==pinPos(x[2],n).side))center=110}
   else if(es){B=prepBlocks(es,names,n);

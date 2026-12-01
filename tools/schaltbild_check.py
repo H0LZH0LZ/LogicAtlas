@@ -1,4 +1,4 @@
-# Prüft alle Schaltbilder auf Mini-Knicke in Leitungen, übereinanderliegende Leitungen und überlappende Texte (beide Sprachen)
+# Prüft alle Schaltbilder auf Mini-Knicke, übereinanderliegende Leitungen, Leitungen durch Pinbeschriftungen und überlappende Texte (beide Sprachen)
 # Aufruf im Repo-Wurzelordner: python3 tools/schaltbild_check.py  → Ausgabe muss „0 Knicke, 0 Überlappungen“ sein
 import pathlib, subprocess, sys, time
 from playwright.sync_api import sync_playwright
@@ -17,6 +17,10 @@ document.querySelectorAll('.fig[data-chip] svg').forEach(svg=>{const id=svg.clos
   const ov=(p1,p2,q1,q2)=>Math.min(Math.max(p1,p2),Math.max(q1,q2))-Math.max(Math.min(p1,p2),Math.min(q1,q2));
   if(h(s1)&&h(s2)&&Math.abs(s1.a[1]-s2.a[1])<2&&ov(s1.a[0],s1.b[0],s2.a[0],s2.b[0])>-1)out.over.push(`${id}: Leitungen ${s1.n}/${s2.n} waagrecht übereinander`);
   if(v(s1)&&v(s2)&&Math.abs(s1.a[0]-s2.a[0])<2&&ov(s1.a[1],s1.b[1],s2.a[1],s2.b[1])>-1)out.over.push(`${id}: Leitungen ${s1.n}/${s2.n} senkrecht übereinander`)}
+ // Leitungen durch Pinbeschriftungen
+ svg.querySelectorAll('text.pn').forEach(t=>{if(!t.getBoundingClientRect().width)return;const b=t.getBBox(),x0=b.x+1,x1=b.x+b.width-1,y0=b.y+1.5,y1=b.y+b.height-1.5;
+  for(const g of seg){const ax=Math.min(g.a[0],g.b[0]),bx=Math.max(g.a[0],g.b[0]),ay=Math.min(g.a[1],g.b[1]),by=Math.max(g.a[1],g.b[1]);
+   if(bx>x0&&ax<x1&&by>y0&&ay<y1){out.over.push(`${id}: Leitung ${g.n} durch Pinbeschriftung „${t.textContent}“`);break}}});
  const T=[...svg.querySelectorAll('text.ep,text.et,text.gsym,text.gsign,path.mark,text.pn')].filter(e=>e.getBoundingClientRect().width>0).map(e=>({e,r:e.getBoundingClientRect()}));
  for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i].r,b=T[j].r;
   const ix=Math.min(a.right,b.right)-Math.max(a.left,b.left),iy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);

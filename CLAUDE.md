@@ -14,7 +14,7 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
 | `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche (Nummer und Funktion) |
 | `src/build.py` | `python3 src/build.py` → schreibt `index.html` |
-| `tools/schaltbild_check.py` | Prüft alle Schaltbilder (DE/EN) auf Mini-Knicke, übereinanderliegende Leitungen und überlappende Texte |
+| `tools/schaltbild_check.py` | Prüft alle Schaltbilder (DE/EN) auf Mini-Knicke, übereinanderliegende Leitungen, Leitungen durch Pinbeschriftungen und überlappende Texte |
 | `PRUEFPROTOKOLL.md` | Ein Eintrag pro Prüfung bzw. neuem Chip |
 
 Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit committen.
@@ -50,7 +50,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   gemeinsame senkrechte Leitung mit Abzweigpunkten. Gilt auch für neue Chips – beim Screenshot darauf achten.
 - Symbole: Deutsch DIN EN 60617 (Rechteck), Englisch ANSI/IEEE Std 91 (Kennform) – beides in `gateBox()`.
   Ausnahme eigene Innenschaltungen (`DRAW`, z. B. 555): wie das Blockschaltbild im Hersteller-Datenblatt (TI
-  „Simplified Schematic“), Komparatoren/Treiber als Dreieck, invertierende Eingänge mit Kreis; Widerstände DE Rechteck, EN Zickzack.
+  „Simplified Schematic“), Komparatoren als gleich große Operationsverstärker-Dreiecke mit + und −, Treiber als Dreieck; keine Leitung durch Pinbeschriftungen; Widerstände DE Rechteck, EN Zickzack.
 - Keine externen Quellen außer Google Fonts, keine Frameworks.
 
 ## Arbeitsweise

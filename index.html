@@ -1242,11 +1242,15 @@ DRAW["555"]=(g,x0,x1,yRow,yb)=>{
   w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y4,"5k",8,5);sch.res(g,xd,n1,n2,"5k",5,"n2");sch.res(g,xd,n2,yb-16,"5k","n2","gnd");sch.gnd(g,xd,yb-16);
   sch.dot(g,xd,n1);sch.dot(g,xd,n2);sch.txt(g,xd-9,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-9,n2-5,"1/3 VCC","end",6.5);
   w(g,[[x1,y4],[xd,y4]],5);
-  // Komparator 1: THRES nicht invertierend, ⅔ VCC invertierend → R
-  const k1=(y3+n1)/2;w(g,[[x1,y3],[xb,y3]],6);w(g,[[xd,n1],[xb+B,n1]],5);sch.tri(g,xb,xa,y3-12,n1+12,[n1]);
-  // Komparator 2: ⅓ VCC nicht invertierend, TRIG invertierend → S
-  const t2=n2+30,k2=(n2+t2)/2;w(g,[[xd,n2],[xb,n2]],"n2");sch.tri(g,xb,xa,n2-12,t2+12,[t2]);
-  w(g,[[x0,y2],[X(26),y2],[X(26),t2+30],[xb+16,t2+30],[xb+16,t2],[xb+B,t2]],2);
+  // Zwei gleich große Komparatoren (Operationsverstärker-Dreieck mit + und −), Eingänge 20 px auseinander
+  const opa=(yp,ym)=>{const yc=(yp+ym)/2;sch.tri(g,xb,xa,yc-24,yc+24);
+    el("text",{x:xb-4,y:yp+4,"text-anchor":"end",class:"gsign",style:"font-size:13px"},g).textContent="+";
+    el("text",{x:xb-4,y:ym+4,"text-anchor":"end",class:"gsign",style:"font-size:13px"},g).textContent="−";return yc};
+  // Komparator 1: + THRES, − ⅔ VCC (= CONT) → R
+  const xl=xb+14,k1=opa(n1-20,n1);w(g,[[x1,y3],[xl,y3],[xl,n1-20],[xb,n1-20]],6);w(g,[[xd,n1],[xb,n1]],5);
+  // Komparator 2: + ⅓ VCC, − TRIG → S
+  const t2=n2+20,k2=opa(n2,t2);w(g,[[xd,n2],[xb,n2]],"n2");
+  w(g,[[x0,y2],[X(42),y2],[X(42),t2+26],[xl,t2+26],[xl,t2],[xb,t2]],2);
   // Latch: R1 (RESET, low-aktiv), R, S; Ausgang invertiert
   const f1=X(W-258),f2=X(W-202),ft=y3-24,fb=t2+8;
   el("rect",{x:f1,y:ft,width:f2-f1,height:fb-ft,class:"gate"},g);

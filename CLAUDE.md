@@ -42,6 +42,9 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   ≥ 8 px) und **keine überlappenden Texte/Zeichen** in Bausteinen (Anschlussnamen, Titel, Funktionszeichen,
   Schmitt-Trigger-/Open-Collector-Zeichen). Gilt auch für jeden neuen Chip; Abhilfe im Zeichner (`render.js`),
   nicht durch Sonderfälle in den Daten.
+- Leitungsführung zwischen Pins und Bausteinen: jeder Knick so nah wie möglich am Baustein (innerste Spur in festem
+  Abstand vor dem Baustein); nach außen gestaffelt nur, wo sich Leitungen sonst überlagern oder kreuzen würden,
+  Spuren in gleichem Abstand (`route()` in `render.js`). Gilt auch für neue Chips – beim Screenshot darauf achten.
 - Symbole: Deutsch DIN EN 60617 (Rechteck), Englisch ANSI/IEEE Std 91 (Kennform) – beides in `gateBox()`.
 - Keine externen Quellen außer Google Fonts, keine Frameworks.
 

@@ -126,7 +126,15 @@ function langTexts(){const en=root.lang==='en';window.clkLabel&&clkLabel();[...$
  $('q').placeholder=en?'Number or function, e.g. 74595 or NAND':'Nummer oder Funktion, z. B. 74595 oder NAND';$('q').setAttribute('aria-label',en?'Find a chip':'Chip suchen');
  $('menuBtn').setAttribute('aria-label',en?'Menu':'Menü');$('navClose').setAttribute('aria-label',en?'Close menu':'Menü schließen');allLabel()}
 $('sLang').value=root.lang;langTexts();
-$('sLang').onchange=e=>{root.lang=e.target.value;langTexts();spy();try{localStorage.setItem('lang',root.lang)}catch(x){}};
+// Sprachwechsel ohne Springen: ein in beiden Sprachen sichtbares Element oben im Bild bleibt an seiner Stelle
+function keepView(fn){const hb=$('h1')?.getBoundingClientRect().bottom||64,m=document.querySelector('main').getBoundingClientRect();
+  let anc=null;for(const dy of [12,40,80,140,220])for(const dx of [.3,.5,.7]){
+    for(const e of document.elementsFromPoint(m.left+m.width*dx,hb+dy)){if(e.closest('#nav,#shade,h1,#menuBtn'))continue;
+      let a=e;while(a&&a.closest('[data-l]'))a=a.parentElement;if(a&&a!==document.body&&a.tagName!=='MAIN'&&a.tagName!=='HTML'){anc=a;break}}
+    if(anc)break}
+  const t0=anc?anc.getBoundingClientRect().top:0;fn();
+  if(anc)window.scrollBy({top:anc.getBoundingClientRect().top-t0,behavior:'instant'})}
+$('sLang').onchange=e=>{keepView(()=>{root.lang=e.target.value;langTexts()});spy();try{localStorage.setItem('lang',root.lang)}catch(x){}};
 $('sTheme').value=root.dataset.theme||'auto';
 $('sTheme').onchange=e=>{const m=e.target.value;if(m==='auto'){delete root.dataset.theme;root.style.colorScheme=''}else{root.dataset.theme=m;root.style.colorScheme=m}
  try{localStorage.setItem('theme',m)}catch(x){}};   // Schaltbilder nutzen CSS-Variablen und färben sich selbst um

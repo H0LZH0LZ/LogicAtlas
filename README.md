@@ -13,7 +13,7 @@ Nachschlagewerk für klassische Chips – Anschlussbild in der Draufsicht mit In
 - Direktlinks auf Chips, z. B. `…/LogicAtlas/#c-74595`
 
 Eine einzige Datei (`index.html`) ohne Frameworks; einzige externe Quelle ist Google Fonts (Raleway).
-Design wie die Seiten [ESP32 Mini CPU](https://h0lzh0lz.github.io/esp32-mini-cpu/) und ESP32 Oscilloscope Clock, angelehnt an Siemens iX.
+Design angelehnt an Siemens iX.
 
 ## Einen Chip ergänzen
 

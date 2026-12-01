@@ -39,6 +39,16 @@ h1{position:fixed;inset:0 0 auto;top:env(safe-area-inset-top);z-index:22;height:
  padding:0 16px 0 calc(env(safe-area-inset-left) + 68px);background:var(--card);border-bottom:1px solid var(--line);font-size:17px;font-weight:600;letter-spacing:.01em}
 h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 h1 .ver{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:var(--rad);background:var(--acc);color:var(--accfg);font-size:12px;font-weight:600;letter-spacing:.02em;vertical-align:2px}
+/* Globaler Takt in der Kopfleiste: treibt alle Takteingänge der Schaltbilder */
+#clkbar{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
+#clkbar .cl{color:var(--mute)}
+#clkBtn{height:34px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}
+#clkBtn:hover{background:var(--hov)}
+#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+#clkHz{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans)}
+#clkLed{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+#clkLed.on{background:var(--hi)}
+@media (max-width:420px){#clkbar .cl{display:none}#clkbar{gap:6px}}
 #prog{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:3px;z-index:36;background:var(--acc);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 
 /* Abschnitte: fette Überschrift, Inhalt als Karte, aufklappbar */
@@ -212,7 +222,10 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 <div id="shade"></div>
 
 <main>
-<h1><span>LogicAtlas<span class="ver">v1.0</span></span></h1>
+<h1><span>LogicAtlas<span class="ver">v1.0</span></span>
+ <span id="clkbar" role="group"><i id="clkLed" aria-hidden="true"></i><span class="cl" data-l="de">Takt</span><span class="cl" data-l="en">Clock</span>
+  <button type="button" id="clkBtn" aria-pressed="false"></button>
+  <select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></h1>
 
 <div class="grp"><h2 id="projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span>
  <button type="button" id="allBtn" data-open=""></button></h2>
@@ -243,8 +256,8 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <p data-l="de">Alle Chips sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617); in der englischen Fassung erscheinen die in den USA üblichen Kennformen nach ANSI/IEEE Std 91. Dicke Linien sind Busse.</p>
  <p data-l="en">All chips are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets; the German version shows the rectangular symbols of IEC 60617. Thick lines are buses.</p>
  <div class="tw"><table class="leg" id="legend"></table></div>
- <p class="note" data-l="de">Bei allen Chips mit dem Hinweis „Eingänge antippen“ läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, alle Leitungen mit Pegel 1 werden farbig. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. Low-aktive Eingänge (Überstrich) starten auf 1. Freigabeeingänge der Bustreiber 74240/244/541 gelten als aktiv, Zeitglieder und Analogbausteine werden nicht simuliert.</p>
- <p class="note" data-l="en">Every chip marked “Tap the inputs” runs a simulation: tapping an input toggles it between 0 and 1, and every line at logic 1 is coloured. Clock inputs react to edges – two taps make one clock pulse. Active-low inputs (overline) start at 1. The enable inputs of the 74240/244/541 bus drivers are assumed active; timers and analogue parts are not simulated.</p>
+ <p class="note" data-l="de">Bei allen Chips mit dem Hinweis „Eingänge antippen“ läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, alle Leitungen mit Pegel 1 werden farbig. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. Oben in der Kopfleiste startet „Takt“ einen gemeinsamen Takt (0,5 bis 10 Hz) für alle Takteingänge; Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161). Low-aktive Eingänge (Überstrich) starten auf 1. Freigabeeingänge der Bustreiber 74240/244/541 gelten als aktiv, Zeitglieder und Analogbausteine werden nicht simuliert.</p>
+ <p class="note" data-l="en">Every chip marked “Tap the inputs” runs a simulation: tapping an input toggles it between 0 and 1, and every line at logic 1 is coloured. Clock inputs react to edges – two taps make one clock pulse. The “Clock” control in the header drives all clock inputs at a common rate (0.5 to 10 Hz); counters still need their enables (e.g. ENP/ENT on the 74161). Active-low inputs (overline) start at 1. The enable inputs of the 74240/244/541 bus drivers are assumed active; timers and analogue parts are not simulated.</p>
 </section></div>
 
 
@@ -1519,7 +1532,15 @@ function makeSim(svg,chip,n,d){
   prev=Object.fromEntries(d.i.map(k=>[k,lv[pin[k]]]));
   svg.classList.add("live");
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p;lv[p]=lv[p]?0:1;run()});
+  // für den globalen Takt: Takteingänge (Präfix ">" im Block oder typische Taktnamen) von außen setzen
+  svg._clk=clockPins(chip,d);svg._set=(p,v)=>{if(lv[p]===v)return;lv[p]=v;run()};
   run()}
+function clockPins(chip,d){const nm=pinNames(chip),mt=pinMatcher(nm),ps=new Set();
+  (chip.e||[]).forEach(([,ins])=>ins.filter(x=>/^!?>/.test(x)).forEach(x=>mt(x).forEach(p=>ps.add(p))));
+  d.i.forEach(k=>{if(/^(\d?(CLK|CP)\d?|CLK[AB]|CK[AB]|φI)$/.test(k))ps.add(nm.indexOf(k)+1)});
+  const inp=new Set(d.i.map(k=>nm.indexOf(k)+1));let l=[...ps].filter(p=>inp.has(p));
+  if(l.some(p=>nm[p-1]==="UP"))l=l.filter(p=>nm[p-1]!=="DOWN");   // Vor-/Rückwärtszähler: nur aufwärts takten
+  return l}
 const simInputs=chip=>{const d=SIM[chip.id];if(!d)return new Set();const nm=pinNames(chip);
   return new Set(d.i.map(k=>nm.indexOf(k)+1).filter(p=>p>0))};
 // ───────────── Pinfunktionen für die Tabelle „Pinbelegung“ ─────────────
@@ -1867,7 +1888,19 @@ document.addEventListener('click',()=>setTimeout(spy,350));
 
 // Sprache und Darstellung (im Browser gemerkt)
 const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']};
-function langTexts(){const en=root.lang==='en';[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
+// Globaler Takt: schaltet alle Takteingänge der bedienbaren Schaltbilder im gewählten Rhythmus um
+{let timer=null,lvl=0;const btn=$('clkBtn'),hz=$('clkHz'),led=$('clkLed');
+ try{const v=localStorage.getItem('clkHz');if(v&&[...hz.options].some(o=>o.value===v))hz.value=v}catch(x){}
+ const tick=()=>{lvl^=1;led.classList.toggle('on',!!lvl);
+   document.querySelectorAll('svg.live').forEach(s=>{if(s._clk)s._clk.forEach(p=>s._set(p,lvl))})};
+ const start=()=>{clearInterval(timer);timer=setInterval(tick,500/+hz.value)};
+ window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.textContent=on?(en?'■ Stop':'■ Stopp'):'▶ Start';btn.setAttribute('aria-pressed',String(on));
+   btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
+   [...hz.options].forEach(o=>o.textContent=(en?o.value:o.value.replace('.',','))+' Hz')};
+ btn.onclick=()=>{if(timer){clearInterval(timer);timer=null}else{start();tick()}clkLabel()};
+ hz.onchange=()=>{try{localStorage.setItem('clkHz',hz.value)}catch(x){}if(timer)start()};
+ clkLabel()}
+function langTexts(){const en=root.lang==='en';window.clkLabel&&clkLabel();[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
  $('q').placeholder=en?'Number or function, e.g. 74595 or NAND':'Nummer oder Funktion, z. B. 74595 oder NAND';$('q').setAttribute('aria-label',en?'Find a chip':'Chip suchen');
  $('menuBtn').setAttribute('aria-label',en?'Menu':'Menü');$('navClose').setAttribute('aria-label',en?'Close menu':'Menü schließen');allLabel()}
 $('sLang').value=root.lang;langTexts();

@@ -32,6 +32,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   (kein Prüfhinweis, kein Datenblatt-Link), nur die Anzahl geprüfter Chips in der Übersicht.
 - `f` (optional): Pinfunktion aus dem Datenblatt `{Pinnummer: "de§en"}` – hat Vorrang vor dem automatischen Text aus `src/pins.js`.
 - Digitale Chips bekommen nach Möglichkeit einen Eintrag in `SIM` (low-aktive Eingänge starten auf 1).
+  Takteingänge mit Präfix `>` im Block (oder Namen wie CLK, CP, CKA) treibt der globale Takt in der Kopfleiste mit.
 
 ## Gestaltung (verbindlich, wie ESP32 Mini CPU / Oscilloscope Clock, Vorlage Siemens iX)
 - Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --rad`),

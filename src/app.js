@@ -110,7 +110,19 @@ document.addEventListener('click',()=>setTimeout(spy,350));
 
 // Sprache und Darstellung (im Browser gemerkt)
 const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']};
-function langTexts(){const en=root.lang==='en';[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
+// Globaler Takt: schaltet alle Takteingänge der bedienbaren Schaltbilder im gewählten Rhythmus um
+{let timer=null,lvl=0;const btn=$('clkBtn'),hz=$('clkHz'),led=$('clkLed');
+ try{const v=localStorage.getItem('clkHz');if(v&&[...hz.options].some(o=>o.value===v))hz.value=v}catch(x){}
+ const tick=()=>{lvl^=1;led.classList.toggle('on',!!lvl);
+   document.querySelectorAll('svg.live').forEach(s=>{if(s._clk)s._clk.forEach(p=>s._set(p,lvl))})};
+ const start=()=>{clearInterval(timer);timer=setInterval(tick,500/+hz.value)};
+ window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.textContent=on?(en?'■ Stop':'■ Stopp'):'▶ Start';btn.setAttribute('aria-pressed',String(on));
+   btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
+   [...hz.options].forEach(o=>o.textContent=(en?o.value:o.value.replace('.',','))+' Hz')};
+ btn.onclick=()=>{if(timer){clearInterval(timer);timer=null}else{start();tick()}clkLabel()};
+ hz.onchange=()=>{try{localStorage.setItem('clkHz',hz.value)}catch(x){}if(timer)start()};
+ clkLabel()}
+function langTexts(){const en=root.lang==='en';window.clkLabel&&clkLabel();[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
  $('q').placeholder=en?'Number or function, e.g. 74595 or NAND':'Nummer oder Funktion, z. B. 74595 oder NAND';$('q').setAttribute('aria-label',en?'Find a chip':'Chip suchen');
  $('menuBtn').setAttribute('aria-label',en?'Menu':'Menü');$('navClose').setAttribute('aria-label',en?'Close menu':'Menü schließen');allLabel()}
 $('sLang').value=root.lang;langTexts();

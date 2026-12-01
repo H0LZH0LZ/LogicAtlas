@@ -190,6 +190,14 @@ function makeSim(svg,chip,n,d){
   prev=Object.fromEntries(d.i.map(k=>[k,lv[pin[k]]]));
   svg.classList.add("live");
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p;lv[p]=lv[p]?0:1;run()});
+  // für den globalen Takt: Takteingänge (Präfix ">" im Block oder typische Taktnamen) von außen setzen
+  svg._clk=clockPins(chip,d);svg._set=(p,v)=>{if(lv[p]===v)return;lv[p]=v;run()};
   run()}
+function clockPins(chip,d){const nm=pinNames(chip),mt=pinMatcher(nm),ps=new Set();
+  (chip.e||[]).forEach(([,ins])=>ins.filter(x=>/^!?>/.test(x)).forEach(x=>mt(x).forEach(p=>ps.add(p))));
+  d.i.forEach(k=>{if(/^(\d?(CLK|CP)\d?|CLK[AB]|CK[AB]|φI)$/.test(k))ps.add(nm.indexOf(k)+1)});
+  const inp=new Set(d.i.map(k=>nm.indexOf(k)+1));let l=[...ps].filter(p=>inp.has(p));
+  if(l.some(p=>nm[p-1]==="UP"))l=l.filter(p=>nm[p-1]!=="DOWN");   // Vor-/Rückwärtszähler: nur aufwärts takten
+  return l}
 const simInputs=chip=>{const d=SIM[chip.id];if(!d)return new Set();const nm=pinNames(chip);
   return new Set(d.i.map(k=>nm.indexOf(k)+1).filter(p=>p>0))};

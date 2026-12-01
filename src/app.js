@@ -26,7 +26,6 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,rows=n/2;
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- ${c.v?`<p class="vf">✓ ${two("Pinbelegung geprüft gegen","Pinout checked against")} <a href="${esc(c.v.q)}" target="_blank" rel="noopener">${esc(c.v.n)}</a> (${esc(c.v.d)})</p>`:""}
  <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details></article>`}
 
 // Schaltbilder einsetzen

@@ -1,7 +1,7 @@
 # Prüfprotokoll
 
 Jede Pinbelegung wird gegen ein Datenblatt des Herstellers geprüft (fünf Chips pro Nacht).
-Geprüfte Chips tragen in `src/data.js` den Vermerk `v` und zeigen ihn auf der Seite an.
+Geprüfte Chips tragen in `src/data.js` den Vermerk `v` (Quelle und Datum). Auf der Seite erscheint er nicht, nur die Zahl der geprüften Chips in der Übersicht.
 
 | Datum | Chip | Quelle | Ergebnis |
 |---|---|---|---|

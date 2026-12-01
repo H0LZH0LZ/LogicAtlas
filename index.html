@@ -114,7 +114,6 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .fig .hint{font-size:12px;color:var(--mute);text-align:center;margin:2px 0 4px}
 .chip p{margin:6px 0}
 .use{font-size:14px;color:var(--mute)}
-.vf{font-size:12.5px;color:var(--mute)}
 .chip details{margin:8px 0 0}
 .chip summary{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:var(--rad);
  background:var(--card2);color:var(--fg);font:600 13px/1 var(--sans);cursor:pointer;list-style:none;user-select:none}
@@ -1461,7 +1460,6 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,rows=n/2;
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- ${c.v?`<p class="vf">✓ ${two("Pinbelegung geprüft gegen","Pinout checked against")} <a href="${esc(c.v.q)}" target="_blank" rel="noopener">${esc(c.v.n)}</a> (${esc(c.v.d)})</p>`:""}
  <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details></article>`}
 
 // Schaltbilder einsetzen

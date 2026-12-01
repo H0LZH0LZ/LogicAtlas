@@ -26,7 +26,8 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   Präfix `>` = Takt, `!` = Negation. Nicht passende Namen sind interne Signale (nur beschriftet).
 - `t/d/u`: Titel, Beschreibung, Einsatz als `[de, en]`. Fakten nur, wenn sicher belegt.
 - `v`: Prüfvermerk `{n: "Hersteller Typ (Dokumentnummer)", q: "URL", d: "JJJJ-MM-TT"}` – **nur setzen, wenn alle
-  Pins (Nummer, Name, Funktion) und die Gatter-/Blockzuordnung mit dem Datenblatt übereinstimmen.**
+  Pins (Nummer, Name, Funktion) und die Gatter-/Blockzuordnung mit dem Datenblatt übereinstimmen.** Der Vermerk wird auf der Seite nicht angezeigt
+  (kein Prüfhinweis, kein Datenblatt-Link), nur die Anzahl geprüfter Chips in der Übersicht.
 - Digitale Chips bekommen nach Möglichkeit einen Eintrag in `SIM` (low-aktive Eingänge starten auf 1).
 
 ## Gestaltung (verbindlich, wie ESP32 Mini CPU / Oscilloscope Clock, Vorlage Siemens iX)

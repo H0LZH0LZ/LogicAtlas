@@ -1148,7 +1148,7 @@ function route(g,ws,edge,end,ch,lab,sgn){
         c+=far.bys.filter(y=>ins(y,near)).length+near.pys.filter(y=>ins(y,far)).length}
       if(c<bc){bc=c;best=ln}if(c===0)break}
     w.ln=best;placed.push(w)});
-  const nl=Math.max(0,...order.map(w=>w.ln)),c0=edge+sgn*(lab+8),c1=end-sgn*10,G=nl?Math.min(7,Math.abs(c1-c0)/nl):0;
+  const nl=Math.max(0,...order.map(w=>w.ln)),c0=edge+sgn*(lab+8),c1=end-sgn*12,G=nl?Math.min(11,Math.abs(c1-c0)/nl):0;
   order.forEach(w=>w.x=c1-sgn*G*w.ln);
   const seen={};
   ws.forEach(w=>{const x=w.x;

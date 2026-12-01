@@ -126,8 +126,6 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .pins td.n{color:var(--mute);width:2.5em}
 .pins td.r{text-align:right}
 .ol{text-decoration:overline}
-.ds{display:inline-flex;align-items:center;min-height:34px;margin:8px 0 0 8px;font-size:14px;font-weight:600;text-decoration:none}
-.ds:hover{text-decoration:underline}
 
 /* Schaltbild: Farben aus den Variablen, Pegel 1 in --hi */
 .chipsvg .body{fill:var(--card);stroke:var(--fg);stroke-width:2}
@@ -230,7 +228,6 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <a class="row" href="https://de.wikipedia.org/wiki/Liste_der_integrierten_Schaltkreise_der_4000er-Familie" target="_blank" rel="noopener" data-l="de"><span>4000er-Liste<span class="note">Wikipedia: CMOS-Reihe</span></span><span>↗</span></a>
  <a class="row" href="https://en.wikipedia.org/wiki/List_of_4000-series_integrated_circuits" target="_blank" rel="noopener" data-l="en"><span>4000 list<span class="note">Wikipedia: CMOS family</span></span><span>↗</span></a>
  <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Galerie, die zu dieser Seite angeregt hat</span><span data-l="en">Gallery that inspired this page</span></span></span><span>↗</span></a>
- <a class="row" href="https://h0lzh0lz.github.io/esp32-mini-cpu/" target="_blank" rel="noopener"><span>ESP32 Mini CPU<span class="note"><span data-l="de">Animierte CPU aus solchen Bausteinen</span><span data-l="en">Animated CPU built from such parts</span></span></span><span>↗</span></a>
 </section></div>
 
 <div class="grp"><h2 id="kap1" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">1 Schaltbilder lesen</span><span data-l="en">1 Reading the diagrams</span></h2>
@@ -1032,8 +1029,9 @@ const portText=s=>s.replace(/^([~!>]*)\d(?=[A-Za-z~])/,"$1");
 function pinMatcher(names){
   const nm=names.map(plain),tok=nm.map(s=>s.split(" "));
   const all=f=>nm.map((s,i)=>f(s,tok[i])?i+1:0).filter(Boolean);
-  return x=>{x=plain(x);if(!x)return [];
-    let m=all(s=>s===x);if(m.length)return m.length===1?m:[];
+  return x=>{const raw=x.replace(/[!>]/g,""),ex=names.map((s,i)=>s===raw?i+1:0).filter(Boolean);if(ex.length===1)return ex;
+    x=plain(x);if(!x)return [];
+    let m=all(s=>s===x);if(m.length)return m.length===1?m:[];  // gleichnamig (Q und ~Q): oben schon exakt aufgelöst
     m=all((s,t)=>t.includes(x));if(m.length===1)return m;
     const r=/^([A-Z/]+)(\d+)–([A-Z/]+)(\d+)$/.exec(x);
     if(r&&r[1]===r[3]){const set=new Set();for(let k=+r[2];k<=+r[4];k++)set.add(r[1]+k);return all((s,t)=>t.some(u=>set.has(u)))}
@@ -1458,13 +1456,12 @@ const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,rows=n/2;
  let pins="";for(let r=0;r<rows;r++){const L=r+1,Rr=n-r;pins+=`<tr><td class="n">${L}</td><td>${ol(nm[L-1])}</td><td class="r">${ol(nm[Rr-1])}</td><td class="n r">${Rr}</td></tr>`}
- const q=encodeURIComponent((c.s==="ttl"?"74LS"+c.id.slice(2):c.s==="cmos"?"CD"+c.id+"B":c.id)+" datasheet");
  const live=isLive(c);
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- ${c.v?`<p class="vf">✓ ${two("Pinbelegung geprüft gegen","Pinout checked against")} <a href="${esc(c.v.q)}" target="_blank" rel="noopener">${esc(c.v.n)}</a> (${esc(c.v.d)})</p>`:`<p class="vf">${two("Pinbelegung noch nicht gegen ein Datenblatt geprüft","Pinout not yet checked against a datasheet")}</p>`}
- <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details><a class="ds" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${two("Datenblatt suchen ↗","Find datasheet ↗")}</a></article>`}
+ ${c.v?`<p class="vf">✓ ${two("Pinbelegung geprüft gegen","Pinout checked against")} <a href="${esc(c.v.q)}" target="_blank" rel="noopener">${esc(c.v.n)}</a> (${esc(c.v.d)})</p>`:""}
+ <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details></article>`}
 
 // Schaltbilder einsetzen
 document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);

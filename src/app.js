@@ -22,13 +22,12 @@ const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,rows=n/2;
  let pins="";for(let r=0;r<rows;r++){const L=r+1,Rr=n-r;pins+=`<tr><td class="n">${L}</td><td>${ol(nm[L-1])}</td><td class="r">${ol(nm[Rr-1])}</td><td class="n r">${Rr}</td></tr>`}
- const q=encodeURIComponent((c.s==="ttl"?"74LS"+c.id.slice(2):c.s==="cmos"?"CD"+c.id+"B":c.id)+" datasheet");
  const live=isLive(c);
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- ${c.v?`<p class="vf">✓ ${two("Pinbelegung geprüft gegen","Pinout checked against")} <a href="${esc(c.v.q)}" target="_blank" rel="noopener">${esc(c.v.n)}</a> (${esc(c.v.d)})</p>`:`<p class="vf">${two("Pinbelegung noch nicht gegen ein Datenblatt geprüft","Pinout not yet checked against a datasheet")}</p>`}
- <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details><a class="ds" href="https://www.google.com/search?q=${q}" target="_blank" rel="noopener">${two("Datenblatt suchen ↗","Find datasheet ↗")}</a></article>`}
+ ${c.v?`<p class="vf">✓ ${two("Pinbelegung geprüft gegen","Pinout checked against")} <a href="${esc(c.v.q)}" target="_blank" rel="noopener">${esc(c.v.n)}</a> (${esc(c.v.d)})</p>`:""}
+ <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw"><table class="pins">${pins}</table></div></details></article>`}
 
 // Schaltbilder einsetzen
 document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);

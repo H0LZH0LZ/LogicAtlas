@@ -42,8 +42,9 @@ const portText=s=>s.replace(/^([~!>]*)\d(?=[A-Za-z~])/,"$1");
 function pinMatcher(names){
   const nm=names.map(plain),tok=nm.map(s=>s.split(" "));
   const all=f=>nm.map((s,i)=>f(s,tok[i])?i+1:0).filter(Boolean);
-  return x=>{x=plain(x);if(!x)return [];
-    let m=all(s=>s===x);if(m.length)return m.length===1?m:[];
+  return x=>{const raw=x.replace(/[!>]/g,""),ex=names.map((s,i)=>s===raw?i+1:0).filter(Boolean);if(ex.length===1)return ex;
+    x=plain(x);if(!x)return [];
+    let m=all(s=>s===x);if(m.length)return m.length===1?m:[];  // gleichnamig (Q und ~Q): oben schon exakt aufgelöst
     m=all((s,t)=>t.includes(x));if(m.length===1)return m;
     const r=/^([A-Z/]+)(\d+)–([A-Z/]+)(\d+)$/.exec(x);
     if(r&&r[1]===r[3]){const set=new Set();for(let k=+r[2];k<=+r[4];k++)set.add(r[1]+k);return all((s,t)=>t.some(u=>set.has(u)))}

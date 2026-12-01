@@ -9,7 +9,7 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | `index.html` | **Erzeugt** – nie direkt bearbeiten. Eine Datei, CSS und JS inline |
 | `src/shell.html` | Seitengerüst, CSS, statische Abschnitte (Projekt, Links, 1 Schaltbilder lesen, 8 Herkunft) |
 | `src/data.js` | `SERIES`, `CATS`, `CHIPS` – alle Chipdaten (Format steht oben in der Datei) |
-| `src/render.js` | SVG-Zeichner: verdrahtete Gatter (`g`), Funktionsblöcke (`e`) mit Leitungen zu den Pins, Busse |
+| `src/render.js` | SVG-Zeichner: verdrahtete Gatter (`g`), Funktionsblöcke (`e`) mit Leitungen zu den Pins, Busse; `DRAW[id]` = eigene Innenschaltung (z. B. 555 mit Spannungsteiler, Komparatoren, Flipflop, Entladetransistor), wenn Blöcke die Schaltung nicht treffen |
 | `src/pins.js` | Spalte „Funktion“ der Pinbelegung: Gatter automatisch, sonst Regeln je Funktionsgruppe, Wörterbuch und Sonderfälle `PF_CHIP` |
 | `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
 | `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche (Nummer und Funktion) |

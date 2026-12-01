@@ -1208,6 +1208,65 @@ function route(g,ws,edge,end,ch,lab,sgn){
       if(w.a>w.lo+.5&&w.a<w.hi-.5)dot(x,w.a);return}
     el("polyline",{points:x==null?`${edge},${w.a} ${w.end},${w.a}`:`${edge},${w.a} ${x},${w.a} ${x},${w.b} ${w.end},${w.b}`,class:"w","data-n":w.pin},g)})}
 
+// ── Eigene Innenschaltungen (statt Funktionsblöcken), wenn die Blockdarstellung die Schaltung nicht trifft
+// Aufruf mit Gehäusekanten x0/x1, Pinhöhen yRow(r), Unterkante yb; Leitungen von Pins tragen data-n
+const DRAW={};
+// Bauteile
+const sch={
+  w:(g,pts,n)=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:"w",...(n?{"data-n":n}:{})},g),
+  dot:(g,x,y)=>el("circle",{cx:x,cy:y,r:1.9,class:"dot"},g),
+  res:(g,x,y1,y2,t,na,nb)=>{const h=Math.min(22,y2-y1-8),yc=(y1+y2)/2;sch.w(g,[[x,y1],[x,yc-h/2]],na);sch.w(g,[[x,yc+h/2],[x,y2]],nb);
+    el("rect",{x:x-4,y:yc-h/2,width:8,height:h,class:"gate"},g);if(t)el("text",{x:x+7,y:yc+3,class:"ep","font-size":7},g).textContent=t},
+  gnd:(g,x,y)=>{sch.w(g,[[x,y],[x,y+6]],"gnd");el("line",{x1:x-7,y1:y+6,x2:x+7,y2:y+6,class:"w","data-n":"gnd"},g);
+    el("line",{x1:x-4.5,y1:y+9,x2:x+4.5,y2:y+9,class:"w","data-n":"gnd"},g);el("line",{x1:x-2,y1:y+12,x2:x+2,y2:y+12,class:"w","data-n":"gnd"},g)},
+  // Komparator / Verstärker: Spitze bei xt, Grundseite bei xb (links oder rechts), Eingänge auf Höhe yA (oben) und yB
+  amp:(g,xb,xt,y1,y2,sA,sB,yA,yB,sym="▷")=>{const de=el("g",{"data-l":"de"},g),en=el("g",{"data-l":"en"},g),xl=Math.min(xb,xt);
+    el("path",{d:`M${xb},${y1} L${xt},${(y1+y2)/2} L${xb},${y2} Z`,class:"gate"},en);
+    el("rect",{x:xl,y:y1,width:Math.abs(xt-xb),height:y2-y1,class:"gate"},de);
+    el("text",{x:xl+Math.abs(xt-xb)/2,y:y1+11,"text-anchor":"middle",class:"gsign"},de).textContent=sym;
+    const dx=xt>xb?4:-4,an=xt>xb?"start":"end";
+    if(sA)el("text",{x:xb+dx,y:yA+3,"text-anchor":an,class:"gsign"},g).textContent=sA;
+    if(sB)el("text",{x:xb+dx,y:yB+3,"text-anchor":an,class:"gsign"},g).textContent=sB},
+  txt:(g,x,y,t,an="start",fs=7.5)=>label(g,t,x,y,an,fs,"ep")};
+
+DRAW["555"]=(g,x0,x1,yRow,yb)=>{
+  const [y1,y2,y3,y4]=[0,1,2,3].map(yRow),W=x1-x0,X=r=>x0+r,w=sch.w;
+  const xd=X(W-84),xc=X(W-34);                 // Spannungsteiler, CTRL-Zuleitung
+  const n1=(y2+y3)/2,n2=y4+20;                  // Abgriffe ⅔ VCC und ⅓ VCC
+  // Spannungsteiler 3 × 5 kΩ zwischen VCC und Masse
+  w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y2-4,"5k",8,5);w(g,[[xd,y2-4],[xd,n1]],5);w(g,[[xd,n1],[xd,y3+10]],5);sch.res(g,xd,y3+10,n2,"5k",5,"n2");sch.res(g,xd,n2,yb-14,"5k","n2","gnd");sch.gnd(g,xd,yb-14);sch.dot(g,xd,n1);sch.dot(g,xd,n2);
+  sch.txt(g,xd-5,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-5,n2-5,"1/3 VCC","end",6.5);
+  // CTRL an den ⅔-Abgriff
+  w(g,[[x1,y4],[xc,y4],[xc,n1],[xd,n1]],5);
+  // Komparator 1: THR (+) gegen ⅔ VCC (−) → R
+  const c1b=X(W-122),c1t=X(W-160),c1y=(n1+y3)/2;
+  w(g,[[xd,n1],[c1b,n1]],5);w(g,[[x1,y3],[c1b,y3]],6);
+  sch.amp(g,c1b,c1t,n1-10,y3+10,"−","+",n1,y3,"▷");
+  // Flipflop
+  const fx1=X(W-226),fx2=X(W-182),ft=y2-24,fbm=y3+22;
+  el("rect",{x:fx1,y:ft,width:fx2-fx1,height:fbm-ft,class:"gate"},g);
+  el("text",{x:(fx1+fx2)/2,y:ft+10,"text-anchor":"middle",class:"et"},g).textContent="FF";
+  w(g,[[c1t,c1y],[fx2,c1y]]);sch.txt(g,fx2-3,c1y+3,"R","end");
+  // Komparator 2: ⅓ VCC (+) gegen TRIG (−) → S
+  const c2b=X(108),c2t=X(146),c2y=(y2+y2+30)/2;
+  w(g,[[x0,y2],[c2b,y2]],2);w(g,[[xd,n2],[X(96),n2],[X(96),y2+30],[c2b,y2+30]],"n2");
+  sch.amp(g,c2b,c2t,y2-10,y2+40,"−","+",y2,y2+30);
+  w(g,[[c2t,c2y],[fx1,c2y]]);sch.txt(g,fx1+3,c2y+3,"S");
+  // Ausgang: Q → Treiber → OUT
+  w(g,[[fx1,y3],[X(78),y3]]);sch.txt(g,fx1+3,y3+3,"Q");
+  sch.amp(g,X(78),X(48),y3-11,y3+11,"","","","","▷");w(g,[[X(48),y3],[x0,y3]],3);
+  // RESET (low-aktiv) an das Flipflop
+  const xr=(fx1+fx2)/2;w(g,[[x0,y4],[xr,y4],[xr,fbm+5]],4);el("circle",{cx:xr,cy:fbm+2.5,r:2.5,class:"bub"},g);
+  sch.txt(g,xr,fbm-4,"~R","middle");
+  // Entladetransistor (NPN): Basis an Q̄, Kollektor an DIS, Emitter an Masse
+  const by=y2-12,bx=X(W-168);w(g,[[fx2,by],[bx,by]],"qn");sch.txt(g,fx2-3,by+3,"~Q","end");
+  el("line",{x1:bx,y1:by-9,x2:bx,y2:by+9,class:"w","stroke-width":2,"data-n":"qn"},g);
+  const kx=bx+13;w(g,[[bx,by-4],[kx,by-12]],7);w(g,[[bx,by+4],[kx,by+12]],"gnd");
+  el("path",{d:`M${kx},${by+12} l-5.5,-0.6 l2.6,-3.6 Z`,class:"dot"},g);sch.gnd(g,kx,by+12);
+  w(g,[[kx,by-12],[X(W-100),by-12],[X(W-100),y2],[x1,y2]],7);
+  // Masse-Pin
+  w(g,[[x0,y1],[X(52),y1]],1);sch.gnd(g,X(52),y1)};
+
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
   const names=pinNames(chip),n=names.length,rows=n/2;
@@ -1217,7 +1276,9 @@ function drawChip(chip,opt={}){
   const lw=Math.max(...names.slice(0,rows).map(s=>plain(s).length))*fs*MONO;
   const rw=Math.max(...names.slice(rows).map(s=>plain(s).length))*fs*MONO;
   let center=120,B=null,cL=0,cR=0,s=1;P=24;
-  if(isW){if(new Set(chip.g.map(x=>pinPos(x[1][0],n).side)).size>1)center=168;
+  const cust=DRAW[chip.id];let extra=0;
+  if(cust){center=430-lw-rw-22;P=60;extra=56}
+  else if(isW){if(new Set(chip.g.map(x=>pinPos(x[1][0],n).side)).size>1)center=168;
     if(chip.g.some(x=>pinPos(x[1][0],n).side!==pinPos(x[2],n).side))center=110}
   else if(es){B=prepBlocks(es,names,n);
     const cnt=sd=>B.reduce((a,b)=>a+b[sd].filter(p=>p.pin).length,0);
@@ -1227,7 +1288,7 @@ function drawChip(chip,opt={}){
     const bhh=rows*P+P*.5;s=Math.min(1,(bhh-16)/(H-16));
     center=Math.max(...B.map(b=>b.w))*s+cL+cR+10}
   const bw=Math.max(rows<=2?130:150,Math.round(lw+rw+center+22));
-  const bh=rows*P+P*.5, M=PIN_LEN+20;
+  const bh=rows*P+P*.5+extra, M=PIN_LEN+20;
   const W=bw+2*M, Hh=bh+16;
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"});
   const g=el("g",{},svg);
@@ -1246,7 +1307,8 @@ function drawChip(chip,opt={}){
   if(B){B.forEach(b=>b.ports.forEach(p=>{if(p.bus)p.bus.forEach(q=>used.add(q));else if(p.pin)used.add(p.pin)}));
     // Blockspalte mittig zwischen den Kanälen
     drawBlocks(g,B,x0,x1,lw+(bw-lw-rw-22-center)/2,rw,yRow,y0,bh,cL,cR,s,n)}
-  if(isW)drawGates(g,chip,n,x0,x1,yRow,lw,rw);
+  if(isW&&!cust)drawGates(g,chip,n,x0,x1,yRow,lw,rw);
+  if(cust){cust(g,x0,x1,yRow,y0+bh);for(let i=1;i<=n;i++)used.add(i)}
   // Pinnamen: über der Leitung, sonst mittig zur Pinreihe
   for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),inp=io.has(i+1),onWire=isW||used.has(i+1);
     const y=yRow(row)+(onWire?-3:fs*.35);

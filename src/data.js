@@ -77,6 +77,7 @@ const CHIPS = [
     "Like the 7400 but with open-collector outputs. Several outputs may share one pull-up resistor (wired AND)."],
  u:["Busleitungen, Pegelanpassung, LED-Ansteuerung.","Bus lines, level matching, driving LEDs."]},
 {id:"7404",s:"ttl",c:"gate",p:HEX,g:HEXG("inv"),
+ v:{n:"Texas Instruments SN74HC04 (SCLS078H)",q:"https://www.ti.com/lit/gpn/sn74hc04",d:"2026-12-01"},
  t:["6 Inverter","Hex inverter"],
  d:["Sechs NICHT-Gatter in einem Gehäuse – einer der meistverbauten Logik-ICs überhaupt.","Six NOT gates in one package – one of the most widely used logic ICs of all."],
  u:["Signale invertieren, Quarzoszillatoren, Pufferstufen.","Inverting signals, crystal oscillators, buffer stages."]},

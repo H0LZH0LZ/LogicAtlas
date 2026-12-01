@@ -10,3 +10,4 @@ Geprüfte Chips tragen in `src/data.js` den Vermerk `v` und zeigen ihn auf der S
 | 2026-12-01 | 7400 | Texas Instruments SN74HC00 (SCLS181H), Pin Functions | Alle 14 Pins und die Zuordnung 1A,1B→1Y … 4A,4B→4Y stimmen überein. Keine Änderung. |
 | 2026-12-01 | 7402 | Texas Instruments SN74HC02 (SCLS076G), Pin Functions | Alle 14 Pins (Ausgang vorn: 1Y, 1A, 1B …) und die Zuordnung der vier NOR-Gatter stimmen überein. Keine Änderung. |
 | 2026-12-01 | 7403 | Texas Instruments SN74HC03 (SCLS077F), Pin Functions; Produktseite SN74LS03 (Open Collector) | Alle 14 Pins und die Gatterzuordnung stimmen überein (wie 7400). HC03 hat Open-Drain-, LS03 Open-Collector-Ausgänge, gleiche Pinbelegung. Keine Änderung. |
+| 2026-12-01 | 7404 | Texas Instruments SN74HC04 (SCLS078H), Pin Functions | Alle 14 Pins und die Zuordnung 1A→1Y … 6A→6Y stimmen überein. Keine Änderung. |

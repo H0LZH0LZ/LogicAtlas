@@ -46,6 +46,8 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   (`python3 -m http.server`, Playwright mit `/usr/bin/google-chrome`) ohne Konsolenfehler; neue/geänderte
   Schaltbilder per Screenshot ansehen.
 - Nach dem Push den Pages-Lauf prüfen: `https://api.github.com/repos/H0LZH0LZ/LogicAtlas/actions/runs?per_page=1`.
+- Sobald der Pages-Lauf erfolgreich ist (Änderung auf https://h0lzh0lz.github.io/LogicAtlas/ sichtbar): **Benachrichtigung
+  an den Nutzer schicken** (PushNotification), kurz was jetzt live ist. Schlägt der Lauf fehl, ebenfalls melden.
 
 ## Nächtliche Aufgabe: fünf Datenblätter pro Nacht
 1. Die ersten fünf Chips in `CHIPS` ohne `v` wählen (Reihenfolge der Datei), jeden einzeln abarbeiten (Schritte 2–4, 7).

@@ -14,6 +14,7 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
 | `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche (Nummer und Funktion) |
 | `src/build.py` | `python3 src/build.py` → schreibt `index.html` |
+| `tools/schaltbild_check.py` | Prüft alle Schaltbilder (DE/EN) auf Mini-Knicke in Leitungen und überlappende Texte |
 | `PRUEFPROTOKOLL.md` | Ein Eintrag pro Prüfung bzw. neuem Chip |
 
 Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit committen.
@@ -37,6 +38,10 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   Akzent grau (#5f6368 / #a1a1aa), Darstellung standardmäßig automatisch (folgt dem System), Schrift Raleway (Google Fonts) 300/400/600/700.
 - Alle Abschnitte sind beim Laden aufgeklappt, nur die Pinbelegung je Chip ist zugeklappt.
 - Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).
+- Schaltbilder sauber: **keine Mini-Knicke** in Leitungen (Anschluss liegt auf Pinhöhe oder der Knick ist deutlich,
+  ≥ 8 px) und **keine überlappenden Texte/Zeichen** in Bausteinen (Anschlussnamen, Titel, Funktionszeichen,
+  Schmitt-Trigger-/Open-Collector-Zeichen). Gilt auch für jeden neuen Chip; Abhilfe im Zeichner (`render.js`),
+  nicht durch Sonderfälle in den Daten.
 - Symbole: Deutsch DIN EN 60617 (Rechteck), Englisch ANSI/IEEE Std 91 (Kennform) – beides in `gateBox()`.
 - Keine externen Quellen außer Google Fonts, keine Frameworks.
 
@@ -44,7 +49,8 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 - Commit-Messages auf Deutsch. **Keine Links zu Claude-Sitzungen in Commits, Dateien oder PR-Texten.**
 - Vor dem Push prüfen: `node` Syntax-Check des Skripts in `index.html` und Seite im Headless-Chrome
   (`python3 -m http.server`, Playwright mit `/usr/bin/google-chrome`) ohne Konsolenfehler; neue/geänderte
-  Schaltbilder per Screenshot ansehen.
+  Schaltbilder per Screenshot ansehen. `python3 tools/schaltbild_check.py` muss „0 Knicke, 0 Überlappungen“
+  in beiden Sprachen melden.
 - Nach dem Push den Pages-Lauf prüfen: `https://api.github.com/repos/H0LZH0LZ/LogicAtlas/actions/runs?per_page=1`.
 - Sobald der Pages-Lauf erfolgreich ist (Änderung auf https://h0lzh0lz.github.io/LogicAtlas/ sichtbar): **Benachrichtigung
   an den Nutzer schicken** (PushNotification), kurz was jetzt live ist. Schlägt der Lauf fehl, ebenfalls melden.
@@ -61,7 +67,9 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 4. `v` setzen, Eintrag in `PRUEFPROTOKOLL.md` (Datum, Chip, Quelle, Ergebnis, Änderungen).
 5. Lässt sich ein Chip nicht abschließend prüfen: im Protokoll vermerken und den nächsten nehmen.
 6. **Haben alle Chips ein `v`:** bis zu fünf neue, gängige Chips ergänzen (Ideen unten) – vollständig: Pinbelegung,
-   `g` oder `e`, `t/d/u` zweisprachig, `SIM` wenn digital, und gleich gegen das Datenblatt geprüft (`v`).
+   `g` oder `e`, `t/d/u` zweisprachig, `SIM` wenn digital, Pinfunktionen (`f`/`PF_CHIP`, falls der automatische
+   Text nicht passt), und gleich gegen das Datenblatt geprüft (`v`). Schaltbild per Screenshot ansehen und
+   `tools/schaltbild_check.py` ohne Befund.
 7. Bauen, testen, committen, pushen, Pages-Lauf prüfen.
 
 Ideen für neue Chips: 74HC4067, 74HC4094, 74LS367, 74LS390, 74HC4020, 74HC14-Varianten, CD4026, CD4033,

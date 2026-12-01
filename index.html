@@ -1113,6 +1113,32 @@ function drawBlocks(g,B,x0,x1,lw,rw,yRow,y0,bh,cL,cR,s,n){
           const od=dOf(q),nd=od-(pos[j]-q.yy);if(Math.abs(od)<.05||!ok(nd))return}
         if(up){b.y-=up*s;b.h+=up;for(const sd2 of ["L","R"])b[sd2].forEach(q=>q.yy+=up);pos.forEach((v,j)=>pos[j]=v+up)}
         ps.forEach((q,j)=>q.yy=pos[j]);b.h=Math.max(b.h,pos[pos.length-1]+3)})}});
+  // Kein Anschluss auf der Höhe eines fremden Pins derselben Seite (sonst lägen zwei Leitungen übereinander):
+  // Anschluss in kleinen Schritten verschieben, bis er frei liegt
+  const rowsOf=sd=>B.flatMap(b=>b.ports.filter(p=>p.side===sd&&p.pin).flatMap(p=>p.bus?p.bus.map(q=>({pin:q,y:yRow(pinPos(q,B.n).row),bus:1})):[{pin:p.pin,y:yRow(p.row)}]));
+  const RW={L:rowsOf("L"),R:rowsOf("R")};
+  B.forEach((b,i)=>{const lim=((i<B.length-1?B[i+1].y-EGAP/2:bot+6)-b.y)/s;
+    for(const sd of ["L","R"]){const ps=b[sd];
+      ps.forEach((p,k)=>{if(!p.pin)return;const own=p.bus?p.bus:[p.pin];
+        const foreign=r=>!own.includes(r.pin)||p.bus&&!r.bus;
+        const bad=yy=>{const Y=b.y+(yy-2.6)*s;return RW[sd].some(r=>{const d=Math.abs(r.y-Y);return foreign(r)?d<5:p.bus&&d>.3&&d<5})};
+        if(!bad(p.yy))return;
+        const MIN=EF+1.5,jogOk=(q,yy)=>{if(!q.pin||q.bus)return true;const d=yRow(q.row)-(b.y+(yy-2.6)*s);return Math.abs(d)<.05||Math.abs(d)>=JOG};
+        // Bus: zuerst genau auf die nächste eigene Pinhöhe setzen
+        const steps=[];if(p.bus){const Y=b.y+(p.yy-2.6)*s;RW[sd].filter(r=>r.bus&&own.includes(r.pin)).forEach(r=>steps.push((r.y-Y)/s))}
+        for(let st=1;st<=16;st++)steps.push(st,-st);
+        for(const dv of steps){const pos=ps.map(q=>q.yy);pos[k]+=dv;
+          for(let j=k-1;j>=0;j--)if(pos[j+1]-pos[j]<MIN)pos[j]=pos[j+1]-MIN;
+          for(let j=k+1;j<ps.length;j++)if(pos[j]-pos[j-1]<MIN)pos[j]=pos[j-1]+MIN;
+          const up=Math.max(0,ETITLE+6-pos[0]);   // oben zu eng: Block nach oben verlängern, wenn Platz ist
+          if(up&&b.y-up*s<(i?B[i-1].y+B[i-1].h*s+EGAP/2:top-4))continue;
+          if(pos[pos.length-1]+3>lim)continue;
+          let ok=true;for(let j=0;j<ps.length&&ok;j++){const q=ps[j];if(pos[j]===q.yy)continue;
+            if(!jogOk(q,pos[j]))ok=false;else if(q.pin){const own2=q.bus?q.bus:[q.pin],Y=b.y+(pos[j]-2.6)*s;
+              if(RW[sd].some(r=>(!own2.includes(r.pin)||q.bus&&!r.bus)&&Math.abs(r.y-Y)<5))ok=false}}
+          if(!ok)continue;
+          if(up){b.y-=up*s;b.h+=up;for(const sd2 of ["L","R"])b[sd2].forEach(q=>q.yy+=up);pos.forEach((v,j)=>pos[j]=v+up)}
+          ps.forEach((q,j)=>q.yy=pos[j]);b.h=Math.max(b.h,pos[pos.length-1]+3);return}})}});
   B.forEach(b=>{const gg=el("g",{transform:`translate(${ex},${b.y}) scale(${s})`},g),w=EW/s;
     el("rect",{x:0,y:0,width:w,height:b.h,class:"eb"},gg);
     bi(gg,b.t,{x:w/2,y:10.5,"text-anchor":"middle",class:"et"});
@@ -1131,36 +1157,43 @@ function drawBlocks(g,B,x0,x1,lw,rw,yRow,y0,bh,cL,cR,s,n){
 // abwärts laufende Leitungen links (später = näher am Rand), aufwärts laufende rechts davon
 function route(g,ws,edge,end,ch,lab,sgn){
   ws.forEach(w=>{if(w.bus)w.a=w.bus.reduce((t,q)=>t+q.y,0)/w.bus.length});
+  // Pins, die mehrere Blöcke versorgen: eine gemeinsame senkrechte Leitung mit Abzweigen (Netz)
+  const byPin={};ws.filter(w=>!w.bus).forEach(w=>(byPin[w.pin]=byPin[w.pin]||[]).push(w));
+  ws=[...ws.filter(w=>w.bus),...Object.values(byPin).map(l=>l.length<2?l[0]:{pin:l[0].pin,a:l[0].a,net:l.map(w=>({b:w.b,end:w.end})),b:l.reduce((t,w)=>t+w.b,0)/l.length})];
   ws.sort((p,q)=>p.a-q.a||p.b-q.b);
   const bus=ws.filter(w=>w.bus),nb=ws.filter(w=>!w.bus);
-  const dn=nb.filter(w=>w.b-w.a>.5),upw=nb.filter(w=>w.a-w.b>.5);
+  const dn=nb.filter(w=>!w.net&&w.b-w.a>.5||w.net&&w.b>=w.a),upw=nb.filter(w=>!w.net&&w.a-w.b>.5||w.net&&w.b<w.a);
   // Reihenfolge von außen nach innen wie bisher (kreuzungsarm), Vergabe von innen nach außen
   const order=[...bus,...dn.slice().reverse(),...upw].reverse();
   // Spuren: Spur 0 liegt in festem Abstand vor dem Block, weitere nach außen im gleichen Abstand.
   // Jede Leitung nimmt die blocknächste Spur, auf der sie keine andere Leitung überlappt und möglichst nichts kreuzt
-  order.forEach(w=>{const ys=w.bus?[...w.bus.map(q=>q.y),w.b]:[w.a,w.b];w.lo=Math.min(...ys);w.hi=Math.max(...ys);
-    w.pys=w.bus?w.bus.map(q=>q.y):[w.a];w.bys=[w.b]});
+  order.forEach(w=>{w.bys=w.net?w.net.map(n=>n.b):[w.b];w.pys=w.bus?w.bus.map(q=>q.y):[w.a];
+    const ys=[...w.pys,...w.bys];w.lo=Math.min(...ys);w.hi=Math.max(...ys)});
   const ins=(y,u)=>y>u.lo+.5&&y<u.hi-.5,placed=[];
   order.forEach(w=>{let best=0,bc=Infinity;
     for(let ln=0;ln<order.length;ln++){let c=0;
-      for(const u of placed){if(u.ln===ln){if(w.lo<u.hi+3&&u.lo<w.hi+3)c+=1000;continue}
+      for(const u of placed){if(u.ln===ln){if(w.lo<u.hi+3&&u.lo<w.hi+3||w.pys.some(y=>u.bys.some(z=>Math.abs(y-z)<2))||u.pys.some(y=>w.bys.some(z=>Math.abs(y-z)<2)))c+=1000;continue}
         const [far,near]=ln>u.ln?[w,u]:[u,w];   // far = weiter außen
-        c+=far.bys.filter(y=>ins(y,near)).length+near.pys.filter(y=>ins(y,far)).length}
+        c+=far.bys.filter(y=>ins(y,near)).length+near.pys.filter(y=>ins(y,far)).length;
+        // gleiche Höhe: Pinleitung der inneren Spur und Blockleitung der äußeren lägen übereinander
+        if(near.pys.some(y=>far.bys.some(z=>Math.abs(y-z)<2)))c+=1000;
+        if(far.pys.some(y=>near.bys.some(z=>Math.abs(y-z)<2)))c+=50}
       if(c<bc){bc=c;best=ln}if(c===0)break}
     w.ln=best;placed.push(w)});
   const nl=Math.max(0,...order.map(w=>w.ln)),c0=edge+sgn*(lab+8),c1=end-sgn*12,G=nl?Math.min(11,Math.abs(c1-c0)/nl):0;
   order.forEach(w=>w.x=c1-sgn*G*w.ln);
-  const seen={};
+  const dot=(x,y)=>el("circle",{cx:x,cy:y,r:1.8,class:"dot"},g);
   ws.forEach(w=>{const x=w.x;
     if(w.bus){const ys=[...w.bus.map(q=>q.y),w.b],xb=x??(edge+end)/2;
       w.bus.forEach(q=>el("line",{x1:edge,y1:q.y,x2:xb,y2:q.y,class:"w","data-n":q.pin},g));
-      el("line",{x1:xb,y1:Math.min(...ys),x2:xb,y2:Math.max(...ys),class:"w bus"},g);
-      el("line",{x1:xb,y1:w.b,x2:w.end,y2:w.b,class:"w bus"},g);return}
-    el("polyline",{points:x==null?`${edge},${w.a} ${w.end},${w.a}`:`${edge},${w.a} ${x},${w.a} ${x},${w.b} ${w.end},${w.b}`,class:"w","data-n":w.pin},g);
-    (seen[w.pin]=seen[w.pin]||[]).push(w)});
-  // Abzweigpunkte bei Pins, die mehrere Blöcke versorgen
-  Object.values(seen).forEach(l=>{if(l.length<2)return;
-    const xs=l.map(w=>w.x??w.end).sort((p,q)=>sgn*(p-q));xs.slice(0,-1).forEach(x=>el("circle",{cx:x,cy:l[0].a,r:1.8,class:"dot"},g))})}
+      const mp=w.bus.map(q=>q.pin).join(",");
+      el("line",{x1:xb,y1:Math.min(...ys),x2:xb,y2:Math.max(...ys),class:"w bus","data-pins":mp},g);
+      el("line",{x1:xb,y1:w.b,x2:w.end,y2:w.b,class:"w bus","data-pins":mp},g);return}
+    if(w.net){const A={class:"w","data-n":w.pin};
+      el("line",{x1:edge,y1:w.a,x2:x,y2:w.a,...A},g);el("line",{x1:x,y1:w.lo,x2:x,y2:w.hi,...A},g);
+      w.net.forEach(n=>{el("line",{x1:x,y1:n.b,x2:n.end,y2:n.b,...A},g);if(n.b>w.lo+.5&&n.b<w.hi-.5)dot(x,n.b)});
+      if(w.a>w.lo+.5&&w.a<w.hi-.5)dot(x,w.a);return}
+    el("polyline",{points:x==null?`${edge},${w.a} ${w.end},${w.a}`:`${edge},${w.a} ${x},${w.a} ${x},${w.b} ${w.end},${w.b}`,class:"w","data-n":w.pin},g)})}
 
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
@@ -1175,7 +1208,7 @@ function drawChip(chip,opt={}){
     if(chip.g.some(x=>pinPos(x[1][0],n).side!==pinPos(x[2],n).side))center=110}
   else if(es){B=prepBlocks(es,names,n);
     const cnt=sd=>B.reduce((a,b)=>a+b[sd].filter(p=>p.pin).length,0);
-    cL=Math.max(12,cnt("L")*4.5+10);cR=Math.max(12,cnt("R")*4.5+10);
+    cL=Math.max(12,cnt("L")*6+12);cR=Math.max(12,cnt("R")*6+12);
     const H=B.reduce((a,b)=>a+b.h+EGAP,0)-EGAP+16;
     P=Math.max(24,Math.min(rows<=4?66:44,(H+P*.5)/rows));
     const bhh=rows*P+P*.5;s=Math.min(1,(bhh-16)/(H-16));

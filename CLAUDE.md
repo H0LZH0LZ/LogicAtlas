@@ -14,7 +14,7 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
 | `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche (Nummer und Funktion) |
 | `src/build.py` | `python3 src/build.py` → schreibt `index.html` |
-| `tools/schaltbild_check.py` | Prüft alle Schaltbilder (DE/EN) auf Mini-Knicke in Leitungen und überlappende Texte |
+| `tools/schaltbild_check.py` | Prüft alle Schaltbilder (DE/EN) auf Mini-Knicke, übereinanderliegende Leitungen und überlappende Texte |
 | `PRUEFPROTOKOLL.md` | Ein Eintrag pro Prüfung bzw. neuem Chip |
 
 Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit committen.
@@ -38,13 +38,15 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   Akzent grau (#5f6368 / #a1a1aa), Darstellung standardmäßig automatisch (folgt dem System), Schrift Raleway (Google Fonts) 300/400/600/700.
 - Alle Abschnitte sind beim Laden aufgeklappt, nur die Pinbelegung je Chip ist zugeklappt.
 - Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).
-- Schaltbilder sauber: **keine Mini-Knicke** in Leitungen (Anschluss liegt auf Pinhöhe oder der Knick ist deutlich,
+- Schaltbilder sauber: **niemals Leitungen übereinander** (weder waagrecht noch senkrecht, auch nicht mit kleinem
+  Versatz; kein Blockanschluss auf der Höhe eines fremden Pins), **keine Mini-Knicke** in Leitungen (Anschluss liegt auf Pinhöhe oder der Knick ist deutlich,
   ≥ 8 px) und **keine überlappenden Texte/Zeichen** in Bausteinen (Anschlussnamen, Titel, Funktionszeichen,
   Schmitt-Trigger-/Open-Collector-Zeichen). Gilt auch für jeden neuen Chip; Abhilfe im Zeichner (`render.js`),
   nicht durch Sonderfälle in den Daten.
 - Leitungsführung zwischen Pins und Bausteinen: jeder Knick so nah wie möglich am Baustein (innerste Spur in festem
   Abstand vor dem Baustein); nach außen gestaffelt nur, wo sich Leitungen sonst überlagern oder kreuzen würden,
-  Spuren in gleichem Abstand (`route()` in `render.js`). Gilt auch für neue Chips – beim Screenshot darauf achten.
+  Spuren in gleichem Abstand (`route()` in `render.js`). Ein Pin, der mehrere Bausteine versorgt, bekommt eine
+  gemeinsame senkrechte Leitung mit Abzweigpunkten. Gilt auch für neue Chips – beim Screenshot darauf achten.
 - Symbole: Deutsch DIN EN 60617 (Rechteck), Englisch ANSI/IEEE Std 91 (Kennform) – beides in `gateBox()`.
 - Keine externen Quellen außer Google Fonts, keine Frameworks.
 

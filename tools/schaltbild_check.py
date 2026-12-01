@@ -1,4 +1,4 @@
-# Prüft alle Schaltbilder auf Mini-Knicke in Leitungen und überlappende Texte (beide Sprachen)
+# Prüft alle Schaltbilder auf Mini-Knicke in Leitungen, übereinanderliegende Leitungen und überlappende Texte (beide Sprachen)
 # Aufruf im Repo-Wurzelordner: python3 tools/schaltbild_check.py  → Ausgabe muss „0 Knicke, 0 Überlappungen“ sein
 import pathlib, subprocess, sys, time
 from playwright.sync_api import sync_playwright
@@ -8,6 +8,15 @@ document.querySelectorAll('.fig[data-chip] svg').forEach(svg=>{const id=svg.clos
  svg.querySelectorAll('polyline').forEach(pl=>{const pts=pl.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number));
   for(let i=1;i<pts.length;i++){const dx=Math.abs(pts[i][0]-pts[i-1][0]),dy=Math.abs(pts[i][1]-pts[i-1][1]);
    if((dx<0.01&&dy>0.3&&dy<6)||(dy<0.01&&dx>0.3&&dx<3&&i>1&&i<pts.length-1))out.jogs.push(`${id} Pin ${pl.dataset.n}: Knick ${(dx+dy).toFixed(1)} px`)}});
+ // Leitungen verschiedener Netze, die übereinander liegen (gleiche Höhe bzw. gleiche x-Lage und überlappend)
+ const seg=[];svg.querySelectorAll('polyline.w,line.w').forEach((e,k)=>{const n=e.dataset.n||('bus'+k),ns=e.dataset.pins?e.dataset.pins.split(','):[n];
+  const pts=e.tagName==='line'?[[+e.getAttribute('x1'),+e.getAttribute('y1')],[+e.getAttribute('x2'),+e.getAttribute('y2')]]:e.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number));
+  for(let i=1;i<pts.length;i++)seg.push({n,ns,a:pts[i-1],b:pts[i]})});
+ for(let i=0;i<seg.length;i++)for(let j=i+1;j<seg.length;j++){const s1=seg[i],s2=seg[j];if(s1.ns.some(x=>s2.ns.includes(x)))continue;
+  const h=s=>Math.abs(s.a[1]-s.b[1])<.01,v=s=>Math.abs(s.a[0]-s.b[0])<.01;
+  const ov=(p1,p2,q1,q2)=>Math.min(Math.max(p1,p2),Math.max(q1,q2))-Math.max(Math.min(p1,p2),Math.min(q1,q2));
+  if(h(s1)&&h(s2)&&Math.abs(s1.a[1]-s2.a[1])<2&&ov(s1.a[0],s1.b[0],s2.a[0],s2.b[0])>-1)out.over.push(`${id}: Leitungen ${s1.n}/${s2.n} waagrecht übereinander`);
+  if(v(s1)&&v(s2)&&Math.abs(s1.a[0]-s2.a[0])<2&&ov(s1.a[1],s1.b[1],s2.a[1],s2.b[1])>-1)out.over.push(`${id}: Leitungen ${s1.n}/${s2.n} senkrecht übereinander`)}
  const T=[...svg.querySelectorAll('text.ep,text.et,text.gsym,text.gsign,path.mark,text.pn')].filter(e=>e.getBoundingClientRect().width>0).map(e=>({e,r:e.getBoundingClientRect()}));
  for(let i=0;i<T.length;i++)for(let j=i+1;j<T.length;j++){const a=T[i].r,b=T[j].r;
   const ix=Math.min(a.right,b.right)-Math.max(a.left,b.left),iy=Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top);

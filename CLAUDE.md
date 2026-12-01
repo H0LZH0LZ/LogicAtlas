@@ -31,7 +31,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 
 ## Gestaltung (verbindlich, wie ESP32 Mini CPU / Oscilloscope Clock, Vorlage Siemens iX)
 - Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --rad`),
-  Akzent grau (#5f6368 / #a1a1aa), Standard dunkel, Schrift Raleway (Google Fonts) 300/400/600/700.
+  Akzent grau (#5f6368 / #a1a1aa), Darstellung standardmäßig automatisch (folgt dem System), Schrift Raleway (Google Fonts) 300/400/600/700.
 - Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).
 - Symbole: Deutsch DIN EN 60617 (Rechteck), Englisch ANSI/IEEE Std 91 (Kennform) – beides in `gateBox()`.
 - Keine externen Quellen außer Google Fonts, keine Frameworks.

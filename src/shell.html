@@ -7,7 +7,7 @@
 <meta name="description" content="Anschlussbilder mit Innenschaltung klassischer Logik-ICs – 74xx, 4000er-CMOS, Analog, Treiber, Speicher und Prozessoren. Pinout diagrams with internal logic of classic ICs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='26' rx='1' fill='%231c1c1e' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3C/svg%3E">
 <!-- Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen -->
-<script>try{let m=localStorage.getItem('theme');if(m!=='light'&&m!=='dark'&&m!=='auto')m='dark';   // Standard: dunkel
+<script>try{let m=localStorage.getItem('theme');if(m!=='light'&&m!=='dark'&&m!=='auto')m='auto';   // Standard: automatisch (folgt der Systemeinstellung)
  if(m!=='auto'){document.documentElement.dataset.theme=m;document.documentElement.style.colorScheme=m}
  if(localStorage.getItem('navoff')==='1')document.documentElement.classList.add('navoff');
  const l=localStorage.getItem('lang');document.documentElement.lang=l==='de'||l==='en'?l:((navigator.language||'de').slice(0,2)==='de'?'de':'en')}catch(e){}
@@ -16,7 +16,7 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-/* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard dunkel */
+/* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
 :root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--rad:4px;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158}}

@@ -49,6 +49,8 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   Spuren in gleichem Abstand (`route()` in `render.js`). Ein Pin, der mehrere Bausteine versorgt, bekommt eine
   gemeinsame senkrechte Leitung mit Abzweigpunkten. Gilt auch für neue Chips – beim Screenshot darauf achten.
 - Symbole: Deutsch DIN EN 60617 (Rechteck), Englisch ANSI/IEEE Std 91 (Kennform) – beides in `gateBox()`.
+  Ausnahme eigene Innenschaltungen (`DRAW`, z. B. 555): wie das Blockschaltbild im Hersteller-Datenblatt (TI
+  „Simplified Schematic“), Komparatoren/Treiber als Dreieck, invertierende Eingänge mit Kreis; Widerstände DE Rechteck, EN Zickzack.
 - Keine externen Quellen außer Google Fonts, keine Frameworks.
 
 ## Arbeitsweise

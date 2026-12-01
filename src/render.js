@@ -202,7 +202,9 @@ const sch={
   w:(g,pts,n)=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:"w",...(n?{"data-n":n}:{})},g),
   dot:(g,x,y)=>el("circle",{cx:x,cy:y,r:1.9,class:"dot"},g),
   res:(g,x,y1,y2,t,na,nb)=>{const h=Math.min(22,y2-y1-8),yc=(y1+y2)/2;sch.w(g,[[x,y1],[x,yc-h/2]],na);sch.w(g,[[x,yc+h/2],[x,y2]],nb);
-    el("rect",{x:x-4,y:yc-h/2,width:8,height:h,class:"gate"},g);if(t)el("text",{x:x+7,y:yc+3,class:"ep","font-size":7},g).textContent=t},
+    el("rect",{x:x-4,y:yc-h/2,width:8,height:h,class:"gate","data-l":"de"},g);
+    {let d=`M${x},${yc-h/2}`;for(let k=0;k<6;k++)d+=` L${x+(k%2?-4:4)},${yc-h/2+h*(k+.5)/6}`;d+=` L${x},${yc+h/2}`;el("path",{d,class:"w","data-l":"en"},g)}
+    if(t)el("text",{x:x+7,y:yc+3,class:"ep","font-size":7},g).textContent=t},
   gnd:(g,x,y)=>{sch.w(g,[[x,y],[x,y+6]],"gnd");el("line",{x1:x-7,y1:y+6,x2:x+7,y2:y+6,class:"w","data-n":"gnd"},g);
     el("line",{x1:x-4.5,y1:y+9,x2:x+4.5,y2:y+9,class:"w","data-n":"gnd"},g);el("line",{x1:x-2,y1:y+12,x2:x+2,y2:y+12,class:"w","data-n":"gnd"},g)},
   // Komparator / Verstärker: Spitze bei xt, Grundseite bei xb (links oder rechts), Eingänge auf Höhe yA (oben) und yB
@@ -213,40 +215,39 @@ const sch={
     const dx=xt>xb?4:-4,an=xt>xb?"start":"end";
     if(sA)el("text",{x:xb+dx,y:yA+3,"text-anchor":an,class:"gsign"},g).textContent=sA;
     if(sB)el("text",{x:xb+dx,y:yB+3,"text-anchor":an,class:"gsign"},g).textContent=sB},
-  txt:(g,x,y,t,an="start",fs=7.5)=>label(g,t,x,y,an,fs,"ep")};
+  txt:(g,x,y,t,an="start",fs=7.5)=>label(g,t,x,y,an,fs,"ep"),
+  tri:(g,xb,xt,y1,y2,inv=[])=>{el("path",{d:`M${xb},${y1} L${xt},${(y1+y2)/2} L${xb},${y2} Z`,class:"gate"},g);
+    const dx=xt>xb?-2.5:2.5;inv.forEach(y=>el("circle",{cx:xb+dx,cy:y,r:2.5,class:"bub"},g))}};
 
 DRAW["555"]=(g,x0,x1,yRow,yb)=>{
-  // Aufbau wie im Datenblatt-Blockschaltbild: Spannungsteiler und beide Komparatoren nebeneinander (rechts, bei VCC/THR/CTRL),
-  // Flipflop in der Mitte, invertierender Ausgangstreiber und Entladetransistor an Q̄
+  // Wie „Simplified Schematic“ im TI-Datenblatt NE555 (SLFS022), gespiegelt, weil VCC/THRES/CONT im DIP-Gehäuse rechts liegen:
+  // Spannungsteiler, Komparatoren (invertierende Eingänge mit Kreis), Latch R1/R/S, Ausgang über invertierenden Treiber, Entladetransistor
   const [y1,y2,y3,y4]=[0,1,2,3].map(yRow),W=x1-x0,X=r=>x0+r,w=sch.w;
-  const xd=X(W-62),xb=X(W-110),xa=X(W-158);          // Teiler, Komparator-Eingänge, Komparator-Ausgänge
-  const n1=y4,n2=y4+37;                               // Abgriffe ⅔ VCC (= CTRL) und ⅓ VCC
-  // Spannungsteiler 3 × 5 kΩ
+  const xd=X(W-62),xb=X(W-110),xa=X(W-158),B=5;          // Teiler, Komparator-Eingänge, -Ausgänge, Platz für Kreis
+  const n1=y4,n2=y4+37;                                   // Abgriffe ⅔ VCC (= CONT) und ⅓ VCC
   w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y4,"5k",8,5);sch.res(g,xd,n1,n2,"5k",5,"n2");sch.res(g,xd,n2,yb-16,"5k","n2","gnd");sch.gnd(g,xd,yb-16);
-  sch.dot(g,xd,n1);sch.dot(g,xd,n2);sch.txt(g,xd-5,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-5,n2-5,"1/3 VCC","end",6.5);
+  sch.dot(g,xd,n1);sch.dot(g,xd,n2);sch.txt(g,xd-9,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-9,n2-5,"1/3 VCC","end",6.5);
   w(g,[[x1,y4],[xd,y4]],5);
-  // Komparator 1 (Schwelle): + THR, − ⅔ VCC → R
-  const k1=(y3+n1)/2;w(g,[[x1,y3],[xb,y3]],6);w(g,[[xd,n1],[xb,n1]],5);sch.amp(g,xb,xa,y3-12,n1+12,"+","−",y3,n1);
-  // Komparator 2 (Trigger): + ⅓ VCC, − TRIG → S
-  const t2=n2+30,k2=(n2+t2)/2;w(g,[[xd,n2],[xb,n2]],"n2");sch.amp(g,xb,xa,n2-12,t2+12,"+","−",n2,t2);
-  w(g,[[x0,y2],[X(26),y2],[X(26),t2+30],[xb+12,t2+30],[xb+12,t2],[xb,t2]],2);
-  // RS-Flipflop
+  // Komparator 1: THRES nicht invertierend, ⅔ VCC invertierend → R
+  const k1=(y3+n1)/2;w(g,[[x1,y3],[xb,y3]],6);w(g,[[xd,n1],[xb+B,n1]],5);sch.tri(g,xb,xa,y3-12,n1+12,[n1]);
+  // Komparator 2: ⅓ VCC nicht invertierend, TRIG invertierend → S
+  const t2=n2+30,k2=(n2+t2)/2;w(g,[[xd,n2],[xb,n2]],"n2");sch.tri(g,xb,xa,n2-12,t2+12,[t2]);
+  w(g,[[x0,y2],[X(26),y2],[X(26),t2+30],[xb+16,t2+30],[xb+16,t2],[xb+B,t2]],2);
+  // Latch: R1 (RESET, low-aktiv), R, S; Ausgang invertiert
   const f1=X(W-258),f2=X(W-202),ft=y3-24,fb=t2+8;
   el("rect",{x:f1,y:ft,width:f2-f1,height:fb-ft,class:"gate"},g);
-  el("text",{x:(f1+f2)/2,y:ft+11,"text-anchor":"middle",class:"et"},g).textContent="RS-FF";
   w(g,[[xa,k1],[f2,k1]]);sch.txt(g,f2-3,k1+3,"R","end");w(g,[[xa,k2],[f2,k2]]);sch.txt(g,f2-3,k2+3,"S","end");
-  // RESET (low-aktiv) direkt in das Flipflop
-  w(g,[[x0,y4],[f1-5,y4]],4);el("circle",{cx:f1-2.5,cy:y4,r:2.5,class:"bub"},g);sch.txt(g,f1+3,y4+3,"~R");
-  // Q̄ → invertierender Treiber → OUT
-  w(g,[[f1,y3],[X(84),y3]],"qn");sch.txt(g,f1+3,y3+3,"~Q");
-  sch.amp(g,X(84),X(52),y3-11,y3+11,"","","","","▷");el("circle",{cx:X(49.5),cy:y3,r:2.5,class:"bub"},g);w(g,[[X(47),y3],[x0,y3]],3);
-  // Entladetransistor (NPN): Basis an Q̄, Kollektor an DIS, Emitter an Masse
-  const xq=X(112),by=y1+30,bx=X(126),kx=bx+13;sch.dot(g,xq,y3);w(g,[[xq,y3],[xq,by],[bx,by]],"qn");
+  w(g,[[x0,y4],[f1-5,y4]],4);el("circle",{cx:f1-2.5,cy:y4,r:2.5,class:"bub"},g);sch.txt(g,f1+3,y4+3,"R1");
+  el("circle",{cx:f1-2.5,cy:y3,r:2.5,class:"bub"},g);sch.txt(g,f1+3,y3+3,"Q");
+  // Ausgangstreiber mit invertierendem Eingang → OUT
+  const xq=X(112);w(g,[[f1-5,y3],[X(84)+B,y3]],"qn");sch.dot(g,xq,y3);
+  sch.tri(g,X(84),X(52),y3-12,y3+12,[y3]);w(g,[[X(52),y3],[x0,y3]],3);
+  // Entladetransistor (NPN): Basis an Q̄, Kollektor an DISCH, Emitter an Masse
+  const by=y1+30,bx=X(126),kx=bx+13;w(g,[[xq,y3],[xq,by],[bx,by]],"qn");
   el("line",{x1:bx,y1:by-9,x2:bx,y2:by+9,class:"w","stroke-width":2,"data-n":"qn"},g);
   w(g,[[bx,by-4],[kx,by-12]],7);w(g,[[bx,by+4],[kx,by+12]],"gnd");
   el("path",{d:`M${kx},${by+12} l-5.5,-0.6 l2.6,-3.6 Z`,class:"dot"},g);sch.gnd(g,kx,by+12);
   w(g,[[kx,by-12],[X(W-120),by-12],[X(W-120),y2],[x1,y2]],7);
-  // Masse-Pin
   w(g,[[x0,y1],[X(52),y1]],1);sch.gnd(g,X(52),y1)};
 
 // ── Chip zeichnen; gibt das SVG zurück

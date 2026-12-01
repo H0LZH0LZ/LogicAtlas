@@ -170,6 +170,12 @@ def("74280",{i:L("A,B,C,D,E,F,G,H,I"),f:I=>{const n=L("A,B,C,D,E,F,G,H,I").filte
 def("4016 4066",{i:L("1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
 
 // Live-Simulation an ein Schaltbild hängen
+// Gatterbausteine, die als Blöcke gezeichnet werden (Gatter über beide Gehäuseseiten, z. B. 7410, 7411, 7427):
+// Simulation direkt aus g, damit sie genauso bedienbar sind wie die verdrahtet gezeichneten Gatter
+CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x[0]==="opamp"||x[0]==="cmp"))return;
+  const nm=pinNames(c),ins=[...new Set(c.g.flatMap(([,a,,o={}])=>[...a,...(o.en?[o.en]:[])]))].map(p=>nm[p-1]);
+  SIM[c.id]={gate:true,i:ins,f:I=>{const o={};c.g.forEach(([t,a,out,op={}])=>{let en=true;if(op.en)en=op.low?!I[nm[op.en-1]]:!!I[nm[op.en-1]];
+    let r=evalGate(t,a.map(p=>I[nm[p-1]]),en);if(t==="inv"&&op.tri)r=+!I[nm[a[0]-1]];o[nm[out-1]]=r});return o}}});
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={};

@@ -28,7 +28,7 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
  const pins=side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c);
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
- ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
+ ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]&&!SIM[c.id].gate?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]&&!SIM[c.id].gate?" – clocks react to edges":""),"p","hint"):""}</div>
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
 

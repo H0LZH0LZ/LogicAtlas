@@ -1454,6 +1454,12 @@ def("74280",{i:L("A,B,C,D,E,F,G,H,I"),f:I=>{const n=L("A,B,C,D,E,F,G,H,I").filte
 def("4016 4066",{i:L("1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
 
 // Live-Simulation an ein Schaltbild hängen
+// Gatterbausteine, die als Blöcke gezeichnet werden (Gatter über beide Gehäuseseiten, z. B. 7410, 7411, 7427):
+// Simulation direkt aus g, damit sie genauso bedienbar sind wie die verdrahtet gezeichneten Gatter
+CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x[0]==="opamp"||x[0]==="cmp"))return;
+  const nm=pinNames(c),ins=[...new Set(c.g.flatMap(([,a,,o={}])=>[...a,...(o.en?[o.en]:[])]))].map(p=>nm[p-1]);
+  SIM[c.id]={gate:true,i:ins,f:I=>{const o={};c.g.forEach(([t,a,out,op={}])=>{let en=true;if(op.en)en=op.low?!I[nm[op.en-1]]:!!I[nm[op.en-1]];
+    let r=evalGate(t,a.map(p=>I[nm[p-1]]),en);if(t==="inv"&&op.tri)r=+!I[nm[a[0]-1]];o[nm[out-1]]=r});return o}}});
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={};
@@ -1734,7 +1740,7 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
  const pins=side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c);
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
- ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
+ ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]&&!SIM[c.id].gate?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]&&!SIM[c.id].gate?" – clocks react to edges":""),"p","hint"):""}</div>
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
 

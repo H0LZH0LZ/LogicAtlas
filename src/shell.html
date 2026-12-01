@@ -70,6 +70,11 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .btn{min-height:44px;padding:0 16px;border:0;border-radius:var(--rad);background:var(--acc);color:var(--accfg);font:600 15px var(--sans);cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
 #findmsg{font-size:13px;color:var(--mute);min-height:1.2em;margin:4px 0 0}
+#findres{display:flex;flex-direction:column;gap:4px;margin:6px 0 0;max-height:320px;overflow-y:auto}
+#findres:empty{display:none}
+#findres a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);text-decoration:none;font-size:14px}
+#findres a:hover{background:var(--hov)}
+#findres b{min-width:5.5em;font-weight:600}
 
 /* Links & Dokumente als Kacheln */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;border:0;background:transparent}
@@ -121,9 +126,13 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chip summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
 .chip details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 .chip summary:hover{background:var(--hov)}
-.pins td{font:12.5px var(--mono);padding:5px 8px}
-.pins td.n{color:var(--mute);width:2.5em}
-.pins td.r{text-align:right}
+.pins{border-collapse:collapse;width:100%}
+.pins th{font:600 12px var(--sans);color:var(--mute);text-align:left;padding:5px 8px;border-bottom:1px solid var(--line)}
+.pins td{font:12.5px var(--mono);padding:5px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
+.pins tr:last-child td{border-bottom:0}
+.pins .n{color:var(--mute);width:2.5em;text-align:right}
+.pins td.pnm{white-space:nowrap}
+.pins td.fn{font:13px/1.4 var(--sans)}
 .ol{text-decoration:overline}
 
 /* Schaltbild: Farben aus den Variablen, Pegel 1 in --hi */
@@ -218,6 +227,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
   <button class="btn" type="submit"><span data-l="de">Suchen</span><span data-l="en">Search</span></button>
  </form>
  <p id="findmsg" role="status"></p>
+ <div id="findres"></div>
 </section></div>
 
 <div class="grp"><h2 id="links-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Links &amp; Dokumente</span><span data-l="en">Links &amp; documents</span></h2>
@@ -253,6 +263,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 /*DATA*/
 /*RENDER*/
 /*SIM*/
+/*PINS*/
 /*APP*/
 </script>
 </body>

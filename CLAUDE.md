@@ -10,8 +10,9 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | `src/shell.html` | Seitengerüst, CSS, statische Abschnitte (Projekt, Links, 1 Schaltbilder lesen, 8 Herkunft) |
 | `src/data.js` | `SERIES`, `CATS`, `CHIPS` – alle Chipdaten (Format steht oben in der Datei) |
 | `src/render.js` | SVG-Zeichner: verdrahtete Gatter (`g`), Funktionsblöcke (`e`) mit Leitungen zu den Pins, Busse |
+| `src/pins.js` | Spalte „Funktion“ der Pinbelegung: Gatter automatisch, sonst Regeln je Funktionsgruppe, Wörterbuch und Sonderfälle `PF_CHIP` |
 | `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
-| `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche |
+| `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche (Nummer und Funktion) |
 | `src/build.py` | `python3 src/build.py` → schreibt `index.html` |
 | `PRUEFPROTOKOLL.md` | Ein Eintrag pro Prüfung bzw. neuem Chip |
 
@@ -28,11 +29,13 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 - `v`: Prüfvermerk `{n: "Hersteller Typ (Dokumentnummer)", q: "URL", d: "JJJJ-MM-TT"}` – **nur setzen, wenn alle
   Pins (Nummer, Name, Funktion) und die Gatter-/Blockzuordnung mit dem Datenblatt übereinstimmen.** Der Vermerk wird auf der Seite nicht angezeigt
   (kein Prüfhinweis, kein Datenblatt-Link), nur die Anzahl geprüfter Chips in der Übersicht.
+- `f` (optional): Pinfunktion aus dem Datenblatt `{Pinnummer: "de§en"}` – hat Vorrang vor dem automatischen Text aus `src/pins.js`.
 - Digitale Chips bekommen nach Möglichkeit einen Eintrag in `SIM` (low-aktive Eingänge starten auf 1).
 
 ## Gestaltung (verbindlich, wie ESP32 Mini CPU / Oscilloscope Clock, Vorlage Siemens iX)
 - Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --rad`),
   Akzent grau (#5f6368 / #a1a1aa), Darstellung standardmäßig automatisch (folgt dem System), Schrift Raleway (Google Fonts) 300/400/600/700.
+- Alle Abschnitte sind beim Laden aufgeklappt, nur die Pinbelegung je Chip ist zugeklappt.
 - Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).
 - Symbole: Deutsch DIN EN 60617 (Rechteck), Englisch ANSI/IEEE Std 91 (Kennform) – beides in `gateBox()`.
 - Keine externen Quellen außer Google Fonts, keine Frameworks.
@@ -50,7 +53,8 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
    Gut lesbar: TI-HTML-Datenblätter (`ti.com/document-viewer/...`, Tabelle „Pin Functions“) und PDFs mit Textebene.
    Pinbilder als Grafik reichen nicht – dann anderes Datenblatt derselben Funktion (z. B. 74HC statt 74LS) nehmen,
    sofern es ausdrücklich pinkompatibel ist.
-3. Alle Pins vergleichen: Nummer, Name, Funktion, aktiv-low; bei Gattern die Zuordnung Eingänge → Ausgang;
+3. Alle Pins vergleichen: Nummer, Name, Funktion (auch die Spalte „Funktion“ der Pinbelegung, Fehler über `f` oder
+   `PF_CHIP` korrigieren), aktiv-low; bei Gattern die Zuordnung Eingänge → Ausgang;
    bei Blöcken die Anschlüsse. Beschreibung kurz auf Fakten prüfen. Fehler korrigieren (auch Simulation).
 4. `v` setzen, Eintrag in `PRUEFPROTOKOLL.md` (Datum, Chip, Quelle, Ergebnis, Änderungen).
 5. Lässt sich ein Chip nicht abschließend prüfen: im Protokoll vermerken und den nächsten nehmen.

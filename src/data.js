@@ -4,6 +4,7 @@
 // e: Funktionsblöcke [titel, [eingänge], [ausgänge], [textzeilen]]; Titel "de§en";
 //    Präfix ">" = Takteingang, "!" = Negation am Blockrand
 // t/d/u: Titel, Beschreibung, Einsatz – jeweils [de, en]
+// f: optional, Pinfunktion aus dem Datenblatt {Pinnummer: "de§en"}, Vorrang vor src/pins.js
 // v: Prüfvermerk {n: Datenblatt (Hersteller, Typ, Dokumentnummer), q: URL, d: Datum JJJJ-MM-TT} – nur nach Abgleich aller Pins mit dem Datenblatt
 const SERIES = [
  {id:"ttl", n:2, de:"74xx-Logik", en:"74xx logic",

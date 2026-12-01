@@ -16,12 +16,13 @@ const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="
    if(sub){navH+=`<a class="subnav" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="subnav" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
     body+=`<h3 id="${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</h3>`}
    for(const c of list.filter(c=>c.c===k))body+=chipHTML(c)});
-  secH+=`<div class="grp closed"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="false"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
+  secH+=`<div class="grp"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#kap8"]').insertAdjacentHTML("beforebegin",navH);
  $("kap1").parentNode.insertAdjacentHTML("afterend",secH)}
 
-function chipHTML(c){const nm=pinNames(c),n=nm.length,rows=n/2;
- let pins="";for(let r=0;r<rows;r++){const L=r+1,Rr=n-r;pins+=`<tr><td class="n">${L}</td><td>${ol(nm[L-1])}</td><td class="r">${ol(nm[Rr-1])}</td><td class="n r">${Rr}</td></tr>`}
+function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
+ let pins=`<tr><th class="n">Pin</th><th>Name</th>${two("Funktion","Function","th")}</tr>`;
+ nm.forEach((s,i)=>{pins+=`<tr><td class="n">${i+1}</td><td class="pnm">${ol(s)}</td>${two(fn[i][0],fn[i][1],"td","fn")}</tr>`});
  const live=isLive(c);
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]?" – clocks react to edges":""),"p","hint"):""}</div>
@@ -60,7 +61,7 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
 
 // Kennzahlen und Suchliste
 $("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(c=>c.v).length}</b>${two("mit Datenblatt geprüft","checked against datasheet")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
-$("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}">`).join("");
+$("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}" label="${esc(c.t[0])}">`).join("");
 
 // Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –
 // dort klappt ☰ es ein und aus (html.navoff, gemerkt in localStorage)
@@ -107,7 +108,7 @@ document.addEventListener('click',()=>setTimeout(spy,350));
 // Sprache und Darstellung (im Browser gemerkt)
 const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']};
 function langTexts(){const en=root.lang==='en';[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
- $('q').placeholder=en?'Find a chip, e.g. 555 or 74595':'Chip suchen, z. B. 555 oder 74595';$('q').setAttribute('aria-label',en?'Find a chip':'Chip suchen');
+ $('q').placeholder=en?'Number or function, e.g. 74595 or NAND':'Nummer oder Funktion, z. B. 74595 oder NAND';$('q').setAttribute('aria-label',en?'Find a chip':'Chip suchen');
  $('menuBtn').setAttribute('aria-label',en?'Menu':'Menü');$('navClose').setAttribute('aria-label',en?'Close menu':'Menü schließen');allLabel()}
 $('sLang').value=root.lang;langTexts();
 $('sLang').onchange=e=>{root.lang=e.target.value;langTexts();spy();try{localStorage.setItem('lang',root.lang)}catch(x){}};
@@ -116,13 +117,25 @@ $('sTheme').onchange=e=>{const m=e.target.value;if(m==='auto'){delete root.datas
  try{localStorage.setItem('theme',m)}catch(x){}};   // Schaltbilder nutzen CSS-Variablen und färben sich selbst um
 
 // Suche: springt zum Chip und klappt seinen Abschnitt auf
-function findChip(q){q=q.trim().toLowerCase().replace(/^(sn|cd|hef|mc1)/,"").replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74").replace(/b$/,"");if(!q)return null;
- const id=c=>c.id.toLowerCase();
- return CHIPS.find(c=>id(c)===q)||CHIPS.find(c=>id(c).replace(/^(lm|ne|tl)/,"")===q)||CHIPS.find(c=>id(c).startsWith(q))
-  ||CHIPS.find(c=>[...c.t,...c.d].some(s=>s.toLowerCase().includes(q)))}
-$('find').onsubmit=e=>{e.preventDefault();const c=findChip($('q').value),m=$('findmsg');
- if(!c){m.textContent=root.lang==='en'?`No device found for “${$('q').value}”.`:`Kein Baustein zu „${$('q').value}“ gefunden.`;return}
- m.textContent="";const a=$('c-'+c.id);openFor(a);$('q').blur();
+// Suche: Nummer (auch mit Präfix 74HC…, SN…, CD…) oder Funktion („NAND“, „Zähler“, „shift register“)
+const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const GKEY={and:"and und",nand:"nand",or:"or oder",nor:"nor",xor:"xor exor exklusiv-oder exclusive-or",xnor:"xnor",inv:"inverter not nicht",buf:"buffer puffer treiber",
+ tri:"tri-state 3-state treiber buffer",darl:"darlington treiber driver",opamp:"opamp op-amp operationsverstarker operational amplifier",cmp:"komparator comparator",bidir:"transceiver bidirektional bidirectional"};
+const SIDX=CHIPS.map(c=>{const s=SERIES.find(x=>x.id===c.s);
+ return {c,id:norm(c.id),t:norm(c.t.join(" ")),x:norm([...c.d,...c.u,...CATS[c.c],s.de,s.en,...(c.g||[]).map(g=>GKEY[g[0]]||g[0]),c.g&&c.g.some(g=>g[3]&&g[3].oc)?"open collector":"",c.g&&c.g.some(g=>g[3]&&g[3].st)?"schmitt-trigger":""].join(" "))}});
+function findChips(q){q=norm(q.trim());if(!q)return [];
+ const n=q.replace(/^(sn|cd|hef|mc1)(?=\d)/,"").replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74").replace(/b$/,"");
+ const ex=SIDX.find(e=>e.id===n||e.id.replace(/^(lm|ne|tl)/,"")===n);if(ex)return [ex.c];
+ const words=q.split(/\s+/),score=e=>{let sc=0;for(const w of words){const wn=w.replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74");
+   if(wn.length>1&&e.id.startsWith(wn))sc+=3;else if(e.t.includes(w))sc+=2;else if(e.x.includes(w))sc+=1;else return 0}return sc};
+ return SIDX.map(e=>[e,score(e)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0].c)}
+function goChip(c){const a=$('c-'+c.id);openFor(a);$('q').blur();
  requestAnimationFrame(()=>{a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
-  a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');history.replaceState(null,'','#c-'+c.id);setTimeout(spy,600)})};
-$('q').oninput=()=>$('findmsg').textContent="";
+  a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');history.replaceState(null,'','#c-'+c.id);setTimeout(spy,600)})}
+$('find').onsubmit=e=>{e.preventDefault();const q=$('q').value,list=findChips(q),m=$('findmsg'),r=$('findres');r.innerHTML="";
+ if(!list.length){m.textContent=root.lang==='en'?`No device found for “${q}”.`:`Kein Baustein zu „${q}“ gefunden.`;return}
+ if(list.length===1){m.textContent="";goChip(list[0]);return}
+ m.textContent=root.lang==='en'?`${list.length} devices found:`:`${list.length} Bausteine gefunden:`;
+ r.innerHTML=list.map(c=>`<a href="#c-${esc(c.id)}" data-id="${esc(c.id)}"><b>${esc(c.id)}</b>${two(c.t[0],c.t[1])}</a>`).join("")};
+$('findres').onclick=e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();goChip(CHIPS.find(c=>c.id===a.dataset.id))};
+$('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};

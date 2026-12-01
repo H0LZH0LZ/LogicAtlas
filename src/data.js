@@ -58,6 +58,7 @@ const MCU=(...l)=>l.map(x=>Array.isArray(x)?x:[x,[],[]]);
 const CHIPS = [
 // ═════════ 74xx ═════════
 {id:"7400",s:"ttl",c:"gate",p:Q2,g:Q2G("nand"),
+ v:{n:"Texas Instruments SN74HC00 (SCLS181H)",q:"https://www.ti.com/lit/gpn/sn74hc00",d:"2026-12-01"},
  t:["4 NAND-Gatter, je 2 Eingänge","Quad 2-input NAND gate"],
  d:["Der Urvater der TTL-Logik: Aus NAND-Gattern lässt sich jede andere Logikfunktion aufbauen. Die 74er-Reihe startete Mitte der 1960er bei Texas Instruments.",
     "The ancestor of TTL logic: any other logic function can be built from NAND gates. The 74 series started at Texas Instruments in the mid-1960s."],

@@ -1,7 +1,7 @@
 # Prüfprotokoll
 
 Jede Pinbelegung wird gegen ein Datenblatt des Herstellers geprüft (fünf Chips pro Nacht).
-Geprüfte Chips tragen in `src/data.js` den Vermerk `v` (Quelle und Datum). Ab 2026-12-02 wird zu jedem Eintrag die Belegart genannt: „Pin-Functions-Tabelle (Text) + Pinbild angesehen“ oder „nur Pinbild angesehen“. Einträge vom 2026-12-01 beruhen auf der Pin-Functions-Tabelle (Text); die Pinbilder wurden dort nicht als Bild angesehen. Auf der Seite erscheint er nicht, nur die Zahl der geprüften Chips in der Übersicht.
+Geprüfte Chips tragen in `src/data.js` den Vermerk `v` (Quelle und Datum). Ab 2026-12-02 wird zu jedem Eintrag die Belegart genannt: „Pin-Functions-Tabelle (Text) + Pinbild angesehen“ oder „nur Pinbild angesehen“. Bei den Einträgen vom 2026-12-01 ist als Quelle die Pin-Functions-Tabelle genannt; ob das Pinbild zusätzlich als Bild angesehen wurde, ist nicht vermerkt. Auf der Seite erscheint er nicht, nur die Zahl der geprüften Chips in der Übersicht.
 
 | Datum | Chip | Quelle | Ergebnis |
 |---|---|---|---|

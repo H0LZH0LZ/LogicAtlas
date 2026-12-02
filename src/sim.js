@@ -23,9 +23,11 @@ def("7473",{i:L("1CLK,~1CLR,1J,1K,2CLK,~2CLR,2J,2K"),f:(I,S,R,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;if(!I[`~${u}CLR`])S[u]=0;else jk(S,u,I[`${u}J`],I[`${u}K`],F(`${u}CLK`));ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
 def("7476 74112",{i:L("1CLK,~1PRE,~1CLR,1J,1K,2CLK,~2PRE,~2CLR,2J,2K"),f:(I,S,R,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
+    if(!I[`~${u}PRE`]&&!I[`~${u}CLR`]){o[`${u}Q`]=1;o[`~${u}Q`]=1;continue}
     if(!I[`~${u}PRE`])S[u]=1;else if(!I[`~${u}CLR`])S[u]=0;else jk(S,u,I[`${u}J`],I[`${u}K`],F(`${u}CLK`));ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
 def("74109",{i:L("~1CLR,1J,~1K,1CLK,~1PRE,~2CLR,2J,~2K,2CLK,~2PRE"),f:(I,S,R)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
+    if(!I[`~${u}PRE`]&&!I[`~${u}CLR`]){o[`${u}Q`]=1;o[`~${u}Q`]=1;continue}
     if(!I[`~${u}PRE`])S[u]=1;else if(!I[`~${u}CLR`])S[u]=0;else jk(S,u,I[`${u}J`],!I[`~${u}K`],R(`${u}CLK`));ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
 def("7475",{i:L("1D,2D,3D,4D,EN12,EN34"),f:(I,S)=>{const o={};
   for(const u of["1","2","3","4"]){if(I[u<3?"EN12":"EN34"])S[u]=I[`${u}D`];ffOut(o,`${u}Q`,`~${u}Q`,S[u]||0)}return o}});
@@ -147,11 +149,13 @@ def("74153",{i:L("A,B,~1G,1C0,1C1,1C2,1C3,~2G,2C0,2C1,2C2,2C3"),f:I=>{const a=bi
   return {"1Y":I["~1G"]?0:I["1C"+a],"2Y":I["~2G"]?0:I["2C"+a]}}});
 def("74157",{i:L("S,~G,1A,1B,2A,2B,3A,3B,4A,4B"),f:I=>{const o={};
   for(let k=1;k<=4;k++)o[k+"Y"]=I["~G"]?0:I[k+(I.S?"B":"A")];return o}});
-function seg(o,names,v,on,blank){for(let k=0;k<7;k++){const lit=!blank&&v<10&&(SEG[v]>>k)&1;o[names[k]]=lit?on:on^1}return o}
+function seg(o,names,v,on,blank,tab=SEG){for(let k=0;k<7;k++){const lit=!blank&&v<tab.length&&(tab[v]>>k)&1;o[names[k]]=lit?on:on^1}return o}
+// 7446–7449 (TI SDLS111): 6 ohne a, 9 ohne d, 10–14 eigene Zeichen, 15 dunkel
+const SEG47=[0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7c,0x07,0x7f,0x67,0x58,0x4c,0x62,0x69,0x78,0x00];
 def("7447 7448",{i:L("A,B,C,D,~LT,~RBI"),f:(I,S,Re,F,id)=>{const v=bin(I,L("A,B,C,D")),lo=id==="7447";
   const names=(lo?"~a,~b,~c,~d,~e,~f,~g":"a,b,c,d,e,f,g").split(",");
-  if(!I["~LT"])return seg({"~BI/RBO":1},names,8,lo?0:1,false);
-  const bl=!I["~RBI"]&&v===0;return seg({"~BI/RBO":bl?0:1},names,v,lo?0:1,bl)}});
+  if(!I["~LT"])return seg({"~BI/RBO":1},names,8,lo?0:1,false,SEG47);
+  const bl=!I["~RBI"]&&v===0;return seg({"~BI/RBO":bl?0:1},names,v,lo?0:1,bl,SEG47)}});
 def("4511",{i:L("A,B,C,D,LE,~LT,~BL"),f:(I,S)=>{if(!I.LE)S.v=bin(I,L("A,B,C,D"));const v=S.v||0,n=L("a,b,c,d,e,f,g");
   if(!I["~LT"])return seg({},n,8,1,false);return seg({},n,v,1,!I["~BL"]||v>9)}});
 
@@ -161,7 +165,7 @@ def("7483 74283",{i:L("A1,A2,A3,A4,B1,B2,B3,B4,C0"),f:I=>{const s=bin(I,L("A1,A2
 def("7485",{i:L("A0,A1,A2,A3,B0,B1,B2,B3,A<Bin,A=Bin,A>Bin"),f:I=>{const a=bin(I,L("A0,A1,A2,A3")),b=bin(I,L("B0,B1,B2,B3"));
   if(a>b)return {"A>Bout":1,"A=Bout":0,"A<Bout":0};if(a<b)return {"A>Bout":0,"A=Bout":0,"A<Bout":1};
   if(I["A=Bin"])return {"A>Bout":0,"A=Bout":1,"A<Bout":0};
-  return {"A>Bout":I["A>Bin"]?0:1,"A=Bout":0,"A<Bout":I["A<Bin"]?0:1}}});
+  return {"A>Bout":I["A<Bin"]?0:1,"A=Bout":0,"A<Bout":I["A>Bin"]?0:1}}});
 def("74688",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]).concat("~G"),f:I=>{let eq=1;for(let k=0;k<8;k++)if(I["P"+k]!==I["Q"+k])eq=0;
   return {"~P=Q":!I["~G"]&&eq?0:1}}});
 def("74280",{i:L("A,B,C,D,E,F,G,H,I"),f:I=>{const n=L("A,B,C,D,E,F,G,H,I").filter(k=>I[k]).length;return {"ΣEVEN":n%2?0:1,"ΣODD":n%2}}});

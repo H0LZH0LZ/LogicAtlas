@@ -30,6 +30,10 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 - `v`: Prüfvermerk `{n: "Hersteller Typ (Dokumentnummer)", q: "URL", d: "JJJJ-MM-TT"}` – **nur setzen, wenn alle
   Pins (Nummer, Name, Funktion) und die Gatter-/Blockzuordnung mit dem Datenblatt übereinstimmen.** Der Vermerk wird auf der Seite nicht angezeigt
   (kein Prüfhinweis, kein Datenblatt-Link), nur die Anzahl geprüfter Chips in der Übersicht.
+- `k`: Vorabgleich mit dem Buch ECA „CMOS 7400 ICs Data & Comparison Tables“ (1992) `{s: PDF-Seite, d: "JJJJ-MM-TT"}`.
+  Das Buch liegt als `TP - CMOS 7400 ICs - 1992.pdf` im Repo (Scan mit OCR; Seiten immer als Bild rendern, das Anschlussbild
+  steht oft auf der rechten Hälfte oder der Vorseite). Sekundärquelle mit Fehlern: ersetzt `v` nicht, Korrekturen nur nach
+  Gegenprüfung mit einem Herstellerdatenblatt. Neue 74er-Chips zusätzlich mit dem Buch abgleichen und `k` setzen.
 - `f` (optional): Pinfunktion aus dem Datenblatt `{Pinnummer: "de§en"}` – hat Vorrang vor dem automatischen Text aus `src/pins.js`.
 - Digitale Chips bekommen nach Möglichkeit einen Eintrag in `SIM` (low-aktive Eingänge starten auf 1).
   Takteingänge mit Präfix `>` im Block (oder Namen wie CLK, CP, CKA) treibt der globale Takt in der Kopfleiste mit.
@@ -64,7 +68,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   an den Nutzer schicken** (PushNotification), kurz was jetzt live ist. Schlägt der Lauf fehl, ebenfalls melden.
 
 ## Nächtliche Aufgabe: fünf Datenblätter pro Nacht
-1. Die ersten fünf Chips in `CHIPS` ohne `v` wählen (Reihenfolge der Datei), jeden einzeln abarbeiten (Schritte 2–4, 7).
+1. Fünf Chips ohne `v` wählen: zuerst die ohne `v` und ohne `k` (Reihenfolge der Datei), erst wenn es keine mehr gibt, die mit `k`. Jeden einzeln abarbeiten (Schritte 2–4, 7). Ein vorhandenes `k` bleibt stehen.
 2. Datenblatt des Herstellers suchen (TI, Nexperia, onsemi, Microchip, ST, Analog Devices, Renesas, WDC, Zilog …).
    Gut lesbar: TI-HTML-Datenblätter (`ti.com/document-viewer/...`, Tabelle „Pin Functions“) und PDFs mit Textebene.
    PDFs lassen sich meist direkt laden (`curl -sSL https://www.ti.com/lit/gpn/<typ>`), Text mit `pdftotext -layout`.

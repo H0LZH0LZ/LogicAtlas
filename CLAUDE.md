@@ -67,12 +67,18 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 1. Die ersten fünf Chips in `CHIPS` ohne `v` wählen (Reihenfolge der Datei), jeden einzeln abarbeiten (Schritte 2–4, 7).
 2. Datenblatt des Herstellers suchen (TI, Nexperia, onsemi, Microchip, ST, Analog Devices, Renesas, WDC, Zilog …).
    Gut lesbar: TI-HTML-Datenblätter (`ti.com/document-viewer/...`, Tabelle „Pin Functions“) und PDFs mit Textebene.
-   Pinbilder als Grafik reichen nicht – dann anderes Datenblatt derselben Funktion (z. B. 74HC statt 74LS) nehmen,
-   sofern es ausdrücklich pinkompatibel ist.
+   PDFs lassen sich meist direkt laden (`curl -sSL https://www.ti.com/lit/gpn/<typ>`), Text mit `pdftotext -layout`.
+   **Immer zusätzlich die Seite mit dem Anschlussbild (und dem Logikbild/Blockschaltbild) als Bild rendern und
+   ansehen** (`pdftoppm -f N -l N -r 110 -png`, dann mit dem Read-Werkzeug öffnen) – auch wenn es eine Texttabelle
+   gibt. Die Textextraktion von Pinbildern ist oft durcheinander und darf allein nicht als Beleg dienen.
+   Ist das Datenblatt weder als Text noch als Bild sicher lesbar (z. B. schlechter Scan): anderes Datenblatt
+   derselben Funktion (z. B. 74HC statt 74LS) nehmen, sofern es ausdrücklich pinkompatibel ist.
 3. Alle Pins vergleichen: Nummer, Name, Funktion (auch die Spalte „Funktion“ der Pinbelegung, Fehler über `f` oder
-   `PF_CHIP` korrigieren), aktiv-low; bei Gattern die Zuordnung Eingänge → Ausgang;
+   `PF_CHIP` korrigieren), aktiv-low; bei Gattern die Zuordnung Eingänge → Ausgang (aus dem Logikbild);
    bei Blöcken die Anschlüsse. Beschreibung kurz auf Fakten prüfen. Fehler korrigieren (auch Simulation).
-4. `v` setzen, Eintrag in `PRUEFPROTOKOLL.md` (Datum, Chip, Quelle, Ergebnis, Änderungen).
+4. `v` setzen – nur wenn Texttabelle bzw. Text **und** das angesehene Anschlussbild übereinstimmen; gibt es weder
+   lesbare Tabelle noch brauchbares Bild, kein `v`. Eintrag in `PRUEFPROTOKOLL.md` (Datum, Chip, Quelle, Ergebnis,
+   Änderungen) mit der Belegart: „Pin-Functions-Tabelle (Text) + Pinbild angesehen“ oder „nur Pinbild angesehen“.
 5. Lässt sich ein Chip nicht abschließend prüfen: im Protokoll vermerken und den nächsten nehmen.
 6. **Haben alle Chips ein `v`:** bis zu fünf neue, gängige Chips ergänzen (Ideen unten) – vollständig: Pinbelegung,
    `g` oder `e`, `t/d/u` zweisprachig, `SIM` wenn digital, Pinfunktionen (`f`/`PF_CHIP`, falls der automatische

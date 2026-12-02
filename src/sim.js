@@ -21,6 +21,7 @@ def("7474",{i:L("~1CLR,1D,1CLK,~1PRE,~2CLR,2D,2CLK,~2PRE"),f:(I,S,R)=>{const o={
     ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
 def("7473",{i:L("1CLK,~1CLR,1J,1K,2CLK,~2CLR,2J,2K"),f:(I,S,R,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;if(!I[`~${u}CLR`])S[u]=0;else jk(S,u,I[`${u}J`],I[`${u}K`],F(`${u}CLK`));ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
+def("74107",{i:L("1CLK,~1CLR,1J,1K,2CLK,~2CLR,2J,2K"),f:(...a)=>SIM["7473"].f(...a)});
 def("7476 74112",{i:L("1CLK,~1PRE,~1CLR,1J,1K,2CLK,~2PRE,~2CLR,2J,2K"),f:(I,S,R,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
     if(!I[`~${u}PRE`]&&!I[`~${u}CLR`]){o[`${u}Q`]=1;o[`~${u}Q`]=1;continue}
@@ -46,6 +47,8 @@ def("74174",{i:L("~CLR,CLK,1D,2D,3D,4D,5D,6D"),f:(I,S,Re)=>{const o={};S.q=S.q||
   for(let k=1;k<=6;k++){if(!I["~CLR"])S.q[k]=0;else if(Re("CLK"))S.q[k]=I[k+"D"];o[k+"Q"]=S.q[k]||0}return o}});
 def("74175",{i:L("~CLR,CLK,1D,2D,3D,4D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];
   for(let k=1;k<=4;k++){if(!I["~CLR"])S.q[k]=0;else if(Re("CLK"))S.q[k]=I[k+"D"];ffOut(o,k+"Q","~"+k+"Q",S.q[k]||0)}return o}});
+def("74173",{i:L("M,N,~G1,~G2,CLK,CLR,1D,2D,3D,4D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];const ld=Re("CLK")&&!I["~G1"]&&!I["~G2"];
+  for(let k=1;k<=4;k++){if(I.CLR)S.q[k]=0;else if(ld)S.q[k]=I[k+"D"];o[k+"Q"]=I.M||I.N?"z":S.q[k]||0}return o}});
 function oct(edge,ctl,dn,qn){return {i:[ctl,edge,...[1,2,3,4,5,6,7,8].map(dn)],f:(I,S,Re)=>{const o={};S.q=S.q||[];
   for(let k=1;k<=8;k++){
     if(ctl==="~CLR"&&!I["~CLR"])S.q[k]=0;
@@ -55,7 +58,16 @@ SIM["74273"]=oct("CLK","~CLR",k=>k+"D",k=>k+"Q");
 SIM["74374"]=oct("CLK","~OE",k=>k+"D",k=>k+"Q");
 SIM["74373"]=oct("LE","~OE",k=>k+"D",k=>k+"Q");
 SIM["74574"]=oct("CLK","~OE",k=>"D"+k,k=>"Q"+k);
+def("74377",{i:L("~CLKEN,CLK,1D,2D,3D,4D,5D,6D,7D,8D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];const ld=Re("CLK")&&!I["~CLKEN"];
+  for(let k=1;k<=8;k++){if(ld)S.q[k]=I[k+"D"];o[k+"Q"]=S.q[k]||0}return o}});
 SIM["74573"]=oct("LE","~OE",k=>"D"+k,k=>"Q"+k);
+// 74534/74564: 8 D-Flipflops mit invertierenden Tri-State-Ausgängen
+def("74534 74564",{i:L("~OE,CLK,1D,2D,3D,4D,5D,6D,7D,8D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];
+  for(let k=1;k<=8;k++){if(Re("CLK"))S.q[k]=I[k+"D"];o["~"+k+"Q"]=I["~OE"]?"z":S.q[k]?0:1}return o}});
+// 74670: 4 × 4-Bit-Registerdatei, Schreiben pegelgesteuert (GW low), Lesen bei GR low
+def("74670",{i:L("D1,D2,D3,D4,WA,WB,~GW,RA,RB,~GR"),f:(I,S)=>{S.m=S.m||[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+  if(!I["~GW"])S.m[bin(I,["WA","WB"])]=[I.D1,I.D2,I.D3,I.D4];
+  const w=S.m[bin(I,["RA","RB"])],o={};for(let k=0;k<4;k++)o["Q"+(k+1)]=I["~GR"]?"z":w[k];return o}});
 def("74259",{i:L("S0,S1,S2,D,~G,~CLR"),f:(I,S)=>{S.q=S.q||[0,0,0,0,0,0,0,0];const a=bin(I,L("S0,S1,S2"));
   if(!I["~CLR"]&&I["~G"])S.q.fill(0);
   else if(!I["~CLR"]){S.q.fill(0);S.q[a]=I.D}
@@ -70,15 +82,40 @@ def("74165",{i:L("SH/~LD,CLK,CLK INH,SER,A,B,C,D,E,F,G,H"),f:(I,S)=>{S.r=S.r||[0
   const ck=I.CLK||I["CLK INH"]?1:0,edge=ck&&!S.ck;S.ck=ck;
   if(!I["SH/~LD"])S.r="ABCDEFGH".split("").map(c=>I[c]);else if(edge)S.r=[I.SER,...S.r.slice(0,7)];
   return {QH:S.r[7],"~QH":S.r[7]?0:1}}});
+def("74166",{i:L("SH/~LD,CLK,CLK INH,~CLR,SER,A,B,C,D,E,F,G,H"),f:(I,S)=>{S.r=S.r||[0,0,0,0,0,0,0,0];
+  const ck=I.CLK||I["CLK INH"]?1:0,edge=ck&&!S.ck;S.ck=ck;
+  if(!I["~CLR"])S.r.fill(0);else if(edge)S.r=I["SH/~LD"]?[I.SER,...S.r.slice(0,7)]:"ABCDEFGH".split("").map(c=>I[c]);
+  return {QH:S.r[7]}}});
 def("74194",{i:L("~CLR,SR SER,A,B,C,D,SL SER,S0,S1,CLK"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0];
   if(!I["~CLR"])S.r=[0,0,0,0];
   else if(Re("CLK")){const m=I.S1*2+I.S0;
     if(m===1)S.r=[I["SR SER"],...S.r.slice(0,3)];else if(m===2)S.r=[...S.r.slice(1),I["SL SER"]];else if(m===3)S.r=[I.A,I.B,I.C,I.D]}
   return {QA:S.r[0],QB:S.r[1],QC:S.r[2],QD:S.r[3]}}});
+def("74195",{i:L("~CLR,J,~K,A,B,C,D,SH/~LD,CLK"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0];
+  if(!I["~CLR"])S.r=[0,0,0,0];
+  else if(Re("CLK")){if(!I["SH/~LD"])S.r=[I.A,I.B,I.C,I.D];
+    else{const a=S.r[0],j=I.J,k=!I["~K"];S.r=[j&&k?1-a:j?1:k?0:a,...S.r.slice(0,3)]}}
+  return {QA:S.r[0],QB:S.r[1],QC:S.r[2],QD:S.r[3],"~QD":1-S.r[3]}}});
+// 74299: A/QA … H/QH sind Ein- und Ausgänge; abgeschaltet (Laden oder OE high) treibt die Simulation sie nicht, dann gilt der angeklickte Pegel
+def("74299",{i:L("S0,S1,CLK,~CLR,~OE1,~OE2,SR,SL,A/QA,B/QB,C/QC,D/QD,E/QE,F/QF,G/QG,H/QH"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];
+  const io="ABCDEFGH".split("").map(c=>c+"/Q"+c),m=I.S1*2+I.S0;
+  if(!I["~CLR"])S.r.fill(0);
+  else if(Re("CLK")){if(m===1)S.r=[I.SR,...S.r.slice(0,7)];else if(m===2)S.r=[...S.r.slice(1),I.SL];else if(m===3)S.r=io.map(k=>I[k]===1?1:0)}
+  const o={"QA'":S.r[0],"QH'":S.r[7]},off=m===3||I["~OE1"]||I["~OE2"];
+  io.forEach((k,j)=>{if(!off)o[k]=S.r[j];else if(!S.off)o[k]="z"});S.off=off;return o}});
+def("74594",{i:L("SER,SRCLK,~SRCLR,RCLK,~RCLR"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
+  if(!I["~RCLR"])S.l.fill(0);else if(Re("RCLK"))S.l=S.r.slice();   // Übernahme vor dem Schieben (Schieberegister ist einen Takt voraus)
+  if(!I["~SRCLR"])S.r.fill(0);else if(Re("SRCLK"))S.r=[I.SER,...S.r.slice(0,7)];
+  const o={"QH'":S.r[7]};"ABCDEFGH".split("").forEach((c,k)=>o["Q"+c]=S.l[k]);return o}});
 def("74595",{i:L("SER,SRCLK,~SRCLR,RCLK,~OE"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
   if(Re("RCLK"))S.l=S.r.slice();          // Übernahme vor dem Schieben (wie beim echten Chip bei gleichzeitigem Takt)
   if(!I["~SRCLR"])S.r.fill(0);else if(Re("SRCLK"))S.r=[I.SER,...S.r.slice(0,7)];
   const o={"QH'":S.r[7]};"ABCDEFGH".split("").forEach((c,k)=>o["Q"+c]=I["~OE"]?"z":S.l[k]);return o}});
+// 74597: Eingangsregister (RCK) → Schieberegister; SRLOAD low lädt direkt, SRCLR hat Vorrang
+def("74597",{i:L("A,B,C,D,E,F,G,H,RCK,SER,SRCK,~SRLOAD,~SRCLR"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
+  if(Re("RCK"))S.l="ABCDEFGH".split("").map(c=>I[c]);
+  if(!I["~SRCLR"])S.r.fill(0);else if(!I["~SRLOAD"])S.r=S.l.slice();else if(Re("SRCK"))S.r=[I.SER,...S.r.slice(0,7)];
+  return {"QH'":S.r[7]}}});
 def("4015",{i:L("CLKA,RSTA,DA,CLKB,RSTB,DB"),f:(I,S,Re)=>{const o={};
   for(const u of["A","B"]){S[u]=S[u]||[0,0,0,0];
     if(I["RST"+u])S[u]=[0,0,0,0];else if(Re("CLK"+u))S[u]=[I["D"+u],...S[u].slice(0,3)];
@@ -103,6 +140,7 @@ function sync(mod,syncClr){return {i:L("~CLR,CLK,A,B,C,D,ENP,ENT,~LOAD"),f:(I,S,
   else if(Re("CLK")){if(!I["~CLR"])S.c=0;else if(!I["~LOAD"])S.c=bin(I,L("A,B,C,D"));else if(I.ENP&&I.ENT)S.c=(S.c+1)%mod}
   return put({RCO:I.ENT&&S.c===mod-1?1:0},L("QA,QB,QC,QD"),S.c)}}}
 SIM["74160"]=sync(10);SIM["74161"]=sync(16);SIM["74163"]=sync(16,true);
+SIM["74162"]=sync(10,true);
 def("74191",{i:L("~CTEN,D/~U,CLK,~LOAD,A,B,C,D"),f:(I,S,Re)=>{S.c=S.c||0;
   if(!I["~LOAD"])S.c=bin(I,L("A,B,C,D"));
   else if(Re("CLK")&&!I["~CTEN"])S.c=(S.c+(I["D/~U"]?15:1))&15;
@@ -113,6 +151,20 @@ function updn(mod){return {i:L("UP,DOWN,CLR,~LOAD,A,B,C,D"),f:(I,S,Re)=>{S.c=S.c
   else if(Re("UP")&&I.DOWN)S.c=(S.c+1)%mod;else if(Re("DOWN")&&I.UP)S.c=(S.c+mod-1)%mod;
   return put({"~CO":S.c===mod-1&&!I.UP?0:1,"~BO":S.c===0&&!I.DOWN?0:1},L("QA,QB,QC,QD"),S.c)}}}
 SIM["74192"]=updn(10);SIM["74193"]=updn(16);
+// 74190: Sprungziele aus ungültigen Zuständen 10–15 laut Zustandsdiagramm (CD74HC190, Figure 3)
+def("74190",{i:L("~CTEN,D/~U,CLK,~LOAD,A,B,C,D"),f:(I,S,Re)=>{S.c=S.c||0;
+  if(!I["~LOAD"])S.c=bin(I,L("A,B,C,D"));
+  else if(Re("CLK")&&!I["~CTEN"]){const c=S.c;S.c=I["D/~U"]?(c<10?(c+9)%10:[9,10,3,4,5,6][c-10]):(c<10?(c+1)%10:[9,4,9,0,9,0][c-10])}
+  const mm=I["D/~U"]?S.c===0:(S.c&9)===9;
+  return put({"MAX/MIN":mm?1:0,"~RCO":mm&&!I["~CTEN"]&&!I.CLK?0:1},L("QA,QB,QC,QD"),S.c)}});
+def("74390",{i:L("1CKA,1CKB,1CLR,2CKA,2CKB,2CLR"),f:(I,S,Re,F)=>{const o={};
+  for(const u of["1","2"]){S["a"+u]=S["a"+u]||0;S["b"+u]=S["b"+u]||0;
+    if(I[u+"CLR"]){S["a"+u]=0;S["b"+u]=0}else{if(F(u+"CKA"))S["a"+u]^=1;if(F(u+"CKB"))S["b"+u]=(S["b"+u]+1)%5}
+    o[u+"QA"]=S["a"+u];put(o,[u+"QB",u+"QC",u+"QD"],S["b"+u])}return o}});
+def("74590",{i:L("CCLK,~CCKEN,~CCLR,RCLK,~OE"),f:(I,S,Re)=>{S.c=S.c||0;S.r=S.r||0;
+  if(Re("RCLK"))S.r=S.c;                   // Register übernimmt den Stand vor dem Zählen (Zähler ist einen Takt voraus)
+  if(!I["~CCLR"])S.c=0;else if(Re("CCLK")&&!I["~CCKEN"])S.c=(S.c+1)&255;
+  const o={"~RCO":S.c===255?0:1};"ABCDEFGH".split("").forEach((c,k)=>o["Q"+c]=I["~OE"]?"z":(S.r>>k)&1);return o}});
 def("4017",{i:L("CLK,~EN,RST"),f:(I,S,Re)=>{S.c=S.c||0;
   if(I.RST)S.c=0;else if(Re("CLK")&&!I["~EN"])S.c=(S.c+1)%10;
   const o={CO:S.c<5?1:0};for(let k=0;k<10;k++)o["Q"+k]=S.c===k?1:0;return o}});
@@ -137,6 +189,8 @@ def("74139",{i:L("~1G,1A,1B,~2G,2A,2B"),f:I=>{const o={};
   for(const u of["1","2"]){const a=bin(I,[u+"A",u+"B"]);for(let k=0;k<4;k++)o[`~${u}Y${k}`]=!I[`~${u}G`]&&a===k?0:1}return o}});
 def("74154",{i:L("A,B,C,D,~G1,~G2"),f:I=>{const en=!I["~G1"]&&!I["~G2"],a=bin(I,L("A,B,C,D")),o={};
   for(let k=0;k<16;k++)o["~"+k]=en&&a===k?0:1;return o}});
+def("74155",{i:L("A,B,~1G,1C,~2G,~2C"),f:I=>{const a=bin(I,L("A,B")),e1=!I["~1G"]&&I["1C"],e2=!I["~2G"]&&!I["~2C"],o={};
+  for(let k=0;k<4;k++){o["~1Y"+k]=e1&&a===k?0:1;o["~2Y"+k]=e2&&a===k?0:1}return o}});
 def("7442",{i:L("A,B,C,D"),f:I=>{const a=bin(I,L("A,B,C,D")),o={};for(let k=0;k<10;k++)o["~"+k]=a===k?0:1;return o}});
 def("4028",{i:L("A,B,C,D"),f:I=>{const a=bin(I,L("A,B,C,D")),o={};for(let k=0;k<10;k++)o["Q"+k]=a===k?1:0;return o}});
 def("74148",{i:L("~0,~1,~2,~3,~4,~5,~6,~7,~EI"),f:I=>{
@@ -144,11 +198,24 @@ def("74148",{i:L("~0,~1,~2,~3,~4,~5,~6,~7,~EI"),f:I=>{
   let h=-1;for(let k=7;k>=0;k--)if(!I["~"+k]){h=k;break}
   if(h<0)return {"~A0":1,"~A1":1,"~A2":1,"~GS":1,"~EO":0};
   return put({"~GS":0,"~EO":1},L("~A0,~A1,~A2"),~h&7)}});
+def("74147",{i:L("~I1,~I2,~I3,~I4,~I5,~I6,~I7,~I8,~I9"),f:I=>{
+  let h=0;for(let k=9;k>=1;k--)if(!I["~I"+k]){h=k;break}
+  return put({},L("~Y0,~Y1,~Y2,~Y3"),~h&15)}});
 def("74151",{i:L("A,B,C,~G,D0,D1,D2,D3,D4,D5,D6,D7"),f:I=>{const y=I["~G"]?0:I["D"+bin(I,L("A,B,C"))];return {Y:y,"~W":y?0:1}}});
 def("74153",{i:L("A,B,~1G,1C0,1C1,1C2,1C3,~2G,2C0,2C1,2C2,2C3"),f:I=>{const a=bin(I,L("A,B"));
   return {"1Y":I["~1G"]?0:I["1C"+a],"2Y":I["~2G"]?0:I["2C"+a]}}});
 def("74157",{i:L("S,~G,1A,1B,2A,2B,3A,3B,4A,4B"),f:I=>{const o={};
   for(let k=1;k<=4;k++)o[k+"Y"]=I["~G"]?0:I[k+(I.S?"B":"A")];return o}});
+def("74158",{i:L("S,~G,1A,1B,2A,2B,3A,3B,4A,4B"),f:I=>{const o={};
+  for(let k=1;k<=4;k++)o[k+"Y"]=I["~G"]?1:I[k+(I.S?"B":"A")]?0:1;return o}});
+def("74237",{i:L("A0,A1,A2,LE,OE0,~OE1"),f:(I,S)=>{if(!I.LE||S.a===undefined)S.a=bin(I,L("A0,A1,A2"));
+  const en=I.OE0&&!I["~OE1"],o={};for(let k=0;k<8;k++)o["Y"+k]=en&&S.a===k?1:0;return o}});
+def("74251",{i:L("A,B,C,~OE,D0,D1,D2,D3,D4,D5,D6,D7"),f:I=>{if(I["~OE"])return {Y:"z","~W":"z"};
+  const y=I["D"+bin(I,L("A,B,C"))]?1:0;return {Y:y,"~W":y^1}}});
+def("74253",{i:L("A,B,~1OE,1C0,1C1,1C2,1C3,~2OE,2C0,2C1,2C2,2C3"),f:I=>{const a=bin(I,L("A,B"));
+  return {"1Y":I["~1OE"]?"z":I["1C"+a]?1:0,"2Y":I["~2OE"]?"z":I["2C"+a]?1:0}}});
+def("74257 74258",{i:L("S,~G,1A,1B,2A,2B,3A,3B,4A,4B"),f:(I,S,R,F,id)=>{const o={},n=id==="74258";
+  for(let k=1;k<=4;k++){const v=I[k+(I.S?"B":"A")]?1:0;o[k+"Y"]=I["~G"]?"z":n?v^1:v}return o}});
 function seg(o,names,v,on,blank,tab=SEG){for(let k=0;k<7;k++){const lit=!blank&&v<tab.length&&(tab[v]>>k)&1;o[names[k]]=lit?on:on^1}return o}
 // 7446–7449 (TI SDLS111): 6 ohne a, 9 ohne d, 10–14 eigene Zeichen, 15 dunkel
 const SEG47=[0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7c,0x07,0x7f,0x67,0x58,0x4c,0x62,0x69,0x78,0x00];
@@ -159,9 +226,16 @@ def("7447 7448",{i:L("A,B,C,D,~LT,~RBI"),f:(I,S,Re,F,id)=>{const v=bin(I,L("A,B,
 def("4511",{i:L("A,B,C,D,LE,~LT,~BL"),f:(I,S)=>{if(!I.LE)S.v=bin(I,L("A,B,C,D"));const v=S.v||0,n=L("a,b,c,d,e,f,g");
   if(!I["~LT"])return seg({},n,8,1,false);return seg({},n,v,1,!I["~BL"]||v>9)}});
 
+def("7451",{i:L("1A,1B,1C,1D,1E,1F,2A,2B,2C,2D"),f:I=>({"1Y":I["1A"]&&I["1B"]&&I["1C"]||I["1D"]&&I["1E"]&&I["1F"]?0:1,"2Y":I["2A"]&&I["2B"]||I["2C"]&&I["2D"]?0:1})});
 // 74367/74368: 4 + 2 Tri-State-Treiber, Freigabe low-aktiv
 def("74367 74368",{i:L("~1OE,1A1,1A2,1A3,1A4,~2OE,2A1,2A2"),f:(I,S,R,F,id)=>{const o={},n=id==="74368";
   for(const[g,k]of[[1,4],[2,2]])for(let j=1;j<=k;j++)o[`${g}Y${j}`]=I[`~${g}OE`]?"z":(n?+!I[`${g}A${j}`]:I[`${g}A${j}`]);return o}});
+// 74241: 2 × 4 Tri-State-Treiber, 1OE low-aktiv, 2OE high-aktiv
+def("74241",{i:L("~1OE,1A1,1A2,1A3,1A4,2OE,2A1,2A2,2A3,2A4"),f:I=>{const o={};
+  for(let k=1;k<=4;k++){o["1Y"+k]=I["~1OE"]?"z":I["1A"+k];o["2Y"+k]=I["2OE"]?I["2A"+k]:"z"}return o}});
+// 74640: invertierender Transceiver, nur Richtung A → B simuliert (DIR = 0: B ist Eingang, hier hochohmig gezeigt)
+def("74640",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
+  for(let k=1;k<=8;k++)o["B"+k]=!I["~OE"]&&I.DIR?(I["A"+k]?0:1):"z";return o}});
 // ── Rechnen und Vergleichen
 def("7483 74283",{i:L("A1,A2,A3,A4,B1,B2,B3,B4,C0"),f:I=>{const s=bin(I,L("A1,A2,A3,A4"))+bin(I,L("B1,B2,B3,B4"))+I.C0;
   return put({C4:s>>4&1},L("Σ1,Σ2,Σ3,Σ4"),s)}});
@@ -169,6 +243,11 @@ def("7485",{i:L("A0,A1,A2,A3,B0,B1,B2,B3,A<Bin,A=Bin,A>Bin"),f:I=>{const a=bin(I
   if(a>b)return {"A>Bout":1,"A=Bout":0,"A<Bout":0};if(a<b)return {"A>Bout":0,"A=Bout":0,"A<Bout":1};
   if(I["A=Bin"])return {"A>Bout":0,"A=Bout":1,"A<Bout":0};
   return {"A>Bout":I["A<Bin"]?0:1,"A=Bout":0,"A<Bout":I["A>Bin"]?0:1}}});
+def("74182",{i:L("~G0,~P0,~G1,~P1,~G2,~P2,~G3,~P3,Cn"),f:I=>{const g=[0,1,2,3].map(k=>!I["~G"+k]),p=[0,1,2,3].map(k=>!I["~P"+k]);
+  const x=g[0]||p[0]&&!!I.Cn,y=g[1]||p[1]&&x,z=g[2]||p[2]&&y,G=g[3]||p[3]&&(g[2]||p[2]&&(g[1]||p[1]&&g[0]));
+  return {"Cn+x":+x,"Cn+y":+y,"Cn+z":+z,"~G":G?0:1,"~P":p.every(Boolean)?0:1}}});
+def("74682",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]),f:I=>{const p=bin(I,L("P0,P1,P2,P3,P4,P5,P6,P7")),q=bin(I,L("Q0,Q1,Q2,Q3,Q4,Q5,Q6,Q7"));
+  return {"~P=Q":p===q?0:1,"~P>Q":p>q?0:1}}});
 def("74688",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]).concat("~G"),f:I=>{let eq=1;for(let k=0;k<8;k++)if(I["P"+k]!==I["Q"+k])eq=0;
   return {"~P=Q":!I["~G"]&&eq?0:1}}});
 def("74280",{i:L("A,B,C,D,E,F,G,H,I"),f:I=>{const n=L("A,B,C,D,E,F,G,H,I").filter(k=>I[k]).length;return {"ΣEVEN":n%2?0:1,"ΣODD":n%2}}});

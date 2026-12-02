@@ -200,6 +200,7 @@ PF_CHIP["LM339"]=PF_CHIP["LM393"]={"#OUT":"Ausgang, Komparator # (Open Collector
 PF_CHIP["PIC16F84A"]={INT:"Externer Interrupt§External interrupt"};
 PF_CHIP["74240"]={"#G":"Ausgangsfreigabe Gruppe # (Tri-State)§Output enable, group # (3-state)"};PF_CHIP["74244"]=PF_CHIP["74240"];
 PF_CHIP["74541"]={"OE#":"Ausgangsfreigabe (beide low = aktiv)§Output enable (both low = active)"};
+PF_CHIP["74534"]=PF_CHIP["74564"]={"#D":"Dateneingang #§Data input #","~#Q":"Ausgang # (invertiert, Tri-State)§Output # (inverted, 3-state)"};
 PF_CHIP["LM339"]["#IN−"]="Invertierender Eingang, Komparator #§Inverting input, comparator #";PF_CHIP["LM339"]["#IN+"]="Nichtinvertierender Eingang, Komparator #§Non-inverting input, comparator #";
 Object.assign(PF_CHIP["L293D"],{"#A":"Eingang, Treiber #§Input, driver #","#Y":"Ausgang, Treiber #§Output, driver #"});
 function pinFunc(c){

@@ -5,10 +5,11 @@ const PIN_LEN=14, MONO=0.6;            // Pinlänge, Zeichenbreite Monospace (em
 let P=24;                              // Rasterabstand der Pins, je Chip angepasst
 function el(tag,a={},parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
 const pinNames=c=>c.p.split("|");
-const plain=s=>s.replace(/[~!>]/g,"");
+// Präfixe nur am Anfang: ">" = Takt, "!" = Negation; ">" im Namen (A>Bin) bleibt Text
+const pre=s=>(/^[!>]*/.exec(s)||[""])[0],plain=s=>s.slice(pre(s).length).replace(/~/g,"");
 // Text mit Überstrich für low-aktive Signale ("~CLR", "SH/~LD"), Monospace für exakte Breite
 function label(g,name,x,y,anchor,fs,cls="pn",extra={}){
-  name=name.replace(/[!>]/g,"");const txt=plain(name),cw=fs*MONO,w=txt.length*cw;
+  name=name.slice(pre(name).length);const txt=plain(name),cw=fs*MONO,w=txt.length*cw;
   const x0=anchor==="end"?x-w:anchor==="middle"?x-w/2:x;
   el("text",{x:x0,y,class:cls,"font-size":fs,...extra},g).textContent=txt;
   let i=0,o=0;
@@ -42,7 +43,7 @@ const portText=s=>s.replace(/^([~!>]*)\d(?=[A-Za-z~])/,"$1");
 function pinMatcher(names){
   const nm=names.map(plain),tok=nm.map(s=>s.split(" "));
   const all=f=>nm.map((s,i)=>f(s,tok[i])?i+1:0).filter(Boolean);
-  return x=>{const raw=x.replace(/[!>]/g,""),ex=names.map((s,i)=>s===raw?i+1:0).filter(Boolean);if(ex.length===1)return ex;
+  return x=>{const raw=x.slice(pre(x).length),ex=names.map((s,i)=>s===raw?i+1:0).filter(Boolean);if(ex.length===1)return ex;
     x=plain(x);if(!x)return [];
     let m=all(s=>s===x);if(m.length)return m.length===1?m:[];  // gleichnamig (Q und ~Q): oben schon exakt aufgelöst
     m=all((s,t)=>t.includes(x));if(m.length===1)return m;
@@ -55,7 +56,7 @@ function prepBlocks(es,names,n){
   const B=es.map(([t,ins,outs,lines=[]],ord)=>{
     const ports=[];
     [...ins.map(r=>({r,def:"L"})),...outs.map(r=>({r,def:"R"}))].forEach(p=>{
-      const m=match(p.r),base={...p,txt:portText(p.r),clk:p.r.includes(">"),neg:p.r.includes("!")};
+      const m=match(p.r),base={...p,txt:portText(p.r),clk:pre(p.r).includes(">"),neg:pre(p.r).includes("!")};
       if(m.length===1)ports.push({...base,pin:m[0],side:pinPos(m[0],n).side,row:pinPos(m[0],n).row});
       else if(m.length>1){// Bus: je Gehäuseseite ein Anschluss
         for(const sd of ["L","R"]){const ps=m.filter(q=>pinPos(q,n).side===sd);if(!ps.length)continue;

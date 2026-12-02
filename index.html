@@ -17,10 +17,10 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
-:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--rad:4px;
+:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--rad:4px;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158}}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06}
 *{box-sizing:border-box}
 b,strong{font-weight:600}
 html{background:var(--card)}
@@ -126,6 +126,9 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .ct{margin:2px 0 10px!important;font-weight:600}
 .fig{background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:10px 6px 4px;margin:0 0 10px}
 .fig svg{display:block;width:100%;height:auto;margin:0 auto}
+.nosim{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px;padding:9px 12px;border:1px solid var(--warn);border-left-width:4px;border-radius:var(--rad);background:var(--warnbg);font-size:13px;color:var(--fg)}
+.nosim b{color:var(--warn);font-weight:700;margin-right:4px}
+.nosim .ico{flex:none;width:18px;height:18px;border-radius:50%;background:var(--warn);color:var(--card);font-weight:700;font-size:12px;line-height:18px;text-align:center;margin-top:1px}
 .fig .hint{font-size:12px;color:var(--mute);text-align:center;margin:2px 0 4px}
 .chip p{margin:6px 0}
 .use{font-size:14px;color:var(--mute)}
@@ -256,8 +259,8 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <p data-l="de">Alle Chips sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617); in der englischen Fassung erscheinen die in den USA üblichen Kennformen nach ANSI/IEEE Std 91. Dicke Linien sind Busse.</p>
  <p data-l="en">All chips are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets; the German version shows the rectangular symbols of IEC 60617. Thick lines are buses.</p>
  <div class="tw"><table class="leg" id="legend"></table></div>
- <p class="note" data-l="de">Bei allen Chips mit dem Hinweis „Eingänge antippen“ läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, alle Leitungen mit Pegel 1 werden farbig. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. Oben in der Kopfleiste startet „Takt“ einen gemeinsamen Takt (0,5 bis 10 Hz) für alle Takteingänge; Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161). Low-aktive Eingänge (Überstrich) starten auf 1. Freigabeeingänge der Bustreiber 74240/244/541 gelten als aktiv, Zeitglieder und Analogbausteine werden nicht simuliert.</p>
- <p class="note" data-l="en">Every chip marked “Tap the inputs” runs a simulation: tapping an input toggles it between 0 and 1, and every line at logic 1 is coloured. Clock inputs react to edges – two taps make one clock pulse. The “Clock” control in the header drives all clock inputs at a common rate (0.5 to 10 Hz); counters still need their enables (e.g. ENP/ENT on the 74161). Active-low inputs (overline) start at 1. The enable inputs of the 74240/244/541 bus drivers are assumed active; timers and analogue parts are not simulated.</p>
+ <p class="note" data-l="de">Bei allen Chips mit dem Hinweis „Eingänge antippen“ läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, alle Leitungen mit Pegel 1 werden farbig. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. Oben in der Kopfleiste startet „Takt“ einen gemeinsamen Takt (0,5 bis 10 Hz) für alle Takteingänge; Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161). Low-aktive Eingänge (Überstrich) starten auf 1. Freigabeeingänge der Bustreiber 74240/244/541 gelten als aktiv, Bausteine ohne Simulation (Zeitglieder, Analogbausteine, Speicher, Prozessoren) tragen unter dem Schaltbild einen orangen Hinweis.</p>
+ <p class="note" data-l="en">Every chip marked “Tap the inputs” runs a simulation: tapping an input toggles it between 0 and 1, and every line at logic 1 is coloured. Clock inputs react to edges – two taps make one clock pulse. The “Clock” control in the header drives all clock inputs at a common rate (0.5 to 10 Hz); counters still need their enables (e.g. ENP/ENT on the 74161). Active-low inputs (overline) start at 1. The enable inputs of the 74240/244/541 bus drivers are assumed active; devices without a simulation (timers, analogue parts, memory, processors) carry an orange note below the diagram.</p>
 </section></div>
 
 
@@ -2833,6 +2836,13 @@ const two=(de,en,tag="span",cls="")=>`<${tag}${cls?` class="${cls}"`:""} data-l=
 const ol=name=>esc(name).split(" ").map(t=>{const k=t.indexOf("~");return k<0?t:t.slice(0,k)+`<span class="ol">${t.slice(k+1).replace(/~/g,"")}</span>`}).join(" ");
 const ttl=x=>x.replace(/^~/,"");
 const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="opamp"||x[0]==="cmp"));
+// Warum ein Chip nicht simuliert wird (Hinweiskasten unter dem Schaltbild)
+const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Beschaltung ab und wird nicht nachgebildet.","The timing depends on the external RC network and is not modelled."]
+ :c.c==="sw"||c.s==="analog"||c.id==="4046"?["Analoges Verhalten wird nicht simuliert.","Analogue behaviour is not simulated."]
+ :c.s==="cpu"?["Prozessoren und Mikrocontroller werden nicht simuliert.","Processors and microcontrollers are not simulated."]
+ :c.s==="mem"?["Speicher und Busbausteine (I²C, SPI, Datenbus) werden nicht simuliert.","Memory and bus devices (I²C, SPI, data bus) are not simulated."]
+ :c.s==="iface"?["Treiber, Optokoppler und Schnittstellenbausteine werden nicht simuliert.","Drivers, optocouplers and interface devices are not simulated."]
+ :["Für diesen Baustein gibt es noch keine Simulation.","There is no simulation for this device yet."];
 
 // Inhalte: Abschnitte je Baureihe, Unterabschnitte je Funktionsgruppe
 {let navH="",secH="";
@@ -2855,8 +2865,9 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
  const L=R(0,half-1,i=>i),Rr=R(0,half-1,i=>n-1-i);
  const pins=side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c);
+ const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
- ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]&&!SIM[c.id].gate?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]&&!SIM[c.id].gate?" – clocks react to edges":""),"p","hint"):""}</div>
+ ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]&&!SIM[c.id].gate?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]&&!SIM[c.id].gate?" – clocks react to edges":""),"p","hint"):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
 

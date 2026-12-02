@@ -5,6 +5,13 @@ const two=(de,en,tag="span",cls="")=>`<${tag}${cls?` class="${cls}"`:""} data-l=
 const ol=name=>esc(name).split(" ").map(t=>{const k=t.indexOf("~");return k<0?t:t.slice(0,k)+`<span class="ol">${t.slice(k+1).replace(/~/g,"")}</span>`}).join(" ");
 const ttl=x=>x.replace(/^~/,"");
 const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="opamp"||x[0]==="cmp"));
+// Warum ein Chip nicht simuliert wird (Hinweiskasten unter dem Schaltbild)
+const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Beschaltung ab und wird nicht nachgebildet.","The timing depends on the external RC network and is not modelled."]
+ :c.c==="sw"||c.s==="analog"||c.id==="4046"?["Analoges Verhalten wird nicht simuliert.","Analogue behaviour is not simulated."]
+ :c.s==="cpu"?["Prozessoren und Mikrocontroller werden nicht simuliert.","Processors and microcontrollers are not simulated."]
+ :c.s==="mem"?["Speicher und Busbausteine (I²C, SPI, Datenbus) werden nicht simuliert.","Memory and bus devices (I²C, SPI, data bus) are not simulated."]
+ :c.s==="iface"?["Treiber, Optokoppler und Schnittstellenbausteine werden nicht simuliert.","Drivers, optocouplers and interface devices are not simulated."]
+ :["Für diesen Baustein gibt es noch keine Simulation.","There is no simulation for this device yet."];
 
 // Inhalte: Abschnitte je Baureihe, Unterabschnitte je Funktionsgruppe
 {let navH="",secH="";
@@ -27,8 +34,9 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
  const L=R(0,half-1,i=>i),Rr=R(0,half-1,i=>n-1-i);
  const pins=side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c);
+ const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
  return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
- ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]&&!SIM[c.id].gate?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]&&!SIM[c.id].gate?" – clocks react to edges":""),"p","hint"):""}</div>
+ ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?two("Eingänge antippen zum Umschalten"+(SIM[c.id]&&!SIM[c.id].gate?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(SIM[c.id]&&!SIM[c.id].gate?" – clocks react to edges":""),"p","hint"):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  <details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
 

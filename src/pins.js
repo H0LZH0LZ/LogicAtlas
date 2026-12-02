@@ -197,11 +197,14 @@ PF_CHIP["7448"]=PF_CHIP["7447"];
 PF_CHIP["556"]=PF_CHIP["555"];
 PF_CHIP["741"]={"OFFSET N1":"Offset-Abgleich§Offset null","OFFSET N2":"Offset-Abgleich§Offset null"};
 PF_CHIP["LM339"]=PF_CHIP["LM393"]={"#OUT":"Ausgang, Komparator # (Open Collector)§Output, comparator # (open collector)"};
+PF_CHIP["74673"]={"Y#":"Parallelausgang des Speicherregisters, Bit #§Storage register parallel output, bit #"};
 PF_CHIP["PIC16F84A"]={INT:"Externer Interrupt§External interrupt"};
 PF_CHIP["74240"]={"#G":"Ausgangsfreigabe Gruppe # (Tri-State)§Output enable, group # (3-state)"};PF_CHIP["74244"]=PF_CHIP["74240"];
 PF_CHIP["74541"]={"OE#":"Ausgangsfreigabe (beide low = aktiv)§Output enable (both low = active)"};
 PF_CHIP["74534"]=PF_CHIP["74564"]={"#D":"Dateneingang #§Data input #","~#Q":"Ausgang # (invertiert, Tri-State)§Output # (inverted, 3-state)"};
+PF_CHIP["74533"]=PF_CHIP["74563"]=PF_CHIP["74576"]=PF_CHIP["74580"]=PF_CHIP["74564"];
 PF_CHIP["LM339"]["#IN−"]="Invertierender Eingang, Komparator #§Inverting input, comparator #";PF_CHIP["LM339"]["#IN+"]="Nichtinvertierender Eingang, Komparator #§Non-inverting input, comparator #";
+PF_CHIP["74673"]={"Y#":"Parallelausgang des Speicherregisters, Bit #§Storage register parallel output, bit #"};
 Object.assign(PF_CHIP["L293D"],{"#A":"Eingang, Treiber #§Input, driver #","#Y":"Ausgang, Treiber #§Output, driver #"});
 function pinFunc(c){
   const nm=pinNames(c),F=nm.map(()=>null),uni=(i,k)=>{const u=/^~?(\d)(?=[A-Z~])/.exec(nm[i]);return u?u[1]:k};

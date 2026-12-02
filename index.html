@@ -399,6 +399,11 @@ const CHIPS = [
  t:["3 UND-Gatter, je 3 Eingänge","Triple 3-input AND gate"],
  d:["Drei UND-Gatter mit je drei Eingängen, Pinbelegung wie beim 7410.","Three AND gates with three inputs each, same pinout as the 7410."],
  u:["Verknüpfung von drei Freigabesignalen.","Combining three enable signals."]},
+{id:"7412",s:"ttl",c:"gate",p:T3,g:[["nand",[1,2,13],12,{oc:true}],["nand",[3,4,5],6,{oc:true}],["nand",[9,10,11],8,{oc:true}]],
+ v:{n:"Renesas HD74LS12 (REJ03D0398-0200)",q:"https://static.datasheets.com/doc/11404157-renesas-hd74ls12p-ds.pdf",d:"2026-12-02"},
+ t:["3 NAND-Gatter, je 3 Eingänge, Open Collector","Triple 3-input NAND, open collector"],
+ d:["Drei NAND-Gatter mit je drei Eingängen und offenen Kollektor-Ausgängen, die einen Pull-up-Widerstand brauchen. Pinbelegung wie beim 7410.","Three NAND gates with three inputs each and open-collector outputs that need a pull-up resistor. Same pinout as the 7410."],
+ u:["Wired-AND an gemeinsamen Pull-ups, Dekodierlogik mit drei Bedingungen.","Wired AND on shared pull-ups, decoding logic with three conditions."]},
 {id:"7413",k:{s:47,d:"2026-12-02"},s:"ttl",c:"gate",p:D4,g:[["nand",[1,2,4,5],6,{st:true}],["nand",[9,10,12,13],8,{st:true}]],
  v:{n:"Motorola SN74LS13 (FAST and LS TTL Data, S. 5-1)",q:"https://ece-classes.usc.edu/ee459/library/datasheets/sn74ls13.pdf",d:"2026-12-02"},
  t:["2 Schmitt-Trigger-NAND, je 4 Eingänge","Dual 4-input Schmitt-trigger NAND"],
@@ -451,6 +456,11 @@ const CHIPS = [
  t:["4 XNOR-Gatter, offene Ausgänge","Quad 2-input XNOR, open collector/drain"],
  d:["Vier Exklusiv-NOR-Gatter: Der Ausgang ist 1, wenn beide Eingänge gleich sind. Die Ausgänge sind offen (74LS266 Open Collector, 74HC266 Open Drain) und lassen sich zu einem Vergleicher zusammenschalten.","Four exclusive-NOR gates: the output is 1 when both inputs are equal. The outputs are open (74LS266 open collector, 74HC266 open drain) and can be tied together to form a comparator."],
  u:["Bitweiser Vergleich von Datenwörtern, Gleichheitserkennung.","Bitwise comparison of data words, equality detection."]},
+{id:"74386",k:{s:180,d:"2026-12-02"},s:"ttl",c:"gate",p:"1A|1B|1Y|2Y|2A|2B|GND|3A|3B|3Y|4Y|4A|4B|VCC",g:[["xor",[1,2],3],["xor",[5,6],4],["xor",[8,9],10],["xor",[12,13],11]],
+ v:{n:"STMicroelectronics M74HC386 (Juli 2001)",q:"https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/MOS-TTL/hc/74HC386.pdf.pdf",d:"2026-12-02"},
+ t:["4 XOR-Gatter, Ausgänge innen","Quad 2-input XOR, outputs inside"],
+ d:["Vier Exklusiv-ODER-Gatter wie beim 7486, aber mit anderer Pinbelegung: Die Ausgänge der Gatter 1 und 2 sowie 3 und 4 liegen nebeneinander (Pin 3/4 und 10/11).","Four exclusive-OR gates like the 7486 but with a different pinout: the outputs of gates 1 and 2 and of gates 3 and 4 sit next to each other (pins 3/4 and 10/11)."],
+ u:["Paritätsbildung, Addierer, steuerbare Inverter.","Parity, adders, controllable inverters."]},
 {id:"74132",k:{s:84,d:"2026-12-02"},s:"ttl",c:"gate",p:Q2,g:Q2G("nand",{st:true}),
  t:["4 Schmitt-Trigger-NAND","Quad Schmitt-trigger NAND"],
  d:["NAND-Gatter mit Hysterese an den Eingängen. Pinbelegung wie beim 7400.","NAND gates with input hysteresis. Same pinout as the 7400."],
@@ -476,6 +486,24 @@ const CHIPS = [
  t:["4-Bit-Latch","4-bit bistable latch"],
  d:["Vier transparente D-Latches in zwei Paaren mit je einem Freigabeeingang: Solange EN = 1 ist, folgt Q dem Eingang D.","Four transparent D latches in two pairs, each pair with one enable: while EN = 1, Q follows D."],
  u:["Zwischenspeicher für Anzeigen und Zählerstände.","Holding display data and counter values."]},
+{id:"7477",s:"ttl",c:"ff",p:"1D|2D|EN34|VCC|3D|4D|NC|4Q|3Q|NC|GND|EN12|2Q|1Q",
+ e:[["D-LATCH",["1D","EN12"],["1Q"]],["D-LATCH",["2D","EN12"],["2Q"]],["D-LATCH",["3D","EN34"],["3Q"]],["D-LATCH",["4D","EN34"],["4Q"]]],
+ f:{12:"Latch-Freigabe für Speicher 1 und 2 (high = durchlässig), im Datenblatt 1C, 2C§Latch enable for latches 1 and 2 (high = transparent), 1C, 2C in the data sheet",
+  3:"Latch-Freigabe für Speicher 3 und 4 (high = durchlässig), im Datenblatt 3C, 4C§Latch enable for latches 3 and 4 (high = transparent), 3C, 4C in the data sheet"},
+ v:{n:"Texas Instruments SN5477/SN54LS77 (SDLS120)",q:"https://www.ti.com/lit/ds/symlink/sn74ls75.pdf",d:"2026-12-02"},
+ t:["4-Bit-Latch, nur Q-Ausgänge","4-bit bistable latch, Q outputs only"],
+ d:["Vier transparente D-Latches wie beim 7475, aber ohne Q̄-Ausgänge im 14-poligen Gehäuse. Je zwei Latches teilen sich eine Freigabe: Solange sie high ist, folgt Q dem Eingang D. Versorgung an Pin 4 und 11. TI lieferte ihn als SN5477 und SN54LS77 im Flachgehäuse.",
+    "Four transparent D latches like the 7475 but without Q̄ outputs, in a 14-pin package. Each pair of latches shares one enable: while it is high, Q follows D. Power on pins 4 and 11. TI supplied it as SN5477 and SN54LS77 in a flat package."],
+ u:["Zwischenspeicher für Anzeigen und Zählerstände.","Holding display data and counter values."]},
+{id:"74375",k:{s:174,d:"2026-12-02"},s:"ttl",c:"ff",p:"1D|~1Q|1Q|EN12|2Q|~2Q|2D|GND|3D|~3Q|3Q|EN34|4Q|~4Q|4D|VCC",
+ e:[["D-LATCH",["1D","EN12"],["1Q","~1Q"]],["D-LATCH",["2D","EN12"],["2Q","~2Q"]],["D-LATCH",["3D","EN34"],["3Q","~3Q"]],["D-LATCH",["4D","EN34"],["4Q","~4Q"]]],
+ f:{4:"Latch-Freigabe für Speicher 1 und 2 (high = durchlässig), im Datenblatt 1C, 2C§Latch enable for latches 1 and 2 (high = transparent), 1C, 2C in the data sheet",
+  12:"Latch-Freigabe für Speicher 3 und 4 (high = durchlässig), im Datenblatt 3C, 4C§Latch enable for latches 3 and 4 (high = transparent), 3C, 4C in the data sheet"},
+ v:{n:"Texas Instruments SN74LS375 (SDLS166)",q:"https://www.ti.com/lit/ds/symlink/sn74ls375.pdf",d:"2026-12-02"},
+ t:["4-Bit-Latch, Versorgung an den Ecken","4-bit bistable latch, corner power pins"],
+ d:["Elektrisch und funktional gleich dem 7475, nur die Pinbelegung ist anders: Versorgung und Masse liegen an Pin 16 und 8. Vier transparente D-Latches mit Q und Q̄, je zwei teilen sich eine Freigabe.",
+    "Electrically and functionally identical to the 7475, only the pinout differs: power and ground are on pins 16 and 8. Four transparent D latches with Q and Q̄, each pair sharing one enable."],
+ u:["Zwischenspeicher für Anzeigen und Zählerstände.","Holding display data and counter values."]},
 {id:"7476",k:{s:63,d:"2026-12-02"},s:"ttl",c:"ff",p:"1CLK|~1PRE|~1CLR|1J|VCC|2CLK|~2PRE|~2CLR|2J|~2Q|2Q|2K|GND|~1Q|1Q|1K",
  e:[["JK-FF",["~1PRE","1J",">!1CLK","1K","~1CLR"],["1Q","~1Q"]],["JK-FF",["~2PRE","2J",">!2CLK","2K","~2CLR"],["2Q","~2Q"]]],
  t:["2 JK-Flipflops mit Preset und Clear","Dual JK flip-flop with preset and clear"],
@@ -499,6 +527,21 @@ const CHIPS = [
  t:["2 JK-Flipflops, fallende Flanke","Dual J-K flip-flop, falling edge"],
  d:["Zwei JK-Flipflops mit Preset und Clear, getriggert auf die fallende Flanke – mit der üblichen Versorgung an Pin 8 und 16.","Two J-K flip-flops with preset and clear, triggered on the falling edge – with the usual power pins 8 and 16."],
  u:["Teiler, Zähler, Zustandsautomaten.","Dividers, counters, state machines."]},
+{id:"74113",k:{s:79,d:"2026-12-02"},s:"ttl",c:"ff",p:"1CLK|1K|1J|~1PRE|1Q|~1Q|GND|~2Q|2Q|~2PRE|2J|2K|2CLK|VCC",
+ e:[["JK-FF",["~1PRE","1J",">!1CLK","1K"],["1Q","~1Q"]],["JK-FF",["~2PRE","2J",">!2CLK","2K"],["2Q","~2Q"]]],
+ f:{1:"Takteingang (fallende Flanke)§Clock input (falling edge)",13:"Takteingang (fallende Flanke)§Clock input (falling edge)"},
+ v:{n:"Hitachi HD74HC113",q:"https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/MOS-TTL/hc/74HC113.pdf.pdf",d:"2026-12-02"},
+ t:["2 JK-Flipflops mit Preset","Dual J-K flip-flop with preset"],
+ d:["Zwei JK-Flipflops mit eigenem Takt und asynchronem Setzeingang (Preset), aber ohne Clear. Sie schalten an der fallenden Taktflanke.","Two J-K flip-flops with separate clocks and an asynchronous preset input, but no clear. They switch on the falling clock edge."],
+ u:["Teiler, Zähler, Toggle-Schaltungen.","Dividers, counters, toggle circuits."]},
+{id:"74114",k:{s:80,d:"2026-12-02"},s:"ttl",c:"ff",p:"~CLR|1K|1J|~1PRE|1Q|~1Q|GND|~2Q|2Q|~2PRE|2J|2K|CLK|VCC",
+ e:[["JK-FF",["~1PRE","1J",">!CLK","1K","~CLR"],["1Q","~1Q"]],["JK-FF",["~2PRE","2J",">!CLK","2K","~CLR"],["2Q","~2Q"]]],
+ f:{13:"Gemeinsamer Takteingang (fallende Flanke)§Common clock input (falling edge)",1:"Gemeinsames Löschen (low-aktiv)§Common clear (active low)"},
+ v:{n:"National Semiconductor 74F114 (TL/F/9474) und Hitachi HD74HC114",q:"https://shop.griederbauteile.ch/info/7/74F114.pdf",d:"2026-12-02"},
+ t:["2 JK-Flipflops, gemeinsamer Takt und Clear","Dual J-K flip-flop, common clock and clear"],
+ d:["Zwei JK-Flipflops mit gemeinsamem Takt (Pin 13) und gemeinsamem Löschen (Pin 1), aber getrennten Preset-Eingängen. Sie schalten an der fallenden Taktflanke; sind Preset und Clear gleichzeitig low, sind Q und Q̄ beide high.",
+    "Two J-K flip-flops with a common clock (pin 13) and a common clear (pin 1), but separate preset inputs. They switch on the falling clock edge; with preset and clear both low, Q and Q̄ are both high."],
+ u:["Synchrone Zähler und Teiler mit gemeinsamem Reset.","Synchronous counters and dividers with a common reset."]},
 {id:"74121",s:"ttl",c:"mono",p:"~Q|NC|~A1|~A2|B|Q|GND|NC|RINT|CEXT|REXT/CEXT|NC|NC|VCC",
  e:[["TRIGGER",["~A1","~A2","B"],["T"]],["MONOFLOP",["T","RINT","CEXT","REXT/CEXT"],["Q","~Q"]]],
  t:["Monoflop","Monostable multivibrator"],
@@ -520,12 +563,34 @@ const CHIPS = [
  d:["Zwei nicht nachtriggerbare Monoflops: Einmal ausgelöst, reagieren die Ausgänge nicht mehr auf A und B; Clear beendet den Impuls. Impulsdauer etwa 0,7 · Rext · Cext. Pinbelegung wie beim 74123.",
     "Two non-retriggerable monostables: once fired, the outputs ignore further changes at A and B; clear ends the pulse. Pulse width about 0.7 · Rext · Cext. Same pinout as the 74123."],
  u:["Impulse fester Länge aus langsamen Flanken, Verzögerungen.","Fixed-length pulses from slow edges, delays."]},
+{id:"74423",s:"ttl",c:"mono",p:"~1A|1B|~1CLR|~1Q|2Q|2CEXT|2REXT/CEXT|GND|~2A|2B|~2CLR|~2Q|1Q|1CEXT|1REXT/CEXT|VCC",
+ e:[["MONOFLOP",["~1A","1B","~1CLR","1CEXT","1REXT/CEXT"],["1Q","~1Q"]],["MONOFLOP",["~2A","2B","~2CLR","2CEXT","2REXT/CEXT"],["2Q","~2Q"]]],
+ f:{1:"Triggereingang, fallende Flanke§Trigger input, falling edge",9:"Triggereingang, fallende Flanke§Trigger input, falling edge",
+  2:"Triggereingang, steigende Flanke (Schmitt-Trigger)§Trigger input, rising edge (Schmitt trigger)",10:"Triggereingang, steigende Flanke (Schmitt-Trigger)§Trigger input, rising edge (Schmitt trigger)",
+  3:"Löschen (low-aktiv), beendet den Impuls, löst keinen aus§Clear (active low), ends the pulse, does not trigger",11:"Löschen (low-aktiv), beendet den Impuls, löst keinen aus§Clear (active low), ends the pulse, does not trigger",
+  14:"Zeitkondensator§Timing capacitor",6:"Zeitkondensator§Timing capacitor",15:"Zeitwiderstand und -kondensator§Timing resistor and capacitor",7:"Zeitwiderstand und -kondensator§Timing resistor and capacitor"},
+ v:{n:"Texas Instruments SN74LS423 (SDLS175)",q:"https://www.ti.com/lit/ds/symlink/sn74ls423.pdf",d:"2026-12-02"},
+ t:["2 nachtriggerbare Monoflops, ohne Trigger über Clear","Dual retriggerable monostable, no trigger from clear"],
+ d:["Zwei nachtriggerbare Monoflops mit Pinbelegung und Funktion des 74123, mit einem Unterschied: Das Loslassen von Clear löst keinen Impuls aus. Clear beendet einen laufenden Impuls.",
+    "Two retriggerable monostables with the pinout and function of the 74123, with one difference: releasing clear does not trigger a pulse. Clear ends a running pulse."],
+ u:["Watchdog-Schaltungen, Impulsverlängerung, Ausfallerkennung.","Watchdog circuits, pulse stretching, missing-pulse detection."]},
 
 {id:"7490",k:{s:70,d:"2026-12-02"},s:"ttl",c:"cnt",p:"CKB|R0(1)|R0(2)|NC|VCC|R9(1)|R9(2)|QC|QB|GND|QD|QA|NC|CKA",
  e:[["&",["R0(1)","R0(2)"],["R0"]],["&",["R9(1)","R9(2)"],["R9"]],["÷2",[">!CKA","R0","R9"],["QA"]],["÷5",[">!CKB","R0","R9"],["QB","QC","QD"]]],
  t:["Dezimalzähler (Teiler 2 und 5)","Decade counter (divide by 2 and 5)"],
  d:["Asynchroner Zähler aus einem Teiler durch 2 und einem durch 5. Mit QA an CKB entsteht ein BCD-Zähler 0–9.","Ripple counter made of a divide-by-2 and a divide-by-5 stage. With QA tied to CKB it counts BCD 0–9."],
  u:["Frequenzzähler, Uhren, Dekadenteiler.","Frequency counters, clocks, decade dividers."]},
+{id:"7492",s:"ttl",c:"cnt",p:"CKB|NC|NC|NC|VCC|R0(1)|R0(2)|QD|QC|GND|QB|QA|NC|CKA",
+ e:[["&",["R0(1)","R0(2)"],["R0"]],["÷2",[">!CKA","R0"],["QA"]],["÷6",[">!CKB","R0"],["QB","QC","QD"]]],
+ f:{14:"Takteingang A, fallende Flanke (÷2-Stufe → QA)§Clock input A, falling edge (÷2 stage → QA)",1:"Takteingang B, fallende Flanke (÷6-Stufe → QB–QD)§Clock input B, falling edge (÷6 stage → QB–QD)",
+  6:"Rücksetzen auf 0 (beide high = Reset)§Reset to 0 (both high = reset)",7:"Rücksetzen auf 0 (beide high = Reset)§Reset to 0 (both high = reset)",
+  12:"Ausgang der ÷2-Stufe§Output of the ÷2 stage",11:"Ausgang der ÷6-Stufe (÷3-Teil, Bit 0)§Output of the ÷6 stage (÷3 part, bit 0)",
+  9:"Ausgang der ÷6-Stufe (÷3-Teil, Bit 1)§Output of the ÷6 stage (÷3 part, bit 1)",8:"Ausgang der ÷6-Stufe (÷2-Teil, Teiler durch 6)§Output of the ÷6 stage (÷2 part, divide by 6)"},
+ v:{n:"Texas Instruments SN74LS92 (SDLS940A)",q:"https://www.ti.com/lit/gpn/sn74ls92",d:"2026-12-02"},
+ t:["Teiler durch 12 (Teiler 2 und 6)","Divide-by-twelve counter (divide by 2 and 6)"],
+ d:["Asynchroner Zähler aus einem Teiler durch 2 (CKA → QA) und einem Teiler durch 6 (CKB → QB, QC, QD), beide schalten bei fallender Flanke. Mit QA an CKB teilt er durch 12; QD liefert dann ein symmetrisches Signal mit 1/12 der Eingangsfrequenz. Die Zählfolge ist nicht binär: Nach 5 folgt 8. Ungewöhnlich: Versorgung an Pin 5 und 10.",
+    "Ripple counter made of a divide-by-2 stage (CKA → QA) and a divide-by-6 stage (CKB → QB, QC, QD), both clocked on the falling edge. With QA tied to CKB it divides by 12; QD then delivers a symmetrical signal at 1/12 of the input frequency. The count sequence is not binary: 5 is followed by 8. Unusual: supply on pins 5 and 10."],
+ u:["Uhren (Teiler 60 = 10 × 6, 12 Stunden), Frequenzteiler.","Clocks (divide by 60 = 10 × 6, 12 hours), frequency dividers."]},
 {id:"7493",k:{s:72,d:"2026-12-02"},s:"ttl",c:"cnt",p:"CKB|R0(1)|R0(2)|NC|VCC|NC|NC|QC|QB|GND|QD|QA|NC|CKA",
  e:[["&",["R0(1)","R0(2)"],["R0"]],["÷2",[">!CKA","R0"],["QA"]],["÷8",[">!CKB","R0"],["QB","QC","QD"]]],
  t:["4-Bit-Binärzähler","4-bit binary counter"],
@@ -549,6 +614,28 @@ const CHIPS = [
  t:["Synchroner 4-Bit-Zähler, synchroner Reset","Synchronous 4-bit counter, synchronous reset"],
  d:["Wie der 74161, aber der Reset wirkt synchron mit dem Takt – ideal für programmierbare Teiler.","Like the 74161, but the reset acts synchronously with the clock – ideal for programmable dividers."],
  u:["Teiler mit beliebigem Teilerverhältnis.","Dividers with any ratio."]},
+{id:"74168",s:"ttl",c:"cnt",p:"U/~D|CLK|A|B|C|D|~ENP|GND|~LOAD|~ENT|QD|QC|QB|QA|~RCO|VCC",
+ e:CTRL4(["U/~D",">CLK","~LOAD","~ENP","~ENT"],["~RCO"],"BCD ±"),
+ f:{1:"Zählrichtung: high = aufwärts, low = abwärts§Direction: high = up, low = down",2:"Takteingang (steigende Flanke)§Clock input (rising edge)",
+  7:"Zählfreigabe P (low-aktiv)§Count enable P (active low)",10:"Zählfreigabe T (low-aktiv), gibt auch RCO frei§Count enable T (active low), also enables RCO",
+  9:"Synchrones Laden mit der steigenden Taktflanke (low-aktiv)§Synchronous parallel load on the rising clock edge (active low)",
+  15:"Übertragsausgang, low bei 9 (aufwärts) bzw. 0 (abwärts) und ENT low§Ripple carry output, low at 9 (up) or 0 (down) with ENT low"},
+ v:{n:"onsemi SN74LS168 (SN74LS168/D)",q:"https://www.onsemi.com/download/data-sheet/pdf/sn74ls168-d.pdf",d:"2026-12-02"},
+ t:["Synchroner Dezimal-Vor-/Rückwärtszähler","Synchronous decade up/down counter"],
+ d:["Voll synchroner BCD-Zähler: Zählen und Laden geschehen mit der steigenden Taktflanke, einen Reset gibt es nicht. U/D̄ wählt die Richtung, gezählt wird nur, wenn ENP und ENT low sind; LOAD low hat Vorrang. RCO geht low bei 9 aufwärts bzw. 0 abwärts, solange ENT low ist. Pinbelegung wie beim 74169.",
+    "Fully synchronous BCD counter: counting and loading happen on the rising clock edge; there is no reset. U/D̄ selects the direction; it counts only while ENP and ENT are low, and LOAD low takes priority. RCO goes low at 9 counting up or 0 counting down while ENT is low. Same pinout as the 74169."],
+ u:["Dezimale Vor-/Rückwärtszähler, programmierbare Teiler.","Decimal up/down counters, programmable dividers."]},
+{id:"74169",s:"ttl",c:"cnt",p:"U/~D|CLK|A|B|C|D|~ENP|GND|~LOAD|~ENT|QD|QC|QB|QA|~RCO|VCC",
+ e:CTRL4(["U/~D",">CLK","~LOAD","~ENP","~ENT"],["~RCO"],"4 BIT ±"),
+ f:{1:"Zählrichtung: high = aufwärts, low = abwärts§Direction: high = up, low = down",2:"Takteingang (steigende Flanke)§Clock input (rising edge)",
+  7:"Zählfreigabe P (low-aktiv)§Count enable P (active low)",10:"Zählfreigabe T (low-aktiv), gibt auch RCO frei§Count enable T (active low), also enables RCO",
+  9:"Synchrones Laden mit der steigenden Taktflanke (low-aktiv)§Synchronous parallel load on the rising clock edge (active low)",
+  15:"Übertragsausgang, low bei 15 (aufwärts) bzw. 0 (abwärts) und ENT low§Ripple carry output, low at 15 (up) or 0 (down) with ENT low"},
+ v:{n:"Texas Instruments SN74ALS169B (SDAS125B), SN74LS169B (SDLS134)",q:"https://www.ti.com/lit/gpn/sn74als169b",d:"2026-12-02"},
+ t:["Synchroner 4-Bit-Vor-/Rückwärtszähler","Synchronous 4-bit up/down binary counter"],
+ d:["Voll synchroner Binärzähler 0–15: Zählen und Laden geschehen mit der steigenden Taktflanke, einen Reset gibt es nicht. U/D̄ wählt die Richtung, gezählt wird nur, wenn ENP und ENT low sind; LOAD low hat Vorrang. RCO geht low bei 15 aufwärts bzw. 0 abwärts, solange ENT low ist, und gibt so die nächste Stufe frei.",
+    "Fully synchronous binary counter 0–15: counting and loading happen on the rising clock edge; there is no reset. U/D̄ selects the direction; it counts only while ENP and ENT are low, and LOAD low takes priority. RCO goes low at 15 counting up or 0 counting down while ENT is low, enabling the next stage."],
+ u:["Vor-/Rückwärtszähler, programmierbare Teiler, Adresszähler.","Up/down counters, programmable dividers, address counters."]},
 {id:"74190",k:{s:124,d:"2026-12-02"},s:"ttl",c:"cnt",p:"B|QB|QA|~CTEN|D/~U|QC|QD|GND|D|C|~LOAD|MAX/MIN|~RCO|CLK|A|VCC",
  e:CTRL4(["~CTEN","D/~U",">CLK","~LOAD"],["MAX/MIN","~RCO"],"BCD ±"),
  f:{4:"Zählfreigabe (low-aktiv)§Count enable (active low)",5:"Zählrichtung: high = abwärts, low = aufwärts§Direction: high = down, low = up",
@@ -597,6 +684,32 @@ const CHIPS = [
  d:["Ein 8-Bit-Binärzähler speist ein 8-Bit-Register mit Tri-State-Ausgängen. Zähler (CCLK) und Register (RCLK) haben getrennte Takte, der Zähler lässt sich asynchron löschen. Über RCO wird kaskadiert.","An 8-bit binary counter feeds an 8-bit register with 3-state outputs. Counter (CCLK) and register (RCLK) have separate clocks, and the counter can be cleared asynchronously. RCO cascades several."],
  u:["Ereigniszähler am Datenbus, Frequenzmessung.","Event counters on a data bus, frequency measurement."]},
 
+{id:"74592",k:{s:212,d:"2026-12-02"},s:"ttl",c:"cnt",p:"B|C|D|E|F|G|H|GND|~RCO|~CCLR|CCK|~CCKEN|RCK|~CLOAD|A|VCC",
+ e:[["REG 8",["A","B","C","D","E","F","G","H",">RCK"],["8 BIT"]],["CTR 8",["8 BIT","~CLOAD",">CCK","~CCKEN","~CCLR"],["~RCO"]]],
+ f:{15:"Eingang Register, Wertigkeit 1§Register input, weight 1",1:"Eingang Register, Wertigkeit 2§Register input, weight 2",2:"Eingang Register, Wertigkeit 4§Register input, weight 4",3:"Eingang Register, Wertigkeit 8§Register input, weight 8",4:"Eingang Register, Wertigkeit 16§Register input, weight 16",5:"Eingang Register, Wertigkeit 32§Register input, weight 32",6:"Eingang Register, Wertigkeit 64§Register input, weight 64",7:"Eingang Register, Wertigkeit 128§Register input, weight 128",
+  9:"Übertragsausgang, low bei Zählerstand 255 (Kaskadierung)§Ripple carry output, low at count 255 (cascading)",10:"Zähler löschen, asynchron (low-aktiv)§Counter clear, asynchronous (active low)",
+  11:"Zählertakt (steigende Flanke)§Counter clock (rising edge)",12:"Zählfreigabe (low-aktiv)§Counter clock enable (active low)",13:"Übernahmetakt ins Eingangsregister (steigende Flanke)§Register clock (rising edge)",
+  14:"Zähler aus dem Register laden, asynchron (low-aktiv)§Load counter from register, asynchronous (active low)"},
+ v:{n:"Texas Instruments SN74LS592 (SDLS004)",q:"https://www.ti.com/lit/gpn/sn74ls592",d:"2026-12-02"},
+ t:["8-Bit-Zähler mit Eingangsregister","8-bit counter with input register"],
+ d:["Ein 8-Bit-Register übernimmt A–H mit der steigenden Flanke an RCK; CLOAD low lädt diesen Wert direkt in den 8-Bit-Binärzähler, CCLR low löscht ihn. Der Zähler zählt mit der steigenden Flanke an CCK, solange CCKEN low ist. Die Zählerstände sind nicht herausgeführt, nur RCO geht bei 255 low.",
+    "An 8-bit register takes A–H on the rising edge of RCK; CLOAD low loads this value directly into the 8-bit binary counter, CCLR low clears it. The counter counts on the rising CCK edge while CCKEN is low. The count is not brought out; only RCO goes low at 255."],
+ u:["Programmierbare Teiler: RCO an CLOAD lädt den Startwert nach jedem Durchlauf neu.","Programmable dividers: RCO tied to CLOAD reloads the start value after each cycle."]},
+{id:"74593",s:"ttl",c:"cnt",p:"A/QA|B/QB|C/QC|D/QD|E/QE|F/QF|G/QG|H/QH|~CLOAD|GND|~RCO|~CCLR|CCK|~CCKEN|CCKEN|RCK|~RCKEN|~G|G|VCC",
+ e:[["E/A ⇄§I/O ⇄",["G","~G"],["A/QA","B/QB","C/QC","D/QD","E/QE","F/QF","G/QG","H/QH"]],["REG 8",["8 BIT",">RCK","~RCKEN"],["8 BIT"]],
+  ["CTR 8",["8 BIT","~CLOAD",">CCK","CCKEN","~CCKEN","~CCLR"],["~RCO","8 BIT"]]],
+ f:{1:"Ein-/Ausgang, Wertigkeit 1 (Eingang Register / Zählerausgang, Tri-State)§Input/output, weight 1 (register input / counter output, 3-state)",2:"Ein-/Ausgang, Wertigkeit 2 (Tri-State)§Input/output, weight 2 (3-state)",3:"Ein-/Ausgang, Wertigkeit 4 (Tri-State)§Input/output, weight 4 (3-state)",4:"Ein-/Ausgang, Wertigkeit 8 (Tri-State)§Input/output, weight 8 (3-state)",5:"Ein-/Ausgang, Wertigkeit 16 (Tri-State)§Input/output, weight 16 (3-state)",6:"Ein-/Ausgang, Wertigkeit 32 (Tri-State)§Input/output, weight 32 (3-state)",7:"Ein-/Ausgang, Wertigkeit 64 (Tri-State)§Input/output, weight 64 (3-state)",8:"Ein-/Ausgang, Wertigkeit 128 (Tri-State)§Input/output, weight 128 (3-state)",
+  9:"Zähler aus dem Register laden, asynchron (low-aktiv)§Load counter from register, asynchronous (active low)",11:"Übertragsausgang, low bei Zählerstand 255 (Kaskadierung)§Ripple carry output, low at count 255 (cascading)",
+  12:"Zähler löschen, asynchron (low-aktiv)§Counter clear, asynchronous (active low)",13:"Zählertakt (steigende Flanke)§Counter clock (rising edge)",
+  14:"Zählfreigabe (low-aktiv; gesperrt nur bei CCKEN low und C̅C̅K̅E̅N̅ high)§Counter clock enable (active low; disabled only with CCKEN low and C̅C̅K̅E̅N̅ high)",
+  15:"Zählfreigabe (high-aktiv; gesperrt nur bei CCKEN low und C̅C̅K̅E̅N̅ high)§Counter clock enable (active high; disabled only with CCKEN low and C̅C̅K̅E̅N̅ high)",
+  16:"Übernahmetakt ins Eingangsregister (steigende Flanke)§Register clock (rising edge)",17:"Freigabe des Registertakts (low-aktiv)§Register clock enable (active low)",
+  18:"Ausgangsfreigabe (low-aktiv; Ausgabe nur bei G high und G̅ low)§Output enable (active low; outputs on only with G high and G̅ low)",19:"Ausgangsfreigabe (high-aktiv; Ausgabe nur bei G high und G̅ low)§Output enable (active high; outputs on only with G high and G̅ low)"},
+ v:{n:"Texas Instruments SN74LS593 (SDLS004)",q:"https://www.ti.com/lit/gpn/sn74ls593",d:"2026-12-02"},
+ t:["8-Bit-Zähler mit Eingangsregister, Tri-State-E/A","8-bit counter with input register, 3-state I/O"],
+ d:["Wie der 74592, aber die acht Anschlüsse A/QA–H/QH sind Ein- und Ausgänge zugleich: Mit G high und G̅ low geben sie den Zählerstand aus, sonst sind sie hochohmig und dienen als Eingänge des Registers (Übernahme mit steigender Flanke an RCK bei R̅C̅K̅E̅N̅ low). CLOAD low lädt den Registerwert direkt in den Zähler, CCLR low löscht ihn; RCO geht bei 255 low.",
+    "Like the 74592, but the eight pins A/QA–H/QH are inputs and outputs at once: with G high and G̅ low they output the count, otherwise they are high impedance and act as register inputs (loaded on the rising RCK edge with R̅C̅K̅E̅N̅ low). CLOAD low loads the register value directly into the counter, CCLR low clears it; RCO goes low at 255."],
+ u:["Programmierbare Teiler und Zeitgeber am Datenbus.","Programmable dividers and timers on a data bus."]},
 {id:"7442",k:{s:55,d:"2026-12-02"},s:"ttl",c:"dec",p:"~0|~1|~2|~3|~4|~5|~6|GND|~7|~8|~9|D|C|B|A|VCC",
  e:[["BCD → DEZ§BCD → DEC",["A","B","C","D"],R(0,9,i=>"~"+i)]],
  t:["BCD-zu-Dezimal-Dekoder","BCD-to-decimal decoder"],
@@ -612,6 +725,15 @@ const CHIPS = [
  t:["BCD-zu-7-Segment-Dekoder","BCD-to-7-segment decoder"],
  d:["Wie der 7447, aber mit aktiv-high-Ausgängen und internen Pull-ups für Anzeigen mit gemeinsamer Kathode.","Like the 7447 but with active-high outputs and internal pull-ups for common-cathode displays."],
  u:["7-Segment-Anzeigen mit gemeinsamer Kathode.","Common-cathode 7-segment displays."]},
+{id:"74137",k:{s:86,d:"2026-12-02"},s:"ttl",c:"dec",p:"A0|A1|A2|LE|~OE1|OE0|~Y7|GND|~Y6|~Y5|~Y4|~Y3|~Y2|~Y1|~Y0|VCC",
+ e:[["LATCH 3 → 8",["A0","A1","A2","LE","OE0","~OE1"],R(0,7,i=>"~Y"+i)]],
+ f:{1:"Adresseingang, Wertigkeit 1§Address input, weight 1",2:"Adresseingang, Wertigkeit 2§Address input, weight 2",3:"Adresseingang, Wertigkeit 4§Address input, weight 4",
+  4:"Adress-Latch: low = durchlässig, high = Adresse halten§Address latch: low = transparent, high = address held",5:"Freigabe 1 (low-aktiv)§Enable 1 (active low)",6:"Freigabe 0 (high-aktiv)§Enable 0 (active high)"},
+ v:{n:"Texas Instruments CD74HC137 (SCHS146F)",q:"https://www.ti.com/lit/gpn/cd74hc137",d:"2026-12-02"},
+ t:["3-zu-8-Dekoder mit Adresslatch, Ausgänge low-aktiv","3-to-8 line decoder with address latch, active-low outputs"],
+ d:["Wie der 74138, aber mit Adresslatch: Bei LE low ist das Latch durchlässig, bei LE high hält es die zuletzt anliegende Adresse. Der gewählte Ausgang geht auf low, wenn OE0 high und OE1 low ist; sonst sind alle Ausgänge high. Gegenstück mit high-aktiven Ausgängen: 74237.",
+    "Like the 74138 but with an address latch: with LE low the latch is transparent, with LE high it holds the last address. The selected output goes low when OE0 is high and OE1 is low; otherwise all outputs are high. Counterpart with active-high outputs: 74237."],
+ u:["Adressdekodierung an gemultiplexten Bussen (Adresse und Daten auf denselben Leitungen).","Address decoding on multiplexed buses (address and data on the same lines)."]},
 {id:"74138",k:{s:87,d:"2026-12-02"},s:"ttl",c:"dec",p:"A|B|C|~G2A|~G2B|G1|~Y7|GND|~Y6|~Y5|~Y4|~Y3|~Y2|~Y1|~Y0|VCC",
  e:[["&",["G1","!~G2A","!~G2B"],["EN"]],["3 → 8",["A","B","C","EN"],R(0,7,i=>"~Y"+i)]],
  t:["3-zu-8-Dekoder","3-to-8 line decoder"],
@@ -639,6 +761,16 @@ const CHIPS = [
  t:["8-zu-3-Prioritätsencoder","8-to-3 priority encoder"],
  d:["Gibt die Nummer des höchstwertigen aktiven Eingangs als 3-Bit-Code aus.","Outputs the number of the highest active input as a 3-bit code."],
  u:["Interrupt-Priorisierung, Tastaturkodierung.","Interrupt priority, keyboard encoding."]},
+{id:"74150",k:{s:94,d:"2026-12-02"},s:"ttl",c:"dec",p:"E7|E6|E5|E4|E3|E2|E1|E0|~G|~W|D|GND|C|B|A|E15|E14|E13|E12|E11|E10|E9|E8|VCC",
+ e:[["MUX 16:1",["A","B","C","D","~G",...R(0,15,i=>"E"+i)],["~W"]]],
+ f:{...Object.fromEntries([8,7,6,5,4,3,2,1,23,22,21,20,19,18,17,16].map((p,i)=>[p,`Dateneingang ${i}§Data input ${i}`])),
+  9:"Freigabe (Strobe, low-aktiv); high = W high§Strobe (active low); high = W high",10:"Ausgang, invertiert (W = Komplement des gewählten Eingangs)§Output, inverted (W = complement of the selected input)",
+  15:"Auswahleingang, Wertigkeit 1§Select input, weight 1",14:"Auswahleingang, Wertigkeit 2§Select input, weight 2",13:"Auswahleingang, Wertigkeit 4§Select input, weight 4",11:"Auswahleingang, Wertigkeit 8§Select input, weight 8"},
+ v:{n:"Texas Instruments SN74150 (SDLS054)",q:"https://www.ti.com/lit/gpn/sn74ls151",d:"2026-12-02"},
+ t:["16-zu-1-Multiplexer","16-to-1 multiplexer"],
+ d:["Schaltet einen von 16 Dateneingängen E0–E15 invertiert auf den Ausgang W, ausgewählt über A, B, C und D. Ist G high, liegt W auf high. Einen nicht invertierten Ausgang hat der 74150 nicht. Breites 24-Pin-Gehäuse.",
+    "Routes one of 16 data inputs E0–E15, inverted, to output W, selected by A, B, C and D. With G high, W is high. The 74150 has no non-inverted output. Wide 24-pin package."],
+ u:["Datenauswahl, Parallel-Seriell-Wandlung, Logikfunktionen mit vier Variablen.","Data selection, parallel-to-serial conversion, four-variable logic functions."]},
 {id:"74151",k:{s:95,d:"2026-12-02"},s:"ttl",c:"dec",p:"D3|D2|D1|D0|Y|~W|~G|GND|C|B|A|D7|D6|D5|D4|VCC",
  e:[["MUX 8:1",["A","B","C","~G",...R(0,7,i=>"D"+i)],["Y","~W"]]],
  t:["8-zu-1-Multiplexer","8-to-1 multiplexer"],
@@ -663,6 +795,19 @@ const CHIPS = [
  d:["Zwei Dekoder mit gemeinsamer Adresse A/B, je mit Freigabe G und Dateneingang C. 1C ist high-aktiv, 2C low-aktiv: Werden 1C und 2C sowie 1G und 2G verbunden, entsteht ein 3-zu-8-Dekoder mit C als drittem Adressbit.",
     "Two decoders with a shared address A/B, each with strobe G and data input C. 1C is active high, 2C active low: tying 1C to 2C and 1G to 2G gives a 3-to-8 line decoder with C as the third address bit."],
  u:["Adressdekodierung, Demultiplexer 1 auf 4 oder 1 auf 8.","Address decoding, 1-to-4 or 1-to-8 demultiplexer."]},
+{id:"74156",k:{s:102,d:"2026-12-02"},s:"ttl",c:"dec",p:"1C|~1G|B|~1Y3|~1Y2|~1Y1|~1Y0|GND|~2Y0|~2Y1|~2Y2|~2Y3|A|~2G|~2C|VCC",
+ e:[["2 → 4",["A","B","~1G","1C"],R(0,3,i=>"~1Y"+i)],["2 → 4",["A","B","~2G","~2C"],R(0,3,i=>"~2Y"+i)]],
+ f:{1:"Dateneingang Dekoder 1 (high = Ausgänge frei)§Data input decoder 1 (high = outputs enabled)",2:"Freigabe (Strobe) Dekoder 1 (low-aktiv)§Strobe decoder 1 (active low)",
+  14:"Freigabe (Strobe) Dekoder 2 (low-aktiv)§Strobe decoder 2 (active low)",15:"Dateneingang Dekoder 2 (low-aktiv)§Data input decoder 2 (active low)",
+  7:"Ausgang 0, Dekoder 1 (low-aktiv, Open Collector)§Output 0, decoder 1 (active low, open collector)",6:"Ausgang 1, Dekoder 1 (low-aktiv, Open Collector)§Output 1, decoder 1 (active low, open collector)",
+  5:"Ausgang 2, Dekoder 1 (low-aktiv, Open Collector)§Output 2, decoder 1 (active low, open collector)",4:"Ausgang 3, Dekoder 1 (low-aktiv, Open Collector)§Output 3, decoder 1 (active low, open collector)",
+  9:"Ausgang 0, Dekoder 2 (low-aktiv, Open Collector)§Output 0, decoder 2 (active low, open collector)",10:"Ausgang 1, Dekoder 2 (low-aktiv, Open Collector)§Output 1, decoder 2 (active low, open collector)",
+  11:"Ausgang 2, Dekoder 2 (low-aktiv, Open Collector)§Output 2, decoder 2 (active low, open collector)",12:"Ausgang 3, Dekoder 2 (low-aktiv, Open Collector)§Output 3, decoder 2 (active low, open collector)"},
+ v:{n:"Texas Instruments SN74LS156 (SDLS057)",q:"https://www.ti.com/lit/gpn/sn74ls156",d:"2026-12-02"},
+ t:["2 × 2-zu-4-Dekoder/Demultiplexer, Open Collector","Dual 2-to-4 line decoder/demultiplexer, open collector"],
+ d:["Pinbelegung und Funktion wie der 74155, aber mit Open-Collector-Ausgängen, die einen Pull-up-Widerstand brauchen. 1C ist high-aktiv, 2C low-aktiv: Werden 1C und 2C sowie 1G und 2G verbunden, entsteht ein 3-zu-8-Dekoder.",
+    "Same pinout and function as the 74155 but with open-collector outputs that need a pull-up resistor. 1C is active high, 2C active low: tying 1C to 2C and 1G to 2G gives a 3-to-8 line decoder."],
+ u:["Adressdekodierung mit verdrahteten Ausgängen (Wired-AND), Ansteuerung von Lasten an höherer Spannung.","Address decoding with wired outputs (wired AND), driving loads at a higher voltage."]},
 {id:"74157",k:{s:103,d:"2026-12-02"},s:"ttl",c:"dec",p:"S|1A|1B|1Y|2A|2B|2Y|GND|3Y|3B|3A|4Y|4B|4A|~G|VCC",
  e:[["STEUERUNG§CONTROL",["S","~G"],[]],...R(1,4,i=>["MUX 2:1",[`${i}A`,`${i}B`],[`${i}Y`]])],
  t:["4 × 2-zu-1-Multiplexer","Quad 2-to-1 multiplexer"],
@@ -687,6 +832,22 @@ const CHIPS = [
  d:["Setzt eine 3-Bit-Adresse auf einen von acht high-aktiven Ausgängen um. Bei LE low ist das Adresslatch durchlässig, bei LE high hält es die zuletzt anliegende Adresse. Ausgänge aktiv nur bei OE0 high und OE1 low.",
     "Turns a 3-bit address into one of eight active-high outputs. With LE low the address latch is transparent, with LE high it holds the last address. Outputs are active only with OE0 high and OE1 low."],
  u:["Adressdekodierung an gemultiplexten Bussen, Ansteuerung von Anzeigen und Relais.","Address decoding on multiplexed buses, driving displays and relays."]},
+{id:"74238",k:{s:135,d:"2026-12-02"},s:"ttl",c:"dec",p:"A0|A1|A2|~G0|~G1|G2|Y7|GND|Y6|Y5|Y4|Y3|Y2|Y1|Y0|VCC",
+ e:[["&",["G2","!~G0","!~G1"],["EN"]],["3 → 8",["A0","A1","A2","EN"],R(0,7,i=>"Y"+i)]],
+ f:{1:"Adresseingang, Wertigkeit 1§Address input, weight 1",2:"Adresseingang, Wertigkeit 2§Address input, weight 2",3:"Adresseingang, Wertigkeit 4§Address input, weight 4",
+  4:"Freigabe (Strobe) 0 (low-aktiv)§Output strobe 0 (active low)",5:"Freigabe (Strobe) 1 (low-aktiv)§Output strobe 1 (active low)",6:"Freigabe (Strobe) 2 (high-aktiv)§Output strobe 2 (active high)"},
+ v:{n:"Texas Instruments CD74HC238 (SCHS147J)",q:"https://www.ti.com/lit/gpn/cd74hc238",d:"2026-12-02"},
+ t:["3-zu-8-Dekoder, Ausgänge high-aktiv","3-to-8 line decoder, active-high outputs"],
+ d:["Pinbelegung wie der 74138, aber der gewählte Ausgang geht auf high, alle anderen sind low. Freigegeben nur bei G2 high und G0, G1 low, sonst sind alle Ausgänge low.",
+    "Same pinout as the 74138, but the selected output goes high and all others are low. Enabled only with G2 high and G0, G1 low; otherwise all outputs are low."],
+ u:["Ansteuerung von LEDs, Relaistreibern und Bausteinen mit high-aktiver Freigabe.","Driving LEDs, relay drivers and devices with active-high enables."]},
+{id:"74239",k:{s:136,d:"2026-12-02"},s:"ttl",c:"dec",p:"~1G|1A|1B|1Y0|1Y1|1Y2|1Y3|GND|2Y3|2Y2|2Y1|2Y0|2B|2A|~2G|VCC",
+ e:[["2 → 4",["1A","1B","~1G"],R(0,3,i=>"1Y"+i)],["2 → 4",["2A","2B","~2G"],R(0,3,i=>"2Y"+i)]],
+ v:{n:"Texas Instruments SN74HC239 (D2804)",q:"https://www.ti.com/lit/gpn/sn74hc239",d:"2026-12-02"},
+ t:["2 × 2-zu-4-Dekoder, Ausgänge high-aktiv","Dual 2-to-4 line decoder, active-high outputs"],
+ d:["Pinbelegung wie der 74139, aber mit high-aktiven Ausgängen: Ist die Freigabe G low, geht der über A und B gewählte Ausgang auf high. Bei G high sind alle vier Ausgänge low.",
+    "Same pinout as the 74139 but with active-high outputs: with enable G low, the output selected by A and B goes high. With G high all four outputs are low."],
+ u:["Speicher- und Peripherie-Auswahl mit high-aktiven Freigaben, Demultiplexer.","Memory and peripheral selection with active-high enables, demultiplexing."]},
 {id:"74251",k:{s:145,d:"2026-12-02"},s:"ttl",c:"dec",p:"D3|D2|D1|D0|Y|~W|~OE|GND|C|B|A|D7|D6|D5|D4|VCC",
  e:[["MUX 8:1",["A","B","C","~OE",...R(0,7,i=>"D"+i)],["Y","~W"]]],
  f:{5:"Ausgang (Tri-State)§Output (3-state)",6:"Ausgang, invertiert (Tri-State)§Output, inverted (3-state)",7:"Ausgangsfreigabe, high = Y und W hochohmig (low-aktiv)§Output enable, high = Y and W high impedance (active low)"},
@@ -714,6 +875,59 @@ const CHIPS = [
  d:["Wie der 74157, aber mit Tri-State-Ausgängen: Ist G high, sind alle vier Ausgänge hochohmig. Auswahleingang S heißt im Datenblatt A/B.",
     "Like the 74157 but with 3-state outputs: with G high, all four outputs are high impedance. Select input S is called A/B in the data sheet."],
  u:["Mehrere Datenquellen an einem Bus, Adress-Multiplexing.","Several data sources on one bus, address multiplexing."]},
+{id:"74298",k:{s:159,d:"2026-12-02"},s:"ttl",c:"dec",p:"B2|A2|A1|B1|C2|D2|D1|GND|C1|WS|CLK|QD|QC|QB|QA|VCC",
+ e:[["STEUERUNG§CONTROL",["WS",">!CLK"],[]],...["A","B","C","D"].map(x=>["MUX + FF",[x+"1",x+"2"],["Q"+x]])],
+ f:{...Object.fromEntries([[3,"A1"],[4,"B1"],[9,"C1"],[7,"D1"]].map(([p,n])=>[p,`Dateneingang ${n}, Wort 1 (WS = 0)§Data input ${n}, word 1 (WS = 0)`])),
+  ...Object.fromEntries([[2,"A2"],[1,"B2"],[5,"C2"],[6,"D2"]].map(([p,n])=>[p,`Dateneingang ${n}, Wort 2 (WS = 1)§Data input ${n}, word 2 (WS = 1)`])),
+  10:"Wortauswahl: low = Wort 1, high = Wort 2§Word select: low = word 1, high = word 2",11:"Takteingang, fallende Flanke§Clock input, falling edge",
+  15:"Registerausgang QA§Register output QA",14:"Registerausgang QB§Register output QB",13:"Registerausgang QC§Register output QC",12:"Registerausgang QD§Register output QD"},
+ v:{n:"Texas Instruments SN74LS298 (SDLS098)",q:"https://www.ti.com/lit/gpn/sn74ls298",d:"2026-12-02"},
+ t:["4 × 2-zu-1-Multiplexer mit Speicher","Quad 2-to-1 multiplexer with storage"],
+ d:["Vier 2-zu-1-Multiplexer mit nachgeschaltetem 4-Bit-Register. WS wählt Wort 1 (A1–D1) oder Wort 2 (A2–D2), mit der fallenden Taktflanke wird es in QA–QD übernommen. Funktion wie 74157 und 74175 in einem Gehäuse.",
+    "Four 2-to-1 multiplexers followed by a 4-bit register. WS selects word 1 (A1–D1) or word 2 (A2–D2), which is stored in QA–QD on the falling clock edge. Works like a 74157 and a 74175 in one package."],
+ u:["Zwei Operandenquellen für Rechenwerke, Registerdateien, Schieberegister mit Links-/Rechtsschieben.","Dual operand sources for arithmetic units, register files, left/right shift registers."]},
+{id:"74352",k:{s:163,d:"2026-12-02"},s:"ttl",c:"dec",p:"~1G|B|1C3|1C2|1C1|1C0|1Y|GND|2Y|2C0|2C1|2C2|2C3|A|~2G|VCC",
+ e:[["MUX 4:1",["A","B","~1G","1C0","1C1","1C2","1C3"],["!1Y"]],["MUX 4:1",["A","B","~2G","2C0","2C1","2C2","2C3"],["!2Y"]]],
+ f:{1:"Freigabe (Strobe) Multiplexer 1 (low-aktiv); high = 1Y high§Strobe multiplexer 1 (active low); high = 1Y high",
+  15:"Freigabe (Strobe) Multiplexer 2 (low-aktiv); high = 2Y high§Strobe multiplexer 2 (active low); high = 2Y high",
+  7:"Ausgang 1Y, invertiert§Output 1Y, inverted",9:"Ausgang 2Y, invertiert§Output 2Y, inverted"},
+ v:{n:"Texas Instruments SN74ALS352 (SDAS221A)",q:"https://archive.retro.co.za/CDROMs/Texas%20Instruments/SCBC001A/DATA/PDF/SDAS221A.PDF",d:"2026-12-02"},
+ t:["2 × 4-zu-1-Multiplexer, invertierend","Dual 4-to-1 multiplexer, inverting"],
+ d:["Wie der 74153, aber mit invertierten Ausgängen. Die Auswahl A/B ist gemeinsam, jeder Multiplexer hat eine eigene Freigabe G; bei G high liegt sein Ausgang auf high.",
+    "Like the 74153 but with inverted outputs. The select inputs A/B are shared, each multiplexer has its own strobe G; with G high its output is high."],
+ u:["Datenwege umschalten, wenn invertierte Daten gebraucht werden.","Switching data paths where inverted data is needed."]},
+{id:"74353",k:{s:164,d:"2026-12-02"},s:"ttl",c:"dec",p:"~1OE|B|1C3|1C2|1C1|1C0|1Y|GND|2Y|2C0|2C1|2C2|2C3|A|~2OE|VCC",
+ e:[["MUX 4:1",["A","B","~1OE","1C0","1C1","1C2","1C3"],["!1Y"]],["MUX 4:1",["A","B","~2OE","2C0","2C1","2C2","2C3"],["!2Y"]]],
+ f:{1:"Ausgangsfreigabe 1Y (low-aktiv)§Output enable 1Y (active low)",15:"Ausgangsfreigabe 2Y (low-aktiv)§Output enable 2Y (active low)",
+  7:"Ausgang 1Y, invertiert (Tri-State)§Output 1Y, inverted (3-state)",9:"Ausgang 2Y, invertiert (Tri-State)§Output 2Y, inverted (3-state)"},
+ v:{n:"Texas Instruments SN74AS353B (SDAS222A)",q:"https://archive.retro.co.za/CDROMs/Texas%20Instruments/SCBC001A/DATA/PDF/SDAS222A.PDF",d:"2026-12-02"},
+ t:["2 × 4-zu-1-Multiplexer, invertierend, Tri-State","Dual 4-to-1 multiplexer, inverting, 3-state"],
+ d:["Wie der 74352, aber mit Tri-State-Ausgängen: Ist OE high, ist der zugehörige Ausgang hochohmig. Invertierende Ausführung des 74253.",
+    "Like the 74352 but with 3-state outputs: with OE high the corresponding output is high impedance. Inverting version of the 74253."],
+ u:["Datenwege am Bus umschalten, Parallel-Seriell-Wandlung.","Switching data paths on a bus, parallel-to-serial conversion."]},
+{id:"74398",k:{s:183,d:"2026-12-02"},s:"ttl",c:"dec",p:"WS|QA|~QA|A1|A2|B2|B1|~QB|QB|GND|CLK|QC|~QC|C1|C2|D2|D1|~QD|QD|VCC",
+ e:[["STEUERUNG§CONTROL",["WS",">CLK"],[]],...["A","B","C","D"].map(x=>["MUX + FF",[x+"1",x+"2"],["Q"+x,"~Q"+x]])],
+ f:{...Object.fromEntries([[4,"A1","I0a"],[7,"B1","I0b"],[14,"C1","I0c"],[17,"D1","I0d"]].map(([p,n,m])=>[p,`Dateneingang ${n}, Wort 1 (WS = 0; Motorola: ${m})§Data input ${n}, word 1 (WS = 0; Motorola: ${m})`])),
+  ...Object.fromEntries([[5,"A2","I1a"],[6,"B2","I1b"],[15,"C2","I1c"],[16,"D2","I1d"]].map(([p,n,m])=>[p,`Dateneingang ${n}, Wort 2 (WS = 1; Motorola: ${m})§Data input ${n}, word 2 (WS = 1; Motorola: ${m})`])),
+  1:"Wortauswahl: low = Wort 1, high = Wort 2 (Motorola: S)§Word select: low = word 1, high = word 2 (Motorola: S)",11:"Takteingang, steigende Flanke (Motorola: CP)§Clock input, rising edge (Motorola: CP)",
+  ...Object.fromEntries([[2,"QA"],[9,"QB"],[12,"QC"],[19,"QD"]].map(([p,n])=>[p,`Registerausgang ${n}§Register output ${n}`])),
+  ...Object.fromEntries([[3,"QA"],[8,"QB"],[13,"QC"],[18,"QD"]].map(([p,n])=>[p,`Registerausgang ${n}, invertiert§Register output ${n}, inverted`]))},
+ v:{n:"Motorola SN54/74LS398 (FAST and LS TTL Data, 5-1)",q:"https://ece-classes.usc.edu/ee459/library/datasheets/sn74ls398.pdf",d:"2026-12-02"},
+ t:["4 × 2-zu-1-Multiplexer mit Speicher, Q und Q̅","Quad 2-to-1 multiplexer with storage, Q and Q̅"],
+ d:["Wie der 74399, aber im 20-Pin-Gehäuse mit zusätzlichen invertierten Ausgängen. WS wählt Wort 1 (A1–D1) oder Wort 2 (A2–D2), die steigende Taktflanke übernimmt es ins Register.",
+    "Like the 74399 but in a 20-pin package with additional inverted outputs. WS selects word 1 (A1–D1) or word 2 (A2–D2), which the rising clock edge stores in the register."],
+ u:["Zwei Operandenquellen für Rechenwerke, Registerdateien, Schieberegister mit Links-/Rechtsschieben.","Dual operand sources for arithmetic units, register files, left/right shift registers."]},
+{id:"74399",k:{s:183,d:"2026-12-02"},s:"ttl",c:"dec",p:"WS|QA|A1|A2|B2|B1|QB|GND|CLK|QC|C1|C2|D2|D1|QD|VCC",
+ e:[["STEUERUNG§CONTROL",["WS",">CLK"],[]],...["A","B","C","D"].map(x=>["MUX + FF",[x+"1",x+"2"],["Q"+x]])],
+ f:{...Object.fromEntries([[3,"A1"],[6,"B1"],[11,"C1"],[14,"D1"]].map(([p,n])=>[p,`Dateneingang ${n}, Wort 1 (WS = 0)§Data input ${n}, word 1 (WS = 0)`])),
+  ...Object.fromEntries([[4,"A2"],[5,"B2"],[12,"C2"],[13,"D2"]].map(([p,n])=>[p,`Dateneingang ${n}, Wort 2 (WS = 1)§Data input ${n}, word 2 (WS = 1)`])),
+  1:"Wortauswahl: low = Wort 1, high = Wort 2§Word select: low = word 1, high = word 2",9:"Takteingang, steigende Flanke§Clock input, rising edge",
+  2:"Registerausgang QA§Register output QA",7:"Registerausgang QB§Register output QB",10:"Registerausgang QC§Register output QC",15:"Registerausgang QD§Register output QD"},
+ v:{n:"Texas Instruments SN74LS399 (SDLS174)",q:"https://www.ti.com/lit/gpn/sn74ls399",d:"2026-12-02"},
+ t:["4 × 2-zu-1-Multiplexer mit Speicher","Quad 2-to-1 multiplexer with storage"],
+ d:["Wie der 74298, aber mit anderer Pinbelegung und Übernahme bei der steigenden Taktflanke. WS wählt Wort 1 (A1–D1) oder Wort 2 (A2–D2).",
+    "Like the 74298 but with a different pinout and storing on the rising clock edge. WS selects word 1 (A1–D1) or word 2 (A2–D2)."],
+ u:["Zwei Operandenquellen für Rechenwerke, Registerdateien, Schieberegister mit Links-/Rechtsschieben.","Dual operand sources for arithmetic units, register files, left/right shift registers."]},
 {id:"74258",s:"ttl",c:"dec",p:"S|1A|1B|1Y|2A|2B|2Y|GND|3Y|3B|3A|4Y|4B|4A|~G|VCC",
  e:[["STEUERUNG§CONTROL",["S","~G"],[]],...R(1,4,i=>["MUX 2:1",[`${i}A`,`${i}B`],[`!${i}Y`]])],
  f:{1:"Auswahl: low = Eingänge A, high = Eingänge B§Select: low = A inputs, high = B inputs",2:"Dateneingang 1A§Data input 1A",3:"Dateneingang 1B§Data input 1B",4:"Ausgang 1Y, invertiert (Tri-State)§Output 1Y, inverted (3-state)",
@@ -781,6 +995,16 @@ const CHIPS = [
  t:["4-Bit-Schieberegister mit J- und K-Eingang","4-bit shift register with J and K inputs"],
  d:["Schiebt mit jedem Takt von QA nach QD oder lädt parallel. Die erste Stufe wird über J und den low-aktiven K-Eingang gesetzt, gelöscht, umgeschaltet oder gehalten; J und K verbunden ergeben einen D-Eingang. QD liegt auch invertiert vor.","Shifts from QA towards QD on each clock or loads in parallel. The first stage is set, cleared, toggled or held via J and the active-low K input; tying J and K together gives a D input. QD is also available inverted."],
  u:["Seriell-parallel-Wandlung, Ringzähler, Akkumulatoren.","Serial-to-parallel conversion, ring counters, accumulators."]},
+{id:"7495",k:{s:73,d:"2026-12-02"},s:"ttl",c:"reg",p:"SER|A|B|C|D|MODE|GND|CLK 2|CLK 1|QD|QC|QB|QA|VCC",
+ e:[["STEUERUNG§CONTROL",["MODE",">!CLK 1",">!CLK 2"],[]],["SRG 4",["SER","A","B","C","D"],["QA","QB","QC","QD"]]],
+ f:{1:"Serieller Dateneingang (Rechtsschieben, → QA)§Serial data input (shift right, → QA)",2:"Paralleler Dateneingang A§Parallel data input A",3:"Paralleler Dateneingang B§Parallel data input B",4:"Paralleler Dateneingang C§Parallel data input C",5:"Paralleler Dateneingang D§Parallel data input D",
+  6:"Betriebsart: low = Rechtsschieben mit CLK 1, high = paralleles Laden mit CLK 2§Mode control: low = shift right with CLK 1, high = parallel load with CLK 2",
+  8:"Takt für Laden bzw. Linksschieben (fallende Flanke, MODE high)§Clock for load or shift left (falling edge, MODE high)",9:"Takt für Rechtsschieben (fallende Flanke, MODE low)§Clock for shift right (falling edge, MODE low)"},
+ v:{n:"Texas Instruments SN74LS95B (SDLS128)",q:"https://www.ti.com/lit/gpn/sn74ls95b",d:"2026-12-02"},
+ t:["4-Bit-Schieberegister, parallel ladbar","4-bit parallel-access shift register"],
+ d:["Bei MODE low schiebt die fallende Flanke an CLK 1 nach rechts (SER → QA → QD), bei MODE high lädt die fallende Flanke an CLK 2 die Eingänge A–D. Linksschieben gelingt mit den Verbindungen QB → A, QC → B, QD → C, die Daten kommen dann an D. MODE nur ändern, solange beide Takte low sind.",
+    "With MODE low the falling edge of CLK 1 shifts right (SER → QA → QD); with MODE high the falling edge of CLK 2 loads inputs A–D. Shifting left works by connecting QB → A, QC → B, QD → C, with data entering at D. Change MODE only while both clocks are low."],
+ u:["Seriell-parallel-Wandlung, Rechts-/Links-Schieberegister, Ringzähler.","Serial-to-parallel conversion, right/left shift registers, ring counters."]},
 {id:"74259",k:{s:150,d:"2026-12-02"},s:"ttl",c:"reg",p:"S0|S1|S2|Q0|Q1|Q2|Q3|GND|Q4|Q5|Q6|Q7|D|~G|~CLR|VCC",
  e:[["STEUERUNG§CONTROL",["S0","S1","S2","~G","~CLR"],[]],["8 LATCHES",["D"],["Q0","Q1","Q2","Q3","Q4","Q5","Q6","Q7"]]],
  t:["8-Bit-adressierbares Latch","8-bit addressable latch"],
@@ -800,6 +1024,17 @@ const CHIPS = [
  t:["8-Bit-Universal-Schieberegister, Tri-State-I/O","8-bit universal shift/storage register, 3-state I/O"],
  d:["Schiebt nach rechts oder links, lädt parallel oder hält, je nach S0/S1. Die acht Parallelanschlüsse sind Ein- und Ausgänge zugleich: Beim Laden sind die Tri-State-Ausgänge abgeschaltet. QA' und QH' dienen der Kaskadierung.","Shifts right or left, loads in parallel or holds, depending on S0/S1. The eight parallel pins are both inputs and outputs: during a load the 3-state outputs are disabled. QA' and QH' are used for cascading."],
  u:["Stapel- und Akkumulatorregister, Busregister.","Stack and accumulator registers, bus registers."]},
+{id:"74323",k:{s:162,d:"2026-12-02"},s:"ttl",c:"reg",p:"S0|~OE1|~OE2|G/QG|E/QE|C/QC|A/QA|QA'|~CLR|GND|SR|CLK|B/QB|D/QD|F/QF|H/QH|QH'|SL|S1|VCC",
+ e:[["STEUERUNG§CONTROL",["S0","S1",">CLK","~CLR","~OE1","~OE2"],[]],["SRG 8 ⇄",["SR","SL"],["A/QA","B/QB","C/QC","D/QD","E/QE","F/QF","G/QG","H/QH","QA'","QH'"]]],
+ f:{7:"Ein-/Ausgang A (Tri-State, beim Laden Eingang)§Input/output A (3-state, input during load)",13:"Ein-/Ausgang B (Tri-State, beim Laden Eingang)§Input/output B (3-state, input during load)",6:"Ein-/Ausgang C (Tri-State, beim Laden Eingang)§Input/output C (3-state, input during load)",14:"Ein-/Ausgang D (Tri-State, beim Laden Eingang)§Input/output D (3-state, input during load)",5:"Ein-/Ausgang E (Tri-State, beim Laden Eingang)§Input/output E (3-state, input during load)",15:"Ein-/Ausgang F (Tri-State, beim Laden Eingang)§Input/output F (3-state, input during load)",4:"Ein-/Ausgang G (Tri-State, beim Laden Eingang)§Input/output G (3-state, input during load)",16:"Ein-/Ausgang H (Tri-State, beim Laden Eingang)§Input/output H (3-state, input during load)",
+  1:"Betriebsart, Bit 0§Mode select, bit 0",19:"Betriebsart, Bit 1§Mode select, bit 1",2:"Ausgangsfreigabe (beide low = aktiv)§Output enable (both low = active)",3:"Ausgangsfreigabe (beide low = aktiv)§Output enable (both low = active)",
+  8:"Serieller Ausgang QA (Kaskadierung beim Linksschieben)§Serial output QA (cascading when shifting left)",17:"Serieller Ausgang QH (Kaskadierung beim Rechtsschieben)§Serial output QH (cascading when shifting right)",
+  9:"Löschen, synchron mit der steigenden Taktflanke (low-aktiv)§Clear, synchronous with the rising clock edge (active low)",11:"Serieller Eingang, Rechtsschieben§Shift-right serial input",18:"Serieller Eingang, Linksschieben§Shift-left serial input",12:"Takteingang (steigende Flanke)§Clock input (rising edge)"},
+ v:{n:"Texas Instruments SN74ALS323 (SDAS267A)",q:"https://www.ti.com/lit/ds/symlink/sn74als323.pdf",d:"2026-12-02"},
+ t:["8-Bit-Universal-Schieberegister, Tri-State-I/O, synchrones Clear","8-bit universal shift/storage register, 3-state I/O, synchronous clear"],
+ d:["Pinbelegung und Funktion wie der 74299, aber CLR löscht synchron mit der steigenden Taktflanke. S0/S1 wählen Halten, Rechts-, Linksschieben oder paralleles Laden; beim Laden sind die Tri-State-Ausgänge abgeschaltet und die acht I/O-Anschlüsse dienen als Eingänge. OE1 oder OE2 high schaltet sie hochohmig, das Register arbeitet weiter.",
+    "Same pinout and function as the 74299, but CLR clears synchronously with the rising clock edge. S0/S1 select hold, shift right, shift left or parallel load; during a load the 3-state outputs are off and the eight I/O pins act as inputs. OE1 or OE2 high switches them to high impedance while the register keeps working."],
+ u:["Stapel- und Pufferregister, Akkumulatoren an Datenbussen.","Stack and buffer registers, accumulators on data buses."]},
 {id:"74373",k:{s:171,d:"2026-12-02"},s:"ttl",c:"reg",p:OCT("LE","~OE"),e:OCTFF("LE","~OE",true),
  t:["8-Bit-Latch, Tri-State","Octal transparent latch, 3-state"],
  d:["Acht transparente Latches mit Tri-State-Ausgängen.","Eight transparent latches with 3-state outputs."],
@@ -815,6 +1050,21 @@ const CHIPS = [
  d:["Acht D-Flipflops mit gemeinsamem Takt. Nur wenn C̅L̅K̅E̅N̅ low ist, übernehmen sie bei steigender Flanke die Daten. Pinbelegung wie beim 74273, statt Clear hat Pin 1 die Taktfreigabe.",
     "Eight D flip-flops with a common clock. They load data on the rising edge only while C̅L̅K̅E̅N̅ is low. Same pinout as the 74273, with the clock enable on pin 1 instead of clear."],
  u:["Ausgaberegister, die nur bei Bedarf übernehmen.","Output registers that load only when needed."]},
+{id:"74379",k:{s:177,d:"2026-12-02"},s:"ttl",c:"reg",p:"~G|1Q|~1Q|1D|2D|~2Q|2Q|GND|CLK|3Q|~3Q|3D|4D|~4Q|4Q|VCC",
+ e:[["STEUERUNG§CONTROL",[">CLK","~G"],[]],...R(1,4,i=>["D-FF",[`${i}D`],[`${i}Q`,`~${i}Q`]])],
+ f:{1:"Taktfreigabe (low = Übernahme bei steigender Flanke)§Clock enable (low = load on rising edge)",9:"Takteingang (steigende Flanke)§Clock input (rising edge)"},
+ v:{n:"Texas Instruments SN74LS379 (SDLS167)",q:"https://www.ti.com/lit/ds/symlink/sn54ls379.pdf",d:"2026-12-02"},
+ t:["4 D-Flipflops mit Freigabe, Q und Q̄","Quad D flip-flop with enable, Q and Q̄"],
+ d:["Vier D-Flipflops mit gemeinsamem Takt und Q- und Q̄-Ausgängen. Nur wenn Ḡ low ist, übernehmen sie bei steigender Flanke die Daten. Pinbelegung wie beim 74175, statt Clear hat Pin 1 die Freigabe.",
+    "Four D flip-flops with a common clock and Q and Q̄ outputs. They load data on the rising edge only while Ḡ is low. Same pinout as the 74175, with the enable on pin 1 instead of clear."],
+ u:["Register mit Ladefreigabe, Synchronisierer.","Registers with load enable, synchronisers."]},
+{id:"74533",k:{s:192,d:"2026-12-02"},s:"ttl",c:"reg",p:"~OE|~1Q|1D|2D|~2Q|~3Q|3D|4D|~4Q|GND|LE|~5Q|5D|6D|~6Q|~7Q|7D|8D|~8Q|VCC",
+ e:[["STEUERUNG§CONTROL",["LE","~OE"],[]],...R(1,8,i=>["D-LATCH",[`${i}D`],[`~${i}Q`]])],
+ v:{n:"Texas Instruments SN74AC533 (SCAS555C)",q:"https://www.ti.com/lit/gpn/sn74ac533",d:"2026-12-02"},
+ t:["8-Bit-Latch, invertierend, Tri-State","Octal transparent latch, inverting, 3-state"],
+ d:["Pinbelegung wie der 74373, aber mit invertierenden Ausgängen: Solange LE high ist, folgen die Q̄-Ausgänge dem Kehrwert der D-Eingänge; mit LE low wird gespeichert. OE auf 1 schaltet die Ausgänge hochohmig, die Latches arbeiten weiter.",
+    "Same pinout as the 74373 but with inverting outputs: while LE is high the Q̄ outputs follow the complement of the D inputs; LE low latches the data. OE at 1 switches the outputs to high impedance; the latches keep working."],
+ u:["Adresslatch und Busregister mit invertierten Daten.","Address latches and bus registers with inverted data."]},
 {id:"74534",k:{s:193,d:"2026-12-02"},s:"ttl",c:"reg",p:"~OE|~1Q|1D|2D|~2Q|~3Q|3D|4D|~4Q|GND|CLK|~5Q|5D|6D|~6Q|~7Q|7D|8D|~8Q|VCC",
  e:[["STEUERUNG§CONTROL",[">CLK","~OE"],[]],...R(1,8,i=>["D-FF",[`${i}D`],[`~${i}Q`]])],
  v:{n:"Texas Instruments SN74AC534 (SCAS554F)",q:"https://www.ti.com/lit/gpn/sn74ac534",d:"2026-12-02"},
@@ -839,6 +1089,13 @@ const CHIPS = [
  t:["8-Bit-Schieberegister mit Ausgangsregister, ohne Tri-State","8-bit shift register with output register, no 3-state"],
  d:["Wie der 74595, aber ohne Tri-State-Ausgänge; dafür lässt sich auch das Ausgangsregister über RCLR löschen. Schiebe- und Übernahmetakt sind getrennt, über QH' wird kaskadiert.","Like the 74595 but without 3-state outputs; instead the output register can also be cleared via RCLR. Shift and storage clocks are separate, and QH' cascades several."],
  u:["Porterweiterung am Mikrocontroller, LED-Ansteuerung.","Port expansion for microcontrollers, driving LEDs."]},
+{id:"74563",k:{s:201,d:"2026-12-02"},s:"ttl",c:"reg",p:"~OE|1D|2D|3D|4D|5D|6D|7D|8D|GND|LE|~8Q|~7Q|~6Q|~5Q|~4Q|~3Q|~2Q|~1Q|VCC",
+ e:[["STEUERUNG§CONTROL",["LE","~OE"],[]],...R(1,8,i=>["D-LATCH",[`${i}D`],[`~${i}Q`]])],
+ v:{n:"Texas Instruments SN74AC563 (SCAS552C)",q:"https://www.ti.com/lit/gpn/sn74ac563",d:"2026-12-02"},
+ t:["8-Bit-Latch, invertierend, Durchfluss-Pinout","Octal transparent latch, inverting, flow-through pinout"],
+ d:["Pinbelegung wie der 74573 mit Eingängen auf der einen und Ausgängen auf der anderen Seite, aber mit invertierenden Ausgängen: Solange LE high ist, folgen die Q̄-Ausgänge dem Kehrwert der D-Eingänge; mit LE low wird gespeichert. OE auf 1 schaltet die Ausgänge hochohmig.",
+    "Same pinout as the 74573 with inputs on one side and outputs on the other, but with inverting outputs: while LE is high the Q̄ outputs follow the complement of the D inputs; LE low latches the data. OE at 1 switches the outputs to high impedance."],
+ u:["Adresslatch und Busregister mit invertierten Daten.","Address latches and bus registers with inverted data."]},
 {id:"74564",k:{s:202,d:"2026-12-02"},s:"ttl",c:"reg",p:"~OE|1D|2D|3D|4D|5D|6D|7D|8D|GND|CLK|~8Q|~7Q|~6Q|~5Q|~4Q|~3Q|~2Q|~1Q|VCC",
  e:[["STEUERUNG§CONTROL",[">CLK","~OE"],[]],...R(1,8,i=>["D-FF",[`${i}D`],[`~${i}Q`]])],
  v:{n:"Texas Instruments SN74AC564 (SCAS551F)",q:"https://www.ti.com/lit/gpn/sn74ac564",d:"2026-12-02"},
@@ -846,6 +1103,20 @@ const CHIPS = [
  d:["Pinbelegung wie der 74574 mit Eingängen auf der einen und Ausgängen auf der anderen Seite, aber mit invertierenden Ausgängen: Bei der steigenden Flanke an CLK nehmen die Q̄-Ausgänge den Kehrwert der D-Eingänge an. OE auf 1 schaltet die Ausgänge hochohmig.",
     "Same pinout as the 74574 with inputs on one side and outputs on the other, but with inverting outputs: on the rising CLK edge the Q̄ outputs take the complement of the D inputs. OE at 1 switches the outputs to high impedance."],
  u:["Busregister, Ein- und Ausgabeports mit invertierten Daten.","Bus registers, I/O ports with inverted data."]},
+{id:"74576",k:{s:208,d:"2026-12-02"},s:"ttl",c:"reg",p:"~OE|1D|2D|3D|4D|5D|6D|7D|8D|GND|CLK|~8Q|~7Q|~6Q|~5Q|~4Q|~3Q|~2Q|~1Q|VCC",
+ e:[["STEUERUNG§CONTROL",[">CLK","~OE"],[]],...R(1,8,i=>["D-FF",[`${i}D`],[`~${i}Q`]])],
+ v:{n:"Texas Instruments SN74ALS576B (SDAS065B)",q:"https://www.ti.com/lit/gpn/sn74als576b",d:"2026-12-02"},
+ t:["8 D-Flipflops, invertierend, Durchfluss-Pinout","Octal D flip-flop, inverting, flow-through pinout"],
+ d:["Acht flankengesteuerte D-Flipflops mit invertierenden Tri-State-Ausgängen: Bei der steigenden Flanke an CLK nehmen die Q̄-Ausgänge den Kehrwert der D-Eingänge an. Gleiche Pinbelegung und Funktion wie der 74564; Eingänge auf der einen, Ausgänge auf der anderen Seite.",
+    "Eight edge-triggered D flip-flops with inverting 3-state outputs: on the rising CLK edge the Q̄ outputs take the complement of the D inputs. Same pinout and function as the 74564; inputs on one side, outputs on the other."],
+ u:["Busregister, Ein- und Ausgabeports mit invertierten Daten.","Bus registers, I/O ports with inverted data."]},
+{id:"74580",k:{s:208,d:"2026-12-02"},s:"ttl",c:"reg",p:"~OE|1D|2D|3D|4D|5D|6D|7D|8D|GND|LE|~8Q|~7Q|~6Q|~5Q|~4Q|~3Q|~2Q|~1Q|VCC",
+ e:[["STEUERUNG§CONTROL",["LE","~OE"],[]],...R(1,8,i=>["D-LATCH",[`${i}D`],[`~${i}Q`]])],
+ v:{n:"Texas Instruments SN74ALS580B (SDAS277)",q:"https://www.ti.com/lit/gpn/sn74als580b",d:"2026-12-02"},
+ t:["8-Bit-Latch, invertierend, Durchfluss-Pinout","Octal transparent latch, inverting, flow-through pinout"],
+ d:["Acht transparente Latches mit invertierenden Tri-State-Ausgängen, das Gegenstück zum Flipflop 74576. Pinbelegung und Funktion wie beim 74563: Solange LE high ist, folgen die Q̄-Ausgänge dem Kehrwert der D-Eingänge; mit LE low wird gespeichert.",
+    "Eight transparent latches with inverting 3-state outputs, the latch counterpart of the 74576 flip-flop. Same pinout and function as the 74563: while LE is high the Q̄ outputs follow the complement of the D inputs; LE low latches the data."],
+ u:["Adresslatch und Busregister mit invertierten Daten.","Address latches and bus registers with inverted data."]},
 {id:"74595",k:{s:214,d:"2026-12-02"},s:"ttl",c:"reg",p:"QB|QC|QD|QE|QF|QG|QH|GND|QH'|~SRCLR|SRCLK|RCLK|~OE|SER|QA|VCC",
  e:[["SRG 8",["SER",">SRCLK","~SRCLR"],["QH'","8 BIT"]],["LATCH 8",["8 BIT",">RCLK"],["8 BIT"]],["TRI-STATE",["8 BIT","~OE"],["QA","QB","QC","QD","QE","QF","QG","QH"]]],
  t:["8-Bit-Schieberegister mit Ausgangslatch","8-bit shift register with output latch"],
@@ -860,6 +1131,17 @@ const CHIPS = [
  d:["Ein 8-Bit-Speicherregister übernimmt A–H mit der steigenden Flanke an RCK. SRLOAD auf 0 lädt seinen Inhalt in das Schieberegister, das mit der steigenden Flanke an SRCK schiebt (SER rückt nach) und an QH' seriell ausgibt. SRCLR auf 0 löscht das Schieberegister.",
     "An 8-bit storage register takes A–H on the rising edge of RCK. SRLOAD at 0 loads its contents into the shift register, which shifts on the rising edge of SRCK (SER moves in) and outputs serially on QH'. SRCLR at 0 clears the shift register."],
  u:["Eingänge zu einem festen Zeitpunkt abtasten und seriell einlesen, kaskadierbar über SER.","Sampling inputs at one moment and reading them serially, cascadable via SER."]},
+{id:"74589",s:"ttl",c:"reg",p:"B|C|D|E|F|G|H|GND|QH|~OE|SCK|RCK|~SLOAD|SER|A|VCC",
+ e:[["LATCH 8",["A","B","C","D","E","F","G","H",">RCK"],["8 BIT"]],["SRG 8",["8 BIT","SER",">SCK","~SLOAD"],["Q"]],["TRI-STATE",["Q","~OE"],["QH"]]],
+ f:{15:"Paralleler Dateneingang A (zum Eingangslatch)§Parallel data input A (to input latch)",1:"Paralleler Dateneingang B (zum Eingangslatch)§Parallel data input B (to input latch)",2:"Paralleler Dateneingang C (zum Eingangslatch)§Parallel data input C (to input latch)",3:"Paralleler Dateneingang D (zum Eingangslatch)§Parallel data input D (to input latch)",4:"Paralleler Dateneingang E (zum Eingangslatch)§Parallel data input E (to input latch)",5:"Paralleler Dateneingang F (zum Eingangslatch)§Parallel data input F (to input latch)",6:"Paralleler Dateneingang G (zum Eingangslatch)§Parallel data input G (to input latch)",7:"Paralleler Dateneingang H (zum Eingangslatch)§Parallel data input H (to input latch)",
+  9:"Serieller Ausgang, letzte Stufe (Tri-State)§Serial output, last stage (3-state)",10:"Ausgangsfreigabe für QH (low-aktiv, high = hochohmig)§Output enable for QH (active low, high = high impedance)",
+  11:"Schiebetakt (steigende Flanke)§Shift clock (rising edge)",12:"Takt des Eingangslatches (steigende Flanke)§Input latch clock (rising edge)",
+  13:"Low: Schieberegister aus dem Eingangslatch laden (asynchron), high: schieben§Low: load shift register from input latch (asynchronous), high: shift",14:"Serieller Dateneingang§Serial data input"},
+ v:{n:"onsemi MC74HC589A (MC74HC589A/D), Fairchild MM74HC589 (DS005368)",q:"https://www.onsemi.com/pdf/datasheet/mc74hc589a-d.pdf",d:"2026-12-02"},
+ t:["8-Bit-Schieberegister mit Eingangslatch, Tri-State-Ausgang","8-bit shift register with input latch, 3-state serial output"],
+ d:["Ein 8-Bit-Eingangslatch übernimmt A–H mit der steigenden Flanke an RCK. SLOAD low lädt seinen Inhalt in das Schieberegister, SLOAD high lässt es mit der steigenden Flanke an SCK schieben (SER rückt nach). Der serielle Ausgang QH ist Tri-State: OE high schaltet ihn hochohmig, mehrere Bausteine können so eine Datenleitung teilen.",
+    "An 8-bit input latch takes A–H on the rising edge of RCK. SLOAD low loads its contents into the shift register; with SLOAD high it shifts on the rising edge of SCK (SER moves in). The serial output QH is 3-state: OE high switches it to high impedance, so several devices can share one data line."],
+ u:["Eingänge über SPI einlesen, mehrere Schieberegister an einer gemeinsamen MISO-Leitung.","Reading inputs via SPI, several shift registers on one shared MISO line."]},
 {id:"74670",k:{s:238,d:"2026-12-02"},s:"ttl",c:"reg",p:"D2|D3|D4|RB|RA|Q4|Q3|GND|Q2|Q1|~GR|~GW|WB|WA|D1|VCC",
  e:[["RAM 4 × 4",["D1","D2","D3","D4","WA","WB","~GW","RA","RB","~GR"],["Q1","Q2","Q3","Q4"]]],
  f:{4:"Leseadresse, Wertigkeit 2§Read address, weight 2",5:"Leseadresse, Wertigkeit 1§Read address, weight 1",6:"Datenausgang 4 (Tri-State)§Data output 4 (3-state)",7:"Datenausgang 3 (Tri-State)§Data output 3 (3-state)",9:"Datenausgang 2 (Tri-State)§Data output 2 (3-state)",10:"Datenausgang 1 (Tri-State)§Data output 1 (3-state)",11:"Lesefreigabe (low-aktiv, high = Ausgänge hochohmig)§Read enable (active low, high = outputs high impedance)",12:"Schreibfreigabe (low-aktiv)§Write enable (active low)",13:"Schreibadresse, Wertigkeit 2§Write address, weight 2",14:"Schreibadresse, Wertigkeit 1§Write address, weight 1"},
@@ -868,6 +1150,29 @@ const CHIPS = [
  d:["Vier Wörter zu je 4 Bit mit getrennten Schreib- und Leseadressen. WA/WB wählt das Wort zum Schreiben; solange GW auf 0 liegt, folgt es den Daten an D1–D4. RA/RB wählt das Wort, das bei GR = 0 an Q1–Q4 erscheint, GR = 1 schaltet die Ausgänge hochohmig. Lesen und Schreiben sind gleichzeitig möglich.",
     "Four 4-bit words with separate write and read addresses. WA/WB selects the word to write; while GW is 0 it follows the data on D1–D4. RA/RB selects the word shown on Q1–Q4 when GR is 0; GR at 1 switches the outputs to high impedance. Reading and writing can happen at the same time."],
  u:["Notizspeicher, Pufferspeicher zwischen Prozessoren.","Scratch-pad memory, buffer storage between processors."]},
+{id:"74673",k:{s:239,d:"2026-12-02"},s:"ttl",c:"reg",p:"~CS|SH CLK|R/~W|~STRCLR|MODE/STRCLK|SER/Q15|Y0|Y1|Y2|Y3|Y4|GND|Y5|Y6|Y7|Y8|Y9|Y10|Y11|Y12|Y13|Y14|Y15|VCC",
+ e:[["STEUERUNG§CONTROL",["~CS",">!SH CLK","R/~W","MODE/STRCLK"],[]],["SRG 16",["16 BIT"],["SER/Q15","16 BIT"]],["REG 16",["16 BIT","~STRCLR"],R(0,15,i=>"Y"+i)]],
+ f:{1:"Bausteinauswahl (low-aktiv); high sperrt beide Takte und schaltet SER/Q15 hochohmig§Chip select (active low); high disables both clocks and sets SER/Q15 to high impedance",
+  2:"Schiebetakt (fallende Flanke)§Shift clock (falling edge)",3:"Lesen (high, SER/Q15 ist Ausgang) / Schreiben (low, SER/Q15 ist Eingang)§Read (high, SER/Q15 is an output) / write (low, SER/Q15 is an input)",
+  4:"Speicherregister löschen, asynchron (low-aktiv)§Storage register clear, asynchronous (active low)",
+  5:"Beim Lesen: high = Schieberegister aus dem Speicherregister laden; beim Schreiben: steigende Flanke übernimmt das Schieberegister ins Speicherregister§When reading: high = load shift register from storage register; when writing: rising edge copies the shift register into the storage register",
+  6:"Serieller Ein-/Ausgang (Tri-State): Eingang beim Schreiben, Ausgang Q15 beim Lesen§Serial input/output (3-state): input when writing, output Q15 when reading"},
+ v:{n:"Texas Instruments SN74LS673 (SDLS195)",q:"https://www.ti.com/lit/ds/symlink/sn74ls673.pdf",d:"2026-12-02"},
+ t:["16-Bit-Schieberegister mit Speicherregister","16-bit shift register with storage register"],
+ d:["Ein 16-Bit-Schieberegister mit einem einzigen seriellen Ein-/Ausgang SER/Q15 und ein 16-Bit-Speicherregister, dessen Inhalt an Y0–Y15 anliegt. Geschoben wird mit der fallenden Flanke an SH CLK: beim Schreiben (R/W low) von SER/Q15 aus, beim Lesen (R/W high) im Kreis, wobei Q15 an SER/Q15 erscheint. Beim Schreiben übernimmt die steigende Flanke an MODE/STRCLK das Schieberegister ins Speicherregister, beim Lesen mit MODE high lädt SH CLK das Schieberegister aus dem Speicherregister. STRCLR löscht das Speicherregister, CS high sperrt den Baustein.",
+    "A 16-bit shift register with a single serial input/output SER/Q15 and a 16-bit storage register whose contents appear on Y0–Y15. Shifting happens on the falling edge of SH CLK: when writing (R/W low) from SER/Q15, when reading (R/W high) in a loop, with Q15 showing on SER/Q15. When writing, the rising edge of MODE/STRCLK copies the shift register into the storage register; when reading with MODE high, SH CLK loads the shift register from the storage register. STRCLR clears the storage register, CS high disables the device."],
+ u:["Seriell-parallel-Wandlung mit 16 Ausgängen, Statusregister an seriellen Bussen.","Serial-to-parallel conversion with 16 outputs, status registers on serial buses."]},
+{id:"7489",k:{s:69,d:"2026-12-02"},s:"ttl",c:"misc",p:"A0|~ME|~WE|D1|~Q1|D2|~Q2|GND|~Q3|D3|~Q4|D4|A3|A2|A1|VCC",
+ e:[["RAM 16 × 4",["A0","A1","A2","A3","~ME","~WE","D1","D2","D3","D4"],["~Q1","~Q2","~Q3","~Q4"]]],
+ f:{1:"Adresse, Wertigkeit 1§Address, weight 1",15:"Adresse, Wertigkeit 2§Address, weight 2",14:"Adresse, Wertigkeit 4§Address, weight 4",13:"Adresse, Wertigkeit 8§Address, weight 8",
+  2:"Speicherfreigabe (low-aktiv)§Memory enable (active low)",3:"Schreibfreigabe (low-aktiv)§Write enable (active low)",
+  ...Object.fromEntries([4,6,10,12].map((p,i)=>[p,`Dateneingang ${i+1}§Data input ${i+1}`])),
+  ...Object.fromEntries([5,7,9,11].map((p,i)=>[p,`Datenausgang ${i+1}, invertiert (Open Collector)§Data output ${i+1}, inverted (open collector)`]))},
+ v:{n:"Texas Instruments SN7489 (D1416, Rev. Februar 1984)",q:"https://www.radioradar.net/en/datasheets_search/S/N/7/SN7489_Texas.pdf.html",d:"2026-12-02"},
+ t:["64-Bit-RAM, 16 × 4 Bit","64-bit RAM, 16 × 4 bits"],
+ d:["Statischer TTL-Speicher für 16 Wörter zu 4 Bit mit Open-Collector-Ausgängen. ME = 0 und WE = 0 schreibt D1–D4 an die Adresse A0–A3; ME = 0 und WE = 1 liest. Beim Lesen liefern die Ausgänge das Komplement des gespeicherten Worts, bei WE = 0 das Komplement der Dateneingänge; bei ME = 1 und WE = 1 sind sie high.",
+    "Static TTL memory for 16 words of 4 bits with open-collector outputs. ME = 0 and WE = 0 writes D1–D4 to address A0–A3; ME = 0 and WE = 1 reads. When reading, the outputs give the complement of the stored word, with WE = 0 the complement of the data inputs; with ME = 1 and WE = 1 they are high."],
+ u:["Notizspeicher in frühen Rechnern und Eigenbau-CPUs.","Scratch-pad memory in early computers and homebrew CPUs."]},
 
 {id:"7483",k:{s:66,d:"2026-12-02"},s:"ttl",c:"arith",p:"A4|Σ3|A3|B3|VCC|Σ2|B2|A2|Σ1|A1|B1|GND|C0|C4|Σ4|B4",
  e:[["Σ",["A1","A2","A3","A4","B1","B2","B3","B4","C0"],["Σ1","Σ2","Σ3","Σ4","C4"]]],
@@ -879,6 +1184,28 @@ const CHIPS = [
  t:["4-Bit-Volladdierer, Ecken-Versorgung","4-bit full adder, corner power pins"],
  d:["Funktion wie der 7483, aber mit der üblichen Versorgung an Pin 8 und 16.","Same function as the 7483 but with the usual power pins 8 and 16."],
  u:["Addierer, Subtrahierer mit XOR-Gattern.","Adders, subtractors with XOR gates."]},
+{id:"74183",k:{s:124,d:"2026-12-02"},s:"ttl",c:"arith",p:"1A|NC|1B|1Cn|1Cn+1|1Σ|GND|2Σ|NC|2Cn+1|2Cn|2B|2A|VCC",
+ e:[["Σ",["1A","1B","1Cn"],["1Σ","1Cn+1"]],["Σ",["2A","2B","2Cn"],["2Σ","2Cn+1"]]],
+ f:{1:"Operand A, Addierer 1§Operand A, adder 1",3:"Operand B, Addierer 1§Operand B, adder 1",4:"Übertragseingang, Addierer 1§Carry input, adder 1",
+  5:"Übertragsausgang, Addierer 1§Carry output, adder 1",6:"Summenausgang, Addierer 1§Sum output, adder 1",
+  13:"Operand A, Addierer 2§Operand A, adder 2",12:"Operand B, Addierer 2§Operand B, adder 2",11:"Übertragseingang, Addierer 2§Carry input, adder 2",
+  10:"Übertragsausgang, Addierer 2§Carry output, adder 2",8:"Summenausgang, Addierer 2§Sum output, adder 2"},
+ v:{n:"Texas Instruments SN74LS183 (DL-S 7711848)",q:"https://atta.szlcsc.com/upload/public/pdf/source/20241031/384F054B0F5F318D3A5AD512F38092B6.pdf",d:"2026-12-02"},
+ t:["2 × 1-Bit-Volladdierer (Carry-Save)","Dual carry-save full adder"],
+ d:["Zwei unabhängige 1-Bit-Volladdierer, jeder mit eigenem Übertragsausgang. Gedacht für Carry-Save-Addierer, die viele Summanden ohne durchlaufenden Übertrag zusammenzählen.",
+    "Two independent 1-bit full adders, each with its own carry output. Intended for carry-save adders that sum many operands without a rippling carry."],
+ u:["Wallace-Tree-Multiplizierer, Mehrfachaddition, Zähler für Einsen.","Wallace-tree multipliers, multi-operand addition, ones counters."]},
+{id:"74583",k:{s:209,d:"2026-12-02"},s:"ttl",c:"arith",p:"B1|B2|B3|A3|Cn|Cn+4|S2|GND|S3|S1|S0|B0|A0|A1|A2|VCC",
+ e:[["Σ BCD",["A0","A1","A2","A3","B0","B1","B2","B3","Cn"],["S0","S1","S2","S3","Cn+4"]]],
+ f:{...Object.fromEntries([[13,0],[14,1],[15,2],[4,3]].map(([p,i])=>[p,`Operand A, Bit ${i} (Wertigkeit ${1<<i})§Operand A, bit ${i} (weight ${1<<i})`])),
+  ...Object.fromEntries([[12,0],[1,1],[2,2],[3,3]].map(([p,i])=>[p,`Operand B, Bit ${i} (Wertigkeit ${1<<i})§Operand B, bit ${i} (weight ${1<<i})`])),
+  ...Object.fromEntries([[11,0],[10,1],[7,2],[9,3]].map(([p,i])=>[p,`Summe (BCD), Bit ${i}§Sum (BCD), bit ${i}`])),
+  5:"Übertragseingang§Carry input",6:"Übertragsausgang (Dezimalübertrag)§Carry output (decimal carry)"},
+ v:{n:"Philips 74F583 (853-1245 96263)",q:"https://sm0vpo.com/_pdf/74_TTL/74F583.PDF",d:"2026-12-02"},
+ t:["4-Bit-BCD-Addierer","4-bit BCD adder"],
+ d:["Addiert zwei BCD-Ziffern (0–9) samt Übertrag und gibt direkt eine gültige BCD-Ziffer mit Dezimalübertrag aus, die Korrektur um 6 erfolgt intern. Liegt an einem Operanden 0, wandelt er eine 4-Bit-Binärzahl in BCD um.",
+    "Adds two BCD digits (0–9) plus carry and outputs a valid BCD digit with decimal carry directly; the correction by 6 is done internally. With one operand at 0 it converts a 4-bit binary number to BCD."],
+ u:["Dezimalrechner, Zähler und Anzeigen mit BCD-Arithmetik.","Decimal calculators, counters and displays with BCD arithmetic."]},
 {id:"7485",k:{s:67,d:"2026-12-02"},s:"ttl",c:"arith",p:"B3|A<Bin|A=Bin|A>Bin|A>Bout|A=Bout|A<Bout|GND|B0|A0|B1|A1|A2|B2|A3|VCC",
  e:[["COMP",["A0","A1","A2","A3","B0","B1","B2","B3","A<Bin","A=Bin","A>Bin"],["A<Bout","A=Bout","A>Bout"]]],
  t:["4-Bit-Größenvergleicher","4-bit magnitude comparator"],
@@ -903,6 +1230,15 @@ const CHIPS = [
  d:["Berechnet aus den Generate- und Propagate-Signalen von vier 74181 die Überträge Cn+x, Cn+y und Cn+z gleichzeitig, statt sie durchlaufen zu lassen. Die Ausgänge G̅ und P̅ erlauben eine weitere Lookahead-Ebene für breitere Wörter.",
     "Computes the carries Cn+x, Cn+y and Cn+z from the generate and propagate signals of four 74181 at once instead of rippling them. The G̅ and P̅ outputs allow a further look-ahead level for wider words."],
  u:["Schnelle 16-Bit-Rechenwerke mit 74181, Eigenbau-CPUs.","Fast 16-bit ALUs with 74181, homebrew CPUs."]},
+{id:"74381",k:{s:178,d:"2026-12-02"},s:"ttl",c:"arith",p:"A1|B1|A0|B0|S0|S1|S2|F0|F1|GND|F2|F3|~G|~P|Cn|B3|A3|B2|A2|VCC",
+ e:[["ALU",["A0","A1","A2","A3","B0","B1","B2","B3","S0","S1","S2","Cn"],["F0","F1","F2","F3","~G","~P"]]],
+ f:{5:"Funktionsauswahl, Bit 0§Function select, bit 0",6:"Funktionsauswahl, Bit 1§Function select, bit 1",7:"Funktionsauswahl, Bit 2§Function select, bit 2",
+  15:"Übertragseingang§Carry input",13:"Carry-Generate-Ausgang für 74182 (low-aktiv)§Carry generate output for 74182 (active low)",14:"Carry-Propagate-Ausgang für 74182 (low-aktiv)§Carry propagate output for 74182 (active low)"},
+ v:{n:"Fairchild 74F381 (DS009528)",q:"https://dmf.unisalento.it/~panareo/Elettronica_Digitale/Data%20sheet/74f381.pdf",d:"2026-12-02"},
+ t:["4-Bit-ALU, 8 Funktionen","4-bit ALU, 8 functions"],
+ d:["Kleinere Schwester des 74181 im 20-poligen Gehäuse: S2 S1 S0 wählt eine von acht Funktionen: 000 = 0000, 001 = B − A, 010 = A − B, 011 = A + B, 100 = A XOR B, 101 = A OR B, 110 = A AND B, 111 = 1111. Beim Subtrahieren muss Cn = 1 sein. G und P (low-aktiv) gehen an einen 74182; einen Übertragsausgang hat erst der 74382.",
+    "Smaller sibling of the 74181 in a 20-pin package: S2 S1 S0 selects one of eight functions: 000 = 0000, 001 = B − A, 010 = A − B, 011 = A + B, 100 = A XOR B, 101 = A OR B, 110 = A AND B, 111 = 1111. Subtraction needs Cn = 1. G and P (active low) feed a 74182; a carry output is only provided by the 74382."],
+ u:["Rechenwerke mit Carry-Lookahead, Eigenbau-CPUs.","ALUs with carry look-ahead, homebrew CPUs."]},
 {id:"74682",k:{s:244,d:"2026-12-02"},s:"ttl",c:"arith",p:"~P>Q|P0|Q0|P1|Q1|P2|Q2|P3|Q3|GND|P4|Q4|P5|Q5|P6|Q6|P7|Q7|~P=Q|VCC",
  e:[["P > Q, P = Q",[...R(0,7,i=>"P"+i),...R(0,7,i=>"Q"+i)],["~P>Q","~P=Q"]]],
  f:{...Object.fromEntries([3,5,7,9,12,14,16,18].map((p,i)=>[p,`Operand Q, Bit ${i} (Pull-up 100 kΩ)§Operand Q, bit ${i} (100 kΩ pull-up)`])),
@@ -912,17 +1248,47 @@ const CHIPS = [
  d:["Vergleicht zwei 8-Bit-Zahlen und meldet P = Q und P > Q (beide low-aktiv). P < Q erhält man mit einem NAND aus beiden Ausgängen. Die Q-Eingänge haben Pull-up-Widerstände von 100 kΩ, z. B. für DIP-Schalter.",
     "Compares two 8-bit numbers and signals P = Q and P > Q (both active low). P < Q is obtained by NANDing both outputs. The Q inputs have 100 kΩ pull-up resistors, e.g. for DIP switches."],
  u:["Grenzwert- und Adressvergleich, Sortierlogik.","Limit and address comparison, sorting logic."]},
+{id:"74684",k:{s:244,d:"2026-12-02"},s:"ttl",c:"arith",p:"~P>Q|P0|Q0|P1|Q1|P2|Q2|P3|Q3|GND|P4|Q4|P5|Q5|P6|Q6|P7|Q7|~P=Q|VCC",
+ e:[["P > Q, P = Q",[...R(0,7,i=>"P"+i),...R(0,7,i=>"Q"+i)],["~P>Q","~P=Q"]]],
+ f:{...Object.fromEntries([2,4,6,8,11,13,15,17].map((p,i)=>[p,`Operand P, Bit ${i}§Operand P, bit ${i}`])),
+  ...Object.fromEntries([3,5,7,9,12,14,16,18].map((p,i)=>[p,`Operand Q, Bit ${i}§Operand Q, bit ${i}`])),
+  1:"Ausgang P > Q (low-aktiv)§Output P > Q (active low)",19:"Ausgang P = Q (low-aktiv)§Output P = Q (active low)"},
+ v:{n:"Texas Instruments SN74HC684 (SCLS340B)",q:"https://www.ti.com/lit/gpn/sn74hc684",d:"2026-12-02"},
+ t:["8-Bit-Größenvergleicher, ohne Pull-ups","8-bit magnitude comparator, no pull-ups"],
+ d:["Wie der 74682, aber ohne Pull-up-Widerstände an den Q-Eingängen. Meldet P = Q und P > Q (beide low-aktiv); P < Q erhält man mit einem NAND aus beiden Ausgängen.",
+    "Like the 74682 but without pull-up resistors on the Q inputs. Signals P = Q and P > Q (both active low); P < Q is obtained by NANDing both outputs."],
+ u:["Grenzwert- und Adressvergleich, Sortierlogik.","Limit and address comparison, sorting logic."]},
 {id:"74688",k:{s:245,d:"2026-12-02"},s:"ttl",c:"arith",p:"~G|P0|Q0|P1|Q1|P2|Q2|P3|Q3|GND|P4|Q4|P5|Q5|P6|Q6|P7|Q7|~P=Q|VCC",
  e:[["P = Q",[...R(0,7,i=>"P"+i),...R(0,7,i=>"Q"+i),"~G"],["~P=Q"]]],
  t:["8-Bit-Identitätsvergleicher","8-bit identity comparator"],
  d:["Meldet, ob zwei 8-Bit-Wörter gleich sind.","Signals whether two 8-bit words are equal."],
  u:["Adressdekodierung mit DIP-Schaltern, z. B. auf ISA-Karten.","Address decoding with DIP switches, e.g. on ISA cards."]},
+{id:"74521",k:{s:191,d:"2026-12-02"},s:"ttl",c:"arith",p:"~G|P0|Q0|P1|Q1|P2|Q2|P3|Q3|GND|P4|Q4|P5|Q5|P6|Q6|P7|Q7|~P=Q|VCC",
+ e:[["P = Q",[...R(0,7,i=>"P"+i),...R(0,7,i=>"Q"+i),"~G"],["~P=Q"]]],
+ f:{...Object.fromEntries([2,4,6,8,11,13,15,17].map((p,i)=>[p,`Wort P, Bit ${i}§Word P, bit ${i}`])),
+  ...Object.fromEntries([3,5,7,9,12,14,16,18].map((p,i)=>[p,`Wort Q, Bit ${i}§Word Q, bit ${i}`])),
+  1:"Freigabe (low-aktiv); high = P = Q high§Enable (active low); high = P = Q high",19:"Ausgang P = Q (low-aktiv)§Output P = Q (active low)"},
+ v:{n:"Texas Instruments SN74ALS521 (SDAS224B)",q:"https://www.ti.com/lit/gpn/sn74als521",d:"2026-12-02"},
+ t:["8-Bit-Gleichheitsvergleicher","8-bit identity comparator"],
+ d:["Meldet, ob zwei 8-Bit-Wörter gleich sind: P = Q geht auf low, wenn alle Bits übereinstimmen und G low ist. Laut TI identisch mit dem 74688, ohne Pull-ups an den Eingängen.",
+    "Signals whether two 8-bit words are equal: P = Q goes low when all bits match and G is low. According to TI identical to the 74688, without input pull-ups."],
+ u:["Adressdekodierung, Vergleich mit einer eingestellten Adresse.","Address decoding, comparison with a preset address."]},
 
 {id:"74280",k:{s:154,d:"2026-12-02"},s:"ttl",c:"arith",p:"G|H|NC|I|ΣEVEN|ΣODD|GND|A|B|C|D|E|F|VCC",
  e:[["PARITÄT§PARITY",["A","B","C","D","E","F","G","H","I"],["ΣEVEN","ΣODD"]]],
  t:["9-Bit-Paritätsgenerator","9-bit parity generator/checker"],
  d:["Zählt die Einsen an neun Eingängen: ΣEVEN ist 1 bei gerader, ΣODD bei ungerader Anzahl.","Counts the ones on nine inputs: ΣEVEN is 1 for an even count, ΣODD for an odd one."],
  u:["Paritätsbit für Speicher und Datenübertragung.","Parity bits for memory and data links."]},
+{id:"74180",k:{s:121,d:"2026-12-02"},s:"ttl",c:"arith",p:"G|H|EVEN|ODD|ΣEVEN|ΣODD|GND|A|B|C|D|E|F|VCC",
+ e:[["PARITÄT§PARITY",["A","B","C","D","E","F","G","H","EVEN","ODD"],["ΣEVEN","ΣODD"]]],
+ f:{...Object.fromEntries([8,9,10,11,12,13,1,2].map((p,i)=>[p,`Dateneingang ${"ABCDEFGH"[i]}§Data input ${"ABCDEFGH"[i]}`])),
+  3:"Kaskadeneingang gerade (Even)§Even cascade input",4:"Kaskadeneingang ungerade (Odd)§Odd cascade input",
+  5:"Ausgang Summe gerade§Even sum output",6:"Ausgang Summe ungerade§Odd sum output"},
+ v:{n:"Texas Instruments SN74180 (SDLS071)",q:"https://www.ti.com/lit/gpn/sn54180",d:"2026-12-02"},
+ t:["9-Bit-Paritätsgenerator/-prüfer","9-bit odd/even parity generator/checker"],
+ d:["Prüft die Parität von acht Datenbits A–H. Mit EVEN = 1 und ODD = 0 ist ΣEVEN high bei gerader Anzahl Einsen, ΣODD bei ungerader; mit EVEN = 0 und ODD = 1 ist es umgekehrt. Über EVEN/ODD wird das neunte Bit (Paritätsbit) eingespeist oder kaskadiert.",
+    "Checks the parity of eight data bits A–H. With EVEN = 1 and ODD = 0, ΣEVEN is high for an even number of ones and ΣODD for an odd number; with EVEN = 0 and ODD = 1 it is the other way round. EVEN/ODD feed in the ninth bit (parity bit) or cascade stages."],
+ u:["Paritätsbit für Speicher und Datenübertragung, Fehlerprüfung.","Parity bits for memory and data links, error checking."]},
 {id:"74125",k:{s:82,d:"2026-12-02"},s:"ttl",c:"bus",p:"~1OE|1A|1Y|~2OE|2A|2Y|GND|3Y|3A|~3OE|4Y|4A|~4OE|VCC",
  g:[["tri",[2],3,{en:1,low:true}],["tri",[5],6,{en:4,low:true}],["tri",[9],8,{en:10,low:true}],["tri",[12],11,{en:13,low:true}]],
  t:["4 Tri-State-Puffer, Enable low","Quad 3-state buffer, active-low enable"],
@@ -933,6 +1299,15 @@ const CHIPS = [
  t:["4 Tri-State-Puffer, Enable high","Quad 3-state buffer, active-high enable"],
  d:["Wie der 74125, aber mit aktiv-high-Freigabe.","Like the 74125 but with active-high enable."],
  u:["Busankopplung.","Bus interfacing."]},
+{id:"74366",k:{s:168,d:"2026-12-02"},s:"ttl",c:"bus",p:"~G1|A1|Y1|A2|Y2|A3|Y3|GND|Y4|A4|Y5|A5|Y6|A6|~G2|VCC",
+ e:[["EN · 6 × ▷§EN · 6 × ▷",["!~G1","!~G2","A1","A2","A3","A4","A5","A6"],["!Y1","!Y2","!Y3","!Y4","!Y5","!Y6"]]],
+ f:{1:"Ausgangsfreigabe (beide low = aktiv)§Output enable (both low = active)",15:"Ausgangsfreigabe (beide low = aktiv)§Output enable (both low = active)",
+  ...Object.fromEntries([[2,3],[4,5],[6,7],[10,9],[12,11],[14,13]].flatMap(([a,y],i)=>[[a,`Eingang, Treiber ${i+1}§Input, driver ${i+1}`],[y,`Ausgang, Treiber ${i+1} (invertierend, Tri-State)§Output, driver ${i+1} (inverting, 3-state)`]]))},
+ v:{n:"Texas Instruments SN74LS366A (Datenblatt SN54365A–SN74LS368A, Rev. März 1988)",q:"https://www.ti.com/lit/ds/symlink/sn54ls366a.pdf",d:"2026-12-02"},
+ t:["6 invertierende Bustreiber, Tri-State, gemeinsame Freigabe","Hex inverting bus driver, 3-state, common enable"],
+ d:["Sechs invertierende Treiber mit gemeinsamer Freigabe: Nur wenn G1 und G2 beide auf 0 liegen, sind die Ausgänge aktiv, sonst hochohmig. Pinbelegung wie der nicht invertierende 74365.",
+    "Six inverting drivers with a common enable: only when G1 and G2 are both 0 are the outputs active, otherwise high-impedance. Same pinout as the non-inverting 74365."],
+ u:["Busankopplung, Adress- und Steuerleitungen treiben.","Bus interfacing, driving address and control lines."]},
 {id:"74367",k:{s:169,d:"2026-12-02"},s:"ttl",c:"bus",p:"~1OE|1A1|1Y1|1A2|1Y2|1A3|1Y3|GND|1Y4|1A4|2Y1|2A1|2Y2|2A2|~2OE|VCC",e:[["EN · 4 × ▷§EN · 4 × ▷",["!~1OE","1A1","1A2","1A3","1A4"],["1Y1","1Y2","1Y3","1Y4"]],["EN · 2 × ▷§EN · 2 × ▷",["!~2OE","2A1","2A2"],["2Y1","2Y2"]]],
  v:{n:"Texas Instruments SN74HC367 (SCLS309E), SN74LS367A",q:"https://www.ti.com/lit/gpn/sn74hc367",d:"2026-12-02"},
  t:["6 Bustreiber, Tri-State, 4 + 2","Hex bus driver, 3-state, 4 + 2"],
@@ -955,6 +1330,26 @@ const CHIPS = [
  d:["Pinbelegung wie der 74244, aber die zweite Gruppe hat eine aktiv-high-Freigabe: 1OE = 0 schaltet 1A → 1Y durch, 2OE = 1 schaltet 2A → 2Y durch. Sonst sind die Ausgänge der Gruppe hochohmig.",
     "Same pinout as the 74244 but the second group has an active-high enable: 1OE = 0 passes 1A → 1Y, 2OE = 1 passes 2A → 2Y. Otherwise the group's outputs are high-impedance."],
  u:["Bustreiber; mit einer gemeinsamen Steuerleitung an 1OE und 2OE ist immer genau eine Gruppe aktiv.","Bus drivers; with one control line on 1OE and 2OE exactly one group is active at a time."]},
+{id:"74242",k:{s:140,d:"2026-12-02"},s:"ttl",c:"bus",p:"~GAB|NC|A1|A2|A3|A4|GND|B4|B3|B2|B1|NC|GBA|VCC",
+ e:[["STEUERUNG§CONTROL",["~GAB","GBA"],[]],["4 × ⇄",["A1","A2","A3","A4"],["!B1","!B2","!B3","!B4"]]],
+ f:{1:"Freigabe A → B (low = aktiv)§Enable A → B (low = active)",13:"Freigabe B → A (high = aktiv)§Enable B → A (high = active)",
+  ...Object.fromEntries([3,4,5,6].map((p,i)=>[p,`Kanal ${i+1}, Seite A (bidirektional, invertierend)§Channel ${i+1}, side A (bidirectional, inverting)`])),
+  ...Object.fromEntries([11,10,9,8].map((p,i)=>[p,`Kanal ${i+1}, Seite B (bidirektional, invertierend)§Channel ${i+1}, side B (bidirectional, inverting)`]))},
+ v:{n:"Motorola SN74LS242 (FAST and LS TTL Data, S. 5-1)",q:"https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/MOS-TTL/ls/74LS242.pdf.pdf",d:"2026-12-02"},
+ t:["4-Bit-Bus-Transceiver, invertierend","Quad bus transceiver, inverting"],
+ d:["Vier bidirektionale invertierende Treiber mit Schmitt-Trigger-Eingängen. GAB = 0 schaltet A → B durch, GBA = 1 schaltet B → A durch; GAB = 1 und GBA = 0 trennt beide Busse. Die Simulation zeigt nur die Richtung A → B.",
+    "Four bidirectional inverting drivers with Schmitt-trigger inputs. GAB = 0 passes A → B, GBA = 1 passes B → A; GAB = 1 and GBA = 0 isolates both buses. The simulation shows the A → B direction only."],
+ u:["Bidirektionale 4-Bit-Datenbusse mit invertierter Logik.","Bidirectional 4-bit data buses with inverted logic."]},
+{id:"74243",k:{s:141,d:"2026-12-02"},s:"ttl",c:"bus",p:"~GAB|NC|A1|A2|A3|A4|GND|B4|B3|B2|B1|NC|GBA|VCC",
+ e:[["STEUERUNG§CONTROL",["~GAB","GBA"],[]],["4 × ⇄",["A1","A2","A3","A4"],["B1","B2","B3","B4"]]],
+ f:{1:"Freigabe A → B (low = aktiv)§Enable A → B (low = active)",13:"Freigabe B → A (high = aktiv)§Enable B → A (high = active)",
+  ...Object.fromEntries([3,4,5,6].map((p,i)=>[p,`Kanal ${i+1}, Seite A (bidirektional)§Channel ${i+1}, side A (bidirectional)`])),
+  ...Object.fromEntries([11,10,9,8].map((p,i)=>[p,`Kanal ${i+1}, Seite B (bidirektional)§Channel ${i+1}, side B (bidirectional)`]))},
+ v:{n:"Texas Instruments SN74LS243 (SDLS145A)",q:"https://www.ti.com/lit/gpn/sn74ls243",d:"2026-12-02"},
+ t:["4-Bit-Bus-Transceiver","Quad bus transceiver"],
+ d:["Vier bidirektionale Treiber mit Schmitt-Trigger-Eingängen. GAB = 0 schaltet A → B durch, GBA = 1 schaltet B → A durch; GAB = 1 und GBA = 0 trennt beide Busse. Sind beide Richtungen freigegeben, halten sich A und B gegenseitig auf ihrem Pegel. Die Simulation zeigt nur die Richtung A → B.",
+    "Four bidirectional drivers with Schmitt-trigger inputs. GAB = 0 passes A → B, GBA = 1 passes B → A; GAB = 1 and GBA = 0 isolates both buses. With both directions enabled, A and B latch each other. The simulation shows the A → B direction only."],
+ u:["Bidirektionale 4-Bit-Datenbusse.","Bidirectional 4-bit data buses."]},
 {id:"74244",k:{s:142,d:"2026-12-02"},s:"ttl",c:"bus",p:BUFO,g:BUFOG("buf",{tri:true}),
  t:["8 Bustreiber, Tri-State","Octal buffer, 3-state"],
  d:["Nicht invertierende Variante des 74240 – ein Standardbaustein für Adress- und Datenbusse.","Non-inverting version of the 74240 – a standard part for address and data buses."],
@@ -977,6 +1372,28 @@ const CHIPS = [
  t:["8 Bustreiber, Durchfluss-Pinout","Octal buffer, flow-through pinout"],
  d:["Funktion wie der 74244, aber mit Eingängen auf der einen und Ausgängen auf der anderen Seite – das erleichtert das Platinenlayout.","Same function as the 74244 but with inputs on one side and outputs on the other – easier PCB layout."],
  u:["Bustreiber.","Bus drivers."]},
+{id:"74543",s:"ttl",c:"bus",p:"~LEBA|~OEBA|A1|A2|A3|A4|A5|A6|A7|A8|~CEAB|GND|~OEAB|~LEAB|B8|B7|B6|B5|B4|B3|B2|B1|~CEBA|VCC",
+ e:[["STEUERUNG A → B§CONTROL A → B",["~CEAB","~LEAB","~OEAB"],[]],["STEUERUNG B → A§CONTROL B → A",["~CEBA","~LEBA","~OEBA"],[]],["8 × D-LATCH ⇄",R(1,8,i=>"A"+i),R(1,8,i=>"B"+i)]],
+ f:{1:"Latch-Freigabe B → A (low = durchlässig, mit CEBA)§Latch enable B → A (low = transparent, with CEBA)",2:"Ausgangsfreigabe A (low = aktiv, mit CEBA)§Output enable A (low = active, with CEBA)",
+  11:"Bausteinfreigabe A → B (low = aktiv)§Chip enable A → B (active low)",13:"Ausgangsfreigabe B (low = aktiv, mit CEAB)§Output enable B (low = active, with CEAB)",
+  14:"Latch-Freigabe A → B (low = durchlässig, mit CEAB)§Latch enable A → B (low = transparent, with CEAB)",23:"Bausteinfreigabe B → A (low = aktiv)§Chip enable B → A (active low)",
+  ...Object.fromEntries(R(1,8,i=>[i+2,`Kanal ${i}, Seite A (bidirektional, Tri-State)§Channel ${i}, side A (bidirectional, 3-state)`])),
+  ...Object.fromEntries(R(1,8,i=>[23-i,`Kanal ${i}, Seite B (bidirektional, Tri-State)§Channel ${i}, side B (bidirectional, 3-state)`]))},
+ v:{n:"Texas Instruments SN74F543 (SDFS025B)",q:"https://www.ti.com/lit/gpn/sn74f543",d:"2026-12-02"},
+ t:["8-Bit-Transceiver mit Latches, Tri-State","Octal registered transceiver, 3-state"],
+ d:["Zwei Sätze D-Latches, je einer pro Richtung. Für A → B: CEAB = 0 und LEAB = 0 machen die Latches durchlässig, die steigende Flanke an LEAB speichert; CEAB = 0 und OEAB = 0 schalten den Latch-Inhalt auf B. B → A arbeitet gleich mit CEBA, LEBA und OEBA. Die Simulation zeigt nur die Richtung A → B.",
+    "Two sets of D latches, one per direction. For A → B: CEAB = 0 and LEAB = 0 make the latches transparent, the rising edge of LEAB stores; CEAB = 0 and OEAB = 0 put the latch contents on B. B → A works the same with CEBA, LEBA and OEBA. The simulation shows the A → B direction only."],
+ u:["Zwischenspeicher zwischen zwei asynchronen Bussen.","Buffer storage between two asynchronous buses."]},
+{id:"74623",k:{s:218,d:"2026-12-02"},s:"ttl",c:"bus",p:"OEAB|A1|A2|A3|A4|A5|A6|A7|A8|GND|B8|B7|B6|B5|B4|B3|B2|B1|~OEBA|VCC",
+ e:[["STEUERUNG§CONTROL",["OEAB","~OEBA"],[]],["8 × ⇄",R(1,8,i=>"A"+i),R(1,8,i=>"B"+i)]],
+ f:{1:"Freigabe A → B (high = aktiv)§Enable A → B (high = active)",19:"Freigabe B → A (low = aktiv)§Enable B → A (low = active)",
+  ...Object.fromEntries(R(1,8,i=>[i+1,`Kanal ${i}, Seite A (bidirektional)§Channel ${i}, side A (bidirectional)`])),
+  ...Object.fromEntries(R(1,8,i=>[19-i,`Kanal ${i}, Seite B (bidirektional)§Channel ${i}, side B (bidirectional)`]))},
+ v:{n:"Texas Instruments SN74ALS623A (SDAS226A)",q:"https://www.ti.com/lit/gpn/sn74als623a",d:"2026-12-02"},
+ t:["8-Bit-Bus-Transceiver, zwei Freigaben","Octal bus transceiver, two enables"],
+ d:["Pinbelegung ähnlich dem 74245, aber statt DIR und OE hat jede Richtung eine eigene Freigabe: OEAB = 1 schaltet A → B, OEBA = 0 schaltet B → A durch. Sind beide freigegeben, halten sich A und B gegenseitig auf ihrem letzten Pegel. Die Simulation zeigt nur die Richtung A → B.",
+    "Pinout similar to the 74245, but instead of DIR and OE each direction has its own enable: OEAB = 1 passes A → B, OEBA = 0 passes B → A. With both enabled, A and B hold each other at their last level. The simulation shows the A → B direction only."],
+ u:["Datenbusse, die ihren Zustand kurz selbst halten sollen.","Data buses that should briefly hold their own state."]},
 {id:"74640",k:{s:219,d:"2026-12-02"},s:"ttl",c:"bus",p:"DIR|A1|A2|A3|A4|A5|A6|A7|A8|GND|B8|B7|B6|B5|B4|B3|B2|B1|~OE|VCC",
  e:[["STEUERUNG§CONTROL",["DIR","~OE"],[]],["8 × ⇄",["A1","A2","A3","A4","A5","A6","A7","A8"],["!B1","!B2","!B3","!B4","!B5","!B6","!B7","!B8"]]],
  f:{1:"Richtung: high = A → B, low = B → A§Direction: high = A → B, low = B → A",2:"Kanal 1, Seite A (bidirektional)§Channel 1, side A (bidirectional)",3:"Kanal 2, Seite A (bidirektional)§Channel 2, side A (bidirectional)",4:"Kanal 3, Seite A (bidirektional)§Channel 3, side A (bidirectional)",5:"Kanal 4, Seite A (bidirektional)§Channel 4, side A (bidirectional)",6:"Kanal 5, Seite A (bidirektional)§Channel 5, side A (bidirectional)",7:"Kanal 6, Seite A (bidirektional)§Channel 6, side A (bidirectional)",8:"Kanal 7, Seite A (bidirektional)§Channel 7, side A (bidirectional)",9:"Kanal 8, Seite A (bidirektional)§Channel 8, side A (bidirectional)",11:"Kanal 8, Seite B (bidirektional, invertierend)§Channel 8, side B (bidirectional, inverting)",12:"Kanal 7, Seite B (bidirektional, invertierend)§Channel 7, side B (bidirectional, inverting)",13:"Kanal 6, Seite B (bidirektional, invertierend)§Channel 6, side B (bidirectional, inverting)",14:"Kanal 5, Seite B (bidirektional, invertierend)§Channel 5, side B (bidirectional, inverting)",15:"Kanal 4, Seite B (bidirektional, invertierend)§Channel 4, side B (bidirectional, inverting)",16:"Kanal 3, Seite B (bidirektional, invertierend)§Channel 3, side B (bidirectional, inverting)",17:"Kanal 2, Seite B (bidirektional, invertierend)§Channel 2, side B (bidirectional, inverting)",18:"Kanal 1, Seite B (bidirektional, invertierend)§Channel 1, side B (bidirectional, inverting)",19:"Freigabe (high = alle Anschlüsse hochohmig)§Enable (high = all ports high impedance)"},
@@ -985,6 +1402,16 @@ const CHIPS = [
  d:["Pinbelegung wie der 74245, aber die Daten werden invertiert übertragen. DIR bestimmt die Richtung (1 = A → B, 0 = B → A), OE auf 1 trennt beide Busse. Die Simulation zeigt nur die Richtung A → B.",
     "Same pinout as the 74245 but the data is inverted. DIR sets the direction (1 = A → B, 0 = B → A), OE at 1 isolates both buses. The simulation shows the A → B direction only."],
  u:["Datenbus zwischen CPU und Peripherie, wenn eine Seite invertierte Daten braucht.","Data bus between CPU and peripherals where one side needs inverted data."]},
+{id:"74643",k:{s:220,d:"2026-12-02"},s:"ttl",c:"bus",p:"DIR|A0|A1|A2|A3|A4|A5|A6|A7|GND|B7|B6|B5|B4|B3|B2|B1|B0|~OE|VCC",
+ e:[["STEUERUNG§CONTROL",["DIR","~OE"],[]],["8 × ⇄",R(0,7,i=>"A"+i),R(0,7,i=>"!B"+i)]],
+ f:{1:"Richtung: high = A → B (invertiert), low = B → A§Direction: high = A → B (inverted), low = B → A",19:"Freigabe (high = alle Anschlüsse hochohmig)§Enable (high = all ports high impedance)",
+  ...Object.fromEntries(R(0,7,i=>[i+2,`Kanal ${i}, Seite A (bidirektional)§Channel ${i}, side A (bidirectional)`])),
+  ...Object.fromEntries(R(0,7,i=>[18-i,`Kanal ${i}, Seite B (bidirektional)§Channel ${i}, side B (bidirectional)`]))},
+ v:{n:"Philips 74HC/HCT643 (Product specification, Dezember 1990)",q:"https://www.electrokit.com/upload/product/40380/40380643/74HCT643.pdf",d:"2026-12-02"},
+ t:["8-Bit-Bus-Transceiver, A → B invertierend","Octal bus transceiver, A → B inverting"],
+ d:["Pinbelegung wie der 74245, aber nur eine Richtung invertiert: A → B wird invertiert, B → A nicht. DIR bestimmt die Richtung (1 = A → B, 0 = B → A), OE auf 1 trennt beide Busse. Die Simulation zeigt nur die Richtung A → B.",
+    "Same pinout as the 74245 but only one direction inverts: A → B is inverted, B → A is not. DIR sets the direction (1 = A → B, 0 = B → A), OE at 1 isolates both buses. The simulation shows the A → B direction only."],
+ u:["Datenbusse, bei denen eine Seite invertierte Daten braucht.","Data buses where one side needs inverted data."]},
 {id:"74645",k:{s:222,d:"2026-12-02"},s:"ttl",c:"bus",p:"DIR|A1|A2|A3|A4|A5|A6|A7|A8|GND|B8|B7|B6|B5|B4|B3|B2|B1|~OE|VCC",
  g:[2,3,4,5,6,7,8,9].map((a,i)=>["bidir",[a],18-i]),
  f:{1:"Richtung: high = A → B, low = B → A§Direction: high = A → B, low = B → A",19:"Freigabe (high = alle Anschlüsse hochohmig)§Enable (high = all ports high impedance)"},
@@ -993,6 +1420,30 @@ const CHIPS = [
  d:["Gleiche Pinbelegung und Funktion wie der 74245: DIR bestimmt die Richtung (1 = A → B, 0 = B → A), OE auf 1 trennt beide Busse.",
     "Same pinout and function as the 74245: DIR sets the direction (1 = A → B, 0 = B → A), OE at 1 isolates both buses."],
  u:["Datenbus zwischen CPU und Peripherie.","Data bus between CPU and peripherals."]},
+{id:"74646",k:{s:223,d:"2026-12-02"},s:"ttl",c:"bus",p:"CLKAB|SAB|DIR|A1|A2|A3|A4|A5|A6|A7|A8|GND|B8|B7|B6|B5|B4|B3|B2|B1|~OE|SBA|CLKBA|VCC",
+ e:[["STEUERUNG§CONTROL",[">CLKAB","SAB","DIR","~OE","SBA",">CLKBA"],[]],["8 × ⇄ + 2 × D-FF",R(1,8,i=>"A"+i),R(1,8,i=>"B"+i)]],
+ f:{1:"Takt Register A (steigende Flanke speichert A)§Clock register A (rising edge stores A)",2:"Auswahl A → B: low = direkt, high = gespeichert§Select A → B: low = real-time, high = stored",
+  3:"Richtung: high = A → B, low = B → A§Direction: high = A → B, low = B → A",21:"Freigabe (high = alle Anschlüsse hochohmig)§Enable (high = all ports high impedance)",
+  22:"Auswahl B → A: low = direkt, high = gespeichert§Select B → A: low = real-time, high = stored",23:"Takt Register B (steigende Flanke speichert B)§Clock register B (rising edge stores B)",
+  ...Object.fromEntries(R(1,8,i=>[i+3,`Kanal ${i}, Seite A (bidirektional)§Channel ${i}, side A (bidirectional)`])),
+  ...Object.fromEntries(R(1,8,i=>[21-i,`Kanal ${i}, Seite B (bidirektional)§Channel ${i}, side B (bidirectional)`]))},
+ v:{n:"Texas Instruments SN74HC646 (SCLS150C)",q:"https://www.ti.com/lit/gpn/sn74hc646",d:"2026-12-02"},
+ t:["8-Bit-Transceiver mit Registern, Tri-State","Octal bus transceiver and registers, 3-state"],
+ d:["Ein 8-Bit-Transceiver mit je einem D-Flipflop-Register pro Seite. Die steigende Flanke an CLKAB speichert A, an CLKBA speichert B, unabhängig von DIR und OE. SAB und SBA wählen, ob direkte (0) oder gespeicherte Daten (1) ausgegeben werden. DIR bestimmt die Richtung, OE auf 1 trennt beide Busse. Die Simulation zeigt nur die Richtung A → B.",
+    "An octal transceiver with one D flip-flop register per side. The rising edge of CLKAB stores A, of CLKBA stores B, regardless of DIR and OE. SAB and SBA select real-time (0) or stored data (1) for output. DIR sets the direction, OE at 1 isolates both buses. The simulation shows the A → B direction only."],
+ u:["Busschnittstellen mit Zwischenspeicher, z. B. zwischen Prozessor und Peripheriebus.","Bus interfaces with storage, e.g. between processor and peripheral bus."]},
+{id:"74651",k:{s:229,d:"2026-12-02"},s:"ttl",c:"bus",p:"CLKAB|SAB|OEAB|A1|A2|A3|A4|A5|A6|A7|A8|GND|B8|B7|B6|B5|B4|B3|B2|B1|~OEBA|SBA|CLKBA|VCC",
+ e:[["STEUERUNG§CONTROL",[">CLKAB","SAB","OEAB","~OEBA","SBA",">CLKBA"],[]],["8 × ⇄ + 2 × D-FF",R(1,8,i=>"A"+i),R(1,8,i=>"!B"+i)]],
+ f:{1:"Takt Register A (steigende Flanke speichert A)§Clock register A (rising edge stores A)",2:"Auswahl A → B: low = direkt, high = gespeichert§Select A → B: low = real-time, high = stored",
+  3:"Freigabe A → B (high = aktiv)§Enable A → B (high = active)",21:"Freigabe B → A (low = aktiv)§Enable B → A (low = active)",
+  22:"Auswahl B → A: low = direkt, high = gespeichert§Select B → A: low = real-time, high = stored",23:"Takt Register B (steigende Flanke speichert B)§Clock register B (rising edge stores B)",
+  ...Object.fromEntries(R(1,8,i=>[i+3,`Kanal ${i}, Seite A (bidirektional, invertierend)§Channel ${i}, side A (bidirectional, inverting)`])),
+  ...Object.fromEntries(R(1,8,i=>[21-i,`Kanal ${i}, Seite B (bidirektional, invertierend)§Channel ${i}, side B (bidirectional, inverting)`]))},
+ v:{n:"Texas Instruments SN74ABT651 (SCBS083E)",q:"https://www.ti.com/lit/gpn/sn74abt651",d:"2026-12-02"},
+ t:["8-Bit-Transceiver mit Registern, invertierend","Octal bus transceiver and registers, inverting"],
+ d:["Wie der 74646 mit je einem D-Flipflop-Register pro Seite, aber invertierend und mit zwei Freigaben statt DIR und OE: OEAB = 1 gibt B als Ausgang frei, OEBA = 0 gibt A frei. Die steigende Flanke an CLKAB bzw. CLKBA speichert A bzw. B. SAB und SBA wählen direkte (0) oder gespeicherte Daten (1). Die Simulation zeigt nur die Richtung A → B.",
+    "Like the 74646 with one D flip-flop register per side, but inverting and with two enables instead of DIR and OE: OEAB = 1 enables B as output, OEBA = 0 enables A. The rising edge of CLKAB or CLKBA stores A or B. SAB and SBA select real-time (0) or stored data (1). The simulation shows the A → B direction only."],
+ u:["Busschnittstellen mit Zwischenspeicher und invertierter Logik.","Bus interfaces with storage and inverted logic."]},
 
 // ═════════ 4000 ═════════
 {id:"4001",s:"cmos",c:"gate",p:C4,g:C4G("nor"),
@@ -1756,12 +2207,22 @@ def("7476 74112",{i:L("1CLK,~1PRE,~1CLR,1J,1K,2CLK,~2PRE,~2CLR,2J,2K"),f:(I,S,R,
   for(const u of["1","2"]){S[u]=S[u]||0;
     if(!I[`~${u}PRE`]&&!I[`~${u}CLR`]){o[`${u}Q`]=1;o[`~${u}Q`]=1;continue}
     if(!I[`~${u}PRE`])S[u]=1;else if(!I[`~${u}CLR`])S[u]=0;else jk(S,u,I[`${u}J`],I[`${u}K`],F(`${u}CLK`));ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
+def("74113",{i:L("1CLK,~1PRE,1J,1K,2CLK,~2PRE,2J,2K"),f:(I,S,R,F)=>{const o={};
+  for(const u of["1","2"]){S[u]=S[u]||0;
+    if(!I[`~${u}PRE`])S[u]=1;else jk(S,u,I[`${u}J`],I[`${u}K`],F(`${u}CLK`));ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
+def("74114",{i:L("CLK,~CLR,~1PRE,1J,1K,~2PRE,2J,2K"),f:(I,S,R,F)=>{const o={};const fe=F("CLK");
+  for(const u of["1","2"]){S[u]=S[u]||0;
+    if(!I[`~${u}PRE`]&&!I["~CLR"]){o[`${u}Q`]=1;o[`~${u}Q`]=1;continue}
+    if(!I[`~${u}PRE`])S[u]=1;else if(!I["~CLR"])S[u]=0;else jk(S,u,I[`${u}J`],I[`${u}K`],fe);ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
 def("74109",{i:L("~1CLR,1J,~1K,1CLK,~1PRE,~2CLR,2J,~2K,2CLK,~2PRE"),f:(I,S,R)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
     if(!I[`~${u}PRE`]&&!I[`~${u}CLR`]){o[`${u}Q`]=1;o[`~${u}Q`]=1;continue}
     if(!I[`~${u}PRE`])S[u]=1;else if(!I[`~${u}CLR`])S[u]=0;else jk(S,u,I[`${u}J`],!I[`~${u}K`],R(`${u}CLK`));ffOut(o,`${u}Q`,`~${u}Q`,S[u])}return o}});
 def("7475",{i:L("1D,2D,3D,4D,EN12,EN34"),f:(I,S)=>{const o={};
   for(const u of["1","2","3","4"]){if(I[u<3?"EN12":"EN34"])S[u]=I[`${u}D`];ffOut(o,`${u}Q`,`~${u}Q`,S[u]||0)}return o}});
+def("7477",{i:L("1D,2D,3D,4D,EN12,EN34"),f:(I,S)=>{const o={};
+  for(const u of["1","2","3","4"]){if(I[u<3?"EN12":"EN34"])S[u]=I[`${u}D`];o[`${u}Q`]=S[u]||0}return o}});
+def("74375",{i:L("1D,2D,3D,4D,EN12,EN34"),f:(...a)=>SIM["7475"].f(...a)});
 def("4013",{i:L("CLK1,R1,D1,S1,S2,D2,R2,CLK2"),f:(I,S,R)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
     if(I["S"+u]&&I["R"+u]){o["Q"+u]=1;o["~Q"+u]=1;continue}
@@ -1790,14 +2251,24 @@ SIM["74373"]=oct("LE","~OE",k=>k+"D",k=>k+"Q");
 SIM["74574"]=oct("CLK","~OE",k=>"D"+k,k=>"Q"+k);
 def("74377",{i:L("~CLKEN,CLK,1D,2D,3D,4D,5D,6D,7D,8D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];const ld=Re("CLK")&&!I["~CLKEN"];
   for(let k=1;k<=8;k++){if(ld)S.q[k]=I[k+"D"];o[k+"Q"]=S.q[k]||0}return o}});
+def("74379",{i:L("~G,CLK,1D,2D,3D,4D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];const ld=Re("CLK")&&!I["~G"];
+  for(let k=1;k<=4;k++){if(ld)S.q[k]=I[k+"D"];ffOut(o,k+"Q","~"+k+"Q",S.q[k]||0)}return o}});
 SIM["74573"]=oct("LE","~OE",k=>"D"+k,k=>"Q"+k);
 // 74534/74564: 8 D-Flipflops mit invertierenden Tri-State-Ausgängen
 def("74534 74564",{i:L("~OE,CLK,1D,2D,3D,4D,5D,6D,7D,8D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];
   for(let k=1;k<=8;k++){if(Re("CLK"))S.q[k]=I[k+"D"];o["~"+k+"Q"]=I["~OE"]?"z":S.q[k]?0:1}return o}});
+SIM["74576"]=SIM["74564"];
+// 74533/74563/74580: 8 transparente Latches mit invertierenden Tri-State-Ausgängen
+def("74533 74563 74580",{i:L("~OE,LE,1D,2D,3D,4D,5D,6D,7D,8D"),f:(I,S)=>{const o={};S.q=S.q||[];
+  for(let k=1;k<=8;k++){if(I.LE)S.q[k]=I[k+"D"];o["~"+k+"Q"]=I["~OE"]?"z":S.q[k]?0:1}return o}});
 // 74670: 4 × 4-Bit-Registerdatei, Schreiben pegelgesteuert (GW low), Lesen bei GR low
 def("74670",{i:L("D1,D2,D3,D4,WA,WB,~GW,RA,RB,~GR"),f:(I,S)=>{S.m=S.m||[[0,0,0,0],[0,0,0,0],[0,0,0,0],[0,0,0,0]];
   if(!I["~GW"])S.m[bin(I,["WA","WB"])]=[I.D1,I.D2,I.D3,I.D4];
   const w=S.m[bin(I,["RA","RB"])],o={};for(let k=0;k<4;k++)o["Q"+(k+1)]=I["~GR"]?"z":w[k];return o}});
+// 7489: 16 × 4 RAM, Ausgänge invertiert (Open Collector); ME = 0, WE = 0 schreibt, ME = 0, WE = 1 liest
+def("7489",{i:L("A0,A1,A2,A3,~ME,~WE,D1,D2,D3,D4"),f:(I,S)=>{S.m=S.m||Array(16).fill(0);const a=bin(I,L("A0,A1,A2,A3")),d=bin(I,L("D1,D2,D3,D4"));
+  if(!I["~ME"]&&!I["~WE"])S.m[a]=d;
+  const v=!I["~WE"]?d:!I["~ME"]?S.m[a]:15;return put({},L("~Q1,~Q2,~Q3,~Q4"),I["~ME"]&&I["~WE"]?15:(~v&15))}});
 def("74259",{i:L("S0,S1,S2,D,~G,~CLR"),f:(I,S)=>{S.q=S.q||[0,0,0,0,0,0,0,0];const a=bin(I,L("S0,S1,S2"));
   if(!I["~CLR"]&&I["~G"])S.q.fill(0);
   else if(!I["~CLR"]){S.q.fill(0);S.q[a]=I.D}
@@ -1826,11 +2297,21 @@ def("74195",{i:L("~CLR,J,~K,A,B,C,D,SH/~LD,CLK"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0]
   else if(Re("CLK")){if(!I["SH/~LD"])S.r=[I.A,I.B,I.C,I.D];
     else{const a=S.r[0],j=I.J,k=!I["~K"];S.r=[j&&k?1-a:j?1:k?0:a,...S.r.slice(0,3)]}}
   return {QA:S.r[0],QB:S.r[1],QC:S.r[2],QD:S.r[3],"~QD":1-S.r[3]}}});
+// 7495: MODE low → Rechtsschieben mit fallender Flanke an CLK 1, MODE high → Laden mit fallender Flanke an CLK 2
+def("7495",{i:L("SER,A,B,C,D,MODE,CLK 1,CLK 2"),f:(I,S,Re,Fe)=>{S.r=S.r||[0,0,0,0];
+  if(I.MODE){if(Fe("CLK 2"))S.r=[I.A,I.B,I.C,I.D]}else if(Fe("CLK 1"))S.r=[I.SER,...S.r.slice(0,3)];
+  return {QA:S.r[0],QB:S.r[1],QC:S.r[2],QD:S.r[3]}}});
 // 74299: A/QA … H/QH sind Ein- und Ausgänge; abgeschaltet (Laden oder OE high) treibt die Simulation sie nicht, dann gilt der angeklickte Pegel
 def("74299",{i:L("S0,S1,CLK,~CLR,~OE1,~OE2,SR,SL,A/QA,B/QB,C/QC,D/QD,E/QE,F/QF,G/QG,H/QH"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];
   const io="ABCDEFGH".split("").map(c=>c+"/Q"+c),m=I.S1*2+I.S0;
   if(!I["~CLR"])S.r.fill(0);
   else if(Re("CLK")){if(m===1)S.r=[I.SR,...S.r.slice(0,7)];else if(m===2)S.r=[...S.r.slice(1),I.SL];else if(m===3)S.r=io.map(k=>I[k]===1?1:0)}
+  const o={"QA'":S.r[0],"QH'":S.r[7]},off=m===3||I["~OE1"]||I["~OE2"];
+  io.forEach((k,j)=>{if(!off)o[k]=S.r[j];else if(!S.off)o[k]="z"});S.off=off;return o}});
+// 74323: wie 74299, CLR aber synchron (wirkt mit der steigenden Taktflanke)
+def("74323",{i:L("S0,S1,CLK,~CLR,~OE1,~OE2,SR,SL,A/QA,B/QB,C/QC,D/QD,E/QE,F/QF,G/QG,H/QH"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];
+  const io="ABCDEFGH".split("").map(c=>c+"/Q"+c),m=I.S1*2+I.S0;
+  if(Re("CLK")){if(!I["~CLR"])S.r.fill(0);else if(m===1)S.r=[I.SR,...S.r.slice(0,7)];else if(m===2)S.r=[...S.r.slice(1),I.SL];else if(m===3)S.r=io.map(k=>I[k]===1?1:0)}
   const o={"QA'":S.r[0],"QH'":S.r[7]},off=m===3||I["~OE1"]||I["~OE2"];
   io.forEach((k,j)=>{if(!off)o[k]=S.r[j];else if(!S.off)o[k]="z"});S.off=off;return o}});
 def("74594",{i:L("SER,SRCLK,~SRCLR,RCLK,~RCLR"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
@@ -1846,6 +2327,19 @@ def("74597",{i:L("A,B,C,D,E,F,G,H,RCK,SER,SRCK,~SRLOAD,~SRCLR"),f:(I,S,Re)=>{S.r
   if(Re("RCK"))S.l="ABCDEFGH".split("").map(c=>I[c]);
   if(!I["~SRCLR"])S.r.fill(0);else if(!I["~SRLOAD"])S.r=S.l.slice();else if(Re("SRCK"))S.r=[I.SER,...S.r.slice(0,7)];
   return {"QH'":S.r[7]}}});
+// 74589: Eingangslatch (RCK) → Schieberegister; SLOAD low lädt asynchron aus dem Latch, QH Tri-State
+def("74589",{i:L("A,B,C,D,E,F,G,H,RCK,SER,SCK,~SLOAD,~OE"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
+  if(Re("RCK"))S.l="ABCDEFGH".split("").map(c=>I[c]);
+  if(!I["~SLOAD"])S.r=S.l.slice();else if(Re("SCK"))S.r=[I.SER,...S.r.slice(0,7)];
+  return {QH:I["~OE"]?"z":S.r[7]}}});
+// 74673: SER/Q15 ist Ein- und Ausgang; als Eingang (R/W low oder CS high) gilt der angeklickte Pegel
+def("74673",{i:L("~CS,SH CLK,R/~W,~STRCLR,MODE/STRCLK,SER/Q15"),f:(I,S,Re,Fe)=>{S.r=S.r||Array(16).fill(0);S.y=S.y||Array(16).fill(0);
+  const cs=!I["~CS"],rd=I["R/~W"],sio=I["SER/Q15"]===1?1:0;
+  if(!I["~STRCLR"])S.y.fill(0);
+  if(cs&&Fe("SH CLK")){if(!rd)S.r=[sio,...S.r.slice(0,15)];else if(!I["MODE/STRCLK"])S.r=[S.r[15],...S.r.slice(0,15)];else S.r=S.y.slice()}
+  if(cs&&!rd&&I["~STRCLR"]&&Re("MODE/STRCLK"))S.y=S.r.slice();
+  const o={},out=cs&&rd;S.y.forEach((v,k)=>o["Y"+k]=v);
+  if(out)o["SER/Q15"]=S.r[15];else if(S.out!==false)o["SER/Q15"]="z";S.out=out;return o}});
 def("4015",{i:L("CLKA,RSTA,DA,CLKB,RSTB,DB"),f:(I,S,Re)=>{const o={};
   for(const u of["A","B"]){S[u]=S[u]||[0,0,0,0];
     if(I["RST"+u])S[u]=[0,0,0,0];else if(Re("CLK"+u))S[u]=[I["D"+u],...S[u].slice(0,3)];
@@ -1862,6 +2356,10 @@ def("7490",{i:L("CKA,CKB,R0(1),R0(2),R9(1),R9(2)"),f:(I,S,Re,F)=>{S.a=S.a||0;S.b
 def("7493",{i:L("CKA,CKB,R0(1),R0(2)"),f:(I,S,Re,F)=>{S.a=S.a||0;S.b=S.b||0;
   if(I["R0(1)"]&&I["R0(2)"]){S.a=0;S.b=0}else{if(F("CKA"))S.a^=1;if(F("CKB"))S.b=(S.b+1)%8}
   return {QA:S.a,QB:S.b&1,QC:(S.b>>1)&1,QD:(S.b>>2)&1}}});
+// 7492: ÷2 (CKA → QA) und ÷6 (CKB → QB, QC, QD): ÷3-Teil auf QB/QC, ÷2-Teil auf QD (Zählfolge SDLS940A)
+def("7492",{i:L("CKA,CKB,R0(1),R0(2)"),f:(I,S,Re,F)=>{S.a=S.a||0;S.b=S.b||0;
+  if(I["R0(1)"]&&I["R0(2)"]){S.a=0;S.b=0}else{if(F("CKA"))S.a^=1;if(F("CKB"))S.b=(S.b+1)%6}
+  const t=S.b%3;return {QA:S.a,QB:t&1,QC:t>>1,QD:S.b>=3?1:0}}});
 def("74393",{i:L("1CLK,1CLR,2CLK,2CLR"),f:(I,S,Re,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;if(I[u+"CLR"])S[u]=0;else if(F(u+"CLK"))S[u]=(S[u]+1)&15;
     put(o,[u+"QA",u+"QB",u+"QC",u+"QD"],S[u])}return o}});
@@ -1871,6 +2369,16 @@ function sync(mod,syncClr){return {i:L("~CLR,CLK,A,B,C,D,ENP,ENT,~LOAD"),f:(I,S,
   return put({RCO:I.ENT&&S.c===mod-1?1:0},L("QA,QB,QC,QD"),S.c)}}}
 SIM["74160"]=sync(10);SIM["74161"]=sync(16);SIM["74163"]=sync(16,true);
 SIM["74162"]=sync(10,true);
+// 74168/74169: voll synchron, Laden vor Zählen, Zählen bei ENP = ENT = 0; RCO low bei Endwert und ENT low
+// 74168: Sprünge aus 10–15 laut Zustandsdiagramm (onsemi SN74LS168/D); RCO aufwärts = QA·QD (auch 11, 13, 15)
+function updn169(dec){return {i:L("U/~D,CLK,~LOAD,~ENP,~ENT,A,B,C,D"),f:(I,S,Re)=>{S.c=S.c||0;
+  if(Re("CLK")){const c=S.c;
+    if(!I["~LOAD"])S.c=bin(I,L("A,B,C,D"));
+    else if(!I["~ENP"]&&!I["~ENT"])S.c=!dec?(c+(I["U/~D"]?1:15))&15
+      :I["U/~D"]?(c<9?c+1:[0,11,4,13,4,15,0][c-9]):(c>0&&c<10?c-1:[9,1,10,3,12,5,14][c?c-9:0])}
+  const end=I["U/~D"]?(dec?(S.c&9)===9:S.c===15):S.c===0;
+  return put({"~RCO":end&&!I["~ENT"]?0:1},L("QA,QB,QC,QD"),S.c)}}}
+SIM["74168"]=updn169(true);SIM["74169"]=updn169(false);
 def("74191",{i:L("~CTEN,D/~U,CLK,~LOAD,A,B,C,D"),f:(I,S,Re)=>{S.c=S.c||0;
   if(!I["~LOAD"])S.c=bin(I,L("A,B,C,D"));
   else if(Re("CLK")&&!I["~CTEN"])S.c=(S.c+(I["D/~U"]?15:1))&15;
@@ -1895,6 +2403,18 @@ def("74590",{i:L("CCLK,~CCKEN,~CCLR,RCLK,~OE"),f:(I,S,Re)=>{S.c=S.c||0;S.r=S.r||
   if(Re("RCLK"))S.r=S.c;                   // Register übernimmt den Stand vor dem Zählen (Zähler ist einen Takt voraus)
   if(!I["~CCLR"])S.c=0;else if(Re("CCLK")&&!I["~CCKEN"])S.c=(S.c+1)&255;
   const o={"~RCO":S.c===255?0:1};"ABCDEFGH".split("").forEach((c,k)=>o["Q"+c]=I["~OE"]?"z":(S.r>>k)&1);return o}});
+// 74592: Eingangsregister (RCK ↑) → Zähler; CCLR und CLOAD asynchron (Löschen hat hier Vorrang), Zählen bei CCK ↑ und CCKEN low
+def("74592",{i:L("RCK,~CLOAD,CCK,~CCKEN,~CCLR,A,B,C,D,E,F,G,H"),f:(I,S,Re)=>{S.c=S.c||0;S.r=S.r||0;
+  if(Re("RCK"))S.r=bin(I,L("A,B,C,D,E,F,G,H"));
+  if(!I["~CCLR"])S.c=0;else if(!I["~CLOAD"])S.c=S.r;else if(Re("CCK")&&!I["~CCKEN"])S.c=(S.c+1)&255;
+  return {"~RCO":S.c===255?0:1}}});
+// 74593: A/QA … H/QH bidirektional; Ausgabe nur bei G high und ~G low, sonst Eingänge des Registers (RCK ↑ bei ~RCKEN low)
+// Zählfreigabe: gesperrt nur bei CCKEN low und ~CCKEN high
+def("74593",{i:L("G,~G,RCK,~RCKEN,~CLOAD,CCK,CCKEN,~CCKEN,~CCLR,A/QA,B/QB,C/QC,D/QD,E/QE,F/QF,G/QG,H/QH"),f:(I,S,Re)=>{S.c=S.c||0;S.r=S.r||0;
+  const io="ABCDEFGH".split("").map(c=>c+"/Q"+c),out=I.G&&!I["~G"];
+  if(Re("RCK")&&!I["~RCKEN"])S.r=out?S.c:io.reduce((v,k,i)=>v|(I[k]===1?1<<i:0),0);
+  if(!I["~CCLR"])S.c=0;else if(!I["~CLOAD"])S.c=S.r;else if(Re("CCK")&&(I.CCKEN||!I["~CCKEN"]))S.c=(S.c+1)&255;
+  const o={"~RCO":S.c===255?0:1};io.forEach((k,i)=>o[k]=out?(S.c>>i)&1:"z");return o}});
 def("4017",{i:L("CLK,~EN,RST"),f:(I,S,Re)=>{S.c=S.c||0;
   if(I.RST)S.c=0;else if(Re("CLK")&&!I["~EN"])S.c=(S.c+1)%10;
   const o={CO:S.c<5?1:0};for(let k=0;k<10;k++)o["Q"+k]=S.c===k?1:0;return o}});
@@ -1917,10 +2437,13 @@ def("74138",{i:L("A,B,C,~G2A,~G2B,G1"),f:I=>{const en=I.G1&&!I["~G2A"]&&!I["~G2B
   for(let k=0;k<8;k++)o["~Y"+k]=en&&a===k?0:1;return o}});
 def("74139",{i:L("~1G,1A,1B,~2G,2A,2B"),f:I=>{const o={};
   for(const u of["1","2"]){const a=bin(I,[u+"A",u+"B"]);for(let k=0;k<4;k++)o[`~${u}Y${k}`]=!I[`~${u}G`]&&a===k?0:1}return o}});
+def("74239",{i:L("~1G,1A,1B,~2G,2A,2B"),f:I=>{const o={};
+  for(const u of["1","2"]){const a=bin(I,[u+"A",u+"B"]);for(let k=0;k<4;k++)o[`${u}Y${k}`]=!I[`~${u}G`]&&a===k?1:0}return o}});
 def("74154",{i:L("A,B,C,D,~G1,~G2"),f:I=>{const en=!I["~G1"]&&!I["~G2"],a=bin(I,L("A,B,C,D")),o={};
   for(let k=0;k<16;k++)o["~"+k]=en&&a===k?0:1;return o}});
 def("74155",{i:L("A,B,~1G,1C,~2G,~2C"),f:I=>{const a=bin(I,L("A,B")),e1=!I["~1G"]&&I["1C"],e2=!I["~2G"]&&!I["~2C"],o={};
   for(let k=0;k<4;k++){o["~1Y"+k]=e1&&a===k?0:1;o["~2Y"+k]=e2&&a===k?0:1}return o}});
+def("74156",{i:L("A,B,~1G,1C,~2G,~2C"),f:(...a)=>SIM["74155"].f(...a)});
 def("7442",{i:L("A,B,C,D"),f:I=>{const a=bin(I,L("A,B,C,D")),o={};for(let k=0;k<10;k++)o["~"+k]=a===k?0:1;return o}});
 def("4028",{i:L("A,B,C,D"),f:I=>{const a=bin(I,L("A,B,C,D")),o={};for(let k=0;k<10;k++)o["Q"+k]=a===k?1:0;return o}});
 def("74148",{i:L("~0,~1,~2,~3,~4,~5,~6,~7,~EI"),f:I=>{
@@ -1940,12 +2463,24 @@ def("74158",{i:L("S,~G,1A,1B,2A,2B,3A,3B,4A,4B"),f:I=>{const o={};
   for(let k=1;k<=4;k++)o[k+"Y"]=I["~G"]?1:I[k+(I.S?"B":"A")]?0:1;return o}});
 def("74237",{i:L("A0,A1,A2,LE,OE0,~OE1"),f:(I,S)=>{if(!I.LE||S.a===undefined)S.a=bin(I,L("A0,A1,A2"));
   const en=I.OE0&&!I["~OE1"],o={};for(let k=0;k<8;k++)o["Y"+k]=en&&S.a===k?1:0;return o}});
+def("74137",{i:L("A0,A1,A2,LE,OE0,~OE1"),f:(I,S)=>{if(!I.LE||S.a===undefined)S.a=bin(I,L("A0,A1,A2"));
+  const en=I.OE0&&!I["~OE1"],o={};for(let k=0;k<8;k++)o["~Y"+k]=en&&S.a===k?0:1;return o}});
+def("74238",{i:L("A0,A1,A2,~G0,~G1,G2"),f:I=>{const en=I.G2&&!I["~G0"]&&!I["~G1"],a=bin(I,L("A0,A1,A2")),o={};
+  for(let k=0;k<8;k++)o["Y"+k]=en&&a===k?1:0;return o}});
 def("74251",{i:L("A,B,C,~OE,D0,D1,D2,D3,D4,D5,D6,D7"),f:I=>{if(I["~OE"])return {Y:"z","~W":"z"};
   const y=I["D"+bin(I,L("A,B,C"))]?1:0;return {Y:y,"~W":y^1}}});
 def("74253",{i:L("A,B,~1OE,1C0,1C1,1C2,1C3,~2OE,2C0,2C1,2C2,2C3"),f:I=>{const a=bin(I,L("A,B"));
   return {"1Y":I["~1OE"]?"z":I["1C"+a]?1:0,"2Y":I["~2OE"]?"z":I["2C"+a]?1:0}}});
 def("74257 74258",{i:L("S,~G,1A,1B,2A,2B,3A,3B,4A,4B"),f:(I,S,R,F,id)=>{const o={},n=id==="74258";
   for(let k=1;k<=4;k++){const v=I[k+(I.S?"B":"A")]?1:0;o[k+"Y"]=I["~G"]?"z":n?v^1:v}return o}});
+def("74150",{i:["A","B","C","D","~G",...[...Array(16).keys()].map(k=>"E"+k)],f:I=>({"~W":I["~G"]?1:I["E"+bin(I,L("A,B,C,D"))]?0:1})});
+def("74352",{i:L("A,B,~1G,1C0,1C1,1C2,1C3,~2G,2C0,2C1,2C2,2C3"),f:I=>{const a=bin(I,L("A,B"));
+  return {"1Y":I["~1G"]?1:I["1C"+a]?0:1,"2Y":I["~2G"]?1:I["2C"+a]?0:1}}});
+def("74353",{i:L("A,B,~1OE,1C0,1C1,1C2,1C3,~2OE,2C0,2C1,2C2,2C3"),f:I=>{const a=bin(I,L("A,B"));
+  return {"1Y":I["~1OE"]?"z":I["1C"+a]?0:1,"2Y":I["~2OE"]?"z":I["2C"+a]?0:1}}});
+// 74298: fallende Flanke; 74398/74399: steigende Flanke; WS = 0 → Wort 1, WS = 1 → Wort 2
+def("74298 74398 74399",{i:L("WS,CLK,A1,A2,B1,B2,C1,C2,D1,D2"),f:(I,S,R,F,id)=>{const o={},e=id==="74298"?F("CLK"):R("CLK");S.q=S.q||[];
+  [..."ABCD"].forEach((x,k)=>{if(e)S.q[k]=I[x+(I.WS?"2":"1")]?1:0;const v=S.q[k]||0;o["Q"+x]=v;if(id==="74398")o["~Q"+x]=v^1});return o}});
 function seg(o,names,v,on,blank,tab=SEG){for(let k=0;k<7;k++){const lit=!blank&&v<tab.length&&(tab[v]>>k)&1;o[names[k]]=lit?on:on^1}return o}
 // 7446–7449 (TI SDLS111): 6 ohne a, 9 ohne d, 10–14 eigene Zeichen, 15 dunkel
 const SEG47=[0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7c,0x07,0x7f,0x67,0x58,0x4c,0x62,0x69,0x78,0x00];
@@ -1966,9 +2501,34 @@ def("74241",{i:L("~1OE,1A1,1A2,1A3,1A4,2OE,2A1,2A2,2A3,2A4"),f:I=>{const o={};
 // 74640: invertierender Transceiver, nur Richtung A → B simuliert (DIR = 0: B ist Eingang, hier hochohmig gezeigt)
 def("74640",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
   for(let k=1;k<=8;k++)o["B"+k]=!I["~OE"]&&I.DIR?(I["A"+k]?0:1):"z";return o}});
+// 74366: 6 invertierende Treiber, Freigabe nur bei G1 = G2 = 0
+def("74366",{i:L("~G1,~G2,A1,A2,A3,A4,A5,A6"),f:I=>{const o={},en=!I["~G1"]&&!I["~G2"];
+  for(let k=1;k<=6;k++)o["Y"+k]=en?+!I["A"+k]:"z";return o}});
+// 74242/74243: 4-Bit-Transceiver, nur Richtung A → B simuliert (GAB = 0)
+def("74242 74243",{i:L("~GAB,GBA,A1,A2,A3,A4"),f:(I,S,R,F,id)=>{const o={},n=id==="74242";
+  for(let k=1;k<=4;k++)o["B"+k]=I["~GAB"]?"z":(n?+!I["A"+k]:I["A"+k]);return o}});
+// 74623: Freigabe A → B high-aktiv (OEAB), B → A low-aktiv (OEBA); nur A → B simuliert
+def("74623",{i:L("OEAB,~OEBA,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
+  for(let k=1;k<=8;k++)o["B"+k]=I.OEAB?I["A"+k]:"z";return o}});
+// 74643: A → B invertierend, B → A nicht invertierend; nur A → B simuliert
+def("74643",{i:L("DIR,~OE,A0,A1,A2,A3,A4,A5,A6,A7"),f:I=>{const o={};
+  for(let k=0;k<8;k++)o["B"+k]=!I["~OE"]&&I.DIR?+!I["A"+k]:"z";return o}});
+// 74543: Latches A → B (CEAB = 0 und LEAB = 0: durchlässig), B aktiv bei CEAB = 0 und OEAB = 0; nur A → B simuliert
+def("74543",{i:L("~CEAB,~LEAB,~OEAB,~CEBA,~LEBA,~OEBA,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S)=>{const o={};S.a=S.a||[0,0,0,0,0,0,0,0];
+  for(let k=1;k<=8;k++){if(!I["~CEAB"]&&!I["~LEAB"])S.a[k-1]=I["A"+k];o["B"+k]=!I["~CEAB"]&&!I["~OEAB"]?S.a[k-1]:"z"}return o}});
+// 74646/74651: Transceiver mit Registern; CLKAB ↑ speichert A, SAB wählt direkt/gespeichert; nur A → B simuliert
+def("74646",{i:L("CLKAB,SAB,DIR,~OE,SBA,CLKBA,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S,R)=>{const o={};S.a=S.a||[0,0,0,0,0,0,0,0];
+  const c=R("CLKAB");for(let k=1;k<=8;k++){if(c)S.a[k-1]=I["A"+k];o["B"+k]=!I["~OE"]&&I.DIR?(I.SAB?S.a[k-1]:I["A"+k]):"z"}return o}});
+def("74651",{i:L("CLKAB,SAB,OEAB,~OEBA,SBA,CLKBA,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S,R)=>{const o={};S.a=S.a||[0,0,0,0,0,0,0,0];
+  const c=R("CLKAB");for(let k=1;k<=8;k++){if(c)S.a[k-1]=I["A"+k];o["B"+k]=I.OEAB?+!(I.SAB?S.a[k-1]:I["A"+k]):"z"}return o}});
 // ── Rechnen und Vergleichen
 def("7483 74283",{i:L("A1,A2,A3,A4,B1,B2,B3,B4,C0"),f:I=>{const s=bin(I,L("A1,A2,A3,A4"))+bin(I,L("B1,B2,B3,B4"))+I.C0;
   return put({C4:s>>4&1},L("Σ1,Σ2,Σ3,Σ4"),s)}});
+def("74183",{i:L("1A,1B,1Cn,2A,2B,2Cn"),f:I=>{const o={};
+  for(const u of["1","2"]){const s=(I[u+"A"]?1:0)+(I[u+"B"]?1:0)+(I[u+"Cn"]?1:0);o[u+"Σ"]=s&1;o[u+"Cn+1"]=s>>1}return o}});
+// 74583: BCD-Summe; über 9 → −10 und Dezimalübertrag
+def("74583",{i:L("A0,A1,A2,A3,B0,B1,B2,B3,Cn"),f:I=>{let s=bin(I,L("A0,A1,A2,A3"))+bin(I,L("B0,B1,B2,B3"))+(I.Cn?1:0),c=0;
+  if(s>9){s-=10;c=1}return put({"Cn+4":c},L("S0,S1,S2,S3"),s)}});
 def("7485",{i:L("A0,A1,A2,A3,B0,B1,B2,B3,A<Bin,A=Bin,A>Bin"),f:I=>{const a=bin(I,L("A0,A1,A2,A3")),b=bin(I,L("B0,B1,B2,B3"));
   if(a>b)return {"A>Bout":1,"A=Bout":0,"A<Bout":0};if(a<b)return {"A>Bout":0,"A=Bout":0,"A<Bout":1};
   if(I["A=Bin"])return {"A>Bout":0,"A=Bout":1,"A<Bout":0};
@@ -1976,11 +2536,23 @@ def("7485",{i:L("A0,A1,A2,A3,B0,B1,B2,B3,A<Bin,A=Bin,A>Bin"),f:I=>{const a=bin(I
 def("74182",{i:L("~G0,~P0,~G1,~P1,~G2,~P2,~G3,~P3,Cn"),f:I=>{const g=[0,1,2,3].map(k=>!I["~G"+k]),p=[0,1,2,3].map(k=>!I["~P"+k]);
   const x=g[0]||p[0]&&!!I.Cn,y=g[1]||p[1]&&x,z=g[2]||p[2]&&y,G=g[3]||p[3]&&(g[2]||p[2]&&(g[1]||p[1]&&g[0]));
   return {"Cn+x":+x,"Cn+y":+y,"Cn+z":+z,"~G":G?0:1,"~P":p.every(Boolean)?0:1}}});
+// 74381: 8 Funktionen (S2 S1 S0); G/P low-aktiv, je Bit Generate g und Propagate p laut Wahrheitstabelle (74F381)
+def("74381",{i:L("A0,A1,A2,A3,B0,B1,B2,B3,S0,S1,S2,Cn"),f:I=>{const a=bin(I,L("A0,A1,A2,A3")),b=bin(I,L("B0,B1,B2,B3")),s=bin(I,L("S0,S1,S2")),c=I.Cn?1:0;
+  const F=[0,(b+(~a&15)+c)&15,(a+(~b&15)+c)&15,(a+b+c)&15,a^b,a|b,a&b,15][s];
+  const x=[0,~a&15,a,a,a,0,0,0][s],y=[0,b,~b&15,b,b,0,0,0][s];
+  let g=x&y,p=x|y;if(s===0){g=15;p=15}else if(s===5||s===7){g=0;p=a&b}else if(s===6){g=~b&15;p=(a|~b)&15}
+  let G=0;for(let k=3,pp=1;k>=0;k--){if(pp&&(g>>k&1))G=1;pp=pp&&(p>>k&1)}
+  return put({"~G":G?0:1,"~P":p===15?0:1},L("F0,F1,F2,F3"),F)}});
 def("74682",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]),f:I=>{const p=bin(I,L("P0,P1,P2,P3,P4,P5,P6,P7")),q=bin(I,L("Q0,Q1,Q2,Q3,Q4,Q5,Q6,Q7"));
   return {"~P=Q":p===q?0:1,"~P>Q":p>q?0:1}}});
 def("74688",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]).concat("~G"),f:I=>{let eq=1;for(let k=0;k<8;k++)if(I["P"+k]!==I["Q"+k])eq=0;
   return {"~P=Q":!I["~G"]&&eq?0:1}}});
+def("74684",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]),f:(...a)=>SIM["74682"].f(...a)});
+def("74521",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]).concat("~G"),f:(...a)=>SIM["74688"].f(...a)});
 def("74280",{i:L("A,B,C,D,E,F,G,H,I"),f:I=>{const n=L("A,B,C,D,E,F,G,H,I").filter(k=>I[k]).length;return {"ΣEVEN":n%2?0:1,"ΣODD":n%2}}});
+// 74180: EVEN/ODD als Kaskadeneingänge (TI SDLS071, Funktionstabelle)
+def("74180",{i:L("A,B,C,D,E,F,G,H,EVEN,ODD"),f:I=>{const od=L("A,B,C,D,E,F,G,H").filter(k=>I[k]).length%2,ev=od^1;
+  return {"ΣEVEN":I.ODD&&ev||I.EVEN&&od?0:1,"ΣODD":I.EVEN&&ev||I.ODD&&od?0:1}}});
 
 // ── Analogschalter (als Digitalsignal betrachtet: Y → Z, wenn E = 1)
 def("4016 4066",{i:L("1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
@@ -2216,11 +2788,14 @@ PF_CHIP["7448"]=PF_CHIP["7447"];
 PF_CHIP["556"]=PF_CHIP["555"];
 PF_CHIP["741"]={"OFFSET N1":"Offset-Abgleich§Offset null","OFFSET N2":"Offset-Abgleich§Offset null"};
 PF_CHIP["LM339"]=PF_CHIP["LM393"]={"#OUT":"Ausgang, Komparator # (Open Collector)§Output, comparator # (open collector)"};
+PF_CHIP["74673"]={"Y#":"Parallelausgang des Speicherregisters, Bit #§Storage register parallel output, bit #"};
 PF_CHIP["PIC16F84A"]={INT:"Externer Interrupt§External interrupt"};
 PF_CHIP["74240"]={"#G":"Ausgangsfreigabe Gruppe # (Tri-State)§Output enable, group # (3-state)"};PF_CHIP["74244"]=PF_CHIP["74240"];
 PF_CHIP["74541"]={"OE#":"Ausgangsfreigabe (beide low = aktiv)§Output enable (both low = active)"};
 PF_CHIP["74534"]=PF_CHIP["74564"]={"#D":"Dateneingang #§Data input #","~#Q":"Ausgang # (invertiert, Tri-State)§Output # (inverted, 3-state)"};
+PF_CHIP["74533"]=PF_CHIP["74563"]=PF_CHIP["74576"]=PF_CHIP["74580"]=PF_CHIP["74564"];
 PF_CHIP["LM339"]["#IN−"]="Invertierender Eingang, Komparator #§Inverting input, comparator #";PF_CHIP["LM339"]["#IN+"]="Nichtinvertierender Eingang, Komparator #§Non-inverting input, comparator #";
+PF_CHIP["74673"]={"Y#":"Parallelausgang des Speicherregisters, Bit #§Storage register parallel output, bit #"};
 Object.assign(PF_CHIP["L293D"],{"#A":"Eingang, Treiber #§Input, driver #","#Y":"Ausgang, Treiber #§Output, driver #"});
 function pinFunc(c){
   const nm=pinNames(c),F=nm.map(()=>null),uni=(i,k)=>{const u=/^~?(\d)(?=[A-Z~])/.exec(nm[i]);return u?u[1]:k};

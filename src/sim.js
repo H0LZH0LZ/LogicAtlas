@@ -340,6 +340,12 @@ def("74646",{i:L("CLKAB,SAB,DIR,~OE,SBA,CLKBA,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S,R
   const c=R("CLKAB");for(let k=1;k<=8;k++){if(c)S.a[k-1]=I["A"+k];o["B"+k]=!I["~OE"]&&I.DIR?(I.SAB?S.a[k-1]:I["A"+k]):"z"}return o}});
 def("74651",{i:L("CLKAB,SAB,OEAB,~OEBA,SBA,CLKBA,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S,R)=>{const o={};S.a=S.a||[0,0,0,0,0,0,0,0];
   const c=R("CLKAB");for(let k=1;k<=8;k++){if(c)S.a[k-1]=I["A"+k];o["B"+k]=I.OEAB?+!(I.SAB?S.a[k-1]:I["A"+k]):"z"}return o}});
+// 74181: Gatterebene nach dem TI-Logikbild, Pegel direkt an den Pins (Lesart „active-high data“: Cn = L heißt Übertrag)
+def("74181",{i:L("~A0,~A1,~A2,~A3,~B0,~B1,~B2,~B3,S0,S1,S2,S3,M,Cn"),f:I=>{const o={};let c=I.Cn?0:1,F=1,gg=0,pp=1;
+  for(let k=0;k<4;k++){const a=I["~A"+k],b=I["~B"+k],P=+!(a||(b&&I.S0)||(!b&&I.S1)),G=+!((a&&!b&&I.S2)||(a&&b&&I.S3));
+    const kk=!I.M&&!c,f=+!((P^G)^kk);o["~F"+k]=f;F&=f;
+    const gen=!G,prop=!P;gg=gen||(prop&&gg);pp=pp&&prop;c=+(gen||(prop&&c))}
+  o["A=B"]=F;o["~P"]=+!pp;o["~G"]=+!gg;o["Cn+4"]=+!c;return o}});
 // ── Rechnen und Vergleichen
 def("7483 74283",{i:L("A1,A2,A3,A4,B1,B2,B3,B4,C0"),f:I=>{const s=bin(I,L("A1,A2,A3,A4"))+bin(I,L("B1,B2,B3,B4"))+I.C0;
   return put({C4:s>>4&1},L("Σ1,Σ2,Σ3,Σ4"),s)}});

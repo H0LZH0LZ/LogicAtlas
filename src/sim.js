@@ -735,8 +735,21 @@ CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,
   else if(c.sym){const vr=Math.min(A(t.vr||50),50);
     c.an={U:[0,Math.min(24,vr),5,"V",0,lab("Spannung über RS","Voltage across RS")],RS:[10,1e5,1e3,"Ω",1,lab("RS (Vorwiderstand)","RS (series)")]};
     c.ao={IF:[0,A(t.ifmax||t.if||1)*1000,"mA",0,lab("IF","IF")],UF:[0,1.5,"V",0,lab("UF","VF")]};
-    SIM[c.id]={i:["U","RS"],f:I=>{const vf=i=>i>0?Math.max(0,t.vf+0.05*Math.log(i/(t.if||0.01))):0;let i=0;
-      for(let k=0;k<60;k++)i=Math.max(0,(I.U-vf(Math.max(i,1e-9)))/I.RS);i=Math.min(i,A(t.ifmax||1));return {IF:i*1000,UF:I.U>0?Math.min(I.U,vf(Math.max(i,1e-9))):0}}}}});
+    const vf=i=>i>0?Math.max(0,t.vf+0.05*Math.log(i/(t.if||0.01))):0;
+    SIM[c.id]={i:["U","RS"],f:I=>{let i=0;
+      for(let k=0;k<60;k++)i=Math.max(0,(I.U-vf(Math.max(i,1e-9)))/I.RS);i=Math.min(i,A(t.ifmax||1));return {IF:i*1000,UF:I.U>0?Math.min(I.U,vf(Math.max(i,1e-9))):0}},
+      // Kennlinie IF(UF) im Durchlassbereich bis IF max mit Arbeitsgerade des Vorwiderstands und Arbeitspunkt
+      chart:(el,val,out)=>{const im=A(t.ifmax||1),vm=Math.ceil((t.vf+0.05*Math.log(im/(t.if||0.01))+0.25)*5)/5,X=u=>40+u/vm*250,Y=i=>200-i/im*180,T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`;
+        let h=`<defs><clipPath id="dc${c.id.replace(/\W/g,"")}"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
+        for(let k=0;k<=4;k++){const u=vm*k/4,i=im*k/4,fu=(+u.toFixed(2)),fi=+(i*1000).toPrecision(3);
+          h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="213" text-anchor="middle">${T(String(fu).replace(".",","),String(fu))}</text>`;
+          h+=`<line class="ld-grid" x1="40" y1="${Y(i)}" x2="290" y2="${Y(i)}"/><text class="ld-ax" x="34" y="${Y(i)+3}" text-anchor="end">${T(String(fi).replace(".",","),String(fi))}</text>`}
+        let d="";for(let j=1;j<=80;j++){const i=im*j/80;d+=(j>1?"L":"M")+X(vf(i)).toFixed(1)+","+Y(i).toFixed(1)}
+        const U=val.U,R=val.RS,ip=(out.IF||0)/1000,up=out.UF||0;
+        h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${T("UF in V","VF in V")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">IF in mA</text>
+          <g clip-path="url(#dc${c.id.replace(/\W/g,"")})"><path class="ld-crv on dcrv" d="${d}"/><path class="ld-load" d="M${X(U)},${Y(0)} L${X(0)},${Y(U/R)}"/></g>`;
+        if(ip>0)h+=`<line class="ld-op" x1="${X(up)}" y1="${Y(ip)}" x2="${X(up)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(ip)}" x2="${X(up)}" y2="${Y(ip)}"/><circle class="ld-pt" cx="${X(up)}" cy="${Math.max(20,Y(ip))}" r="4.5"/>`;
+        el.innerHTML=h}}}});
 
 // Live-Simulation an ein Schaltbild hängen
 // Gatterbausteine, die als Blöcke gezeichnet werden (Gatter über beide Gehäuseseiten, z. B. 7410, 7411, 7427):
@@ -811,6 +824,9 @@ function makeSim(svg,chip,n,d){
       const z=sp.log?0:f(0),pc=t==null?0:f(t);
       s[0].textContent=t==null?"offen":anFmt(t,"de",sp.u);s[1].textContent=t==null?"open":anFmt(t,"en",sp.u);
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
+    if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
+      const box=document.createElement("div");box.className="dbox";box.innerHTML=`<p class="anh"><span data-l="de">Kennlinie (Durchlassbereich) mit Arbeitsgerade</span><span data-l="en">Characteristic (forward region) with load line</span></p>`;box.append(ch);P.append(box);
+      const u0=ui;ui=()=>{u0();d.chart(ch,val,outv)}}
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
     if(nm in A){if(svg._panel)svg._panel.open=true;const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);

@@ -550,6 +550,53 @@ function drawTransistor(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
+// ── Spannungsregler und Referenzen (Gruppe vreg) wie die Transistoren: links das Gehäuse in Vorderansicht mit Beinchen (Nummer und
+//    Kurzname), rechts das Schaltzeichen – Regler als Kasten mit Eingang links, Ausgang rechts, Masse/Einstellung unten; Shunt-Referenzen
+//    (TL431, LM4040) als Z-Dioden-artiges Zeichen mit Kathode oben, Anode unten und Referenzeingang von links
+const REG_ROLE={INPUT:["IN","Eingang","Input"],VIN:["IN","Eingang","Input"],OUTPUT:["OUT","Ausgang","Output"],VOUT:["OUT","Ausgang","Output"],
+  GND:["GND","Masse","Ground"],ADJUST:["ADJ","Einstellung","Adjust"],FEEDBACK:["FB","Rückführung","Feedback"],"~ON/OFF":["~ON/OFF","Ein/Aus","On/off"],
+  CATHODE:["K","Kathode","Cathode"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"]};
+function drawReg(chip,opt={}){
+  const names=pinNames(chip),n=names.length,pk=chip.pk,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,role=i=>REG_ROLE[names[i]]||[names[i],names[i],names[i]];
+  const name=(x,y,sz=11)=>{const t=chip.id;el("text",{x,y,"text-anchor":"middle",class:"pkt","font-size":sz},g).textContent=t};
+  // Gehäuse
+  const x0=110,pitch=pk==="TO-220-5"?14:pk==="TO-92"?18:pk==="SOT-223"?24:18,xs=i=>x0+(i-(n-1)/2)*pitch,fx=i=>x0+(i-(n-1)/2)*(pk==="TO-220-5"?30:58);
+  let bb;
+  if(pk==="TO-92"){el("path",{d:"M78,112 V54 Q78,44 88,44 H132 Q142,44 142,54 V112 Z",class:"pkb"},g);el("line",{x1:78,y1:52,x2:142,y2:52,class:"pke"},g);name(110,84,10);bb=112}
+  else if(pk==="SOT-223"){el("rect",{x:94,y:48,width:32,height:24,class:"tab"},g);el("rect",{x:64,y:70,width:92,height:42,rx:2,class:"pkb"},g);name(110,96,10);bb=112;
+    if(chip.tab)bi(g,`Fahne = ${role(names.indexOf(chip.tab))[0]}§Tab = ${role(names.indexOf(chip.tab))[0]}`,{x:110,y:44,class:"tabt","text-anchor":"middle"})}
+  else{el("rect",{x:75,y:14,width:70,height:50,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g);el("rect",{x:73,y:60,width:74,height:64,rx:2,class:"pkb"},g);
+    name(110,96,pk==="TO-220-5"?10:11);bb=124;
+    if(chip.tab){const r=role(names.indexOf(chip.tab));bi(g,`Fahne = ${r[0]}§Tab = ${r[0]}`,{x:110,y:56,class:"tabt","text-anchor":"middle"})}}
+  for(let i=0;i<n;i++){const a=xs(i),b=fx(i),y1=bb+16,y2=pk==="TO-220-5"?y1+30:y1+20;
+    el("polyline",{points:`${a},${bb} ${a},${y1} ${b},${y2} ${b},188`,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+    el("text",{x:b,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,role(i)[0],b,217,"middle",10,"trl")}
+  // Schaltzeichen mit Leitungen und Beschriftung „Pin Name“
+  const cx=330,cy=104,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  const txt=(k,x,y,an)=>{const i=names.indexOf(k);if(i<0)return;const r=role(i);bi(g,`${i+1} ${r[1]}§${i+1} ${r[2]}`,{x,y,"text-anchor":an,class:"trn"})};
+  if(names.includes("CATHODE")&&!names.includes("INPUT")&&!names.includes("VIN")){// Shunt-Referenz
+    el("path",{d:`M${cx-16},${cy+14} L${cx+16},${cy+14} L${cx},${cy-12} Z`,class:"gate"},g);
+    el("path",{d:`M${cx-22},${cy-18} L${cx-16},${cy-12} H${cx+16} L${cx+22},${cy-6}`,class:"gbar"},g);
+    W2([[cx,cy-12],[cx,cy-82]],pin("CATHODE"));W2([[cx,cy+14],[cx,cy+82]],pin("ANODE"));
+    txt("CATHODE",cx+8,cy-70,"start");txt("ANODE",cx+8,cy+80,"start");
+    const rf=names.includes("REF")?"REF":names.includes("FB")?"FB":null;
+    if(rf){W2([[cx-8,cy+2],[cx-110,cy+2]],pin(rf));txt(rf,cx-110,cy-5,"start")}
+    else{const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:cx-130,y:cy+60,"text-anchor":"start",class:"trn"})}}
+  else{// Regler: Kasten mit Typ und Kennwert oben, Eingang links, Ausgang rechts, Masse/Einstellung unten
+    const IN=names.find(k=>/^(INPUT|VIN)$/.test(k)),OUT=names.find(k=>/^(OUTPUT|VOUT)$/.test(k)),bot=names.find(k=>/^(GND|ADJUST)$/.test(k)),big=n>3,bw=big?84:100,bh=big?96:66,by=cy-bh/2;
+    const y1=big?cy+2:cy+8,y2=cy+22,xl=cx-136,xr=W-4;
+    el("rect",{x:cx-bw/2,y:by,width:bw,height:bh,class:"eb"},g);
+    bi(g,chip.id,{x:cx,y:by+14,"text-anchor":"middle",class:"et"});const sp=(chip.e?.[0]?.[3]||[]);sp.forEach((t,j)=>bi(g,t,{x:cx,y:by+26+j*10,"text-anchor":"middle",class:"ep","font-size":7.5}));
+    const inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
+    W2([[cx-bw/2,y1],[xl,y1]],pin(IN));inl("IN",cx-bw/2+5,y1+3,"start");txt(IN,xl,y1-7,"start");
+    W2([[cx+bw/2,y1],[xr,y1]],pin(OUT));inl("OUT",cx+bw/2-5,y1+3,"end");txt(OUT,xr,y1-7,"end");
+    if(bot){W2([[cx,by+bh],[cx,cy+86]],pin(bot));inl(role(names.indexOf(bot))[0],cx,by+bh-6,"middle");txt(bot,cx+8,cy+84,"start")}
+    if(names.includes("FEEDBACK")){W2([[cx+bw/2,y2],[xr,y2]],pin("FEEDBACK"));inl("FB",cx+bw/2-5,y2+3,"end");txt("FEEDBACK",xr,y2+14,"end")}
+    if(names.includes("~ON/OFF")){W2([[cx-bw/2,y2],[xl,y2]],pin("~ON/OFF"));inl("~ON/OFF",cx-bw/2+5,y2+3,"start");txt("~ON/OFF",xl,y2+14,"start")}}
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
 // ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
 //    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
 const ROWPK=/^(TO-220|TO-92|SOT-223)/;
@@ -645,15 +692,19 @@ function usbTop(g,t,tr){const {w,d}=USBT[t],hw=w/2,gg=el("g",{transform:tr},g),r
 //    Breite/Höhe der gezeichneten Platine (nach einer Drehung ins Hochformat). Teile: dip, qfp, qfn, soic, reg (SOT-223), sot (SOT-23),
 //    cap (Elko), xtal (Quarz), led, r/c (SMD-Widerstand/-Kondensator), icsp (2×3-Leiste), btn, hole, silk, mod (Funkmodul), lcd, cer (Keramikantenne), mea (Leiterbahnantenne)
 const SMD_R=[["r",.3,.46],["r",.3,.5],["c",.3,.54],["c",.66,.46],["r",.7,.5],["r",.7,.58],["c",.32,.76],["c",.66,.7]];
+// Bestückungsdruck neben einer Arduino-Stiftleiste wie auf der Platine: Ziffer der Digitalpins, „~“ bei PWM (ATmega328P: 3, 5, 6, 9, 10, 11), TX▸1/RX◂0
+const silkName=nm=>{const t=plain(tokens(nm)[0]||""),m=/^D(\d+)$/.exec(t);if(!m)return t.replace(/^SCL$|^SDA$/,"");const d=+m[1];
+  return d===1?"TX▸1":d===0?"RX◂0":([3,5,6,9,10,11].includes(d)?"~":"")+d};
 const ART={
-  "Arduino Uno":[["reg",.36,.09],["btn",.88,.06,"RESET",1],["cap",.24,.21,12],["cap",.24,.3,12],["xtal",.45,.22,0,26,10],["qfn",.62,.26,15],["icsp",.79,.25,0,1],
-    ["led",.4,.34,3,"TX"],["led",.47,.34,3,"RX"],["led",.6,.34,3,"L"],["led",.66,.8,5,"ON"],["dip",.47,.63,28,"ATmega328P"],["icsp",.62,.93,0],
-    ["r",.3,.44],["r",.3,.48],["c",.3,.52],["c",.66,.48],["r",.68,.55],["r",.68,.6],["c",.3,.78],["r",.35,.12],["c",.56,.13],
-    ["silk",.13,.34,"POWER",-90],["silk",.13,.73,"ANALOG IN",-90],["silk",.88,.29,"DIGITAL (PWM ~)",-90],["hole",.08,.94],["hole",.31,.94]],
-  "Arduino Nano":[["led",.3,.12,3,"TX"],["led",.3,.17,3,"RX"],["led",.7,.12,5,"PWR"],["led",.7,.17,3,"L"],["btn",.5,.26,"RST"],["qfp",.5,.5,34,"ATmega328P",45],
-    ["r",.32,.34],["r",.68,.34],["c",.32,.66],["c",.68,.66],["xtal",.5,.71,0,18,7],["reg",.5,.81],["r",.3,.81],["c",.7,.81],["icsp",.5,.93,0,1]],
-  "Arduino Pro Mini":[["btn",.5,.12,"RST"],["led",.3,.2,1,"L"],["qfp",.5,.44,32,"ATmega328P",45],["r",.3,.3],["c",.7,.3],["c",.3,.58],["r",.7,.58],
-    ["xtal",.5,.66,0,16,7],["sot",.36,.78],["led",.66,.78,5,"PWR"],["c",.5,.86]],
+  "Arduino Uno":[["reg",.36,.09],["btn",.88,.06,"RESET",1],["fuse",.5,.06],["cap",.27,.2,12],["cap",.27,.29,12],["soic",.4,.27,20],["xtal",.48,.17,0,18,7],["qfn",.58,.24,15],
+    ["icsp",.7,.24,0,1],["silk",.7,.33,"ICSP2"],["sot",.38,.15],["d",.62,.13],
+    ["led",.4,.36,3,"TX"],["led",.46,.36,3,"RX"],["led",.6,.36,3,"L"],["led",.68,.82,5,"ON"],["dip",.47,.63,28,"ATmega328P"],["res3",.6,.5],["icsp",.6,.93,0,1],["silk",.6,.85,"ICSP"],
+    ["r",.32,.45],["r",.32,.49],["c",.32,.53],["c",.62,.6],["r",.63,.66],["r",.63,.7],["c",.32,.78],["c",.56,.31],["r",.65,.31],["r",.33,.36],["c",.53,.12],["c",.32,.62],["r",.32,.68],
+    ["silk",.19,.34,"POWER",-90],["silk",.19,.73,"ANALOG IN",-90],["silk",.8,.73,"DIGITAL (PWM ~)",-90],["hole",.08,.94],["hole",.31,.94]],
+  "Arduino Nano":[["led",.4,.11,3,"TX"],["led",.6,.11,3,"RX"],["led",.4,.17,5,"PWR"],["led",.6,.17,3,"L"],["btn",.5,.26,"RST"],["qfp",.5,.47,32,"ATmega328P",45],
+    ["r",.42,.33],["r",.58,.33],["c",.42,.6],["c",.58,.6],["res3",.5,.67],["reg",.5,.78],["d",.4,.86],["c",.6,.86],["icsp",.5,.93,0,1]],
+  "Arduino Pro Mini":[["btn",.5,.12,"RST"],["led",.62,.22,5,"L"],["qfp",.5,.44,32,"ATmega328P",45],["r",.38,.3],["c",.62,.3],["c",.38,.58],["r",.62,.58],
+    ["res3",.5,.66],["sot",.4,.76],["led",.6,.76,1,"PWR"],["c",.44,.84],["r",.56,.84]],
   "ESP-01":[["qfn",.4,.45,30,"ESP8266EX"],["soic",.6,.45,32],["xtal",.4,.84,0,16,7],["led",.26,.14,1,"PWR"],["led",.26,.86,6,"TX"],["r",.55,.12],["c",.62,.86],["c",.26,.5],
     ["mea",.74,.06,.97,.94]],
   "D1 mini":[["btn",.24,.1,"RST"],["r",.74,.1],["c",.74,.17],["mod",.2,.3,.8,1.02,"ESP-12F"]],
@@ -721,6 +772,9 @@ function drawBoard(chip){
       el("path",{d:`M${x-r*.45},${y}h${r*.9}M${x},${y-r*.45}v${r*.9}`,class:"capx"},g)},
     xtal:(x,y,rt,l,w)=>{const gg=el("g",{transform:`rotate(${rt} ${x} ${y})`},g);rc(x-l/2,y-w/2,l,w,"xt",w/2,gg);rc(x-l/2+2,y-w/2+2,l-4,w-4,"xti",(w-4)/2,gg)},
     led:(x,y,ci,lab)=>{rc(x-4,y-2.5,8,5,"ledb",.6);rc(x-2,y-2.5,4,5,"ledc",.4).setAttribute("style",`fill:var(--ld${ci})`);if(lab)tx(x,y+9,lab,"silk")},
+    fuse:(x,y)=>{rc(x-6,y-3,12,6,"smdc",1);rc(x-6,y-3,2.2,6,"smde");rc(x+3.8,y-3,2.2,6,"smde")},
+    d:(x,y)=>{rc(x-5,y-2.5,10,5,"smdr",.6);rc(x+2,y-2.5,1.6,5,"smde")},
+    res3:(x,y)=>{rc(x-6,y-3,12,6,"smdc",1.5);[-4,0,4].forEach(o=>rc(x+o-1,y+3,2,2,"usbs"))},
     r:(x,y)=>{rc(x-3.5,y-1.8,7,3.6,"smdr",.4);rc(x-3.5,y-1.8,1.6,3.6,"smde");rc(x+1.9,y-1.8,1.6,3.6,"smde")},
     c:(x,y)=>{rc(x-3.5,y-1.8,7,3.6,"smdc",.4);rc(x-3.5,y-1.8,1.6,3.6,"smde");rc(x+1.9,y-1.8,1.6,3.6,"smde")},
     icsp:(x,y,rt,pins)=>{const gg=el("g",{transform:`rotate(${rt} ${x} ${y})`},g);if(pins)rc(x-9,y-14,18,28,"hdr",1.5,gg);
@@ -752,6 +806,8 @@ function drawBoard(chip){
         const dist={L:x-bx,R:bx+bw-x,T:y-by,B:by+bh-y}[e]+8,d=e==="L"||e==="B"?-1:1,
           gp=el("g",{transform:`translate(${x} ${y})`+(hz?" rotate(-90)":"")},g);
         tagRow(gp,tokens(names[i]),d,dist,i+1,inner?Q/2:0);
+        if(chip.c==="ard"){const t=silkName(names[i]);if(t){const o=12,an=e==="L"||e==="B"?"start":"end";
+          if(hz)tx(x+2.2,e==="T"?y+o:y-o,t,"silk",e==="T"?"end":"start",-90);else tx(e==="L"?x+o:x-o,y+2.2,t,"silk",an)}}
         el("rect",{x:x-4.2,y:y-4.2,width:8.4,height:8.4,rx:1,class:"ph","data-n":i+1},g);el("circle",{cx:x,cy:y,r:2,class:"phh"},g)}
       pos+=cnt*Q+G})}
   tagLegend(g,names,W,bh+mT+mB);
@@ -765,6 +821,7 @@ function drawChip(chip,opt={}){
   if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
   if(chip.pk==="TO-3")return drawTO3(chip,opt);
   if(chip.sym&&TR_ROLE[chip.sym]&&/^SOIC/.test(chip.pk||"")&&!DRAW[chip.id])DRAW[chip.id]=mosSO8(chip);
+  if(chip.c==="vreg"&&/^(TO-220|TO-220-5|TO-92|SOT-223)$/.test(chip.pk||""))return drawReg(chip,opt);
   if(ROWPK.test(chip.pk||""))return drawRow(chip,opt);
   const names=pinNames(chip),n=names.length,rows=n/2;
   const isW=wired(chip,n);

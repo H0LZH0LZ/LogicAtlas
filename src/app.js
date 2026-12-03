@@ -310,7 +310,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   ["Gelbgrün","Yellow-green","565–570 nm","565–570 nm",2.2,"2,0–2,5","GaP","GaP",.055,10],
   ["Grün","Green","520–530 nm","520–530 nm",3.2,"2,8–3,6","InGaN","InGaN",.09,12],
   ["Blau","Blue","465–475 nm","465–475 nm",3.2,"2,8–3,6","InGaN","InGaN",.09,12],
-  ["Weiß","White","Blau + Leuchtstoff","blue + phosphor",3.2,"2,8–3,6","InGaN + Leuchtstoff","InGaN + phosphor",.09,12],
+  ["Weiß","White","≈ 430–700 nm","≈ 430–700 nm",3.2,"2,8–3,6","InGaN + Leuchtstoff","InGaN + phosphor",.09,12],
   ["UV","UV","395–405 nm","395–405 nm",3.4,"3,0–3,8","InGaN","InGaN",.1,14]];
  let ser="E12";const list=()=>{const L=ES[ser||"E96"],d=L[0]>=100?100:10;return [...[1,10,100,1000].flatMap(m=>L.map(v=>Math.round(v*m*10/d*100)/100)),10000]};let RS=list();
  const IS=c=>.02/(Math.exp((c[4]-.02*c[9])/c[8])-1),vd=(c,i)=>c[8]*Math.log(i/IS(c)+1)+i*c[9];
@@ -321,7 +321,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const B=$("ledcalc");
  B.innerHTML=`<p data-l="de">Eine Leuchtdiode leitet nur in Durchlassrichtung (Anode an +) und braucht immer eine Strombegrenzung, meist einen Vorwiderstand: Oberhalb der Durchlassspannung U<sub>F</sub> steigt der Strom sehr steil an. U<sub>F</sub> hängt vom Halbleitermaterial und damit von der Farbe ab. Die Sperrspannung ist klein (typisch 5 V). Übliche 3- und 5-mm-LEDs sind für 20 mA Dauerstrom ausgelegt, für Anzeigen reichen oft 2–10 mA.</p>
   <p data-l="en">A light-emitting diode conducts only in the forward direction (anode to +) and always needs current limiting, usually a series resistor: above the forward voltage V<sub>F</sub> the current rises very steeply. V<sub>F</sub> depends on the semiconductor material and therefore on the colour. The reverse voltage rating is low (typically 5 V). Common 3 and 5 mm LEDs are rated for 20 mA continuous; 2–10 mA is often enough for indicators.</p>
-  <details class="ldd" open><summary>${two("Simulation: Quelle, Vorwiderstand und LED","Simulation: source, series resistor and LED")}</summary>
+  <div class="ldd ldsim">
   <div class="ld-grid"><div class="ld-pane"><svg class="ld-svg ld-pic" viewBox="0 0 240 200" role="img" aria-label="LED" tabindex="0"></svg>
    <div class="ld-sw"><button type="button" class="ld-prev" aria-label="Vorige Farbe / previous colour">‹</button><span class="ld-cn"></span><button type="button" class="ld-next" aria-label="Nächste Farbe / next colour">›</button></div>
    <p class="ld-hint">${two("Über die LED wischen oder die Pfeile antippen, um die Farbe zu wechseln.","Swipe across the LED or tap the arrows to change the colour.")}</p><svg class="ld-svg ld-sch" viewBox="0 0 300 92" role="img" aria-label="Schaltung / circuit"></svg></div>
@@ -330,7 +330,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <label><span>${two("Vorwiderstand","Series resistor")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
   <div class="ld-msg"></div>
   <details class="ldd ldk" open><summary>${two("Kennlinienfeld","Characteristic curves")}</summary><div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></details>
-  </details>
+  </div>
   <details class="ldd" open><summary>${two("Vorwiderstand berechnen","Calculate the series resistor")}</summary>
   <div class="ld-rec"><label class="ld-sl"><span>${two("Normreihe","E series")}</span><select class="ld-ser"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}"${k==="E12"?" selected":""}>${k}</option>`).join("")}</select></label><label><span>${two("Gewünschter Strom","Desired current")}</span><b class="ld-iv2"></b><input type="range" class="ld-i" min="1" max="30" step="1"></label><div class="ld-rr"></div></div></details>
   <details class="ldd"><summary>${two("Farben und Kennwerte","Colours and characteristics")}</summary>

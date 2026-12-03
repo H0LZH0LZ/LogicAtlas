@@ -145,7 +145,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .ld-sw{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:6px;margin:2px 0 0}
 .ld-sw button{height:40px;font:inherit;font-size:22px;line-height:1;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);cursor:pointer}
 .ld-cn{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:2px 8px;text-align:center;font-size:14px}.ld-cn i{width:12px;height:12px;border-radius:50%;border:1px solid var(--line)}
-.ld-cn>span{flex-basis:100%;font-size:12px;color:var(--mute)}
+.ld-cn>span{flex-basis:100%;font-size:12px;color:var(--mute);white-space:nowrap}   /* einzeilig, damit der Text beim Farbwechsel nicht springt */
 .ld-hint{margin:6px 0 8px;font-size:12px;color:var(--mute);text-align:center}
 .ld-svg .ld-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}
 .ld-svg .ld-lens{stroke:var(--mute);stroke-width:1.2}.ld-svg .ld-rim{fill:var(--line);stroke:var(--mute);stroke-width:1}
@@ -6789,14 +6789,14 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── LEDs: Farben mit typischen Kennwerten, Anschlussbild und Simulation „Spannungsquelle – Vorwiderstand – LED“.
 // Vereinfachtes Diodenmodell: U_F(I) = n·U_T·ln(I/I_S + 1) + I·R_B, I_S so gewählt, dass U_F(20 mA) dem typischen Wert entspricht ─────────────
 {const LED=[// [de, en, Wellenlänge de, en, U_F typ. bei 20 mA, Bereich de, Material de, en, n·U_T, Bahnwiderstand]
-  ["Infrarot","Infrared","850–940 nm (unsichtbar)","850–940 nm (invisible)",1.3,"1,2–1,5","GaAs, AlGaAs","GaAs, AlGaAs",.045,4],
+  ["Infrarot","Infrared","850–940 nm","850–940 nm",1.3,"1,2–1,5","GaAs, AlGaAs","GaAs, AlGaAs",.045,4],
   ["Rot","Red","620–630 nm","620–630 nm",2.0,"1,8–2,2","AlGaInP, GaAsP","AlGaInP, GaAsP",.05,8],
   ["Orange","Orange","600–610 nm","600–610 nm",2.0,"1,9–2,2","AlGaInP","AlGaInP",.05,8],
   ["Gelb","Yellow","585–595 nm","585–595 nm",2.1,"1,9–2,2","AlGaInP, GaAsP","AlGaInP, GaAsP",.05,8],
   ["Gelbgrün","Yellow-green","565–570 nm","565–570 nm",2.2,"2,0–2,5","GaP","GaP",.055,10],
   ["Grün","Green","520–530 nm","520–530 nm",3.2,"2,8–3,6","InGaN","InGaN",.09,12],
   ["Blau","Blue","465–475 nm","465–475 nm",3.2,"2,8–3,6","InGaN","InGaN",.09,12],
-  ["Weiß","White","breitbandig (Blau + Leuchtstoff)","broadband (blue + phosphor)",3.2,"2,8–3,6","InGaN + Leuchtstoff","InGaN + phosphor",.09,12],
+  ["Weiß","White","Blau + Leuchtstoff","blue + phosphor",3.2,"2,8–3,6","InGaN + Leuchtstoff","InGaN + phosphor",.09,12],
   ["UV","UV","395–405 nm","395–405 nm",3.4,"3,0–3,8","InGaN","InGaN",.1,14]];
  let ser="E12";const list=()=>{const L=ES[ser||"E96"],d=L[0]>=100?100:10;return [...[1,10,100,1000].flatMap(m=>L.map(v=>Math.round(v*m*10/d*100)/100)),10000]};let RS=list();
  const IS=c=>.02/(Math.exp((c[4]-.02*c[9])/c[8])-1),vd=(c,i)=>c[8]*Math.log(i/IS(c)+1)+i*c[9];

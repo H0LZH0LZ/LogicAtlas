@@ -2376,7 +2376,7 @@ const CHIPS = [
     "Three LEDs (red, green, blue) in one package with a common cathode on the longest leg; each colour needs its own series resistor, mixed colours come from PWM. The simulation uses 150 Ω (red) and 100 Ω (green, blue) with typical forward voltages of 2.0/3.0/3.1 V. The order R–K–G–B is common but not standardised – check the datasheet of the actual part. Common-anode versions exist too."],
  u:["Statusanzeigen mit mehreren Farben, Stimmungslicht.","Multi-colour status indicators, mood lighting."]},
 {id:"WS2812B",s:"mod",c:"led",pk:"5050",
- an:{G8:[0,255,40,"#",0,"Grün (0–255)§Green (0–255)"],R8:[0,255,255,"#",0,"Rot (0–255)§Red (0–255)"],B8:[0,255,0,"#",0,"Blau (0–255)§Blue (0–255)"]},b:{d:"2026-12-03",s:"block"},
+ nosim:["Die Farbe kommt als serieller Datenstrom (24 Bit je LED); das Protokoll wird nicht nachgebildet.","The colour arrives as a serial data stream (24 bits per LED); the protocol is not modelled."],b:{d:"2026-12-03",s:"block"},
  v:{n:"Worldsemi WS2812B (Datenblatt V5)",q:"https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",d:"2026-12-03"},
  p:"VDD|DOUT|VSS|DIN",
  e:[["RGB-LED MIT TREIBER§RGB LED WITH DRIVER",["DIN"],["DOUT"],["24 Bit GRB§24-bit GRB"]]],

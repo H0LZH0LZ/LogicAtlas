@@ -7,7 +7,7 @@ const ttl=x=>x.replace(/^~/,"");
 const cid=c=>c.id.replace(/[^A-Za-z0-9_-]+/g,"-");   // Sprungmarke (Boards haben Leerzeichen im Namen)
 const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="opamp"||x[0]==="cmp"));
 // Warum ein Chip nicht simuliert wird (Hinweiskasten unter dem Schaltbild)
-const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Beschaltung ab und wird nicht nachgebildet.","The timing depends on the external RC network and is not modelled."]
+const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Beschaltung ab und wird nicht nachgebildet.","The timing depends on the external RC network and is not modelled."]
  :c.c==="sw"||c.s==="analog"||/4046/.test(c.id)?["Analoges Verhalten wird nicht simuliert.","Analogue behaviour is not simulated."]
  :c.hd?["Boards werden nicht simuliert.","Boards are not simulated."]
  :c.s==="cpu"?["Prozessoren und Mikrocontroller werden nicht simuliert.","Processors and microcontrollers are not simulated."]

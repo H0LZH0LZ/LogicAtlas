@@ -465,14 +465,21 @@ function drawSot(chip,opt={}){
 // ── RGB-LED (5 mm, gemeinsame Kathode): links Gehäuse mit vier Beinen (Kathode am längsten), rechts drei LED-Zeichen in den Farben
 function drawRgb(chip,opt={}){
   const names=pinNames(chip),W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
-  const col={R:1,G:5,B:6},xs=[83,101,119,137],kk=names.findIndex(n=>/^K/.test(n));
+  const col={R:1,G:5,B:6},xs=[89,103,117,131],kk=names.findIndex(n=>/^K/.test(n));
   // Beinchen mit Nummer und ausgeschriebenem Namen (senkrecht, von oben nach unten lesbar)
   const LN={R:"Rot§Red",G:"Grün§Green",B:"Blau§Blue",K:"Kathode§Cathode"};
   xs.forEach((x,i)=>{const y2=i===kk?166:i===1||i===2?156:150;el("line",{x1:x,y1:118,x2:x,y2,class:"leg","data-n":i+1,...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
     el("text",{x,y:y2+13,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     bi(g,LN[names[i][0]]||names[i],{x,y:y2+19,"text-anchor":"start","dominant-baseline":"central",class:"trl",transform:`rotate(90 ${x} ${y2+19})`})});
-  el("path",{d:"M76,118 V62 A34,34 0 0 1 144,62 V118 Z",class:"rgbl"},g);el("rect",{x:70,y:112,width:80,height:8,class:"rgbr"},g);
-  bi(g,"längstes Bein = Kathode§longest leg = cathode",{x:110,y:24,class:"tabt","text-anchor":"middle"});
+  // 5-mm-Gehäuse in den Proportionen des Originals (Ø 5 mm, Höhe ≈ 8,6 mm, Kragen 5,8 mm), darin das Innenleben:
+  // Kathode als Träger mit Reflektorwanne und den drei Chips, Anoden als Pfosten, Bonddrähte von den Chips zu den Pfosten
+  el("path",{d:"M82,118 V50 A28,28 0 0 1 138,50 V118 Z",class:"rgbl"},g);el("rect",{x:77,y:112,width:66,height:7,class:"rgbr"},g);
+  const xa=i=>xs[i],kx=xa(kk);
+  xs.forEach((x,i)=>{if(i!==kk)el("line",{x1:x,y1:112,x2:x,y2:84,class:"rgbi"},g)});   // Anodenpfosten
+  el("line",{x1:kx,y1:112,x2:kx,y2:80,class:"rgbi"},g);el("path",{d:`M${kx-12},72 H${kx+12} L${kx+8},80 H${kx-8} Z`,class:"rgbc"},g);   // Kathodenträger mit Wanne
+  ["R","G","B"].forEach((c,j)=>{const x=kx-8+j*6,i=names.indexOf(c);el("rect",{x:x-2,y:68.5,width:4,height:3.5,style:`fill:var(--ld${col[c]})`},g);
+    el("path",{d:`M${x},68.5 Q${(x+xa(i))/2},${58-j*3} ${xa(i)},84`,class:"rgbw"},g)});
+  bi(g,"längstes Bein = Kathode§longest leg = cathode",{x:110,y:12,class:"tabt","text-anchor":"middle"});
   const xk=420,yk=[56,104,152];el("line",{x1:xk,y1:yk[0],x2:xk,y2:200,class:"w","data-n":kk+1},g);
   ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.6)`},g);
     el("line",{x1:236,y1:y,x2:330-6*1.6,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.6,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
@@ -549,7 +556,6 @@ function drawWs(chip,opt={}){
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});
   bi(g,"24 Bit GRB§24-bit GRB",{x:cx,y:cy-bh/2+26,"text-anchor":"middle",class:"ep","font-size":7.5});
-  el("text",{x:cx,y:cy-bh/2+37,"text-anchor":"middle",class:"ep wshex",style:"font-size:7.5px"},g);   // aktueller 24-Bit-Wert aus der Simulation
   [["--ld1",-14],["--ld5",0],["--ld6",14]].forEach(([v,dx])=>el("path",{d:`M${cx+dx-5},${cy+4} h10 l-5,8 z`,style:`fill:var(${v});stroke:var(--fg);stroke-width:.8`},g));
   W2([[cx-bw/2,cy+20],[226,cy+20]],pin("DIN"));inl("DIN",cx-bw/2+5,cy+23,"start");txt("DIN","Daten ein","Data in",226,cy+13,"start");
   W2([[cx+bw/2,cy+20],[W-4,cy+20]],pin("DOUT"));inl("DOUT",cx+bw/2-5,cy+23,"end");txt("DOUT","Daten aus","Data out",W-4,cy+13,"end");

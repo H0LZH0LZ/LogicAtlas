@@ -1021,12 +1021,6 @@ def("SA56-11",{i:["Z","P"],chartTitle:["Anzeige","Display"],f:I=>{const z=Math.r
       sk("D","M14,190 h56 l-8,-10 h-40 z")+sk("E","M10,104 v80 l10,-10 v-64 z")+sk("F","M10,8 v80 l10,-6 v-64 z")+sk("G","M16,96 l8,-8 h36 l8,8 l-8,8 h-36 z")+
       `</g><circle cx="196" cy="206" r="7" fill="${f("DP")}"/>`}})}
 
-// WS2812B: Farbe als 24 Bit (Grün, Rot, Blau je 0–255) über DIN; die Linse im Gehäuse zeigt die Farbe
-def("WS2812B",{i:["G8","R8","B8"],f:()=>({}),
-  paint:(svg,val)=>{const c=k=>Math.round(val[k]||0),r=c("R8"),g=c("G8"),b=c("B8"),m=Math.max(r,g,b),l=svg.querySelector(".wsl");if(!l)return;
-    l.style.fill=m?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";l.style.fillOpacity=m?(0.35+0.65*Math.sqrt(m/255)).toFixed(2):"";
-    const t=svg.querySelector(".wshex");if(t)t.textContent="GRB = 0x"+[g,r,b].map(v=>v.toString(16).padStart(2,"0").toUpperCase()).join("")}});
-
 // Potentiometer/Trimmer: Bahn RT zwischen 1 (CCW, Masse) und 3 (CW, U), Schleifer bei Stellung W (0–100 %), Last RL am Schleifer gegen Masse:
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung
 def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,rb=(1-a)*I.RT,rp=ra>0?ra*I.RL/(ra+I.RL):0,u2=I.U*rp/(rb+rp||1e-9),i=I.U/(rb+rp||1e-9);

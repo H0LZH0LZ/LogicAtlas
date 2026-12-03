@@ -27,8 +27,8 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
    for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
- $("nav").querySelector('a[href="#rechner-h"]').insertAdjacentHTML("afterend",navH);
- $("rechner-h").parentNode.insertAdjacentHTML("afterend",secH)}
+ $("nav").querySelector('a[href="#led-h"]').insertAdjacentHTML("afterend",navH);
+ $("led-h").parentNode.insertAdjacentHTML("afterend",secH)}
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.hd||c.c==="mcu";   // Boards/Mikrocontroller: Funktionskästchen
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)
@@ -195,48 +195,57 @@ $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
  const OPT={dig:[0,1,2,3,4,5,6,7,8,9],dig1:[1,2,3,4,5,6,7,8,9],mul:[0,1,2,3,4,5,6,7,8,9,10,11],tol:[1,2,3,4,5,6,7,8,10,11],tcr:[0,1,2,3,4,5,6,7,8]};
  const NAME={dig1:["1. Ziffer","1st digit"],dig2:["2. Ziffer","2nd digit"],dig3:["3. Ziffer","3rd digit"],mul:["Multiplikator","Multiplier"],tol:["Toleranz","Tolerance"],tcr:["Temp.-Koeff.","Temp. coeff."]};
  const LAY={3:["dig1","dig2","mul"],4:["dig1","dig2","mul","tol"],5:["dig1","dig2","dig3","mul","tol"],6:["dig1","dig2","dig3","mul","tol","tcr"]};
- const POS={3:[96,142,174],4:[96,142,174,236],5:[96,142,172,202,252],6:[96,142,172,202,248,278]};   // Ringmitten: 1. Ring auf der linken Verdickung, dicht folgend; Toleranz/TK nach kleiner Lücke
- // Unterkante des Körpers an der Stelle x (Verdickungen 98, Mittelteil 86, Übergänge dazwischen)
- const bodyBot=x=>x<=112||x>=348?98:x>=134&&x<=326?86:x<134?98-12*(x-112)/22:86+12*(x-326)/22;
+ const POS={3:[96,146,180],4:[96,146,180,356],5:[96,146,176,206,356],6:[96,146,176,206,342,372]};   // Ringmitten wie bei echten Widerständen: 1. Ring auf der linken Kappe, Wertringe dicht folgend; Toleranz (und TK) an der rechten Kappe
  const opts=k=>k==="dig1"?OPT.dig1:k.startsWith("dig")?OPT.dig:OPT[k];
  const fmtN=(v,l)=>(+v.toPrecision(4)).toString().replace(".",l==="de"?",":".");
  const UNITS=[[1e9,"GΩ"],[1e6,"MΩ"],[1e3,"kΩ"],[1,"Ω"]],unitOf=v=>UNITS.find(([d])=>v>=d)||UNITS[3];
  const fmtR=(v,l)=>{const [d,u]=unitOf(v);return fmtN(v/d,l)+" "+u};
  const chip=(k,c,l)=>{const e=C[c];if(k.startsWith("dig"))return String(e[2]);if(k==="mul")return "×"+fmtR(e[3],l).replace(" "," ");
    if(k==="tol")return "±"+fmtN(e[4],l)+" %";return e[5]+"\u202fppm"};
- let n=4,st={dig1:4,dig2:7,dig3:0,mul:2,tol:10,tcr:1};
+ let n=4,st={dig1:4,dig2:7,dig3:0,mul:2,tol:10,tcr:1},ser="";
+ // Normreihen nach IEC 60063 (Mantissen), passende Toleranz als Ringfarbe (E6 ±20 % hat keinen Toleranzring)
+ const ES={E6:[10,15,22,33,47,68],E12:[10,12,15,18,22,27,33,39,47,56,68,82],E24:[10,11,12,13,15,16,18,20,22,24,27,30,33,36,39,43,47,51,56,62,68,75,82,91],
+  E48:[100,105,110,115,121,127,133,140,147,154,162,169,178,187,196,205,215,226,237,249,261,274,287,301,316,332,348,365,383,402,422,442,464,487,511,536,562,590,619,649,681,715,750,787,825,866,909,953],
+  E96:[100,102,105,107,110,113,115,118,121,124,127,130,133,137,140,143,147,150,154,158,162,165,169,174,178,182,187,191,196,200,205,210,215,221,226,232,237,243,249,255,261,267,274,280,287,294,301,309,316,324,332,340,348,357,365,374,383,392,402,412,422,432,442,453,464,475,487,499,511,523,536,549,562,576,590,604,619,634,649,665,681,698,715,732,750,768,787,806,825,845,866,887,909,931,953,976]};
+ const ETOL={E12:11,E24:10,E48:2,E96:1};
+ // nächster Wert der Reihe (logarithmisch), k = Schritte vor/zurück
+ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=Math.floor(Math.log10(v)+1e-9);const m=v/10**e*d;
+   let i=0,b=1e9;[...list,list[0]*10].forEach((x,j)=>{const q=Math.abs(Math.log(x/m));if(q<b){b=q;i=j}});i+=k;
+   while(i>=list.length){i-=list.length;e++}while(i<0){i+=list.length;e--}return list[i]*10**e/d};
+ const inSer=v=>Object.keys(ES).filter(k=>Math.abs(snap(v,ES[k])-v)<=1e-9*v);
  const R=$("rcalc");
  R.innerHTML=`<p data-l="de">Ringe am Widerstand oder an ihrem Wertefeld nach oben oder unten wischen (am Rechner: Mausrad oder Pfeiltasten), ins Wertefeld tippen und eine Zahl eingeben – oder unten den Gesamtwert. Farben, Ziffern, Multiplikatoren, Toleranzen und Temperaturkoeffizienten nach IEC 60062; bei drei Ringen gilt ±20 %.</p>
   <p data-l="en">Swipe a ring up or down on the resistor or on its value box (on a computer: mouse wheel or arrow keys), tap a value box and type a number – or enter the total value below. Colours, digits, multipliers, tolerances and temperature coefficients per IEC 60062; three rings mean ±20 %.</p>
   <div class="rc-tabs" role="tablist">${[3,4,5,6].map(k=>`<button type="button" role="tab" data-n="${k}">${k} ${two("Ringe","rings")}</button>`).join("")}</div>
-  <div class="rc-wrap"><svg class="rc-svg" viewBox="0 0 460 150" role="img" aria-label="Widerstand / resistor"></svg><div class="rc-chips"></div></div>
+  <div class="rc-ser"><label for="rcSer">${two("Werte","Values")}</label><select id="rcSer"><option value="" data-de="frei (alle Werte)" data-en="any value"></option>${Object.keys(ES).map(k=>`<option value="${k}" data-de="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)" data-en="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)"></option>`).join("")}</select></div>
+  <div class="rc-wrap"><svg class="rc-svg" viewBox="0 0 460 112" role="img" aria-label="Widerstand / resistor"></svg><div class="rc-chips"></div></div>
   <label class="rc-lab"><span data-l="de">Widerstandswert</span><span data-l="en">Resistance</span></label>
   <div class="rc-in"><input class="rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="rc-unit" aria-label="Einheit / unit">${UNITS.slice().reverse().map(([d,u])=>`<option value="${d}">${u}</option>`).join("")}</select></div>
   <div class="rc-res"></div>`;
- const svg=R.querySelector("svg"),chips=R.querySelector(".rc-chips"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val"),uni=R.querySelector(".rc-unit");
+ const sel=R.querySelector("#rcSer"),svg=R.querySelector("svg"),chips=R.querySelector(".rc-chips"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val"),uni=R.querySelector(".rc-unit");
  const value=()=>{const d=LAY[n].filter(k=>k.startsWith("dig")).map(k=>C[st[k]][2]).join("");return +d*C[st.mul][3]};
  const tol=()=>n===3?20:C[st.tol][4];
  const BODY="M62,34 C62,26 70,22 80,22 L112,22 C122,22 124,34 134,34 L326,34 C336,34 338,22 348,22 L380,22 C390,22 398,26 398,34 L398,86 C398,94 390,98 380,98 L348,98 C338,98 336,86 326,86 L134,86 C124,86 122,98 112,98 L80,98 C70,98 62,94 62,86 Z";
  function draw(){const L=LAY[n],xs=POS[n],cw=440/L.length,l=root.lang;
-  // Widerstand mit Ringen; gerade Linie in Ringfarbe mit weichem Schein vom Ring zu seinem Wertefeld
-  let h=`<defs><clipPath id="rcClip"><path d="${BODY}"/></clipPath><filter id="rcGlow" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter><linearGradient id="rcShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>
+  // Widerstand mit Ringen; die Wertefelder darunter stehen in derselben Reihenfolge
+  let h=`<defs><clipPath id="rcClip"><path d="${BODY}"/></clipPath><linearGradient id="rcShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>
    <line class="rc-lead" x1="6" y1="60" x2="62" y2="60"/><line class="rc-lead" x1="398" y1="60" x2="454" y2="60"/><path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
   L.forEach((k,i)=>h+=`<rect x="${xs[i]-9}" y="18" width="18" height="84" style="fill:var(--rc${st[k]})"/>`);
   h+=`<path d="${BODY}" fill="url(#rcShade)"/></g><path class="rc-edge" d="${BODY}"/>`;
-  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw,y0=bodyBot(x)-1,d=`M${x},${y0} L${cx},149`,c=`stroke:var(--rc${st[k]})`;
-   h+=`<path class="rc-glo" d="${d}" style="${st[k]===0||st[k]===9?"stroke:var(--mute)":c}"/><path class="rc-con" d="${d}" style="${c}"/>`});
-  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<rect class="rc-hit" data-k="${k}" x="${x-10}" y="10" width="20" height="96"/><rect class="rc-hit" data-k="${k}" x="${cx-cw/2+1}" y="108" width="${cw-2}" height="42"/>`});
+  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<rect class="rc-hit" data-k="${k}" x="${x-10}" y="10" width="20" height="96"/>`});
   svg.innerHTML=h;
   // Wertefelder: eingebbar, wischbar, Ringname und Farbe darunter
   chips.style.setProperty("--n",L.length);chips.dataset.n=L.length;
   chips.innerHTML=L.map(k=>{const c=st[k];return `<div class="rc-cell" data-k="${k}"><input class="rc-chip ${LIGHT.has(c)?"dk":"lt"}" style="background:var(--rc${c})" value="${chip(k,c,l)}" inputmode="${k.startsWith("dig")?"numeric":"text"}" autocomplete="off" aria-label="${NAME[k][l==="en"?1:0]}">
     <span class="rn">${n===6&&k==="mul"?two("Multipl.","Multipl."):two(NAME[k][0],NAME[k][1])}</span><span class="rn">${two(C[c][0],C[c][1])}</span></div>`}).join("");
-  const v=value(),t=tol(),tc=n===6?` · ${C[st.tcr][5]} ppm/K`:"";
-  res.innerHTML=`<b>${two(fmtR(v,"de")+" ± "+fmtN(t,"de")+" %",fmtR(v,"en")+" ± "+fmtN(t,"en")+" %")}</b><span>${two(fmtR(v*(1-t/100),"de")+" … "+fmtR(v*(1+t/100),"de")+tc,fmtR(v*(1-t/100),"en")+" … "+fmtR(v*(1+t/100),"en")+tc)}</span>`;
+  const v=value(),t=tol(),tc=n===6?` · ${C[st.tcr][5]} ppm/K`:"",es=inSer(v);
+  sel.querySelectorAll("option").forEach(o=>{o.textContent=o.dataset[l==="en"?"en":"de"]});sel.value=ser;
+  res.innerHTML=`<b>${two(fmtR(v,"de")+" ± "+fmtN(t,"de")+" %",fmtR(v,"en")+" ± "+fmtN(t,"en")+" %")}</b><span>${two(fmtR(v*(1-t/100),"de")+" … "+fmtR(v*(1+t/100),"de")+tc,fmtR(v*(1-t/100),"en")+" … "+fmtR(v*(1+t/100),"en")+tc)}</span><span class="rc-es">${es.length?two("Normwert in "+es.join(", "),"Standard value in "+es.join(", ")):two("kein Normwert der E-Reihen","not a standard E-series value")}</span>`;
   R.querySelectorAll(".rc-tabs button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.n===n)));
   if(document.activeElement!==inp&&document.activeElement!==uni){const [d]=unitOf(v);uni.value=d;inp.value=fmtN(v/d,l)}}
- const step=(k,d)=>{const o=opts(k),i=o.indexOf(st[k]);st[k]=o[(i+d+o.length)%o.length];draw()};
- R.querySelector(".rc-tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=value();n=+b.dataset.n;setVal(v);draw()};
+ const step=(k,d)=>{if(ser&&k.startsWith("dig")){setVal(snap(value(),ES[ser],d));draw();return}const o=opts(k),i=o.indexOf(st[k]);st[k]=o[(i+d+o.length)%o.length];if(ser&&k==="mul")setVal(value());draw()};
+ R.querySelector(".rc-tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=value();n=+b.dataset.n;if(n<5&&/E48|E96/.test(ser))ser="E24";setVal(ser?snap(v,ES[ser]):v);draw()};
+ sel.onchange=()=>{const v=value();ser=sel.value;if(/E48|E96/.test(ser)&&n<5)n=5;setVal(ser?snap(v,ES[ser]):v);if(ser){if(ETOL[ser]!=null)st.tol=ETOL[ser]}draw()};
  // Wischen: senkrecht ziehen, je 18 px ein Schritt (nach oben = nächste Farbe); ein Tippen ohne Wischen auf ein Wertefeld öffnet die Eingabe
  let drag=null;
  R.addEventListener("pointerdown",e=>{const t=e.target.closest(".rc-hit,.rc-cell");if(!t||document.activeElement===e.target)return;
@@ -252,15 +261,102 @@ $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
  const num=t=>{t=t.replace(/[×x±%Ω\s]|ppm.*$/gi,"").replace(",",".");const m=/^(\d*\.?\d*)([kKmMgG]?)$/.exec(t);if(!m||!m[1])return NaN;return parseFloat(m[1])*({"":1,k:1e3,K:1e3,m:1e6,M:1e6,g:1e9,G:1e9}[m[2]])};
  chips.addEventListener("change",e=>{const c=e.target.closest(".rc-cell");if(!c)return;const k=c.dataset.k,v=num(e.target.value),near=(a,b)=>a!=null&&Math.abs(a-b)<=1e-9*Math.max(1,b);
    const hit=opts(k).find(i=>k.startsWith("dig")?C[i][2]===v:k==="mul"?near(C[i][3],v):k==="tol"?near(C[i][4],v):C[i][5]===v);
-   if(hit!=null)st[k]=hit;draw()});
+   if(hit!=null)st[k]=hit;if(ser&&k!=="tol"&&k!=="tcr")setVal(snap(value(),ES[ser]));draw()});
  // Gesamtwert mit Einheit; Kurzformen wie 4k7, 1M5, 470R
  function parse(t){t=t.trim().replace(/Ω|ohm/gi,"").replace(/\s/g,"").replace(",",".");const m=/^(\d*\.?\d*)([RrkKmMgG]?)(\d*)$/.exec(t);if(!m||!(m[1]||m[3]))return null;
   const mul={"":+uni.value,r:1,R:1,k:1e3,K:1e3,m:1e6,M:1e6,g:1e9,G:1e9}[m[2]];const nn=m[3]?parseFloat((m[1]||"0")+"."+m[3]):parseFloat(m[1]);return nn*mul}
  function setVal(v){if(!(v>0))return;const nd=n>=5?3:2;let e=Math.floor(Math.log10(v))-(nd-1);if(Math.round(v/10**e)>=10**nd)e++;
   e=Math.max(-2,Math.min(9,e));const mant=Math.max(10**(nd-1),Math.min(10**nd-1,Math.round(v/10**e)));
   const ds=String(mant).split("").map(Number);st.dig1=ds[0];st.dig2=ds[1];if(nd===3)st.dig3=ds[2];st.mul=e>=0?e:e===-1?10:11}
- const fromInput=()=>{const v=parse(inp.value);if(v){setVal(v);draw()}};
+ const fromInput=()=>{const v=parse(inp.value);if(v){setVal(ser?snap(v,ES[ser]):v);draw()}};
  inp.addEventListener("input",fromInput);uni.addEventListener("change",fromInput);
  inp.addEventListener("change",()=>{const v=value(),[d]=unitOf(v);uni.value=d;inp.value=fmtN(v/d,root.lang)});
  new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:["lang"]});   // Komma/Punkt in den Feldern nach Sprache
+ draw()}
+
+// ───────────── LEDs: Farben mit typischen Kennwerten, Anschlussbild und Simulation „Spannungsquelle – Vorwiderstand – LED“.
+// Vereinfachtes Diodenmodell: U_F(I) = n·U_T·ln(I/I_S + 1) + I·R_B, I_S so gewählt, dass U_F(20 mA) dem typischen Wert entspricht ─────────────
+{const LED=[// [de, en, Wellenlänge de, en, U_F typ. bei 20 mA, Bereich de, Material de, en, n·U_T, Bahnwiderstand]
+  ["Infrarot","Infrared","850–940 nm (unsichtbar)","850–940 nm (invisible)",1.3,"1,2–1,5","GaAs, AlGaAs","GaAs, AlGaAs",.045,4],
+  ["Rot","Red","620–630 nm","620–630 nm",2.0,"1,8–2,2","AlGaInP, GaAsP","AlGaInP, GaAsP",.05,8],
+  ["Orange","Orange","600–610 nm","600–610 nm",2.0,"1,9–2,2","AlGaInP","AlGaInP",.05,8],
+  ["Gelb","Yellow","585–595 nm","585–595 nm",2.1,"1,9–2,2","AlGaInP, GaAsP","AlGaInP, GaAsP",.05,8],
+  ["Gelbgrün","Yellow-green","565–570 nm","565–570 nm",2.2,"2,0–2,5","GaP","GaP",.055,10],
+  ["Grün","Green","520–530 nm","520–530 nm",3.2,"2,8–3,6","InGaN","InGaN",.09,12],
+  ["Blau","Blue","465–475 nm","465–475 nm",3.2,"2,8–3,6","InGaN","InGaN",.09,12],
+  ["Weiß","White","breitbandig (Blau + Leuchtstoff)","broadband (blue + phosphor)",3.2,"2,8–3,6","InGaN + Leuchtstoff","InGaN + phosphor",.09,12],
+  ["UV","UV","395–405 nm","395–405 nm",3.4,"3,0–3,8","InGaN","InGaN",.1,14]];
+ const E12=[10,12,15,18,22,27,33,39,47,56,68,82],RS=[...[1,10,100,1000].flatMap(m=>E12.map(v=>v*m)),10000];
+ const IS=c=>.02/(Math.exp((c[4]-.02*c[9])/c[8])-1),vd=(c,i)=>c[8]*Math.log(i/IS(c)+1)+i*c[9];
+ const solve=(c,u,r)=>{if(u<=0)return 0;let a=0,b=u/r;for(let k=0;k<60;k++){const m=(a+b)/2;(u-m*r-vd(c,m)>0)?a=m:b=m}return (a+b)/2};
+ const f=(v,d,l)=>v.toFixed(d).replace(".",l==="de"?",":".");
+ const fr=(v,l)=>v>=1000?f(v/1000,v%1000?1:0,l)+" kΩ":v+" Ω";
+ let col=1,U=5,ri=RS.indexOf(150),It=10;
+ const B=$("ledcalc");
+ B.innerHTML=`<p data-l="de">Eine Leuchtdiode leitet nur in Durchlassrichtung (Anode an +) und braucht immer eine Strombegrenzung, meist einen Vorwiderstand: Oberhalb der Durchlassspannung U<sub>F</sub> steigt der Strom sehr steil an. U<sub>F</sub> hängt vom Halbleitermaterial und damit von der Farbe ab. Die Sperrspannung ist klein (typisch 5 V). Übliche 3- und 5-mm-LEDs sind für 20 mA Dauerstrom ausgelegt, für Anzeigen reichen oft 2–10 mA.</p>
+  <p data-l="en">A light-emitting diode conducts only in the forward direction (anode to +) and always needs current limiting, usually a series resistor: above the forward voltage V<sub>F</sub> the current rises very steeply. V<sub>F</sub> depends on the semiconductor material and therefore on the colour. The reverse voltage rating is low (typically 5 V). Common 3 and 5 mm LEDs are rated for 20 mA continuous; 2–10 mA is often enough for indicators.</p>
+  <div class="ld-cols" role="radiogroup">${LED.map((c,i)=>`<button type="button" role="radio" data-i="${i}"><i style="background:var(--ld${i})"></i>${two(c[0],c[1])}</button>`).join("")}</div>
+  <div class="ld-grid"><div class="ld-pane"><svg class="ld-svg ld-pic" viewBox="0 0 240 200" role="img" aria-label="LED"></svg><svg class="ld-svg ld-sch" viewBox="0 0 300 92" role="img" aria-label="Schaltung / circuit"></svg></div>
+   <div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></div>
+  <div class="ld-ctl"><label><span>${two("Versorgungsspannung","Supply voltage")}</span><b class="ld-uv"></b><input type="range" class="ld-u" min="0" max="12" step="0.1"></label>
+   <label><span>${two("Vorwiderstand (E12)","Series resistor (E12)")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
+  <div class="ld-out"></div><p class="ld-msg"></p>
+  <div class="ld-rec"><label><span>${two("Gewünschter Strom","Desired current")}</span><b class="ld-iv2"></b><input type="range" class="ld-i" min="1" max="30" step="1"></label><div class="ld-rr"></div></div>
+  <table class="ld-tab"><thead><tr><th>${two("Farbe","Colour")}</th><th>${two("Wellenlänge","Wavelength")}</th><th>${two("U<sub>F</sub> typ.","V<sub>F</sub> typ.").replace(/&lt;(\/?)sub&gt;/g,"<$1sub>")}</th><th>${two("Material","Material")}</th></tr></thead>
+   <tbody>${LED.map((c,i)=>`<tr data-i="${i}"><td><i style="background:var(--ld${i})"></i>${two(c[0],c[1])}</td><td>${two(c[2],c[3])}</td><td>${two(c[5]+" V",c[5].replace(/,/g,".")+" V")}</td><td>${two(c[6],c[7])}</td></tr>`).join("")}</tbody></table>
+  <p class="small" data-l="de">U<sub>F</sub> bei 20 mA, typische Werte aus Datenblättern üblicher 5-mm-LEDs; das genaue Datenblatt hat Vorrang. Die Simulation nutzt ein vereinfachtes Diodenmodell (Exponentialkennlinie mit Bahnwiderstand) und rechnet ohne Erwärmung.</p>
+  <p class="small" data-l="en">V<sub>F</sub> at 20 mA, typical values from datasheets of common 5 mm LEDs; the actual datasheet takes precedence. The simulation uses a simplified diode model (exponential curve with series resistance) and ignores heating.</p>`;
+ const pic=B.querySelector(".ld-pic"),sch=B.querySelector(".ld-sch"),iv=B.querySelector(".ld-iv"),out=B.querySelector(".ld-out"),msg=B.querySelector(".ld-msg"),rr=B.querySelector(".ld-rr");
+ const uI=B.querySelector(".ld-u"),rI=B.querySelector(".ld-r"),iI=B.querySelector(".ld-i");uI.value=U;rI.value=ri;iI.value=It;
+ const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`;
+ function draw(){const c=LED[col],l=root.lang,R=RS[ri],I=solve(c,U,R),Uf=I>0?vd(c,I):U,mA=I*1000,br=Math.min(1,Math.sqrt(mA/20)),lit=mA>=.05;
+  B.querySelectorAll(".ld-cols button").forEach(b=>b.setAttribute("aria-checked",String(+b.dataset.i===col)));
+  B.querySelectorAll(".ld-tab tr[data-i]").forEach(t=>t.classList.toggle("on",+t.dataset.i===col));
+  // LED in Seitenansicht: Linse, Kragen mit Abflachung auf der Kathodenseite, langes Anodenbein, Amboss (Kathode) und Pfosten (Anode)
+  pic.innerHTML=`<defs><radialGradient id="ldGlow"><stop offset="0" style="stop-color:var(--ld${col});stop-opacity:${(.9*br).toFixed(2)}"/><stop offset=".5" style="stop-color:var(--ld${col});stop-opacity:${(.35*br).toFixed(2)}"/><stop offset="1" style="stop-color:var(--ld${col});stop-opacity:0"/></radialGradient></defs>
+   ${lit&&col?`<circle cx="120" cy="62" r="70" fill="url(#ldGlow)"/>`:""}
+   <line class="ld-leg" x1="106" y1="128" x2="106" y2="196"/><line class="ld-leg" x1="134" y1="128" x2="134" y2="176"/>
+   <path class="ld-lens" d="M96,128 V62 A24,24 0 0 1 144,62 V128 Z" style="fill:var(--ld${col})"/>
+   <path class="ld-in" d="M106,128 V92 h6 v-6 M134,128 V100 h-10 l-4,-10 h14 z"/>
+   <path class="ld-rim" d="M91,122 h55 v6 h-55 z"/><line class="ld-flat" x1="146" y1="120" x2="146" y2="130"/>
+   ${lit?`<path class="ld-shine" d="M103,58 a18,18 0 0 1 12,-16"/>`:""}
+   <text class="ld-t" x="98" y="160" text-anchor="end">${T("Anode (+)","Anode (+)")}</text><text class="ld-ts" x="98" y="172" text-anchor="end">${T("langes Bein","long leg")}</text>
+   <text class="ld-t" x="142" y="150">${T("Kathode (−)","Cathode (−)")}</text><text class="ld-ts" x="142" y="162">${T("kurzes Bein,","short leg,")}</text><text class="ld-ts" x="142" y="174">${T("abgeflachter Rand","flat on the rim")}</text>`;
+  // Schaltung: +U – Vorwiderstand – LED – Masse (Widerstand DE Rechteck, EN Zickzack)
+  sch.innerHTML=`<line class="ld-w" x1="22" y1="40" x2="70" y2="40"/><line class="ld-w" x1="130" y1="40" x2="170" y2="40"/><line class="ld-w" x1="196" y1="40" x2="270" y2="40"/>
+   <circle class="ld-term" cx="18" cy="40" r="4"/><text class="ld-t" x="18" y="24" text-anchor="middle">+${f(U,1,l)} V</text>
+   <g data-l="de"><rect class="ld-res" x="70" y="32" width="60" height="16"/></g><g data-l="en"><path class="ld-w" d="M70,40 l5,-8 l10,16 l10,-16 l10,16 l10,-16 l10,16 l5,-8"/></g>
+   <text class="ld-t" x="100" y="22" text-anchor="middle">${fr(R,l)}</text><text class="ld-ts" x="100" y="66" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>R</tspan>","V<tspan baseline-shift='sub' font-size='7'>R</tspan>")} = ${f(U-Uf>0?U-Uf:0,2,l)} V</text>
+   <path class="ld-sym" d="M170,28 L194,40 L170,52 Z" style="${lit&&col?`fill:var(--ld${col})`:""}"/><line class="ld-w" x1="195" y1="27" x2="195" y2="53"/>
+   <path class="ld-w" d="M180,22 l8,-10 M187,24 l8,-10"/><path class="ld-ah" d="M188,12 l-4,1 l2,3 z M195,14 l-4,1 l2,3 z"/>
+   <text class="ld-ts" x="183" y="70" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>F</tspan>","V<tspan baseline-shift='sub' font-size='7'>F</tspan>")} = ${f(Uf,2,l)} V</text>
+   <line class="ld-w" x1="270" y1="40" x2="270" y2="70"/><path class="ld-w" d="M258,70 h24 M262,75 h16 M266,80 h8"/>
+   <path class="ld-cur" d="M38,48 h20"/><path class="ld-ah2" d="M58,44 l7,4 l-7,4 z"/><text class="ld-ts" x="48" y="62" text-anchor="middle">${f(mA,1,l)} mA</text>`;
+  // Kennlinie I(U) aller Farben (blass), gewählte Farbe kräftig, Arbeitsgerade des Vorwiderstands und Arbeitspunkt
+  const X=u=>40+u/4.2*250,Y=i=>200-i/40*180;let h=`<defs><clipPath id="ldClip"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
+  for(let u=0;u<=4;u++)h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="214" text-anchor="middle">${u}</text>`;
+  for(let i=0;i<=40;i+=10)h+=`<line class="ld-grid" x1="40" y1="${Y(i)}" x2="290" y2="${Y(i)}"/><text class="ld-ax" x="34" y="${Y(i)+3}" text-anchor="end">${i}</text>`;
+  h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${T("U<tspan baseline-shift='sub' font-size='6'>F</tspan> in V","V<tspan baseline-shift='sub' font-size='6'>F</tspan> in V")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">I in mA</text><g clip-path="url(#ldClip)">`;
+  LED.forEach((cc,k)=>{let d="";for(let j=0;j<=60;j++){const i=j/60*.04;d+=(j?"L":"M")+X(vd(cc,i+1e-7)).toFixed(1)+","+Y(i*1000).toFixed(1)}
+   h+=`<path class="ld-crv${k===col?" on":""}" d="${d}" style="stroke:var(--ld${k})"/>`});
+  h+=`<path class="ld-load" d="M${X(U)},${Y(0)} L${X(0)},${Y(U/R*1000)}"/></g>`;
+  if(lit)h+=`<line class="ld-op" x1="${X(Uf)}" y1="${Y(mA)}" x2="${X(Uf)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(mA)}" x2="${X(Uf)}" y2="${Y(mA)}"/><circle class="ld-pt" cx="${X(Uf)}" cy="${Math.max(20,Y(mA))}" r="4.5"/>`;
+  iv.innerHTML=h;
+  B.querySelector(".ld-uv").textContent=f(U,1,l)+" V";B.querySelector(".ld-rv").textContent=fr(R,l);
+  const P=I*I*R*1000,box=(de,en,v)=>`<div><span>${two(de,en)}</span><b>${v}</b></div>`;
+  out.innerHTML=box("Strom","Current",f(mA,1,l)+" mA")+box("Spannung an der LED","LED voltage",f(Uf,2,l)+" V")+box("Spannung am Widerstand","Resistor voltage",f(Math.max(0,U-Uf),2,l)+" V")+box("Leistung im Widerstand","Resistor power",f(P,P<10?1:0,l)+" mW");
+  msg.innerHTML=mA<.05?two("Die Spannung reicht nicht über die Durchlassspannung – die LED bleibt dunkel.","The voltage does not exceed the forward voltage – the LED stays dark."):
+   mA>30?two("⚠ Zu viel Strom: Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","⚠ Too much current: the LED is overloaded and will age quickly or fail. Choose a larger resistor."):
+   mA>20?two("⚠ Über dem üblichen Dauerstrom von 20 mA – Datenblatt prüfen.","⚠ Above the usual 20 mA continuous rating – check the datasheet."):
+   mA<1?two("Sehr wenig Strom: Die LED glimmt nur schwach.","Very little current: the LED only glows faintly."):two("Im üblichen Bereich.","Within the usual range.");
+  // Empfehlung: Widerstand für den Wunschstrom, nächster größerer E12-Wert
+  const it=It/1000,uf=vd(c,it),rq=(U-uf)/it,re=RS.find(v=>v>=rq-1e-9);B.querySelector(".ld-iv2").textContent=It+" mA";
+  rr.innerHTML=rq<=0?two(`Bei ${f(U,1,"de")} V lassen sich ${It} mA nicht erreichen (U<sub>F</sub> ≈ ${f(uf,2,"de")} V).`,`${It} mA cannot be reached at ${f(U,1,"en")} V (V<sub>F</sub> ≈ ${f(uf,2,"en")} V).`).replace(/&lt;(\/?)sub&gt;/g,"<$1sub>"):
+   two(`R = (${f(U,1,"de")} V − ${f(uf,2,"de")} V) / ${It} mA = ${f(rq,0,"de")} Ω → E12: `,`R = (${f(U,1,"en")} V − ${f(uf,2,"en")} V) / ${It} mA = ${f(rq,0,"en")} Ω → E12: `)+
+   (re?`<b>${fr(re,l)}</b> <button type="button" class="ld-take" data-r="${RS.indexOf(re)}">${two("übernehmen","apply")}</button>`:two("über 10 kΩ","above 10 kΩ"))}
+ B.querySelector(".ld-cols").onclick=e=>{const b=e.target.closest("button");if(b){col=+b.dataset.i;draw()}};
+ B.querySelector(".ld-tab").onclick=e=>{const t=e.target.closest("tr[data-i]");if(t){col=+t.dataset.i;draw()}};
+ uI.oninput=()=>{U=+uI.value;draw()};rI.oninput=()=>{ri=+rI.value;draw()};iI.oninput=()=>{It=+iI.value;draw()};
+ rr.onclick=e=>{const b=e.target.closest(".ld-take");if(b){ri=+b.dataset.r;rI.value=ri;draw()}};
+ new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:["lang"]});
  draw()}

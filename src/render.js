@@ -514,14 +514,15 @@ function drawTransistor(chip,opt={}){
   const name=(x,y,sz=11)=>{const t=chip.id,parts=t.length>7?[t.slice(0,t.length>9?4:3),t.slice(t.length>9?4:3)]:[t];
     parts.forEach((s,j)=>el("text",{x,y:y+(j-(parts.length-1)/2)*(sz+2),"text-anchor":"middle",class:"pkt","font-size":sz},g).textContent=s)};
   // Gehäuse (Vorderansicht, Beinchen unten, Pin 1 links)
-  if(pk==="TO-92"){el("path",{d:"M58,112 V46 Q58,30 74,30 H146 Q162,30 162,46 V112 Z",class:"pkb"},g);el("line",{x1:58,y1:40,x2:162,y2:40,class:"pke"},g);name(110,72);
-    [[80,52],[110,110],[140,168]].forEach(([a,b],i)=>{el("polyline",{points:`${a},112 ${a},130 ${b},150 ${b},188`,class:"leg","data-n":i+1},g);lab(b,204,i)})}
-  else if(pk==="TO-220"||pk==="SOT-223"){const big=pk==="TO-220",bx0=big?52:64,bx1=big?168:156,bt=big?62:70,bb=big?124:112;
-    if(big){el("rect",{x:bx0+4,y:12,width:bx1-bx0-8,height:bt-12+4,class:"tab"},g);el("circle",{cx:110,cy:32,r:8,class:"hole"},g)}
+  // Maße wie im Original: TO-92 etwa so breit wie hoch (4,6 × 4,6 mm, Teilung 1,27 mm), TO-220 10 mm breit mit 2,54 mm Teilung
+  if(pk==="TO-92"){el("path",{d:"M78,112 V54 Q78,44 88,44 H132 Q142,44 142,54 V112 Z",class:"pkb"},g);el("line",{x1:78,y1:52,x2:142,y2:52,class:"pke"},g);name(110,84,10);
+    [[92,52],[110,110],[128,168]].forEach(([a,b],i)=>{el("polyline",{points:`${a},112 ${a},130 ${b},150 ${b},188`,class:"leg","data-n":i+1},g);lab(b,204,i)})}
+  else if(pk==="TO-220"||pk==="SOT-223"){const big=pk==="TO-220",bx0=big?73:64,bx1=big?147:156,bt=big?60:70,bb=big?124:112;
+    if(big){el("rect",{x:bx0+2,y:14,width:bx1-bx0-4,height:bt-14+4,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g)}
     else el("rect",{x:84,y:48,width:52,height:bt-48+2,class:"tab"},g);
     el("rect",{x:bx0,y:bt,width:bx1-bx0,height:bb-bt,rx:2,class:"pkb"},g);name(110,(bt+bb)/2+4);
     if(chip.tab)bi(g,`Fahne = ${chip.tab}§Tab = ${chip.tab}`,{x:110,y:big?56:44,class:"tabt","text-anchor":"middle"});
-    [[80,48],[110,110],[140,172]].forEach(([a,b],i)=>{el("polyline",{points:big?`${a},${bb} ${a},${bb+16} ${b},${bb+36} ${b},188`:`${a},${bb} ${a},${bb+14} ${b},${bb+34} ${b},176`,class:"leg","data-n":i+1},g);lab(b,big?204:192,i)})}
+    [[big?92:80,48],[110,110],[big?128:140,172]].forEach(([a,b],i)=>{el("polyline",{points:big?`${a},${bb} ${a},${bb+16} ${b},${bb+36} ${b},188`:`${a},${bb} ${a},${bb+14} ${b},${bb+34} ${b},176`,class:"leg","data-n":i+1},g);lab(b,big?204:192,i)})}
   else if(pk==="SOT-23"){el("rect",{x:66,y:74,width:88,height:52,rx:3,class:"pkb"},g);name(110,104,10);el("circle",{cx:76,cy:116,r:2.6,class:"pkd"},g);
     [[84,126,84,146],[136,126,136,146],[110,74,110,54]].forEach(([a,b,c,d],i)=>{el("rect",{x:a-5,y:Math.min(b,d),width:10,height:20,class:"pin","data-n":i+1},g);
       lab(a,i<2?164:44-13,i)})}
@@ -554,7 +555,8 @@ function drawTransistor(chip,opt={}){
 const ROWPK=/^(TO-220|TO-92|SOT-223)/;
 function drawRow(chip,opt={}){
   const names=pinNames(chip),n=names.length,pk=chip.pk,fs=8;
-  const pitch=n>3?46:56,tw=(n-1)*pitch,bodyW=Math.max(tw+64,180),M=26,x0=M;
+  // Proportionen wie im Original: TO-220 10 mm breit (Teilung 2,54 mm, TO-220-5 1,7 mm), TO-92 etwa quadratisch
+  const pitch=pk==="TO-220-5"?46:pk==="TO-220"?40:pk==="TO-92"?40:n>3?46:56,tw=(n-1)*pitch,bodyW=pk==="SOT-223"?Math.max(tw+64,180):pk==="TO-220-5"?tw+64:Math.max(tw+34,pk==="TO-92"?148:144),M=26,x0=M;
   const top=pk.startsWith("TO-220")?54:pk==="SOT-223"?34:14,bh=116,plen=30;
   const W=bodyW+2*M,Hh=top+bh+plen+22,xs=i=>x0+(bodyW-tw)/2+i*pitch,yb=top+bh;
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);

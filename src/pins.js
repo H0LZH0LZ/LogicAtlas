@@ -194,6 +194,11 @@ function pfRule(c,t,raw,out){
     if(p)return [`Port ${p[1]}, Bit ${p[2]} (Ein-/Ausgang)`,`Port ${p[1]}, bit ${p[2]} (I/O)`]}
   return null}
 PF_CHIP["7448"]=PF_CHIP["7447"];
+// 4013/4027 (TI CD4013B, CD4027B): Setzen/Rücksetzen high-aktiv, Takt steigende Flanke
+PF_CHIP["4013"]={"D#":"Dateneingang D, Flipflop #§Data input D, flip-flop #","S#":"Setzen (high-aktiv), Flipflop #§Set (active high), flip-flop #",
+ "R#":"Rücksetzen (high-aktiv), Flipflop #§Reset (active high), flip-flop #","CLK#":"Takteingang, steigende Flanke (Flipflop #)§Clock input, rising edge (flip-flop #)"};
+PF_CHIP["4027"]={...PF_CHIP["4013"],"J#":"J-Eingang, Flipflop #§J input, flip-flop #","K#":"K-Eingang, Flipflop #§K input, flip-flop #"};
+delete PF_CHIP["4027"]["D#"];
 PF_CHIP["556"]=PF_CHIP["555"];
 PF_CHIP["741"]={"OFFSET N1":"Offset-Abgleich§Offset null","OFFSET N2":"Offset-Abgleich§Offset null"};
 PF_CHIP["LM339"]=PF_CHIP["LM393"]={"#OUT":"Ausgang, Komparator # (Open Collector)§Output, comparator # (open collector)"};

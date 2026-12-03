@@ -48,6 +48,7 @@ def("4013",{i:L("CLK1,R1,D1,S1,S2,D2,R2,CLK2"),f:(I,S,R)=>{const o={};
     if(I["S"+u])S[u]=1;else if(I["R"+u])S[u]=0;else if(R("CLK"+u))S[u]=I["D"+u];ffOut(o,"Q"+u,"~Q"+u,S[u])}return o}});
 def("4027",{i:L("CLK2,R2,K2,J2,S2,S1,J1,K1,R1,CLK1"),f:(I,S,R)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
+    if(I["S"+u]&&I["R"+u]){o["Q"+u]=1;o["~Q"+u]=1;continue}   // CD4027B Tabelle: S = R = 1 → Q = Q̄ = 1
     if(I["S"+u])S[u]=1;else if(I["R"+u])S[u]=0;else jk(S,u,I["J"+u],I["K"+u],R("CLK"+u));ffOut(o,"Q"+u,"~Q"+u,S[u])}return o}});
 def("4043",{i:L("R1,S1,EN,S2,R2,R3,S3,S4,R4"),f:(I,S)=>{const o={};
   for(const u of["1","2","3","4"]){S[u]=S[u]||0;if(I["S"+u])S[u]=1;else if(I["R"+u])S[u]=0;o["Q"+u]=I.EN?S[u]:"z"}return o}});

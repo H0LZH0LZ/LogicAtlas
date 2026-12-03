@@ -1475,50 +1475,50 @@ const CHIPS = [
  t:["2 NAND-Gatter, je 4 Eingänge","Dual 4-input NAND gate"],
  d:["Zwei NAND-Gatter mit je vier Eingängen, Pinbelegung wie beim 4002.","Two NAND gates with four inputs each, same pinout as the 4002."],
  u:["Zustandserkennung bei Zählern.","Detecting counter states."]},
-{id:"4069",s:"cmos",c:"gate",p:C6,g:HEXG("inv"),
+{id:"4069",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4069UB (SCHS054E)",q:"https://www.ti.com/lit/gpn/cd4069ub",d:"2026-12-03"},s:"cmos",c:"gate",p:C6,g:HEXG("inv"),
  t:["6 Inverter","Hex inverter"],
  d:["Sechs ungepufferte CMOS-Inverter. Durch ihr lineares Verhalten taugen sie auch als einfache Verstärker.","Six unbuffered CMOS inverters. Their linear behaviour also makes them usable as simple amplifiers."],
  u:["Quarz- und RC-Oszillatoren.","Crystal and RC oscillators."]},
-{id:"40106",s:"cmos",c:"gate",p:C6,g:HEXG("inv",{st:true}),
+{id:"40106",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD40106B (SCHS097F)",q:"https://www.ti.com/lit/gpn/cd40106b",d:"2026-12-03"},s:"cmos",c:"gate",p:C6,g:HEXG("inv",{st:true}),
  t:["6 Schmitt-Trigger-Inverter","Hex Schmitt-trigger inverter"],
  d:["Das CMOS-Gegenstück zum 7414: sechs Inverter mit Hysterese.","The CMOS counterpart of the 7414: six inverters with hysteresis."],
  u:["RC-Oszillatoren, Entprellen, Rechteckformung.","RC oscillators, debouncing, squaring signals."]},
-{id:"4049",s:"cmos",c:"gate",p:"VDD|1Y|1A|2Y|2A|3Y|3A|VSS|4A|4Y|5A|5Y|NC|6A|6Y|NC",
+{id:"4049",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4049UB (SCHS046L)",q:"https://www.ti.com/lit/gpn/cd4049ub",d:"2026-12-03"},s:"cmos",c:"gate",p:"VDD|1Y|1A|2Y|2A|3Y|3A|VSS|4A|4Y|5A|5Y|NC|6A|6Y|NC",
  g:[["inv",[3],2],["inv",[5],4],["inv",[7],6],["inv",[9],10],["inv",[11],12],["inv",[14],15]],
  t:["6 invertierende Puffer","Hex inverting buffer"],
  d:["Sechs Inverter mit hohem Ausgangsstrom. Ungewöhnlich: VDD an Pin 1. Die Eingänge vertragen mehr als VDD – gut zur Pegelwandlung.","Six inverters with high output current. Unusual: VDD on pin 1. Inputs tolerate more than VDD – good for level shifting."],
  u:["Pegelwandlung nach unten, Treiber, Oszillatoren.","Down-level shifting, drivers, oscillators."]},
-{id:"4050",s:"cmos",c:"gate",p:"VDD|1Y|1A|2Y|2A|3Y|3A|VSS|4A|4Y|5A|5Y|NC|6A|6Y|NC",
+{id:"4050",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4050B (SCHS046L)",q:"https://www.ti.com/lit/gpn/cd4050b",d:"2026-12-03"},s:"cmos",c:"gate",p:"VDD|1Y|1A|2Y|2A|3Y|3A|VSS|4A|4Y|5A|5Y|NC|6A|6Y|NC",
  g:[["buf",[3],2],["buf",[5],4],["buf",[7],6],["buf",[9],10],["buf",[11],12],["buf",[14],15]],
  t:["6 nicht invertierende Puffer","Hex non-inverting buffer"],
  d:["Nicht invertierende Variante des 4049 mit gleicher Pinbelegung.","Non-inverting version of the 4049 with the same pinout."],
  u:["Pegelwandlung von 5 V auf 3,3 V.","Level shifting from 5 V to 3.3 V."]},
-{id:"4070",s:"cmos",c:"gate",p:C4,g:C4G("xor"),
+{id:"4070",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4070B (SCHS055E)",q:"https://www.ti.com/lit/gpn/cd4070b",d:"2026-12-03"},s:"cmos",c:"gate",p:C4,g:C4G("xor"),
  t:["4 XOR-Gatter","Quad XOR gate"],d:["Vier CMOS-Exklusiv-ODER-Gatter.","Four CMOS exclusive-OR gates."],
  u:["Phasenvergleich, Paritätsprüfung.","Phase comparison, parity checking."]},
-{id:"4071",s:"cmos",c:"gate",p:C4,g:C4G("or"),
+{id:"4071",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4071B (SCHS056D)",q:"https://www.ti.com/lit/gpn/cd4071b",d:"2026-12-03"},s:"cmos",c:"gate",p:C4,g:C4G("or"),
  t:["4 ODER-Gatter","Quad OR gate"],d:["Vier CMOS-ODER-Gatter.","Four CMOS OR gates."],u:["Signale verknüpfen.","Combining signals."]},
-{id:"4077",s:"cmos",c:"gate",p:C4,g:C4G("xnor"),
+{id:"4077",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4077B (SCHS055E)",q:"https://www.ti.com/lit/gpn/cd4077b",d:"2026-12-03"},s:"cmos",c:"gate",p:C4,g:C4G("xnor"),
  t:["4 XNOR-Gatter","Quad XNOR gate"],
  d:["Vier Äquivalenz-Gatter: Der Ausgang ist 1, wenn beide Eingänge gleich sind.","Four equivalence gates: the output is 1 when both inputs are equal."],
  u:["Bitvergleich, Gleichheitserkennung.","Bit comparison, equality detection."]},
-{id:"4081",s:"cmos",c:"gate",p:C4,g:C4G("and"),
+{id:"4081",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4081B (SCHS057C)",q:"https://www.ti.com/lit/gpn/cd4081b",d:"2026-12-03"},s:"cmos",c:"gate",p:C4,g:C4G("and"),
  t:["4 UND-Gatter","Quad AND gate"],d:["Vier CMOS-UND-Gatter.","Four CMOS AND gates."],u:["Freigabelogik.","Enable logic."]},
-{id:"4093",s:"cmos",c:"gate",p:C4,g:C4G("nand",{st:true}),
+{id:"4093",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4093B (SCHS115D)",q:"https://www.ti.com/lit/gpn/cd4093b",d:"2026-12-03"},s:"cmos",c:"gate",p:C4,g:C4G("nand",{st:true}),
  t:["4 Schmitt-Trigger-NAND","Quad Schmitt-trigger NAND"],
  d:["NAND-Gatter mit Hysterese – ideal für Oszillatoren mit nur einem Widerstand und einem Kondensator.","NAND gates with hysteresis – ideal for oscillators with just one resistor and one capacitor."],
  u:["Taktgeber, Entprellen, Signalaufbereitung.","Clock generators, debouncing, signal conditioning."]},
-{id:"4013",s:"cmos",c:"ff",p:"Q1|~Q1|CLK1|R1|D1|S1|VSS|S2|D2|R2|CLK2|~Q2|Q2|VDD",
+{id:"4013",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4013B (SCHS023E)",q:"https://www.ti.com/lit/gpn/cd4013b",d:"2026-12-03"},s:"cmos",c:"ff",p:"Q1|~Q1|CLK1|R1|D1|S1|VSS|S2|D2|R2|CLK2|~Q2|Q2|VDD",
  e:[["D-FF",["S1","D1",">CLK1","R1"],["Q1","~Q1"]],["D-FF",["S2","D2",">CLK2","R2"],["Q2","~Q2"]]],
  t:["2 D-Flipflops mit Set/Reset","Dual D flip-flop with set/reset"],
  d:["Zwei D-Flipflops mit aktiv-high Set und Reset.","Two D flip-flops with active-high set and reset."],
  u:["Teiler durch 2, Ein/Aus mit einem Taster.","Divide-by-2, push-on/push-off with one button."]},
-{id:"4027",s:"cmos",c:"ff",p:"Q2|~Q2|CLK2|R2|K2|J2|S2|VSS|S1|J1|K1|R1|CLK1|~Q1|Q1|VDD",
+{id:"4027",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4027B (SCHS032D)",q:"https://www.ti.com/lit/gpn/cd4027b",d:"2026-12-03"},s:"cmos",c:"ff",p:"Q2|~Q2|CLK2|R2|K2|J2|S2|VSS|S1|J1|K1|R1|CLK1|~Q1|Q1|VDD",
  e:[["JK-FF",["S1","J1",">CLK1","K1","R1"],["Q1","~Q1"]],["JK-FF",["S2","J2",">CLK2","K2","R2"],["Q2","~Q2"]]],
  t:["2 JK-Flipflops mit Set/Reset","Dual JK flip-flop with set/reset"],
  d:["Zwei JK-Flipflops mit aktiv-high Set und Reset, getriggert auf die steigende Flanke.","Two JK flip-flops with active-high set and reset, triggered on the rising edge."],
  u:["Zähler, Teiler, Steuerungen.","Counters, dividers, control logic."]},
-{id:"4043",s:"cmos",c:"ff",p:"Q4|Q1|R1|S1|EN|S2|R2|VSS|Q2|Q3|R3|S3|NC|S4|R4|VDD",
+{id:"4043",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4043B (SCHS041D)",q:"https://www.ti.com/lit/gpn/cd4043b",d:"2026-12-03"},s:"cmos",c:"ff",p:"Q4|Q1|R1|S1|EN|S2|R2|VSS|Q2|Q3|R3|S3|NC|S4|R4|VDD",
  e:[1,2,3,4].map(i=>["RS-LATCH",["S"+i,"R"+i,"EN"],["Q"+i]]),
  t:["4 RS-Latches, Tri-State","Quad R-S latch, 3-state"],
  d:["Vier Speicher aus NOR-Gattern mit Setz- und Rücksetzeingang. EN schaltet alle Ausgänge ein oder hochohmig.","Four NOR-based latches with set and reset. EN switches all outputs on or to high impedance."],
@@ -1528,13 +1528,16 @@ const CHIPS = [
  t:["2 Präzisions-Monoflops","Dual precision monostable"],
  d:["Zwei nachtriggerbare Monoflops mit getrennten Eingängen für steigende und fallende Flanke.","Two retriggerable monostables with separate inputs for rising and falling edges."],
  u:["Impulsdehnung, Zeitverzögerung, Fehlimpulserkennung.","Pulse stretching, time delays, missing-pulse detection."]},
-{id:"4047",s:"cmos",c:"mono",p:"C|R|RC COMMON|~ASTABLE|ASTABLE|−TRIGGER|VSS|+TRIGGER|EXT RESET|Q|~Q|RETRIGGER|OSC OUT|VDD",
+{id:"4047",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4047B (SCHS044C)",q:"https://www.ti.com/lit/gpn/cd4047b",d:"2026-12-03"},s:"cmos",c:"mono",p:"C|R|RC COMMON|~ASTABLE|ASTABLE|−TRIGGER|VSS|+TRIGGER|EXT RESET|Q|~Q|RETRIGGER|OSC OUT|VDD",
  e:[["OSZILLATOR§OSCILLATOR",["C","R","RC COMMON","~ASTABLE","ASTABLE"],["OSC OUT"]],["MONOFLOP / TEILER§MONOSTABLE / DIVIDER",["+TRIGGER","−TRIGGER","RETRIGGER","EXT RESET"],["Q","~Q"]]],
+ f:{9:"Externes Rücksetzen (high-aktiv)§External reset (active high)",12:"Nachtriggern (steigende Flanke)§Retrigger (rising edge)",
+  1:"Zeitkondensator (zwischen Pin 1 und 3)§Timing capacitor (between pins 1 and 3)",2:"Zeitwiderstand (zwischen Pin 2 und 3)§Timing resistor (between pins 2 and 3)"},
  t:["Monoflop und astabiler Multivibrator","Monostable/astable multivibrator"],
  d:["Ein Baustein, zwei Betriebsarten: frei schwingend mit 50 % Tastverhältnis oder als Monoflop. Q und Q̄ liefern gegenphasige Signale.","One chip, two modes: free-running with 50 % duty cycle or as a monostable. Q and Q̄ deliver antiphase signals."],
  u:["Wechselrichter-Ansteuerung, Taktgeber, Zeitstufen.","Inverter drive, clock generators, timing stages."]},
-{id:"4017",s:"cmos",c:"cnt",p:"Q5|Q1|Q0|Q2|Q6|Q7|Q3|VSS|Q8|Q4|Q9|CO|~EN|CLK|RST|VDD",
+{id:"4017",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4017B (SCHS027C)",q:"https://www.ti.com/lit/gpn/cd4017b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"Q5|Q1|Q0|Q2|Q6|Q7|Q3|VSS|Q8|Q4|Q9|CO|~EN|CLK|RST|VDD",
  e:[["JOHNSON 5",[">CLK","~EN","RST"],["5 BIT"]],["DEK 1 AUS 10§DEC 1 OF 10",["5 BIT"],[...R(0,9,i=>"Q"+i),"CO"]]],
+ f:{13:"Takt sperren (CLOCK INHIBIT): high = gesperrt, low = zählt§Clock inhibit: high = inhibited, low = counting"},
  t:["Dezimalzähler mit 10 Ausgängen","Decade counter with 10 outputs"],
  d:["Johnson-Zähler: Mit jedem Takt wird der nächste von zehn Ausgängen aktiv. Zusammen mit dem 555 das Lauflicht-Duo schlechthin.","Johnson counter: each clock activates the next of ten outputs. Together with the 555 it is the classic chaser duo."],
  u:["Lauflichter, Sequenzer, Würfel.","Chasers, sequencers, dice."]},
@@ -2324,6 +2327,7 @@ def("4013",{i:L("CLK1,R1,D1,S1,S2,D2,R2,CLK2"),f:(I,S,R)=>{const o={};
     if(I["S"+u])S[u]=1;else if(I["R"+u])S[u]=0;else if(R("CLK"+u))S[u]=I["D"+u];ffOut(o,"Q"+u,"~Q"+u,S[u])}return o}});
 def("4027",{i:L("CLK2,R2,K2,J2,S2,S1,J1,K1,R1,CLK1"),f:(I,S,R)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
+    if(I["S"+u]&&I["R"+u]){o["Q"+u]=1;o["~Q"+u]=1;continue}   // CD4027B Tabelle: S = R = 1 → Q = Q̄ = 1
     if(I["S"+u])S[u]=1;else if(I["R"+u])S[u]=0;else jk(S,u,I["J"+u],I["K"+u],R("CLK"+u));ffOut(o,"Q"+u,"~Q"+u,S[u])}return o}});
 def("4043",{i:L("R1,S1,EN,S2,R2,R3,S3,S4,R4"),f:(I,S)=>{const o={};
   for(const u of["1","2","3","4"]){S[u]=S[u]||0;if(I["S"+u])S[u]=1;else if(I["R"+u])S[u]=0;o["Q"+u]=I.EN?S[u]:"z"}return o}});
@@ -2894,6 +2898,11 @@ function pfRule(c,t,raw,out){
     if(p)return [`Port ${p[1]}, Bit ${p[2]} (Ein-/Ausgang)`,`Port ${p[1]}, bit ${p[2]} (I/O)`]}
   return null}
 PF_CHIP["7448"]=PF_CHIP["7447"];
+// 4013/4027 (TI CD4013B, CD4027B): Setzen/Rücksetzen high-aktiv, Takt steigende Flanke
+PF_CHIP["4013"]={"D#":"Dateneingang D, Flipflop #§Data input D, flip-flop #","S#":"Setzen (high-aktiv), Flipflop #§Set (active high), flip-flop #",
+ "R#":"Rücksetzen (high-aktiv), Flipflop #§Reset (active high), flip-flop #","CLK#":"Takteingang, steigende Flanke (Flipflop #)§Clock input, rising edge (flip-flop #)"};
+PF_CHIP["4027"]={...PF_CHIP["4013"],"J#":"J-Eingang, Flipflop #§J input, flip-flop #","K#":"K-Eingang, Flipflop #§K input, flip-flop #"};
+delete PF_CHIP["4027"]["D#"];
 PF_CHIP["556"]=PF_CHIP["555"];
 PF_CHIP["741"]={"OFFSET N1":"Offset-Abgleich§Offset null","OFFSET N2":"Offset-Abgleich§Offset null"};
 PF_CHIP["LM339"]=PF_CHIP["LM393"]={"#OUT":"Ausgang, Komparator # (Open Collector)§Output, comparator # (open collector)"};

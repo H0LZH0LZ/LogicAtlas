@@ -24,7 +24,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 - `pk` (optional): Bauform-Text. Zweireihige Gehäuse (SOIC, TSSOP …) werden wie DIP gezeichnet. `TO-220`, `TO-220-5`, `TO-92`,
   `SOT-223`: Vorderansicht, Pin 1 links (`drawRow`), `tab` = Anschluss der Kühlfahne. `Board`/`Modul`: Draufsicht mit
   Stiftleisten (`drawBoard`), `hd:[[Kante L|R|T|B (L2… innere Reihe), Anzahl, "Name de§en"], …]` verbraucht `p` der Reihe nach,
-  `usb`/`ant` = Kante, `mcu` = Hauptchip. Bausteine in anderer Bauform gehören in die Baureihe `mod` (Abschnitt 7, optisch abgesetzt).
+  `usb`/`ant` = Kante, `usbt` = `B|mini|micro|C|A` (Buchse bzw. Stecker in Schrägansicht, `usbConn`), `dc` = Hohlbuchse, `btn` = Taster, `can` = Funkmodul mit Abschirmblech (`mcu` = Modulname), `pcb:"k"` = schwarze Platine, `mcu` = Hauptchip. Doppelleisten werden beide nach außen beschriftet (innere Reihe um eine halbe Teilung versetzt, keine Linie über die Platine). Bausteine in anderer Bauform gehören in die Baureihe `mod` (Abschnitt 7, optisch abgesetzt).
 - Diskrete Halbleiter (Baureihe `mod`, Gruppen `diode`, `bjt`, `fet`): `sym` = `npn|pnp|nmos|pmos|diode|zener|schottky`, Pinnamen sind
   Rollen (E/B/C, G/D/S, A/K), `pk` `TO-92|TO-220|SOT-223|SOT-23|TO-3|SOIC-8|DO-35|DO-41|DO-201AD|SMA`; `tr` = Datenblatt-Kennwerte
   (BJT: hfe, vbe, vsat, ic, vce · FET: vth, rds bei vgs, id, vds · Diode: vf bei if, ifmax, vr), daraus erzeugt `sim.js` Regler und Simulation.

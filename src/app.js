@@ -195,7 +195,7 @@ $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
  const OPT={dig:[0,1,2,3,4,5,6,7,8,9],dig1:[1,2,3,4,5,6,7,8,9],mul:[0,1,2,3,4,5,6,7,8,9,10,11],tol:[1,2,3,4,5,6,7,8,10,11],tcr:[0,1,2,3,4,5,6,7,8]};
  const NAME={dig1:["1. Ziffer","1st digit"],dig2:["2. Ziffer","2nd digit"],dig3:["3. Ziffer","3rd digit"],mul:["Multiplikator","Multiplier"],tol:["Toleranz","Tolerance"],tcr:["Temp.-Koeff.","Temp. coeff."]};
  const LAY={3:["dig1","dig2","mul"],4:["dig1","dig2","mul","tol"],5:["dig1","dig2","dig3","mul","tol"],6:["dig1","dig2","dig3","mul","tol","tcr"]};
- const POS={3:[96,146,180],4:[96,146,180,356],5:[96,146,176,206,356],6:[96,146,176,206,342,372]};   // Ringmitten: 1. Ring auf der linken Verdickung, dicht folgend; Toleranz/TK rechts
+ const POS={3:[96,142,174],4:[96,142,174,236],5:[96,142,172,202,252],6:[96,142,172,202,248,278]};   // Ringmitten: 1. Ring auf der linken Verdickung, dicht folgend; Toleranz/TK nach kleiner Lücke
  // Unterkante des Körpers an der Stelle x (Verdickungen 98, Mittelteil 86, Übergänge dazwischen)
  const bodyBot=x=>x<=112||x>=348?98:x>=134&&x<=326?86:x<134?98-12*(x-112)/22:86+12*(x-326)/22;
  const opts=k=>k==="dig1"?OPT.dig1:k.startsWith("dig")?OPT.dig:OPT[k];
@@ -218,19 +218,19 @@ $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
  const tol=()=>n===3?20:C[st.tol][4];
  const BODY="M62,34 C62,26 70,22 80,22 L112,22 C122,22 124,34 134,34 L326,34 C336,34 338,22 348,22 L380,22 C390,22 398,26 398,34 L398,86 C398,94 390,98 380,98 L348,98 C338,98 336,86 326,86 L134,86 C124,86 122,98 112,98 L80,98 C70,98 62,94 62,86 Z";
  function draw(){const L=LAY[n],xs=POS[n],cw=440/L.length,l=root.lang;
-  // Widerstand mit Ringen; geschwungene Linie in Ringfarbe vom Ring zu seinem Wertefeld
-  let h=`<defs><clipPath id="rcClip"><path d="${BODY}"/></clipPath><linearGradient id="rcShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>
+  // Widerstand mit Ringen; gerade Linie in Ringfarbe mit weichem Schein vom Ring zu seinem Wertefeld
+  let h=`<defs><clipPath id="rcClip"><path d="${BODY}"/></clipPath><filter id="rcGlow" x="-50%" y="-20%" width="200%" height="140%"><feGaussianBlur stdDeviation="2.4"/></filter><linearGradient id="rcShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>
    <line class="rc-lead" x1="6" y1="60" x2="62" y2="60"/><line class="rc-lead" x1="398" y1="60" x2="454" y2="60"/><path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
   L.forEach((k,i)=>h+=`<rect x="${xs[i]-9}" y="18" width="18" height="84" style="fill:var(--rc${st[k]})"/>`);
   h+=`<path d="${BODY}" fill="url(#rcShade)"/></g><path class="rc-edge" d="${BODY}"/>`;
-  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw,y0=bodyBot(x)-1,d=`M${x},${y0} C${x},${y0+30} ${cx},118 ${cx},150`;
-   h+=`<path class="rc-cono" d="${d}"/><path class="rc-con" d="${d}" style="stroke:var(--rc${st[k]})"/>`});
+  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw,y0=bodyBot(x)-1,d=`M${x},${y0} L${cx},149`,c=`stroke:var(--rc${st[k]})`;
+   h+=`<path class="rc-glo" d="${d}" style="${st[k]===0||st[k]===9?"stroke:var(--mute)":c}"/><path class="rc-con" d="${d}" style="${c}"/>`});
   L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<rect class="rc-hit" data-k="${k}" x="${x-10}" y="10" width="20" height="96"/><rect class="rc-hit" data-k="${k}" x="${cx-cw/2+1}" y="108" width="${cw-2}" height="42"/>`});
   svg.innerHTML=h;
   // Wertefelder: eingebbar, wischbar, Ringname und Farbe darunter
   chips.style.setProperty("--n",L.length);chips.dataset.n=L.length;
   chips.innerHTML=L.map(k=>{const c=st[k];return `<div class="rc-cell" data-k="${k}"><input class="rc-chip ${LIGHT.has(c)?"dk":"lt"}" style="background:var(--rc${c})" value="${chip(k,c,l)}" inputmode="${k.startsWith("dig")?"numeric":"text"}" autocomplete="off" aria-label="${NAME[k][l==="en"?1:0]}">
-    <span class="rn">${two(NAME[k][0],NAME[k][1])}</span><span class="rn">${two(C[c][0],C[c][1])}</span></div>`}).join("");
+    <span class="rn">${n===6&&k==="mul"?two("Multipl.","Multipl."):two(NAME[k][0],NAME[k][1])}</span><span class="rn">${two(C[c][0],C[c][1])}</span></div>`}).join("");
   const v=value(),t=tol(),tc=n===6?` · ${C[st.tcr][5]} ppm/K`:"";
   res.innerHTML=`<b>${two(fmtR(v,"de")+" ± "+fmtN(t,"de")+" %",fmtR(v,"en")+" ± "+fmtN(t,"en")+" %")}</b><span>${two(fmtR(v*(1-t/100),"de")+" … "+fmtR(v*(1+t/100),"de")+tc,fmtR(v*(1-t/100),"en")+" … "+fmtR(v*(1+t/100),"en")+tc)}</span>`;
   R.querySelectorAll(".rc-tabs button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.n===n)));

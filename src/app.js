@@ -186,7 +186,8 @@ $('find').onsubmit=e=>{e.preventDefault();const q=$('q').value,list=findChips(q)
 $('findres').onclick=e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();goChip(CHIPS.find(c=>c.id===a.dataset.id))};
 $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
 
-// ───────────── Widerstandsrechner: Farbringe nach IEC 60062:2016 (3–6 Ringe), Ringe direkt am Widerstand wischen, Wert darunter eingeben ─────────────
+// ───────────── Widerstandsrechner: Farbringe nach IEC 60062:2016 (3–6 Ringe). Ringe am Widerstand oder an ihrem Wertefeld wischen,
+// in ein Wertefeld tippen und einen Wert eingeben, oder unten den Gesamtwert eingeben ─────────────
 {const C=[["schwarz","black",0,1,null,250],["braun","brown",1,10,1,100],["rot","red",2,100,2,50],["orange","orange",3,1e3,0.05,15],
   ["gelb","yellow",4,1e4,0.02,25],["grün","green",5,1e5,0.5,20],["blau","blue",6,1e6,0.25,10],["violett","violet",7,1e7,0.1,5],
   ["grau","grey",8,1e8,0.01,1],["weiß","white",9,1e9,null,null],["gold","gold",null,0.1,5,null],["silber","silver",null,0.01,10,null]];
@@ -194,8 +195,7 @@ $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
  const OPT={dig:[0,1,2,3,4,5,6,7,8,9],dig1:[1,2,3,4,5,6,7,8,9],mul:[0,1,2,3,4,5,6,7,8,9,10,11],tol:[1,2,3,4,5,6,7,8,10,11],tcr:[0,1,2,3,4,5,6,7,8]};
  const NAME={dig1:["1. Ziffer","1st digit"],dig2:["2. Ziffer","2nd digit"],dig3:["3. Ziffer","3rd digit"],mul:["Multiplikator","Multiplier"],tol:["Toleranz","Tolerance"],tcr:["Temp.-Koeff.","Temp. coeff."]};
  const LAY={3:["dig1","dig2","mul"],4:["dig1","dig2","mul","tol"],5:["dig1","dig2","dig3","mul","tol"],6:["dig1","dig2","dig3","mul","tol","tcr"]};
- // Lage der Ringe auf dem Körper (x-Mitte); erster Ring auf der linken Verdickung, Toleranz (und TK) rechts abgesetzt
- const POS={3:[96,150,196],4:[96,150,196,352],5:[96,140,176,212,352],6:[96,140,176,212,330,370]};
+ const POS={3:[96,150,196],4:[96,150,196,352],5:[96,140,176,212,352],6:[96,140,176,212,330,370]};   // Ringmitten auf dem Körper
  const opts=k=>k==="dig1"?OPT.dig1:k.startsWith("dig")?OPT.dig:OPT[k];
  const fmtN=(v,l)=>(+v.toPrecision(4)).toString().replace(".",l==="de"?",":".");
  const UNITS=[[1e9,"GΩ"],[1e6,"MΩ"],[1e3,"kΩ"],[1,"Ω"]],unitOf=v=>UNITS.find(([d])=>v>=d)||UNITS[3];
@@ -204,59 +204,60 @@ $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
    if(k==="tol")return "±"+fmtN(e[4],l)+" %";return e[5]+" ppm"};
  let n=4,st={dig1:4,dig2:7,dig3:0,mul:2,tol:10,tcr:1};
  const R=$("rcalc");
- R.innerHTML=`<p data-l="de">Ringe direkt am Widerstand nach oben oder unten wischen (am Rechner: Mausrad oder Pfeiltasten) – oder unten den Wert eingeben. Farben, Ziffern, Multiplikatoren, Toleranzen und Temperaturkoeffizienten nach IEC 60062; bei drei Ringen gilt ±20 %.</p>
-  <p data-l="en">Swipe the rings up or down right on the resistor (on a computer: mouse wheel or arrow keys) – or enter the value below. Colours, digits, multipliers, tolerances and temperature coefficients per IEC 60062; three rings mean ±20 %.</p>
+ R.innerHTML=`<p data-l="de">Ringe am Widerstand oder an ihrem Wertefeld nach oben oder unten wischen (am Rechner: Mausrad oder Pfeiltasten), ins Wertefeld tippen und eine Zahl eingeben – oder unten den Gesamtwert. Farben, Ziffern, Multiplikatoren, Toleranzen und Temperaturkoeffizienten nach IEC 60062; bei drei Ringen gilt ±20 %.</p>
+  <p data-l="en">Swipe a ring up or down on the resistor or on its value box (on a computer: mouse wheel or arrow keys), tap a value box and type a number – or enter the total value below. Colours, digits, multipliers, tolerances and temperature coefficients per IEC 60062; three rings mean ±20 %.</p>
   <div class="rc-tabs" role="tablist">${[3,4,5,6].map(k=>`<button type="button" role="tab" data-n="${k}">${k} ${two("Ringe","rings")}</button>`).join("")}</div>
-  <svg class="rc-svg" viewBox="0 0 460 214" role="img" aria-label="Widerstand / resistor"></svg>
+  <div class="rc-wrap"><svg class="rc-svg" viewBox="0 0 460 150" role="img" aria-label="Widerstand / resistor"></svg><div class="rc-chips"></div></div>
   <label class="rc-lab"><span data-l="de">Widerstandswert</span><span data-l="en">Resistance</span></label>
   <div class="rc-in"><input class="rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="rc-unit" aria-label="Einheit / unit">${UNITS.slice().reverse().map(([d,u])=>`<option value="${d}">${u}</option>`).join("")}</select></div>
   <div class="rc-res"></div>`;
- const svg=R.querySelector("svg"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val"),uni=R.querySelector(".rc-unit");
+ const svg=R.querySelector("svg"),chips=R.querySelector(".rc-chips"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val"),uni=R.querySelector(".rc-unit");
  const value=()=>{const d=LAY[n].filter(k=>k.startsWith("dig")).map(k=>C[st[k]][2]).join("");return +d*C[st.mul][3]};
  const tol=()=>n===3?20:C[st.tol][4];
- // Körper wie ein Kohleschicht-Widerstand: Verdickungen an beiden Enden, schlanker Mittelteil
  const BODY="M62,34 C62,26 70,22 80,22 L112,22 C122,22 124,34 134,34 L326,34 C336,34 338,22 348,22 L380,22 C390,22 398,26 398,34 L398,86 C398,94 390,98 380,98 L348,98 C338,98 336,86 326,86 L134,86 C124,86 122,98 112,98 L80,98 C70,98 62,94 62,86 Z";
- function draw(){const L=LAY[n],xs=POS[n];
+ function draw(){const L=LAY[n],xs=POS[n],cw=440/L.length,l=root.lang;
+  // Widerstand mit Ringen; geschwungene Linie in Ringfarbe vom Ring zu seinem Wertefeld
   let h=`<defs><clipPath id="rcClip"><path d="${BODY}"/></clipPath><linearGradient id="rcShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>
-   <line class="rc-lead" x1="6" y1="60" x2="62" y2="60"/><line class="rc-lead" x1="398" y1="60" x2="454" y2="60"/>
-   <path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
+   <line class="rc-lead" x1="6" y1="60" x2="62" y2="60"/><line class="rc-lead" x1="398" y1="60" x2="454" y2="60"/><path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
   L.forEach((k,i)=>h+=`<rect x="${xs[i]-9}" y="18" width="18" height="84" style="fill:var(--rc${st[k]})"/>`);
   h+=`<path d="${BODY}" fill="url(#rcShade)"/></g><path class="rc-edge" d="${BODY}"/>`;
-  // Verbindung zum Wertefeld, Wertefeld in Ringfarbe, Ringname darunter; Wischfläche über die ganze Spalte
-  // Wertefelder gleichmäßig verteilt unter dem Widerstand, mit einem Band in Ringfarbe zum Ring verbunden; Ringname und Farbe darunter.
-  // Wischfläche: der Ring auf dem Körper und die ganze Spalte des Wertefelds
-  const cw=440/L.length,w=Math.min(cw-6,72);
-  L.forEach((k,i)=>{const x=xs[i],c=st[k],cx=10+(i+.5)*cw;
-   h+=`<path d="M${x-9},101 L${x+9},101 L${cx+9},140 L${cx-9},140 Z" style="fill:var(--rc${c});opacity:.3"/>
-    <rect class="rc-chip" x="${cx-w/2}" y="140" width="${w}" height="28" rx="5" style="fill:var(--rc${c})"/>
-    <text class="rc-ct ${LIGHT.has(c)?"dk":"lt"}" x="${cx}" y="158.5" text-anchor="middle" data-l="de">${chip(k,c,"de")}</text><text class="rc-ct ${LIGHT.has(c)?"dk":"lt"}" x="${cx}" y="158.5" text-anchor="middle" data-l="en">${chip(k,c,"en")}</text>
-    <text class="rc-rn" x="${cx}" y="186" text-anchor="middle" data-l="de">${NAME[k][0]}</text><text class="rc-rn" x="${cx}" y="186" text-anchor="middle" data-l="en">${NAME[k][1]}</text>
-    <text class="rc-rn" x="${cx}" y="201" text-anchor="middle" data-l="de">${C[c][0]}</text><text class="rc-rn" x="${cx}" y="201" text-anchor="middle" data-l="en">${C[c][1]}</text>
-    <rect class="rc-hit" data-k="${k}" x="${x-10}" y="10" width="20" height="92"/>
-    <rect class="rc-hit" data-k="${k}" x="${cx-cw/2+1}" y="104" width="${cw-2}" height="110" tabindex="0" role="slider" aria-label="${NAME[k][1]}: ${C[c][1]}"/>`});
+  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<path class="rc-con" d="M${x},${i===0||k==="tol"||k==="tcr"?99:87} C${x},128 ${cx},118 ${cx},150" style="stroke:var(--rc${st[k]})"/>`});
+  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<rect class="rc-hit" data-k="${k}" x="${x-10}" y="10" width="20" height="96"/><rect class="rc-hit" data-k="${k}" x="${cx-cw/2+1}" y="108" width="${cw-2}" height="42"/>`});
   svg.innerHTML=h;
+  // Wertefelder: eingebbar, wischbar, Ringname und Farbe darunter
+  chips.style.setProperty("--n",L.length);
+  chips.innerHTML=L.map(k=>{const c=st[k];return `<div class="rc-cell" data-k="${k}"><input class="rc-chip ${LIGHT.has(c)?"dk":"lt"}" style="background:var(--rc${c})" value="${chip(k,c,l)}" inputmode="${k.startsWith("dig")?"numeric":"text"}" autocomplete="off" aria-label="${NAME[k][l==="en"?1:0]}">
+    <span class="rn">${two(NAME[k][0],NAME[k][1])}</span><span class="rn">${two(C[c][0],C[c][1])}</span></div>`}).join("");
   const v=value(),t=tol(),tc=n===6?` · ${C[st.tcr][5]} ppm/K`:"";
   res.innerHTML=`<b>${two(fmtR(v,"de")+" ± "+fmtN(t,"de")+" %",fmtR(v,"en")+" ± "+fmtN(t,"en")+" %")}</b><span>${two(fmtR(v*(1-t/100),"de")+" … "+fmtR(v*(1+t/100),"de")+tc,fmtR(v*(1-t/100),"en")+" … "+fmtR(v*(1+t/100),"en")+tc)}</span>`;
   R.querySelectorAll(".rc-tabs button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.n===n)));
-  if(document.activeElement!==inp&&document.activeElement!==uni){const [d]=unitOf(v);uni.value=d;inp.value=fmtN(v/d,root.lang)}}
- const step=(k,d)=>{const o=opts(k),i=o.indexOf(st[k]);st[k]=o[(i+d+o.length)%o.length];draw();
-   const el2=svg.querySelector(`.rc-hit[data-k="${k}"][tabindex]`);if(el2&&kbd)el2.focus()};
- let kbd=false;
+  if(document.activeElement!==inp&&document.activeElement!==uni){const [d]=unitOf(v);uni.value=d;inp.value=fmtN(v/d,l)}}
+ const step=(k,d)=>{const o=opts(k),i=o.indexOf(st[k]);st[k]=o[(i+d+o.length)%o.length];draw()};
  R.querySelector(".rc-tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=value();n=+b.dataset.n;setVal(v);draw()};
- // Wischen: senkrecht ziehen, je 18 px ein Schritt (nach oben = nächste Farbe); Mausrad und Pfeiltasten
+ // Wischen: senkrecht ziehen, je 18 px ein Schritt (nach oben = nächste Farbe); ein Tippen ohne Wischen auf ein Wertefeld öffnet die Eingabe
  let drag=null;
- svg.addEventListener("pointerdown",e=>{const r=e.target.closest(".rc-hit");if(!r)return;drag={k:r.dataset.k,y:e.clientY};svg.setPointerCapture(e.pointerId);e.preventDefault()});
- svg.addEventListener("pointermove",e=>{if(!drag)return;const d=e.clientY-drag.y;if(Math.abs(d)>=18){kbd=false;step(drag.k,d<0?1:-1);drag.y=e.clientY}});
- const end=()=>drag=null;svg.addEventListener("pointerup",end);svg.addEventListener("pointercancel",end);
- svg.addEventListener("wheel",e=>{const r=e.target.closest(".rc-hit");if(!r)return;e.preventDefault();kbd=false;step(r.dataset.k,e.deltaY<0?1:-1)},{passive:false});
- svg.addEventListener("keydown",e=>{const r=e.target.closest(".rc-hit");if(!r||!/^Arrow(Up|Down)$/.test(e.key))return;e.preventDefault();kbd=true;step(r.dataset.k,e.key==="ArrowUp"?1:-1)});
- // Werteingabe mit Einheit; erlaubt auch Kurzformen wie 4k7, 1M5, 470R
+ R.addEventListener("pointerdown",e=>{const t=e.target.closest(".rc-hit,.rc-cell");if(!t||document.activeElement===e.target)return;
+   drag={k:t.dataset.k,y:e.clientY,moved:false,cell:t.classList.contains("rc-cell")};e.preventDefault();try{t.setPointerCapture(e.pointerId)}catch(x){}});
+ R.addEventListener("pointermove",e=>{if(!drag)return;const d=e.clientY-drag.y;if(Math.abs(d)>=18){step(drag.k,d<0?1:-1);drag.y=e.clientY;drag.moved=true}});
+ R.addEventListener("pointerup",e=>{if(drag&&drag.cell&&!drag.moved){const c=chips.querySelector(`.rc-cell[data-k="${drag.k}"] input`);if(c){c.focus();c.select()}}drag=null});
+ R.addEventListener("pointercancel",()=>drag=null);
+ R.addEventListener("wheel",e=>{const t=e.target.closest(".rc-hit,.rc-cell");if(!t)return;e.preventDefault();step(t.dataset.k,e.deltaY<0?1:-1)},{passive:false});
+ chips.addEventListener("keydown",e=>{const c=e.target.closest(".rc-cell");if(!c)return;
+   if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();const k=c.dataset.k;step(k,e.key==="ArrowUp"?1:-1);chips.querySelector(`.rc-cell[data-k="${k}"] input`).focus()}
+   else if(e.key==="Enter")e.target.blur()});
+ // Eingabe in ein Wertefeld: Ziffer, Multiplikator (z. B. 1k, 100, 0,1), Toleranz in % oder Temperaturkoeffizient in ppm/K
+ const num=t=>{t=t.replace(/[×x±%Ω\s]|ppm.*$/gi,"").replace(",",".");const m=/^(\d*\.?\d*)([kKmMgG]?)$/.exec(t);if(!m||!m[1])return NaN;return parseFloat(m[1])*({"":1,k:1e3,K:1e3,m:1e6,M:1e6,g:1e9,G:1e9}[m[2]])};
+ chips.addEventListener("change",e=>{const c=e.target.closest(".rc-cell");if(!c)return;const k=c.dataset.k,v=num(e.target.value),near=(a,b)=>a!=null&&Math.abs(a-b)<=1e-9*Math.max(1,b);
+   const hit=opts(k).find(i=>k.startsWith("dig")?C[i][2]===v:k==="mul"?near(C[i][3],v):k==="tol"?near(C[i][4],v):C[i][5]===v);
+   if(hit!=null)st[k]=hit;draw()});
+ // Gesamtwert mit Einheit; Kurzformen wie 4k7, 1M5, 470R
  function parse(t){t=t.trim().replace(/Ω|ohm/gi,"").replace(/\s/g,"").replace(",",".");const m=/^(\d*\.?\d*)([RrkKmMgG]?)(\d*)$/.exec(t);if(!m||!(m[1]||m[3]))return null;
-  const mul={"":+uni.value,r:1,R:1,k:1e3,K:1e3,m:1e6,M:1e6,g:1e9,G:1e9}[m[2]];const num=m[3]?parseFloat((m[1]||"0")+"."+m[3]):parseFloat(m[1]);return num*mul}
+  const mul={"":+uni.value,r:1,R:1,k:1e3,K:1e3,m:1e6,M:1e6,g:1e9,G:1e9}[m[2]];const nn=m[3]?parseFloat((m[1]||"0")+"."+m[3]):parseFloat(m[1]);return nn*mul}
  function setVal(v){if(!(v>0))return;const nd=n>=5?3:2;let e=Math.floor(Math.log10(v))-(nd-1);if(Math.round(v/10**e)>=10**nd)e++;
   e=Math.max(-2,Math.min(9,e));const mant=Math.max(10**(nd-1),Math.min(10**nd-1,Math.round(v/10**e)));
   const ds=String(mant).split("").map(Number);st.dig1=ds[0];st.dig2=ds[1];if(nd===3)st.dig3=ds[2];st.mul=e>=0?e:e===-1?10:11}
  const fromInput=()=>{const v=parse(inp.value);if(v){setVal(v);draw()}};
  inp.addEventListener("input",fromInput);uni.addEventListener("change",fromInput);
  inp.addEventListener("change",()=>{const v=value(),[d]=unitOf(v);uni.value=d;inp.value=fmtN(v/d,root.lang)});
+ new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:["lang"]});   // Komma/Punkt in den Feldern nach Sprache
  draw()}

@@ -33,7 +33,7 @@ const CATS = {
  reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
  bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"],
  timer:["Timer","Timers"], opamp:["Operationsverstärker","Operational amplifiers"], cmp:["Komparatoren","Comparators"],
- drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], diode:["Dioden","Diodes"], bjt:["Bipolartransistoren","Bipolar transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp:["ESP-Module und -Boards","ESP modules and boards"],
+ drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], diode:["Dioden","Diodes"], bjt:["Transistoren","Transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp:["ESP-Module und -Boards","ESP modules and boards"],
  memory:["Speicher","Memory"], per:["Busbausteine (I²C, SPI)","Bus peripherals (I²C, SPI)"],
  cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"],
 };

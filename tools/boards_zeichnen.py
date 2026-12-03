@@ -1,0 +1,186 @@
+# Zeichnet die Boards ohne Fritzing-Vorlage im Fritzing-Stil (Steckplatinen-Ansicht, flache Farben, Stiftleisten mit
+# vergoldeten Stiften, Bestückungsdruck in OCR-A) und schreibt src/fzx.js: Object.assign(FZ, {id: {vb, rot, k, pins, svg}}).
+# Einheiten wie Fritzing: 72 je Zoll (Rastermaß 2,54 mm = 7,2). pins in der Reihenfolge von p (data.js).
+# Aufruf: python3 tools/boards_zeichnen.py
+import json, math, pathlib
+
+MM = 72 / 25.4
+OCR = "font-family=\"OCRA,'OCR A Std','OCR A Extended',monospace\""
+
+def f(v): return f"{v:.2f}".rstrip("0").rstrip(".")
+
+class S:
+    def __init__(self): self.o = []
+    def add(self, s): self.o.append(s); return self
+    def rect(self, x, y, w, h, fill, rx=0, stroke=None, sw=0.3, extra=""):
+        st = f' stroke="{stroke}" stroke-width="{f(sw)}"' if stroke else ""
+        return self.add(f'<rect x="{f(x)}" y="{f(y)}" width="{f(w)}" height="{f(h)}"{f" rx=\"{f(rx)}\"" if rx else ""} fill="{fill}"{st}{extra}/>')
+    def circ(self, x, y, r, fill, stroke=None, sw=0.3):
+        st = f' stroke="{stroke}" stroke-width="{f(sw)}"' if stroke else ""
+        return self.add(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(r)}" fill="{fill}"{st}/>')
+    def path(self, d, fill="none", stroke=None, sw=0.3, extra=""):
+        st = f' stroke="{stroke}" stroke-width="{f(sw)}"' if stroke else ""
+        return self.add(f'<path d="{d}" fill="{fill}"{st}{extra}/>')
+    def text(self, x, y, t, size=2.6, fill="#fff", anchor="middle", rot=0, bold=False):
+        tr = f' transform="rotate({rot} {f(x)} {f(y)})"' if rot else ""
+        return self.add(f'<text x="{f(x)}" y="{f(y)}" {OCR} font-size="{f(size)}" fill="{fill}" text-anchor="{anchor}"{" font-weight=\"bold\"" if bold else ""}{tr}>{t}</text>')
+    def g(self, tr, inner): return self.add(f'<g transform="{tr}">{"".join(inner.o)}</g>')
+
+# ── Bauteile im Fritzing-Stil
+def hdr(s, x, y):   # Stift einer Stiftleiste (Draufsicht): schwarzer Kunststoffwürfel mit Fase, vergoldeter Vierkantstift
+    s.rect(x-3.6, y-3.6, 7.2, 7.2, "#2A2A29"); s.rect(x-3.0, y-3.0, 6.0, 6.0, "#373737"); s.rect(x-2.4, y-2.4, 4.8, 4.8, "#474747")
+    s.rect(x-1.3, y-1.3, 2.6, 2.6, "#9A916C"); s.path(f"M{f(x-1.3)},{f(y-1.3)}h2.6l-0.5,0.5h-1.6z", "#B8AF82"); s.path(f"M{f(x-1.3)},{f(y+1.3)}h2.6l-0.5,-0.5h-1.6z", "#80795B")
+def hole(s, x, y, r=1.8): s.circ(x, y, r+0.6, "#9A916C"); s.circ(x, y, r, "#FFFFFF")
+def qfn(s, x, y, a, rot=0, label=None, lsize=2.0):
+    t = S(); n = max(4, int(a/1.0)); p = ""
+    for i in range(n):
+        o = -a/2+0.8+i*(a-1.6)/(n-1)
+        p += f"M{f(x+o)},{f(y-a/2-0.7)}v0.7M{f(x+o)},{f(y+a/2)}v0.7M{f(x-a/2-0.7)},{f(y+o)}h0.7M{f(x+a/2)},{f(y+o)}h0.7"
+    t.path(p, stroke="#8C8C8C", sw=0.45); t.rect(x-a/2, y-a/2, a, a, "#333333", 0.4); t.circ(x-a/2+1.2, y-a/2+1.2, 0.45, "#8C8C8C")
+    if label: t.text(x, y+lsize*0.35, label, lsize, "#8C8C8C")
+    s.g(f"rotate({rot} {f(x)} {f(y)})", t)
+def soic(s, x, y, w, h, label=None, vert=True):
+    p = ""
+    for i in range(4):
+        o = -h/2+1.4+i*(h-2.8)/3
+        p += f"M{f(x-w/2-1.2)},{f(y+o)}h1.2M{f(x+w/2)},{f(y+o)}h1.2" if vert else f"M{f(x+o)},{f(y-w/2-1.2)}v1.2M{f(x+o)},{f(y+w/2)}v1.2"
+    s.path(p, stroke="#8C8C8C", sw=0.7)
+    s.rect(x-w/2, y-h/2, w, h, "#333333", 0.3) if vert else s.rect(x-h/2, y-w/2, h, w, "#333333", 0.3)
+    if label: s.text(x, y+0.7, label, 1.6, "#8C8C8C", rot=-90 if vert else 0)
+def sot23(s, x, y, rot=0):
+    t = S(); t.rect(x-1.5, y-0.8, 3.0, 1.6, "#333333", 0.2)
+    for o in (-1.0, 1.0): t.rect(x+o-0.25, y+0.8, 0.5, 0.7, "#AAAAAA")
+    t.rect(x-0.25, y-1.5, 0.5, 0.7, "#AAAAAA"); s.g(f"rotate({rot} {f(x)} {f(y)})", t)
+def sot223(s, x, y, rot=0):
+    t = S(); t.rect(x-1.6, y-3.6, 3.2, 1.6, "#AAAAAA"); t.rect(x-3.3, y-2.0, 6.6, 3.6, "#333333", 0.3)
+    for o in (-2.3, 0, 2.3): t.rect(x+o-0.35, y+1.6, 0.7, 1.4, "#AAAAAA")
+    s.g(f"rotate({rot} {f(x)} {f(y)})", t)
+def res(s, x, y, rot=0, body="#333333"):   # SMD 0603: Körper mit verzinnten Enden
+    t = S(); t.rect(x-2.2, y-1.0, 4.4, 2.0, "#DDDDDD", 0.2); t.rect(x-1.4, y-1.0, 2.8, 2.0, body); s.g(f"rotate({rot} {f(x)} {f(y)})", t)
+def cap(s, x, y, rot=0): res(s, x, y, rot, "#C9A06A")
+def led(s, x, y, col, rot=0):
+    t = S(); t.rect(x-2.2, y-1.1, 4.4, 2.2, "#DDDDDD", 0.2); t.rect(x-1.3, y-1.1, 2.6, 2.2, "#F4F4F4"); t.rect(x-0.8, y-0.7, 1.6, 1.4, col, 0.2)
+    s.g(f"rotate({rot} {f(x)} {f(y)})", t)
+def xtal(s, x, y, w=4.6, h=3.4):
+    s.rect(x-w/2, y-h/2, w, h, "#8C8C8C", 0.4); s.rect(x-w/2+0.5, y-h/2+0.5, w-1, h-1, "#CCCCCC", 0.3)
+def button(s, x, y, w=8.4, h=6.0):   # SMD-Taster: Metallrahmen mit schwarzem Stößel
+    s.rect(x-w/2-0.8, y-h/2+0.6, 0.8, 1.6, "#AAAAAA"); s.rect(x+w/2, y-h/2+0.6, 0.8, 1.6, "#AAAAAA")
+    s.rect(x-w/2-0.8, y+h/2-2.2, 0.8, 1.6, "#AAAAAA"); s.rect(x+w/2, y+h/2-2.2, 0.8, 1.6, "#AAAAAA")
+    s.rect(x-w/2, y-h/2, w, h, "#DDDDDD", 0.5, "#AAAAAA"); s.circ(x, y, min(w, h)*0.3, "#333333")
+def usbc(s, x, y):   # USB-C-Buchse, Draufsicht, Öffnung oben (y = Vorderkante)
+    w, d = 25.0, 20.0
+    s.rect(x-w/2-1.4, y+d*0.55, 1.6, 3.0, "#AAAAAA"); s.rect(x+w/2-0.2, y+d*0.55, 1.6, 3.0, "#AAAAAA")
+    s.rect(x-w/2, y, w, d, "#DDDDDD", 3.0, "#AAAAAA", 0.4); s.rect(x-w/2+1.5, y+1.2, w-3, d*0.42, "#CCCCCC", 2.2)
+    s.path(f"M{f(x-w/2+2)},{f(y+d*0.68)}h{f(w-4)}", stroke="#AAAAAA", sw=0.4)
+    for i in range(8): s.rect(x-7.0+i*2.0-0.4, y+d, 0.8, 1.6, "#9A916C")
+def usbmicro(s, x, y):   # Micro-USB, Öffnung unten (y = Vorderkante)
+    w, d = 21.0, 15.0
+    s.rect(x-w/2-1.4, y-d*0.6, 1.6, 3.0, "#AAAAAA"); s.rect(x+w/2-0.2, y-d*0.6, 1.6, 3.0, "#AAAAAA")
+    s.rect(x-w/2, y-d, w, d, "#DDDDDD", 0.8, "#AAAAAA", 0.4); s.rect(x-w/2-0.8, y-2.0, w+1.6, 2.0, "#CCCCCC", 0.4, "#AAAAAA", 0.3)
+    s.path(f"M{f(x-w/2+2)},{f(y-d*0.5)}h{f(w-4)}", stroke="#AAAAAA", sw=0.4)
+def usba_plug(s, x, y):   # USB-A-Stecker (Board im Stick-Format), ragt nach oben heraus; y = Platinenkante
+    w, d = 34.0, 34.0
+    s.rect(x-w/2, y-d, w, d+4, "#DDDDDD", 0.8, "#AAAAAA", 0.4)
+    for o in (-1, 1): s.rect(x+o*7.5-2.4, y-d+4, 4.8, 3.6, "#555555", 0.3)
+    s.path(f"M{f(x-w/2+1)},{f(y-d+1.4)}h{f(w-2)}", stroke="#AAAAAA", sw=0.4)
+def shield(s, x, y, w, h, lines, size=2.6):
+    s.rect(x, y, w, h, "#DDDDDD", 0.8, "#AAAAAA", 0.5); s.rect(x+1.2, y+1.2, w-2.4, h-2.4, "none", 0.6, "#CCCCCC", 0.4)
+    for i, t in enumerate(lines): s.text(x+w/2, y+h/2+(i-(len(lines)-1)/2)*size*1.45+size*0.35, t, size*(1.25 if i == 0 else 1), "#8C8C8C", bold=(i == 0))
+def meander(s, x, y, w, h, n):
+    d = f"M{f(x)},{f(y+h)}"
+    for i in range(n):
+        xx = x+i*w/n
+        d += f"V{f(y)}H{f(xx+w/n/2)}V{f(y+h-2.4)}H{f(xx+w/n)}"
+    d += f"V{f(y+h)}"; s.path(d, stroke="#9A916C", sw=1.1, extra=' stroke-linejoin="miter"')
+def ceramic(s, x, y, w=10.0, h=3.2, col="#E8B0A6"):
+    s.rect(x-w/2, y-h/2, w, h, col, 0.4); s.rect(x-w/2, y-h/2, 1.4, h, "#CCCCCC"); s.rect(x+w/2-1.4, y-h/2, 1.4, h, "#CCCCCC")
+def display(s, x, y, w, h, lines):   # LCD in schwarzem Rahmen mit Glanz und Flexkabel
+    s.rect(x, y, w, h, "#1A1A1A", 1.2); s.rect(x+1.6, y+2.0, w-3.2, h-6.4, "#2E3440", 0.6)
+    s.path(f"M{f(x+2)},{f(y+h*0.45)}L{f(x+w*0.55)},{f(y+2.4)}H{f(x+w*0.75)}L{f(x+2)},{f(y+h*0.62)}z", "#FFFFFF", extra=' fill-opacity="0.06"')
+    for i, t in enumerate(lines): s.text(x+w/2, y+h/2+(i-(len(lines)-1)/2)*4.2, t, 2.8, "#8C8C8C")
+    s.rect(x+w/2-5, y+h-3.6, 10, 2.4, "#C9A04A", 0.4)
+
+def board(w, h, col, r=3.0, y0=0):
+    s = S(); s.rect(0, y0, w, h, col, r); return s
+
+OUT = {}
+def put(id, s, w, h, pins, k=None, rot=0, side=None):
+    OUT[id] = {"vb": [round(w, 3), round(h, 3)], "rot": rot, "pins": [[round(a, 2), round(b, 2)] for a, b in pins], "svg": "".join(s.o)}
+    if k: OUT[id]["k"] = k
+    if side: OUT[id]["side"] = side
+
+# ── ESP-01 (Ai-Thinker, 24,8 × 14,3 mm): Hochformat, Antenne oben, 2×4-Stiftleiste unten
+w, h = 14.3*MM, 24.8*MM
+s = board(w, h, "#1F4E8C", 1.6)
+meander(s, 4.0, 3.2, w-8.0, 13.0, 6)
+qfn(s, 15.5, 33.0, 14.0, 0, "ESP8266EX", 1.5); soic(s, 31.0, 33.0, 5.6, 13.0, "25Q80")
+xtal(s, 15.5, 45.5); led(s, 5.2, 24.0, "#FF3B30", 90); led(s, 35.3, 24.0, "#2F6CFF", 90)
+for (a, b, r) in [(6.0, 33, 90), (6.0, 40, 90), (25.5, 45.5, 0), (34.5, 45.5, 0), (25.5, 22.5, 0)]: (res if a < 20 else cap)(s, a, b, r)
+xs = [w/2-10.8, w/2-3.6, w/2+3.6, w/2+10.8]; yi, yo = h-10.8, h-3.6
+pins = [(x, yi) for x in xs]+[(x, yo) for x in xs]
+for x, y in pins: hdr(s, x, y)
+put("ESP-01", s, w, h, pins, k=32/7.2, side="B")
+
+# ── ESP32-C3 SuperMini (22,52 × 18 mm): USB-C oben, links GPIO5–10, 20, 21, rechts 5V, GND, 3V3, GPIO4–0
+w, h = 18*MM, 22.52*MM+6
+s = S(); s.rect(0, 6, w, h-6, "#262626", 1.6)
+usbc(s, w/2, 0.5)
+xl, xr = w/2-0.3*72, w/2+0.3*72; ys = [6+9.0+7.2*i for i in range(8)]
+pins = [(xl, y) for y in ys]+[(xr, y) for y in ys]
+for x, y in pins: hdr(s, x, y)
+for y, t in zip(ys, ["5", "6", "7", "8", "9", "10", "20", "21"]): s.text(xl+4.4, y+0.9, t, 2.6, anchor="start")
+for y, t in zip(ys, ["5V", "G", "3.3", "4", "3", "2", "1", "0"]): s.text(xr-4.4, y+0.9, t, 2.6, anchor="end")
+button(s, 18.5, 29.5, 6.0, 4.8); button(s, 32.5, 29.5, 6.0, 4.8)
+s.text(18.5, 34.6, "BOOT", 1.6); s.text(32.5, 34.6, "RST", 1.6)
+led(s, 13.0, 22.0, "#FF3B30", 0); s.text(13.0, 25.6, "PWR", 1.5)
+qfn(s, 26.0, 44.0, 12.0, 45, "C3", 2.2); sot23(s, 14.0, 41.0, 90); xtal(s, 14.0, 52.0, 4.0, 3.0)
+led(s, 37.0, 37.0, "#2F6CFF", 90); s.text(37.0, 42.0, "IO8", 1.5)
+for (a, b, r, c) in [(19.0, 36.5, 0, 0), (33.0, 50.0, 90, 1), (37.0, 50.0, 90, 0), (19.5, 52.0, 90, 1)]: (cap if c else res)(s, a, b, r)
+ceramic(s, w/2, h-4.2, 12.0, 3.6)
+put("ESP32-C3 SuperMini", s, w, h, pins)
+
+# ── ESP32-DevKitC V4 (54,4 × 27,9 mm): Modul ESP32-WROOM-32E oben (Antenne über den Rand), Micro-USB unten
+w, h = 27.9*MM, 54.4*MM+6
+s = S(); s.rect(0, 6, w, h-6, "#262626", 2.0)
+xl, xr = w/2-0.9*36, w/2+0.9*36; ys = [6+13.0+7.2*i for i in range(19)]
+pins = [(xl, ys[18-i]) for i in range(19)]+[(xr, ys[18-i]) for i in range(19)]
+mx, mw = w/2-18*MM/2, 18*MM
+s.rect(mx, 0, mw, 25.5*MM, "#1A1A1A", 0.6)
+meander(s, mx+3.0, 2.0, mw-6.0, 14.0, 7)
+for i in range(14): s.circ(mx+0.9, 22+i*3.6, 0.7, "#9A916C"); s.circ(mx+mw-0.9, 22+i*3.6, 0.7, "#9A916C")
+shield(s, mx+2.4, 19.0, mw-4.8, 25.5*MM-21.4, ["ESP32-WROOM-32E", "4 MB Flash"], 2.4)
+for x, y in pins: hdr(s, x, y)
+for i, t in enumerate(["3V3", "EN", "VP", "VN", "34", "35", "32", "33", "25", "26", "27", "14", "12", "GND", "13", "D2", "D3", "CMD", "5V"]):
+    if ys[i] > 6+25.5*MM-2: s.text(xl+4.4, ys[i]+0.9, t, 2.4, anchor="start")
+for i, t in enumerate(["GND", "23", "22", "TX", "RX", "21", "GND", "19", "18", "5", "17", "16", "4", "0", "2", "15", "D1", "D0", "CLK"]):
+    if ys[i] > 6+25.5*MM-2: s.text(xr-4.4, ys[i]+0.9, t, 2.4, anchor="end")
+qfn(s, w/2-6, 100.0, 10.0, 0, "CP2102N", 1.3); sot223(s, w/2+8, 88.0, 0); led(s, w/2+9.0, 104.0, "#FF3B30", 0)
+for (a, b, r, c) in [(w/2-9, 86, 0, 1), (w/2-3, 86, 0, 0), (w/2-9, 112, 0, 0), (w/2+1, 112, 0, 1), (w/2+9, 114, 0, 0), (w/2-12, 124, 90, 1), (w/2+12, 124, 90, 1)]: (cap if c else res)(s, a, b, r)
+sot23(s, w/2-1, 124.0); sot23(s, w/2+5, 124.0)
+button(s, w/2-17.5, h-12.0, 7.2, 5.4); button(s, w/2+17.5, h-12.0, 7.2, 5.4)
+s.text(w/2-17.5, h-16.6, "EN", 2.2); s.text(w/2+17.5, h-16.6, "BOOT", 2.2)
+usbmicro(s, w/2, h+1.0)
+put("ESP32-DevKitC", s, w, h, pins)
+
+# ── Waveshare ESP32-C6-LCD-1.47 / ESP32-S3-LCD-1.47: Display über der Platine, Lötreihen links und rechts
+def lcdboard(id, top, chip):
+    o = 6.0 if top == "C" else 30.0   # Platz über der Platine für Buchse bzw. Stecker
+    w, h = 70.0, 118.0+o
+    s = S(); s.rect(0, o, w, h-o, "#262626", 2.5)
+    if top == "C": usbc(s, w/2, 0.5)
+    else: usba_plug(s, w/2, o)
+    ys = [o+30.0+7.2*i for i in range(9)]; xl, xr = 4.4, w-4.4
+    pins = [(xl, y) for y in ys]+[(xr, y) for y in ys]
+    for x, y in pins: hole(s, x, y, 1.3)
+    button(s, 16.0, o+21.0, 7.2, 5.4); button(s, w-16.0, o+21.0, 7.2, 5.4)
+    s.text(16.0, o+27.6, "BOOT", 2.0); s.text(w-16.0, o+27.6, "RST", 2.0)
+    display(s, 10.5, o+31.0, w-21.0, 74.0, ["1.47\u2033 LCD", "172×320", chip])
+    ceramic(s, w/2-8, h-6.0, 11.0, 3.4, "#DDDDDD"); led(s, w/2+12, h-6.0, "#FFFFFF", 0)
+    for x in (w/2-20, w/2+20): res(s, x, h-6.0, 90)
+    put(id, s, w, h, pins)
+lcdboard("ESP32-C6-LCD-1.47", "C", "ESP32-C6")
+lcdboard("ESP32-S3-LCD-1.47", "A", "ESP32-S3")
+
+p = pathlib.Path(__file__).resolve().parent.parent / "src" / "fzx.js"
+p.write_text("// Erzeugt von tools/boards_zeichnen.py – nicht von Hand bearbeiten.\n// Eigene Board-Zeichnungen im Stil der Fritzing-Grafiken (keine Logos).\nObject.assign(FZ," + json.dumps(OUT, ensure_ascii=False, separators=(",", ":")) + ");\n")
+print("fzx.js:", len(p.read_text()), "Zeichen,", ", ".join(OUT))

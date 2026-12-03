@@ -9,7 +9,7 @@ const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="
 // Warum ein Chip nicht simuliert wird (Hinweiskasten unter dem Schaltbild)
 const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Beschaltung ab und wird nicht nachgebildet.","The timing depends on the external RC network and is not modelled."]
  :c.c==="sw"||c.s==="analog"||/4046/.test(c.id)?["Analoges Verhalten wird nicht simuliert.","Analogue behaviour is not simulated."]
- :c.hd?["Boards und Module werden nicht simuliert – das Bild zeigt die Stiftleisten in der Draufsicht.","Boards and modules are not simulated – the drawing shows the pin headers in top view."]
+ :c.hd?["Boards und Module werden nicht simuliert.","Boards and modules are not simulated."]
  :c.s==="cpu"?["Prozessoren und Mikrocontroller werden nicht simuliert.","Processors and microcontrollers are not simulated."]
  :c.s==="mem"?["Speicher und Busbausteine (I²C, SPI, Datenbus) werden nicht simuliert.","Memory and bus devices (I²C, SPI, data bus) are not simulated."]
  :c.s==="iface"?["Treiber, Optokoppler und Schnittstellenbausteine werden nicht simuliert.","Drivers, optocouplers and interface devices are not simulated."]

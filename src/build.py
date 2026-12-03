@@ -7,6 +7,7 @@ for k, f in [('DATA', 'data.js'), ('RENDER', 'render.js'), ('SIM', 'sim.js'), ('
     t = (d / f).read_text().strip()
     if k == 'DATA':   # Board-Grafiken aus Fritzing (tools/fritzing_import.js) gehören zu den Daten
         t += '\n' + (d / 'fz.js').read_text().strip()
+        t += '\n' + (d / 'fzx.js').read_text().strip()
     s = s.replace(f'/*{k}*/', t)
 s = s.replace('<!--NAV-->\n', '').replace('<!--SECTIONS-->\n', '')
 (d.parent / 'index.html').write_text(s)

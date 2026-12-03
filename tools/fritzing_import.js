@@ -25,7 +25,8 @@ const B={
   "Raspberry Pi Zero":{num:"pair",fzp:"core/Raspberry_Pi_Zero_1.fzp",svg:"raspberrypi_zero_1_breadboard.svg",rot:90,pt:100,side:"R",cid:i=>i,cut:[[1690,280,1930,570]]},
   "STM32 Blue Pill":{fzp:"core/STM32F103C8T6 blue mini board.fzp",svg:"STM32F103C8T6_blue_mini_2.svg",rot:90,pt:100,
     cid:i=>i<20?i:i<40?59-i:i,side:"L".repeat(20)+"R".repeat(20)+"BBBB"},
-  "SA56-11":{fzp:"core/7-segment_display.fzp",svg:"7-segment display.svg",rot:0,cid:i=>i}};
+  // segs: Segmentflächen (Füllfarbe #FF034B, Reihenfolge der Vorlage) als data-seg markieren, damit die Simulation sie ein- und ausschaltet
+  "SA56-11":{fzp:"core/7-segment_display.fzp",svg:"7-segment display.svg",rot:0,cid:i=>i,segs:["B","A","G","C","D","E","F","DP"]}};
 const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(/RESET2?/,"RST").replace(/\s*PWM/,"").split(/[\/\s]+/).filter(Boolean);
 (async()=>{
   const data=fs.readFileSync(path.join(__dirname,"../src/data.js"),"utf8");
@@ -39,7 +40,7 @@ const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(
       .map(q=>({id:(/\bid=["']([^"']+)/.exec(q[1])||[])[1],name:(/\bname=["']([^"']*)/.exec(q[1])||[])[1]||"",svgId:(/<breadboardView>[\s\S]*?svgId=["']([^"']+)["']/.exec(q[2])||[])[1]}));
     let svg=fs.readFileSync(path.join(FP,"svg/core/breadboard",c.svg),"utf8").replace(/<\?xml[^>]*>/,"").replace(/<!DOCTYPE[^>]*>/,"");
     await pg.setContent(`<body style="margin:0">${svg}</body>`);
-    const res=await pg.evaluate(({cons,cut,ids,mv})=>{const s=document.querySelector("svg");s.removeAttribute("width");s.removeAttribute("height");s.style.width="1000px";
+    const res=await pg.evaluate(({cons,cut,ids,mv,segs})=>{const s=document.querySelector("svg");s.removeAttribute("width");s.removeAttribute("height");s.style.width="1000px";
       const R=s.getBoundingClientRect(),vb=s.viewBox.baseVal,f=vb.width/R.width,box=e=>{const r=e.getBoundingClientRect();return [(r.x-R.x)*f,(r.y-R.y)*f,(r.right-R.x)*f,(r.bottom-R.y)*f]};
       const pos=cons.map(q=>{const e=q.svgId&&document.getElementById(q.svgId);if(!e)return null;const a=box(e);return [(a[0]+a[2])/2,(a[1]+a[3])/2]});
       (ids||[]).forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});
@@ -50,9 +51,11 @@ const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(
       // Logos als Bereich: alle Grafikelemente, die ganz darin liegen
       (cut||[]).forEach(([x0,y0,x1,y1])=>[...s.querySelectorAll("path,polygon,rect,circle,ellipse,text,line,polyline,image")].forEach(e=>{if(e.closest("[id*=connector]"))return;const a=box(e);
         if(a[2]-a[0]>0&&a[0]>=x0&&a[1]>=y0&&a[2]<=x1&&a[3]<=y1)e.remove()}));
+      if(segs){const el=[...s.querySelectorAll("[fill='#FF034B'],[fill='#ff034b']")].flatMap(e=>e.tagName==="g"?[...e.children]:[e]);
+        if(el.length!==segs.length)throw new Error("Segmente: "+el.length);el.forEach((e,i)=>{e.setAttribute("data-seg",segs[i]);if(!e.getAttribute("fill"))e.setAttribute("fill","#FF034B")})}
       (mv||[]).forEach(([x0,y0,x1,y1,dx,dy])=>[...s.querySelectorAll("path,polygon,rect,circle,ellipse,text,line,polyline,image")].forEach(e=>{if(e.closest("[id*=connector]"))return;const a=box(e);
         if(a[2]-a[0]>0&&a[0]>=x0&&a[1]>=y0&&a[2]<=x1&&a[3]<=y1){const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("transform",`translate(${dx} ${dy})`);e.replaceWith(g);g.append(e)}}));
-      return {vb:[vb.width,vb.height],pos,svg:s.innerHTML}},{cons,cut:c.cut,ids:c.ids,mv:c.mv});
+      return {vb:[vb.width,vb.height],pos,svg:s.innerHTML}},{cons,cut:c.cut,ids:c.ids,mv:c.mv,segs:c.segs});
     // Zuordnung Pin → Connector
     // Zuordnung in zwei Durchgängen: erst Pins, deren erster Name einem Connector-Namen vorne entspricht, dann der Rest;
     // bei mehreren gleichnamigen Connectoren der nächste zum Nachbarpin derselben Leiste

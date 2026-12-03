@@ -1011,15 +1011,15 @@ def("RGB-LED",{i:["U","R","G","B"],f:I=>{const o={K:0},ch={R:[2.0,150],G:[3.0,10
     body.style.fill=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}});
 
 // 7-Segment-Anzeige mit gemeinsamer Anode (SA56-11): Ziffer 0–F wie ein Dekoder (Segmenttabelle a–g), Segment leuchtet,
-// wenn seine Kathode auf 0 V liegt (Anode an 5 V); Vorschau der Anzeige mit leuchtenden Segmenten
+// wenn seine Kathode auf 0 V liegt (Anode an 5 V). Die Segmente in der Grafik leuchten mit; Antippen eines Segments schaltet es einzeln um
+// (gilt bis zur nächsten Ziffer)
 {const SEG=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg","abcefg","cdefg","adef","bcdeg","adefg","aefg"];
-def("SA56-11",{i:["Z","P"],chartTitle:["Anzeige","Display"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
+def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
   for(const c of "abcdefg")o[c.toUpperCase()]=on.includes(c)?0:5;o.DP=Math.round(I.P)?0:5;return o},
-  chart:(el,val,out)=>{const L=k=>out[k]===0,f=k=>L(k)?"var(--ld1)":"var(--line)",sk=(k,d)=>`<path d="${d}" fill="${f(k)}"/>`;
-    // Segmente leicht geneigt wie im Original
-    el.innerHTML=`<g transform="translate(108 20) skewX(-8)">`+sk("A","M14,4 h56 l-8,10 h-40 z")+sk("B","M74,8 v80 l-10,-6 v-64 z")+sk("C","M74,104 v80 l-10,-10 v-64 z")+
-      sk("D","M14,190 h56 l-8,-10 h-40 z")+sk("E","M10,104 v80 l10,-10 v-64 z")+sk("F","M10,8 v80 l10,-6 v-64 z")+sk("G","M16,96 l8,-8 h36 l8,8 l-8,8 h-36 z")+
-      `</g><circle cx="196" cy="206" r="7" fill="${f("DP")}"/>`}})}
+  paint:(svg,val,out)=>{const z=Math.round(val.Z);if(svg._z!==z){svg._z=z;svg._tog={}}svg._pv=[val,out];
+    if(!svg._segInit){svg._segInit=1;svg.querySelectorAll("[data-seg]").forEach(e=>{e.style.cursor="pointer";
+      e.addEventListener("click",ev=>{ev.stopPropagation();const k=e.dataset.seg;svg._tog[k]=!svg._tog[k];SIM["SA56-11"].paint(svg,...svg._pv)})})}
+    svg.querySelectorAll("[data-seg]").forEach(e=>{const k=e.dataset.seg,lit=(out[k]===0)!==!!svg._tog[k];e.classList.toggle("segoff",!lit)})}})}
 
 // Potentiometer/Trimmer: Bahn RT zwischen 1 (CCW, Masse) und 3 (CW, U), Schleifer bei Stellung W (0–100 %), Last RL am Schleifer gegen Masse:
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung

@@ -2387,7 +2387,7 @@ const CHIPS = [
  u:["LED-Streifen und -Matrizen („NeoPixel“), Effektbeleuchtung.","LED strips and matrices (\"NeoPixel\"), effect lighting."]},
 {id:"SA56-11",s:"mod",c:"seg",pk:"0,56″",
  an:{Z:[0,15,3,"#",0,"Ziffer 0–F (wie ein Dekoder)§Digit 0–F (like a decoder)"],P:[0,1,1,"#",0,"Dezimalpunkt (0/1)§Decimal point (0/1)"]},
- ao:{A:[0,5],B:[0,5],C:[0,5],D:[0,5],E:[0,5],F:[0,5],G:[0,5],DP:[0,5],CA:[0,5]},
+ ao:{A:[0,5,"V",0,"",1],B:[0,5,"V",0,"",1],C:[0,5,"V",0,"",1],D:[0,5,"V",0,"",1],E:[0,5,"V",0,"",1],F:[0,5,"V",0,"",1],G:[0,5,"V",0,"",1],DP:[0,5,"V",0,"",1],CA:[0,5,"V",0,"",1]},
  v:{n:"Kingbright SA56-11EWA (DSAP8372)",q:"https://www.kingbrightusa.com/images/catalog/SPEC/SA56-11EWA.pdf",d:"2026-12-03"},
  p:"E|D|CA|C|DP|B|A|CA|F|G",
  hd:[["B",5,"Untere Reihe (Pin 1–5)§Bottom row (pins 1–5)"],["T",5,"Obere Reihe (Pin 10–6)§Top row (pins 10–6)"]],

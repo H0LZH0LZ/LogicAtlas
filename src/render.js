@@ -364,7 +364,7 @@ function drawChip(chip,opt={}){
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"});
   const g=el("g",{},svg);
   const x0=M,x1=M+bw,y0=8,yRow=r=>y0+P*.75+r*P;
-  const io=isW?ioPins(chip):simInputs(chip);
+  const ana=!!chip.an,io=isW&&!ana?ioPins(chip):simInputs(chip);   // Chips mit Analogpins (an) laufen über SIM
   // Pins und Nummern
   for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),y=yRow(row),px=side==="L"?x0-PIN_LEN:x1,inp=io.has(i+1);
     el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
@@ -387,7 +387,7 @@ function drawChip(chip,opt={}){
   // große Trefferflächen für antippbare Eingänge
   io.forEach(p=>{const {side,row}=pinPos(p,n),y=yRow(row),wl=plain(names[p-1]).length*fs*MONO;
     el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit","data-p":p},g)});
-  if(opt.interactive!==false){if(isW)makeLive(svg,chip,n);else if(SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id])}
+  if(opt.interactive!==false){if(isW&&!ana)makeLive(svg,chip,n);else if(SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id])}
   return svg}
 
 function ioPins(chip){const s=new Set();if(!chip.g||chip.g.some(x=>x[0]==="opamp"||x[0]==="cmp"))return s;

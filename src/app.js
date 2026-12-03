@@ -9,10 +9,11 @@ const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="
 // Warum ein Chip nicht simuliert wird (Hinweiskasten unter dem Schaltbild)
 const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Beschaltung ab und wird nicht nachgebildet.","The timing depends on the external RC network and is not modelled."]
  :c.c==="sw"||c.s==="analog"||/4046/.test(c.id)?["Analoges Verhalten wird nicht simuliert.","Analogue behaviour is not simulated."]
- :c.hd?["Boards und Module werden nicht simuliert.","Boards and modules are not simulated."]
+ :c.hd?["Boards werden nicht simuliert.","Boards are not simulated."]
  :c.s==="cpu"?["Prozessoren und Mikrocontroller werden nicht simuliert.","Processors and microcontrollers are not simulated."]
  :c.s==="mem"?["Speicher und Busbausteine (I²C, SPI, Datenbus) werden nicht simuliert.","Memory and bus devices (I²C, SPI, data bus) are not simulated."]
  :c.s==="iface"?["Treiber, Optokoppler und Schnittstellenbausteine werden nicht simuliert.","Drivers, optocouplers and interface devices are not simulated."]
+ :c.s==="mod"?["Für dieses Bauteil gibt es noch keine Simulation.","There is no simulation for this component yet."]
  :["Für diesen Baustein gibt es noch keine Simulation.","There is no simulation for this device yet."];
 
 // Inhalte: Abschnitte je Baureihe, Unterabschnitte je Funktionsgruppe
@@ -20,8 +21,8 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
-  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&k==="led")).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
-  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
+  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&k==="led")).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc","@lcalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
   // Menü: Unterkapitel über den Pfeil auf- und zuklappen; Kapitel 7 und 8 beim Laden zugeklappt
   const fold=sub&&s.n>=7,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
@@ -428,5 +429,50 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  ci.addEventListener("input",()=>{const r=parse(ci.value);if(r){pf=r.pf;if(r.tol)tol=r.tol}else pf=0;draw("code")});
  const fromVal=()=>{const v=parseFloat(vi.value.replace(",","."));if(v>0){pf=v*+ui.value;draw("val")}};
  vi.addEventListener("input",fromVal);ui.addEventListener("change",fromVal);ti.addEventListener("change",()=>{tol=ti.value;draw("tol")});
+ new MutationObserver(()=>draw()).observe(root,{attributes:true,attributeFilter:["lang"]});
+ draw()}}
+
+// ───────────── Spulen: Aufdruck (SMD-Zahlencode in µH, 101 = 10·10¹ µH = 100 µH, 4R7 = 4,7 µH) und Farbcode axialer Festinduktivitäten
+//    (wie bei Widerständen, Wert in µH: zwei Ziffern, Multiplikator – Gold ×0,1, Silber ×0,01 –, Toleranzring) ↔ Wert; Blindwiderstand X_L = 2πfL
+{const B=$("lcalc");if(B){
+ const TOL={J:["±5 %","±5 %",10],K:["±10 %","±10 %",11],M:["±20 %","±20 %",0]};   // Toleranzring: Gold, Silber, Schwarz
+ const f=(v,l)=>(+v.toPrecision(3)).toString().replace(".",l==="de"?",":".");
+ const show=(uh,l)=>uh>=1e3?f(uh/1e3,l)+" mH":uh<1?f(uh*1e3,l)+" nH":f(uh,l)+" µH";
+ const parse=t=>{t=t.trim().toUpperCase().replace(/\s/g,"").replace(",",".");let tol=null,m=/^(.*?)([JKM])$/.exec(t);if(m){t=m[1];tol=m[2]}
+   if((m=/^(\d)(\d)(\d)$/.exec(t)))return {uh:(+m[1]*10+ +m[2])*10**+m[3],tol};
+   if((m=/^(\d*)R(\d*)$/.exec(t))&&(m[1]||m[2]))return {uh:parseFloat((m[1]||"0")+"."+(m[2]||"0")),tol};
+   if((m=/^(\d+(?:\.\d+)?)$/.exec(t)))return {uh:+m[1],tol};return null};
+ // zwei gültige Ziffern und Zehnerpotenz (−2 … 6)
+ const dig=uh=>{let e=Math.floor(Math.log10(uh))-1,m=Math.round(uh/10**e);if(m>=100){m=Math.round(m/10);e++}return [m,e]};
+ const code=uh=>{if(!(uh>0))return "";const [m,e]=dig(uh);if(e<0)return e===-1?`${Math.floor(m/10)}R${m%10}`:`R${m}`;return e>6?"":`${m}${e}`};
+ B.innerHTML=`<p data-l="de">Festinduktivitäten tragen ihren Wert in Mikrohenry. SMD-Speicherdrosseln nutzen den dreistelligen Zahlencode wie Kondensatoren (101 = 10 · 10¹ µH = 100 µH), kleine Werte mit R an der Kommastelle (4R7 = 4,7 µH, R47 = 0,47 µH). Axiale Bauformen tragen Farbringe wie Widerstände: zwei Ziffern, Multiplikator (Gold ×0,1, Silber ×0,01) und Toleranz.</p>
+  <p data-l="en">Fixed inductors carry their value in microhenries. SMD power inductors use the three-digit code like capacitors (101 = 10 · 10¹ µH = 100 µH), small values with R at the decimal point (4R7 = 4.7 µH, R47 = 0.47 µH). Axial types carry colour bands like resistors: two digits, multiplier (gold ×0.1, silver ×0.01) and tolerance.</p>
+  <div class="cc-wrap"><svg class="cc-svg lc-svg" viewBox="0 0 200 150" role="img" aria-label="Spule / inductor"></svg>
+   <div class="cc-f"><label><span>${two("Aufdruck","Marking")}</span><input class="lc-code rc-val" type="text" autocomplete="off" value="101K" aria-label="Aufdruck / marking"></label>
+    <label><span>${two("Induktivität","Inductance")}</span><div class="rc-in"><input class="lc-val rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="lc-unit rc-unit" aria-label="Einheit / unit"><option value="0.001">nH</option><option value="1" selected>µH</option><option value="1000">mH</option></select></div></label>
+    <label><span>${two("Toleranz","Tolerance")}</span><select class="lc-tol rc-unit">${Object.keys(TOL).map(k=>`<option value="${k}">${k}</option>`).join("")}</select></label>
+    <label><span>${two("Frequenz für X<sub>L</sub>","Frequency for X<sub>L</sub>")}</span><div class="rc-in"><input class="lc-f rc-val" type="text" inputmode="decimal" autocomplete="off" value="100" aria-label="Frequenz / frequency"><select class="lc-fu rc-unit" aria-label="Einheit / unit"><option value="1">Hz</option><option value="1000" selected>kHz</option><option value="1000000">MHz</option></select></div></label></div></div>
+  <div class="cc-res rc-res lc-res"></div>`.replace(/&lt;(\/?)sub&gt;/g,"<$1sub>");
+ const svg=B.querySelector("svg"),ci=B.querySelector(".lc-code"),vi=B.querySelector(".lc-val"),ui=B.querySelector(".lc-unit"),ti=B.querySelector(".lc-tol"),fi=B.querySelector(".lc-f"),fu=B.querySelector(".lc-fu"),res=B.querySelector(".lc-res");
+ let uh=100,tol="K";
+ const ohm=(v,l)=>v>=1e6?f(v/1e6,l)+" MΩ":v>=1e3?f(v/1e3,l)+" kΩ":v>=1?f(v,l)+" Ω":f(v*1e3,l)+" mΩ";
+ function draw(src){const l=root.lang,c=code(uh)+(tol||"");
+  // axiale Spule mit Farbringen (Ziffer, Ziffer, Multiplikator, Toleranz) und daneben die SMD-Drossel mit Aufdruck
+  let rings="";if(uh>0&&c){const [m,e]=dig(uh),cols=[Math.floor(m/10),m%10,e===-1?10:e===-2?11:e,TOL[tol||"K"][2]];
+   rings=cols.map((k,i)=>`<rect x="${[24,38,52,76][i]}" y="18" width="8" height="34" style="fill:var(--rc${k})"/>`).join("")}
+  svg.innerHTML=`<line class="cc-leg" x1="2" y1="35" x2="16" y2="35"/><line class="cc-leg" x1="98" y1="35" x2="112" y2="35"/><rect class="lc-body" x="16" y="18" width="82" height="34" rx="12"/>${rings}`+
+   `<rect class="lc-smd" x="118" y="62" width="70" height="70" rx="8"/><circle class="lc-hl" cx="153" cy="97" r="26"/><text class="lc-txt" x="153" y="105" text-anchor="middle">${code(uh)||"?"}</text>`+
+   `<rect class="lc-pad" x="114" y="80" width="6" height="34"/><rect class="lc-pad" x="186" y="80" width="6" height="34"/>`+
+   `<text class="lc-cap" x="57" y="70" text-anchor="middle">${l==="en"?"axial":"axial"}</text><text class="lc-cap" x="153" y="146" text-anchor="middle">SMD</text>`;
+  ti.querySelectorAll("option").forEach(o=>o.textContent=o.value+" ("+TOL[o.value][l==="en"?1:0]+")");ti.value=tol||"K";
+  if(src!=="code")ci.value=c;
+  if(src!=="val"){const u=uh>=1e3?1e3:uh<1?0.001:1;ui.value=String(u);vi.value=f(uh/u,l)}
+  const fr=parseFloat(fi.value.replace(",","."))*+fu.value,xl=2*Math.PI*fr*uh*1e-6;
+  res.innerHTML=uh>0?`<b>${two(show(uh,"de"),show(uh,"en"))}${tol?" "+two(TOL[tol][0],TOL[tol][1]):""}</b><span>${two("Aufdruck: ","Marking: ")}<b class="rc-e">${c}</b></span>`+
+   (fr>0?`<span>X<sub>L</sub> = 2π · f · L = <b class="rc-e">${two(ohm(xl,"de"),ohm(xl,"en"))}</b></span>`:""):`<span>${two("Aufdruck nicht erkannt","Marking not recognised")}</span>`}
+ ci.addEventListener("input",()=>{const r=parse(ci.value);if(r){uh=r.uh;if(r.tol)tol=r.tol}else uh=0;draw("code")});
+ const fromVal=()=>{const v=parseFloat(vi.value.replace(",","."));if(v>0){uh=v*+ui.value;draw("val")}};
+ vi.addEventListener("input",fromVal);ui.addEventListener("change",fromVal);ti.addEventListener("change",()=>{tol=ti.value;draw("tol")});
+ fi.addEventListener("input",()=>draw("f"));fu.addEventListener("change",()=>draw("f"));
  new MutationObserver(()=>draw()).observe(root,{attributes:true,attributeFilter:["lang"]});
  draw()}}

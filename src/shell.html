@@ -121,14 +121,14 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 
 /* LEDs */
 .xcalc{margin:4px 0 18px}
-.ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:12px 0}
-.ld-cols button{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg);cursor:pointer;text-align:left}
+.ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin:10px 0 0}
+.ld-cols button{display:flex;align-items:center;gap:7px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg);cursor:pointer;text-align:left}
 .ld-cols button[aria-checked="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
 .ld-cols i,.ld-tab i{display:inline-block;width:12px;height:12px;border-radius:50%;flex:none;border:1px solid var(--line);vertical-align:-1px;margin-right:6px}
 .ld-cols i{margin:0}
 .ld-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start}
 .ld-pane{border:1px solid var(--line);border-radius:var(--rad);background:var(--card);padding:8px}
-.ld-svg{display:block;width:100%;height:auto}.ld-pic{max-width:300px;margin:0 auto}
+.ld-svg{display:block;width:100%;height:auto}.ld-pic{max-width:220px;margin:0 auto}
 .ld-svg .ld-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}
 .ld-svg .ld-lens{fill-opacity:.45;stroke:var(--mute);stroke-width:1.2}.ld-svg .ld-rim{fill:var(--line);stroke:var(--mute);stroke-width:1}
 .ld-svg .ld-flat{stroke:var(--card);stroke-width:3}.ld-svg .ld-in{fill:none;stroke:var(--mute);stroke-width:2;opacity:.6}
@@ -190,7 +190,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .sub.closed>.subb{display:none}
 .chip.flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%,40%{background:var(--hov)}100%{background:transparent}}
-.chd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.chd{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .cid{font-size:22px;font-weight:700;letter-spacing:0}
 .pk{font:600 12px var(--sans);padding:1px 7px;border:1px solid var(--line);border-radius:var(--rad);color:var(--mute)}
 .ct{margin:2px 0 10px!important;font-weight:600}
@@ -203,12 +203,13 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chip p{margin:6px 0}
 .use{font-size:14px;color:var(--mute)}
 .chip details{margin:8px 0 0}
-.chip summary{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:var(--rad);
+.ldd{margin:12px 0 0}.ldd>.ld-grid{margin-top:10px}
+.chip summary,.ldd>summary{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:var(--rad);
  background:var(--card2);color:var(--fg);font:600 13px/1 var(--sans);cursor:pointer;list-style:none;user-select:none}
-.chip summary::-webkit-details-marker{display:none}
-.chip summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
-.chip details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
-.chip summary:hover{background:var(--hov)}
+.chip summary::-webkit-details-marker,.ldd>summary::-webkit-details-marker{display:none}
+.chip summary::before,.ldd>summary::before{content:"";width:6px;height:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.ldd[open]>summary::before,.chip details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
+.ldd>summary:hover,.chip summary:hover{background:var(--hov)}
 .pinwrap{display:grid;grid-template-columns:1fr;gap:8px 20px}
 @media (min-width:600px){.pinwrap{grid-template-columns:1fr 1fr}}
 .pins{border-collapse:collapse;width:100%}

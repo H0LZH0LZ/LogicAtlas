@@ -481,6 +481,32 @@ function drawRgb(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
   return svg}
 
+// ── WS2812B (5050, Draufsicht nach Worldsemi-Datenblatt): weißes Gehäuse mit runder Linse, Pin 1 VDD oben links, 2 DOUT unten links,
+//    3 VSS unten rechts (abgeschrägte Ecke), 4 DIN oben rechts; rechts der Baustein mit DIN links, DOUT rechts, VDD oben, VSS unten
+function drawWs(chip,opt={}){
+  const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,x0=60,y0=58,s=120;
+  [[0,0],[0,1],[1,1],[1,0]].forEach(([c,r],i)=>{const x=c?x0+s:x0-12,y=y0+(r?s-34:10);
+    el("rect",{x,y,width:12,height:24,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+    el("text",{x:c?x+18:x-6,y:y+16,"text-anchor":c?"start":"end",class:"pnum"},g).textContent=i+1;
+    label(g,names[i],c?x+30:x-18,y+16,c?"start":"end",10,"trl")});
+  el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"rgbr"},g);
+  el("circle",{cx:x0+s/2,cy:y0+s/2,r:46,class:"rgbl wsl"},g);
+  [["--ld1",-16],["--ld5",0],["--ld6",16]].forEach(([v,dx])=>el("rect",{x:x0+s/2+dx-5,y:y0+s/2-18,width:10,height:10,style:`fill:var(${v})`},g));
+  el("rect",{x:x0+s/2-14,y:y0+s/2+4,width:28,height:16,class:"pkb"},g);
+  bi(g,"Draufsicht§Top view",{x:x0+s/2,y:y0+s+30,class:"tabt","text-anchor":"middle"});
+  const cx=340,cy=118,bw=104,bh=80,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
+  el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});
+  bi(g,"24 Bit GRB§24-bit GRB",{x:cx,y:cy-bh/2+26,"text-anchor":"middle",class:"ep","font-size":7.5});
+  [["--ld1",-14],["--ld5",0],["--ld6",14]].forEach(([v,dx])=>el("path",{d:`M${cx+dx-5},${cy+4} h10 l-5,8 z`,style:`fill:var(${v});stroke:var(--fg);stroke-width:.8`},g));
+  W2([[cx-bw/2,cy+20],[226,cy+20]],pin("DIN"));inl("DIN",cx-bw/2+5,cy+23,"start");txt("DIN","Daten ein","Data in",226,cy+13,"start");
+  W2([[cx+bw/2,cy+20],[W-4,cy+20]],pin("DOUT"));inl("DOUT",cx+bw/2-5,cy+23,"end");txt("DOUT","Daten aus","Data out",W-4,cy+13,"end");
+  W2([[cx,cy-bh/2],[cx,cy-96]],pin("VDD"));txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
+  W2([[cx,cy+bh/2],[cx,cy+100]],pin("VSS"));inl("VSS",cx,cy+bh/2-6,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
 // ── Dioden wie die Transistoren: links das Gehäuse (axial mit Kathodenring, SMA bzw. SOT-23) mit Beinchen, Nummer und Kurzname,
 //    rechts das Schaltzeichen mit Leitungen und Beschriftung „Pin Name“ (BAV99: zwei Dioden in Reihe mit Mittelanschluss)
 const DIODE_ROLE=n=>/^A/.test(n)?["Anode","Anode"]:/^K\d?A/.test(n)?["Mitte (K1/A2)","Centre (K1/A2)"]:/^K/.test(n)?["Kathode","Cathode"]:["nicht belegt","not connected"];
@@ -941,6 +967,7 @@ function drawChip(chip,opt={}){
   if(chip.hd)return drawBoard(chip);
   if(chip.sym&&TR_ROLE[chip.sym])return drawTransistor(chip,opt);
   if(chip.sym==="rgb")return drawRgb(chip,opt);
+  if(chip.pk==="5050")return drawWs(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);

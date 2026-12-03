@@ -2852,7 +2852,8 @@ const CHIPS = [
  d:["Drei LEDs (Rot, Grün, Blau) in einem Gehäuse mit gemeinsamer Kathode am längsten Bein; jede Farbe braucht ihren eigenen Vorwiderstand, Mischfarben entstehen per PWM. Die Simulation rechnet mit 150 Ω (Rot) bzw. 100 Ω (Grün, Blau) und typisch 2,0/3,0/3,1 V Durchlassspannung. Die Reihenfolge R–K–G–B ist verbreitet, aber nicht genormt – Datenblatt des jeweiligen Typs prüfen. Es gibt auch Ausführungen mit gemeinsamer Anode.",
     "Three LEDs (red, green, blue) in one package with a common cathode on the longest leg; each colour needs its own series resistor, mixed colours come from PWM. The simulation uses 150 Ω (red) and 100 Ω (green, blue) with typical forward voltages of 2.0/3.0/3.1 V. The order R–K–G–B is common but not standardised – check the datasheet of the actual part. Common-anode versions exist too."],
  u:["Statusanzeigen mit mehreren Farben, Stimmungslicht.","Multi-colour status indicators, mood lighting."]},
-{id:"WS2812B",s:"mod",c:"led",pk:"5050",b:{d:"2026-12-03",s:"block"},
+{id:"WS2812B",s:"mod",c:"led",pk:"5050",
+ an:{G8:[0,255,40,"#",0,"Grün (0–255)§Green (0–255)"],R8:[0,255,255,"#",0,"Rot (0–255)§Red (0–255)"],B8:[0,255,0,"#",0,"Blau (0–255)§Blue (0–255)"]},ao:{VDD:[0,5],VSS:[0,5]},b:{d:"2026-12-03",s:"block"},
  v:{n:"Worldsemi WS2812B (Datenblatt V5)",q:"https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",d:"2026-12-03"},
  p:"VDD|DOUT|VSS|DIN",
  e:[["RGB-LED MIT TREIBER§RGB LED WITH DRIVER",["DIN"],["DOUT"],["24 Bit GRB§24-bit GRB"]]],
@@ -4607,6 +4608,32 @@ function drawRgb(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
   return svg}
 
+// ── WS2812B (5050, Draufsicht nach Worldsemi-Datenblatt): weißes Gehäuse mit runder Linse, Pin 1 VDD oben links, 2 DOUT unten links,
+//    3 VSS unten rechts (abgeschrägte Ecke), 4 DIN oben rechts; rechts der Baustein mit DIN links, DOUT rechts, VDD oben, VSS unten
+function drawWs(chip,opt={}){
+  const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,x0=60,y0=58,s=120;
+  [[0,0],[0,1],[1,1],[1,0]].forEach(([c,r],i)=>{const x=c?x0+s:x0-12,y=y0+(r?s-34:10);
+    el("rect",{x,y,width:12,height:24,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+    el("text",{x:c?x+18:x-6,y:y+16,"text-anchor":c?"start":"end",class:"pnum"},g).textContent=i+1;
+    label(g,names[i],c?x+30:x-18,y+16,c?"start":"end",10,"trl")});
+  el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"rgbr"},g);
+  el("circle",{cx:x0+s/2,cy:y0+s/2,r:46,class:"rgbl wsl"},g);
+  [["--ld1",-16],["--ld5",0],["--ld6",16]].forEach(([v,dx])=>el("rect",{x:x0+s/2+dx-5,y:y0+s/2-18,width:10,height:10,style:`fill:var(${v})`},g));
+  el("rect",{x:x0+s/2-14,y:y0+s/2+4,width:28,height:16,class:"pkb"},g);
+  bi(g,"Draufsicht§Top view",{x:x0+s/2,y:y0+s+30,class:"tabt","text-anchor":"middle"});
+  const cx=340,cy=118,bw=104,bh=80,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
+  el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});
+  bi(g,"24 Bit GRB§24-bit GRB",{x:cx,y:cy-bh/2+26,"text-anchor":"middle",class:"ep","font-size":7.5});
+  [["--ld1",-14],["--ld5",0],["--ld6",14]].forEach(([v,dx])=>el("path",{d:`M${cx+dx-5},${cy+4} h10 l-5,8 z`,style:`fill:var(${v});stroke:var(--fg);stroke-width:.8`},g));
+  W2([[cx-bw/2,cy+20],[226,cy+20]],pin("DIN"));inl("DIN",cx-bw/2+5,cy+23,"start");txt("DIN","Daten ein","Data in",226,cy+13,"start");
+  W2([[cx+bw/2,cy+20],[W-4,cy+20]],pin("DOUT"));inl("DOUT",cx+bw/2-5,cy+23,"end");txt("DOUT","Daten aus","Data out",W-4,cy+13,"end");
+  W2([[cx,cy-bh/2],[cx,cy-96]],pin("VDD"));txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
+  W2([[cx,cy+bh/2],[cx,cy+100]],pin("VSS"));inl("VSS",cx,cy+bh/2-6,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
 // ── Dioden wie die Transistoren: links das Gehäuse (axial mit Kathodenring, SMA bzw. SOT-23) mit Beinchen, Nummer und Kurzname,
 //    rechts das Schaltzeichen mit Leitungen und Beschriftung „Pin Name“ (BAV99: zwei Dioden in Reihe mit Mittelanschluss)
 const DIODE_ROLE=n=>/^A/.test(n)?["Anode","Anode"]:/^K\d?A/.test(n)?["Mitte (K1/A2)","Centre (K1/A2)"]:/^K/.test(n)?["Kathode","Cathode"]:["nicht belegt","not connected"];
@@ -5067,6 +5094,7 @@ function drawChip(chip,opt={}){
   if(chip.hd)return drawBoard(chip);
   if(chip.sym&&TR_ROLE[chip.sym])return drawTransistor(chip,opt);
   if(chip.sym==="rgb")return drawRgb(chip,opt);
+  if(chip.pk==="5050")return drawWs(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);
@@ -6235,7 +6263,7 @@ function makeSim(svg,chip,n,d){
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
       const box=document.createElement("div");box.className="dbox";const ct=d.chartTitle||["Kennlinie (Durchlassbereich) mit Arbeitsgerade","Characteristic (forward region) with load line"];box.innerHTML=`<p class="anh"><span data-l="de">${ct[0]}</span><span data-l="en">${ct[1]}</span></p>`;box.append(ch);P.append(box);
-      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv})}}
+      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv},svg)}}   // svg: Schaltbild, z. B. zum Einfärben des Gehäuses
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
     if(nm in A){if(svg._panel)svg._panel.open=true;const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
@@ -6257,12 +6285,12 @@ const simInputs=chip=>{const d=SIM[chip.id];if(!d)return new Set();const nm=pinN
 // PWM mit Tastgrad P: Mittelwert I·P, Helligkeit ∝ mittlerer Strom; die Mischfarbe färbt das Gehäuse und die Vorschau
 def("RGB-LED",{i:["U","PR","PG","PB"],chartTitle:["Mischfarbe","Mixed colour"],f:I=>{const o={K:0},ch={R:[2.0,150,"PR"],G:[3.0,100,"PG"],B:[3.1,100,"PB"]};
   for(const k in ch){const [uf,rs,p]=ch[k],on=I[p]>0&&I.U>uf,i=on?(I.U-uf)/rs:0;o[k]=on?uf:0;o["I"+k]=i*1000*I[p]/100}return o},
-  chart:(el,val,out)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),
+  chart:(el,val,out,svg)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),
     rgb=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"var(--card2)",a=Math.sqrt(m).toFixed(2);
     el.innerHTML=`<defs><radialGradient id="rgbglow"><stop offset="0" stop-color="${rgb}" stop-opacity="${a}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient></defs>`+
       `<circle cx="150" cy="105" r="100" fill="url(#rgbglow)"/><path d="M118,170 V92 A32,32 0 0 1 182,92 V170 Z" fill="${m>0?rgb:"var(--card2)"}" fill-opacity="${m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):1}" stroke="var(--fg)" stroke-width="1.5"/>`+
       `<rect x="112" y="168" width="76" height="8" fill="var(--line)" stroke="var(--fg)" stroke-width="1"/>`;
-    const body=el.closest('[id^="c-"]')?.querySelector("svg.chipsvg .rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});
+    const body=svg&&svg.querySelector(".rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});
 
 // 7-Segment-Anzeige mit gemeinsamer Anode (SA56-11): Ziffer 0–F wie ein Dekoder (Segmenttabelle a–g), Segment leuchtet,
 // wenn seine Kathode auf 0 V liegt (Anode an 5 V); Vorschau der Anzeige mit leuchtenden Segmenten
@@ -6274,6 +6302,15 @@ def("SA56-11",{i:["Z","P"],chartTitle:["Anzeige","Display"],f:I=>{const z=Math.r
     el.innerHTML=`<g transform="translate(108 20) skewX(-8)">`+sk("A","M14,4 h56 l-8,10 h-40 z")+sk("B","M74,8 v80 l-10,-6 v-64 z")+sk("C","M74,104 v80 l-10,-10 v-64 z")+
       sk("D","M14,190 h56 l-8,-10 h-40 z")+sk("E","M10,104 v80 l10,-10 v-64 z")+sk("F","M10,8 v80 l10,-6 v-64 z")+sk("G","M16,96 l8,-8 h36 l8,8 l-8,8 h-36 z")+
       `</g><circle cx="196" cy="206" r="7" fill="${f("DP")}"/>`}})}
+
+// WS2812B: Farbe als 24 Bit (Grün, Rot, Blau je 0–255) über DIN; Vorschau der Farbe, Linse im Gehäuse eingefärbt
+def("WS2812B",{i:["G8","R8","B8"],chartTitle:["Farbe der LED","LED colour"],f:I=>({VDD:5,VSS:0}),
+  chart:(el,val,out,svg)=>{const c=k=>Math.round(val[k]||0),r=c("R8"),g=c("G8"),b=c("B8"),m=Math.max(r,g,b),rgb=m?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"var(--card2)",a=Math.sqrt(m/255).toFixed(2),
+    hx=[g,r,b].map(v=>v.toString(16).padStart(2,"0").toUpperCase()).join("");
+    el.innerHTML=`<defs><radialGradient id="wsglow"><stop offset="0" stop-color="${rgb}" stop-opacity="${a}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient></defs>`+
+      `<circle cx="150" cy="100" r="95" fill="url(#wsglow)"/><rect x="100" y="50" width="100" height="100" fill="var(--card)" stroke="var(--fg)"/><circle cx="150" cy="100" r="38" fill="${rgb}" fill-opacity="${m?(0.35+0.65*Math.sqrt(m/255)).toFixed(2):1}" stroke="var(--mute)"/>`+
+      `<text x="150" y="190" text-anchor="middle" style="font:600 12px var(--mono);fill:var(--fg)">GRB = 0x${hx}</text>`;
+    const l=svg&&svg.querySelector(".wsl");if(l){l.style.fill=m?rgb:"";l.style.fillOpacity=m?(0.35+0.65*Math.sqrt(m/255)).toFixed(2):""}}});
 // ───────────── Pinfunktionen für die Tabelle „Pinbelegung“ ─────────────
 // Reihenfolge: 1. c.f {Pinnummer: "de§en"} in data.js, 2. PF_CHIP[id][Pinname] (Sonderfälle),
 // 3. Versorgung, 4. Gatter aus g, 5. Regeln je Funktionsgruppe, 6. Wörterbuch der Signalnamen.

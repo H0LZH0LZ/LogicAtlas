@@ -954,7 +954,7 @@ function makeSim(svg,chip,n,d){
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
       const box=document.createElement("div");box.className="dbox";const ct=d.chartTitle||["Kennlinie (Durchlassbereich) mit Arbeitsgerade","Characteristic (forward region) with load line"];box.innerHTML=`<p class="anh"><span data-l="de">${ct[0]}</span><span data-l="en">${ct[1]}</span></p>`;box.append(ch);P.append(box);
-      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv})}}
+      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv},svg)}}   // svg: Schaltbild, z. B. zum Einfärben des Gehäuses
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
     if(nm in A){if(svg._panel)svg._panel.open=true;const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
@@ -976,12 +976,12 @@ const simInputs=chip=>{const d=SIM[chip.id];if(!d)return new Set();const nm=pinN
 // PWM mit Tastgrad P: Mittelwert I·P, Helligkeit ∝ mittlerer Strom; die Mischfarbe färbt das Gehäuse und die Vorschau
 def("RGB-LED",{i:["U","PR","PG","PB"],chartTitle:["Mischfarbe","Mixed colour"],f:I=>{const o={K:0},ch={R:[2.0,150,"PR"],G:[3.0,100,"PG"],B:[3.1,100,"PB"]};
   for(const k in ch){const [uf,rs,p]=ch[k],on=I[p]>0&&I.U>uf,i=on?(I.U-uf)/rs:0;o[k]=on?uf:0;o["I"+k]=i*1000*I[p]/100}return o},
-  chart:(el,val,out)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),
+  chart:(el,val,out,svg)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),
     rgb=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"var(--card2)",a=Math.sqrt(m).toFixed(2);
     el.innerHTML=`<defs><radialGradient id="rgbglow"><stop offset="0" stop-color="${rgb}" stop-opacity="${a}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient></defs>`+
       `<circle cx="150" cy="105" r="100" fill="url(#rgbglow)"/><path d="M118,170 V92 A32,32 0 0 1 182,92 V170 Z" fill="${m>0?rgb:"var(--card2)"}" fill-opacity="${m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):1}" stroke="var(--fg)" stroke-width="1.5"/>`+
       `<rect x="112" y="168" width="76" height="8" fill="var(--line)" stroke="var(--fg)" stroke-width="1"/>`;
-    const body=el.closest('[id^="c-"]')?.querySelector("svg.chipsvg .rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});
+    const body=svg&&svg.querySelector(".rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});
 
 // 7-Segment-Anzeige mit gemeinsamer Anode (SA56-11): Ziffer 0–F wie ein Dekoder (Segmenttabelle a–g), Segment leuchtet,
 // wenn seine Kathode auf 0 V liegt (Anode an 5 V); Vorschau der Anzeige mit leuchtenden Segmenten
@@ -993,3 +993,12 @@ def("SA56-11",{i:["Z","P"],chartTitle:["Anzeige","Display"],f:I=>{const z=Math.r
     el.innerHTML=`<g transform="translate(108 20) skewX(-8)">`+sk("A","M14,4 h56 l-8,10 h-40 z")+sk("B","M74,8 v80 l-10,-6 v-64 z")+sk("C","M74,104 v80 l-10,-10 v-64 z")+
       sk("D","M14,190 h56 l-8,-10 h-40 z")+sk("E","M10,104 v80 l10,-10 v-64 z")+sk("F","M10,8 v80 l10,-6 v-64 z")+sk("G","M16,96 l8,-8 h36 l8,8 l-8,8 h-36 z")+
       `</g><circle cx="196" cy="206" r="7" fill="${f("DP")}"/>`}})}
+
+// WS2812B: Farbe als 24 Bit (Grün, Rot, Blau je 0–255) über DIN; Vorschau der Farbe, Linse im Gehäuse eingefärbt
+def("WS2812B",{i:["G8","R8","B8"],chartTitle:["Farbe der LED","LED colour"],f:I=>({VDD:5,VSS:0}),
+  chart:(el,val,out,svg)=>{const c=k=>Math.round(val[k]||0),r=c("R8"),g=c("G8"),b=c("B8"),m=Math.max(r,g,b),rgb=m?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"var(--card2)",a=Math.sqrt(m/255).toFixed(2),
+    hx=[g,r,b].map(v=>v.toString(16).padStart(2,"0").toUpperCase()).join("");
+    el.innerHTML=`<defs><radialGradient id="wsglow"><stop offset="0" stop-color="${rgb}" stop-opacity="${a}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient></defs>`+
+      `<circle cx="150" cy="100" r="95" fill="url(#wsglow)"/><rect x="100" y="50" width="100" height="100" fill="var(--card)" stroke="var(--fg)"/><circle cx="150" cy="100" r="38" fill="${rgb}" fill-opacity="${m?(0.35+0.65*Math.sqrt(m/255)).toFixed(2):1}" stroke="var(--mute)"/>`+
+      `<text x="150" y="190" text-anchor="middle" style="font:600 12px var(--mono);fill:var(--fg)">GRB = 0x${hx}</text>`;
+    const l=svg&&svg.querySelector(".wsl");if(l){l.style.fill=m?rgb:"";l.style.fillOpacity=m?(0.35+0.65*Math.sqrt(m/255)).toFixed(2):""}}});

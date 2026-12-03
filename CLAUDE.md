@@ -104,8 +104,8 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
    Übereinanderliegen nicht). Protokolleintrag mit Quelle und Ergebnis.
 8. Bauen, testen, committen, pushen, Pages-Lauf prüfen.
 
-Ideen für neue Chips: 74HC4067, 74HC4094, 74LS367, 74LS390, 74HC4020, 74HC14-Varianten, CD4026, CD4033,
-CD4510, CD4516, CD4543, CD4541, ICM7555, LM317 (TO-220 → nur wenn Gehäuseart unterstützt), TL431, LM555,
+Ideen für neue Chips: 4008 (Datenblatt Nexperia HEF4008B war nicht ladbar), 74HC4094, 74LS367, 74LS390, 74HC4020, 74HC14-Varianten, CD4026, CD4033,
+CD4543, CD4541, ICM7555, LM317 (TO-220 → nur wenn Gehäuseart unterstützt), TL431, LM555,
 MAX485, SN75176, ULN2004, TPIC6B595, 74HC165-Varianten, 23LC1024, AT28C64, 8255, 8253, Z80 PIO/CTC, 6551,
 AY-3-8910, SID 6581, ATmega8, ATtiny2313, PIC12F675.
 

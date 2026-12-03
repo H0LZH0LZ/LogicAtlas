@@ -400,6 +400,30 @@ def("74180",{i:L("A,B,C,D,E,F,G,H,EVEN,ODD"),f:I=>{const od=L("A,B,C,D,E,F,G,H")
 // ── Analogschalter (als Digitalsignal betrachtet: Y → Z, wenn E = 1)
 // 4051–4053 (TI CD4051B/52B/53B, Table 7-1): INH high = alle Kanäle aus; nur Richtung Kanal → gemeinsamer Anschluss simuliert
 def("4051",{i:L("VDD,A,B,C,INH,0,1,2,3,4,5,6,7"),f:I=>({COM:I.INH?"z":I[String(I.A+2*I.B+4*I.C)]})});
+// 4042 (TI CD4042B SCHS040D): CL = CLOCK XNOR POLARITY; CL = 1 → Q folgt D, sonst gespeichert
+def("4042",{i:L("D1,CLOCK,POLARITY,D2,D3,D4"),f:(I,S)=>{const o={},cl=(I.CLOCK?1:0)===(I.POLARITY?1:0);
+  for(const u of["1","2","3","4"]){if(cl)S[u]=I["D"+u]?1:0;ffOut(o,"Q"+u,"~Q"+u,S[u]||0)}return o}});
+// 4021 (TI CD4021B SCHS024C): P/S = 1 lädt PI-1…PI-8 asynchron, P/S = 0 schiebt mit steigender Flanke (Stufe 1 ← SERIAL IN)
+def("4021",{i:L("PI-8,PI-4,PI-3,PI-2,PI-1,P/S,CLOCK,SERIAL IN,PI-5,PI-6,PI-7"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];
+  if(I["P/S"])S.r=[1,2,3,4,5,6,7,8].map(k=>I["PI-"+k]?1:0);else if(Re("CLOCK"))S.r=[I["SERIAL IN"]?1:0,...S.r.slice(0,7)];
+  return {Q6:S.r[5],Q7:S.r[6],Q8:S.r[7]}}});
+// 4503 (TI CD4503B SCHS068C): DIS A sperrt Puffer 1–4, DIS B Puffer 5–6 (high = hochohmig)
+def("4503",{i:L("DIS A,D1,D2,D3,D4,D5,D6,DIS B"),f:I=>{const o={};
+  for(let k=1;k<=6;k++)o["Q"+k]=I[k<=4?"DIS A":"DIS B"]?"z":(I["D"+k]?1:0);return o}});
+// 4585 (TI CD4585B SCHS091B, Wahrheitstabelle + Logikbild Fig. 4): A<B = (A<B) + (A=B)·A<Bin, A=B = (A=B)·A=Bin,
+// A>B = A>Bin · nicht A<B · nicht A=B (Ausgänge); einzeln: A<Bin = 0, A=Bin = A>Bin = 1
+def("4585",{i:L("B2,A2,A>Bin,A<Bin,A=Bin,A1,B1,A0,B0,B3,A3"),f:I=>{const a=bin(I,L("A0,A1,A2,A3")),b=bin(I,L("B0,B1,B2,B3"));
+  const lt=a<b||a===b&&!!I["A<Bin"],eq=a===b&&!!I["A=Bin"],gt=!!I["A>Bin"]&&!lt&&!eq;
+  return {"A<Bout":+lt,"A=Bout":+eq,"A>Bout":+gt}}});
+def("4510 4516",{i:L("CLK,U/~D,RST,PE,~CI,P1,P2,P3,P4"),f:(I,S,Re,F,id)=>{S.c=S.c||0;const m=id==="4510"?10:16;
+  if(I.RST)S.c=0;else if(I.PE)S.c=bin(I,L("P1,P2,P3,P4"))%m;else if(Re("CLK")&&!I["~CI"])S.c=(S.c+(I["U/~D"]?1:m-1))%m;
+  const tc=I["U/~D"]?S.c===m-1:S.c===0;return put({"~CO":tc&&!I["~CI"]?0:1},L("Q1,Q2,Q3,Q4"),S.c)}});
+def("4555",{i:L("~1E,1A,1B,~2E,2A,2B"),f:I=>{const o={};
+  for(const u of["1","2"]){const a=bin(I,[u+"A",u+"B"]);for(let k=0;k<4;k++)o[`${u}Q${k}`]=!I[`~${u}E`]&&a===k?1:0}return o}});
+def("4512",{i:L("A,B,C,INH,DIS,D0,D1,D2,D3,D4,D5,D6,D7"),f:I=>({OUT:I.DIS?"z":I.INH?0:I["D"+bin(I,L("A,B,C"))]?1:0})});
+def("74HC4066",{i:L("VCC,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
+def("74HC4051",{i:L("VCC,S0,S1,S2,~E,A0,A1,A2,A3,A4,A5,A6,A7"),f:I=>({COM:I["~E"]?"z":I["A"+(I.S0+2*I.S1+4*I.S2)]})});
+def("74HC4067",{i:L("VCC,S0,S1,S2,S3,~E,I0,I1,I2,I3,I4,I5,I6,I7,I8,I9,I10,I11,I12,I13,I14,I15"),f:I=>({COM:I["~E"]?"z":I["I"+(I.S0+2*I.S1+4*I.S2+8*I.S3)]})});
 def("4052",{i:L("VDD,A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
 def("4053",{i:L("VDD,A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
 // LM393 (TI SLCS005AH): Komparator, Open-Collector-Ausgang mit Pull-up angenommen: high, wenn IN+ > IN−

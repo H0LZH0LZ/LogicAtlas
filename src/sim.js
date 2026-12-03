@@ -928,7 +928,7 @@ function makeSim(svg,chip,n,d){
     const nww=Math.max(...[...Object.keys(A),...Object.keys(AO)].flatMap(k=>labOf(k).flatMap(x=>x.split(/\s+/).map(w=>w.length))));
     P.style.setProperty("--nw",(Math.max(Math.min(12,nwc),Math.min(16,nww))*0.62+0.6).toFixed(1)+"em");
     // Gruppe: "~" Versorgung, "#" Beschaltung/Kennwerte (keine Pins), sonst Einheit nach Präfix
-    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE|VCCA|VCCB|VREF1|VPU\d|VA)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
+    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE|VCCA|VCCB|VREF1|VPU\d|VA|U)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
       :chip.c==="sw"?["Schalter","Switch"]:["Einheit","Unit"];
     const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));
@@ -970,3 +970,14 @@ function clockPins(chip,d){const nm=pinNames(chip),mt=pinMatcher(nm),ps=new Set(
   return l}
 const simInputs=chip=>{const d=SIM[chip.id];if(!d)return new Set();const nm=pinNames(chip);
   return new Set(d.i.map(k=>nm.indexOf(k)+1).filter(p=>p>0))};
+
+// RGB-LED (gemeinsame Kathode): je Farbe I = (U − UF)/RS, UF typisch Rot 2,0 V, Grün 3,0 V, Blau 3,1 V (vereinfacht, ohne Kennlinie);
+// PWM mit Tastgrad P: Mittelwert I·P, Helligkeit ∝ mittlerer Strom; die Mischfarbe färbt das Gehäuse und die Vorschau
+def("RGB-LED",{i:["U","PR","PG","PB"],chartTitle:["Mischfarbe","Mixed colour"],f:I=>{const o={K:0},ch={R:[2.0,150,"PR"],G:[3.0,100,"PG"],B:[3.1,100,"PB"]};
+  for(const k in ch){const [uf,rs,p]=ch[k],on=I[p]>0&&I.U>uf,i=on?(I.U-uf)/rs:0;o[k]=on?uf:0;o["I"+k]=i*1000*I[p]/100}return o},
+  chart:(el,val,out)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),
+    rgb=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"var(--card2)",a=Math.sqrt(m).toFixed(2);
+    el.innerHTML=`<defs><radialGradient id="rgbglow"><stop offset="0" stop-color="${rgb}" stop-opacity="${a}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient></defs>`+
+      `<circle cx="150" cy="105" r="100" fill="url(#rgbglow)"/><path d="M118,170 V92 A32,32 0 0 1 182,92 V170 Z" fill="${m>0?rgb:"var(--card2)"}" fill-opacity="${m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):1}" stroke="var(--fg)" stroke-width="1.5"/>`+
+      `<rect x="112" y="168" width="76" height="8" fill="var(--line)" stroke="var(--fg)" stroke-width="1"/>`;
+    const body=el.closest('[id^="c-"]')?.querySelector("svg.chipsvg .rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});

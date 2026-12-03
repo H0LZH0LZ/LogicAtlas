@@ -89,17 +89,25 @@ function drawBlocks(g,B,x0,x1,lw,rw,yRow,y0,bh,cL,cR,s,n){
   let y=top;B.forEach(b=>{b.y=Math.max(y,b.want??y);y=b.y+b.h*s+EGAP});
   let lim=bot;for(let i=B.length-1;i>=0;i--){const b=B[i];if(b.y+b.h*s>lim)b.y=lim-b.h*s;lim=b.y-EGAP}
   if(B[0].y<top){let y=top;B.forEach(b=>{b.y=y;y+=b.h*s+EGAP})}
+  // Alle Anschlüsse eines Blocks genau auf Pinhöhe legen (gerade Leitungen), wenn alle an einzelnen Pins hängen
+  // und der Block dafür zwischen seinen Nachbarn Platz hat
+  B.forEach((b,i)=>{if(!b.ports.length||b.ports.some(p=>!p.pin||p.bus))return;
+    const MIN=EF+1.5,ys=b.ports.map(p=>yRow(p.row)),y0b=Math.min(...ys)-(ETITLE+8-2.6)*s;
+    for(const sd of ["L","R"]){const r=b[sd].map(p=>yRow(p.row));for(let k=1;k<r.length;k++)if((r[k]-r[k-1])/s<MIN)return}
+    const h=(Math.max(...ys)-y0b)/s+2.6+5,lo=i?B[i-1].y+B[i-1].h*s+EGAP:top,hi=i<B.length-1?B[i+1].y-EGAP:bot;
+    if(y0b<lo-.5||y0b+h*s>hi+.5||h<b.h)return;
+    b.y=y0b;b.h=h;b.fix=true;for(const sd of ["L","R"])b[sd].forEach(p=>p.yy=(yRow(p.row)-b.y)/s+2.6)});
   const wires={L:[],R:[]};
   // Anschlusshöhen im Block; liegt ein Pin nur knapp daneben, wird der Anschluss auf die Pinhöhe geschoben
   // (keine Mini-Knicke in den Leitungen), sofern der Abstand zu den Nachbarn reicht
   // Block ein Stück verschieben, wenn dadurch mehr Anschlüsse genau auf Pinhöhe liegen und keine neuen Knicke entstehen
   const JOG=8;
-  B.forEach((b,i)=>{const ds=[];for(const sd of ["L","R"])b[sd].forEach((p,k)=>{if(p.pin&&!p.bus)ds.push(yRow(p.row)-(b.y+(ETITLE+k*EPITCH+8-2.6)*s))});
+  B.forEach((b,i)=>{if(b.fix)return;const ds=[];for(const sd of ["L","R"])b[sd].forEach((p,k)=>{if(p.pin&&!p.bus)ds.push(yRow(p.row)-(b.y+(ETITLE+k*EPITCH+8-2.6)*s))});
     const sc=dl=>ds.reduce((t,d)=>{const r=Math.abs(d-dl);return t+(r<.05?1:r<JOG?-2:0)},0);
     const lo=i?B[i-1].y+B[i-1].h*s+EGAP/2:top,hi=(i<B.length-1?B[i+1].y-EGAP/2:bot)-b.h*s;
     let best=0,bs=sc(0);for(const d of ds)if(Math.abs(d)<=JOG*1.5&&b.y+d>=lo&&b.y+d<=hi){const v=sc(d);if(v>bs){bs=v;best=d}}
     b.y+=best});
-  B.forEach((b,i)=>{const lim=((i<B.length-1?B[i+1].y-EGAP/2:bot+6)-b.y)/s,MIN=EF+1.5;
+  B.forEach((b,i)=>{if(b.fix)return;const lim=((i<B.length-1?B[i+1].y-EGAP/2:bot+6)-b.y)/s,MIN=EF+1.5;
     const dOf=p=>(yRow(p.row)-(b.y+(p.yy-2.6)*s))/s,ok=d=>Math.abs(d)<.05||Math.abs(d)*s>=JOG;
     for(const sd of ["L","R"]){const ps=b[sd];ps.forEach((p,k)=>p.yy=ETITLE+k*EPITCH+8);
       ps.forEach((p,k)=>{if(!p.pin||p.bus)return;const d=dOf(p);if(ok(d))return;
@@ -309,14 +317,15 @@ DRAW["74423"]=Object.assign((g,x0,x1,yRow)=>{
   // u = Hälfte, s = 1 (Eingänge links, Zeilen 0–3) bzw. −1 (Eingänge rechts, Zeilen 7–4)
   for(const [u,s] of [[1,1],[2,-1]]){const E=s>0?x0:x1,X=d=>E+s*d,r=k=>Y(s>0?k:7-k);
     const pA=s>0?1:9,pB=s>0?2:10,pR=s>0?3:11,pQn=s>0?4:12,pQ=s>0?13:5,pC=s>0?14:6,pRC=s>0?15:7;
-    const bf=G(g,"buf",X(32),[r(0)],{w:14,dir:s,inv:[r(0)]});w(g,[[E,r(0)],[X(27),r(0)]],pA);
+    const bf=G(g,"buf",X(32),[r(0)],{w:20,dir:s,inv:[r(0)]});w(g,[[E,r(0)],[X(27),r(0)]],pA);
     const an=G(g,"and",X(66),[r(0),r(1)],{dir:s});w(g,[[bf.x,r(0)],[X(66),r(0)]],"@a"+u);w(g,[[E,r(1)],[X(66),r(1)]],pB);
-    const bx=s>0?X(110):X(190),bw=80,top=Math.min(r(0),r(3))-10,bot=Math.max(r(0),r(3))+10,near=s>0?"L":"R",far=s>0?"R":"L";
-    w(g,[[an.x,an.y],[X(110),an.y]],"@t"+u);
+    // beide Monoflops genau übereinander, mittig im Gehäuse
+    const bw=80,m=(x1-x0-bw)/2,bx=x0+m,ne=s>0?bx:bx+bw,fe=s>0?bx+bw:bx,top=Math.min(r(0),r(3))-10,bot=Math.max(r(0),r(3))+10,near=s>0?"L":"R",far=s>0?"R":"L";
+    w(g,[[an.x,an.y],[ne,an.y]],"@t"+u);
     sch.mono(g,bx,top,bw,bot,{one:false,trig:{y:an.y,side:near},ports:[{y:r(2),side:near,txt:"R",neg:1},{y:r(3),side:near,txt:"~Q",neg:1},
       {y:r(1),side:far,txt:"RX/CX"},{y:r(2),side:far,txt:"CX"},{y:r(3),side:far,txt:"Q"}]});
-    w(g,[[E,r(2)],[X(105),r(2)]],pR);w(g,[[E,r(3)],[X(105),r(3)]],pQn);
-    const F=s>0?x1:x0;for(const [k,p] of [[1,pRC],[2,pC],[3,pQ]])w(g,[[X(190),r(k)],[F,r(k)]],p)}},
+    w(g,[[E,r(2)],[ne-s*5,r(2)]],pR);w(g,[[E,r(3)],[ne-s*5,r(3)]],pQn);
+    const F=s>0?x1:x0;for(const [k,p] of [[1,pRC],[2,pC],[3,pQ]])w(g,[[fe,r(k)],[F,r(k)]],p)}},
   {P:44,extra:0,bw:310});
 
 // ── Optokoppler wie das Anschlussbild im Datenblatt (Sharp PC817 „Internal Connection Diagram“, Vishay 4N35, Vishay 6N137)
@@ -467,7 +476,7 @@ function drawChip(chip,opt={}){
   const fs=8.5;
   const lw=Math.max(...names.slice(0,rows).map(s=>plain(s).length))*fs*MONO;
   const rw=Math.max(...names.slice(rows).map(s=>plain(s).length))*fs*MONO;
-  let center=120,B=null,cL=0,cR=0,s=1;P=24;
+  let center=120,B=null,cL=0,cR=0,s=1,T=0;P=24;
   const cust=DRAW[chip.id];let extra=0;
   if(cust){center=(cust.bw||440)-lw-rw-22;P=cust.P||60;extra=cust.extra??104}
   else if(isW){if(new Set(chip.g.map(x=>pinPos(x[1][0],n).side)).size>1)center=168;
@@ -477,14 +486,16 @@ function drawChip(chip,opt={}){
     cL=Math.max(12,cnt("L")*6+12);cR=Math.max(12,cnt("R")*6+12);
     const H=B.reduce((a,b)=>a+b.h+EGAP,0)-EGAP+16;
     P=Math.max(24,Math.min(rows<=4?66:44,(H+P*.5)/rows));
+    // ein Block, alle Anschlüsse an einzelnen Pins: Pinabstand so, dass jeder Anschluss auf Pinhöhe liegen kann (drawBlocks)
+    if(B.length===1&&B[0].ports.every(p=>p.pin&&!p.bus)){P=Math.max(P,36);T=8}   // T: etwas mehr Platz oben für den Blocktitel unter der Kerbe
     const bhh=rows*P+P*.5;s=Math.min(1,(bhh-16)/(H-16));
     center=Math.max(...B.map(b=>b.w))*s+cL+cR+10}
   const bw=Math.max(rows<=2?130:150,Math.round(lw+rw+center+22));
-  const bh=rows*P+P*.5+extra, M=PIN_LEN+20;
+  const bh=rows*P+P*.5+extra+T, M=PIN_LEN+20;
   const W=bw+2*M, Hh=bh+16;
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"});
   const g=el("g",{},svg);
-  const x0=M,x1=M+bw,y0=8,yRow=r=>y0+P*.75+r*P;
+  const x0=M,x1=M+bw,y0=8,yRow=r=>y0+T+P*.75+r*P;
   const ana=!!chip.an,io=isW&&!ana?ioPins(chip):simInputs(chip);   // Chips mit Analogpins (an) laufen über SIM
   // Pins und Nummern
   for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),y=yRow(row),px=side==="L"?x0-PIN_LEN:x1,inp=io.has(i+1);

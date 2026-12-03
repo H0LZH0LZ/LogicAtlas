@@ -184,6 +184,23 @@ def lcdboard(id, top, chip):
     ceramic(s, w/2-8, h-6.0, 11.0, 3.4, "#DDDDDD"); led(s, w/2+12, h-6.0, "#FFFFFF", 0)
     for x in (w/2-20, w/2+20): res(s, x, h-6.0, 90)
     put(id, s, w, h, pins)
+# ── LILYGO T-Display (ESP32, 1,14″-LCD): Display oben, USB-C unten mittig, Tasten GPIO0 links und GPIO35 rechts, RST seitlich
+w, h = 71.4, 144.8+8
+s = S(); s.rect(0, 0, w, 144.8, "#1E1E1E", 2.0)
+s.rect(17.7, 2.2, 35.3, 11.8, "#F2F2F2", 0.6); s.text(w/2, 10.6, "T-Display", 5.2, "#333333")
+display(s, 11.0, 21.0, 49.4, 88.0, ["1.14\u2033 IPS", "ST7789V", "ESP32"])
+ys = [20.7+7.2*i for i in range(12)]; xl, xr = 2.6, 67.8
+pins = [(xl, y) for y in ys]+[(xr, y) for y in ys]
+for x, y in pins: hole(s, x, y, 1.3)
+for y, t in zip(ys, ["G", "G", "21", "22", "17", "2", "15", "13", "12", "G", "G", "3V"]): s.text(xl+3.4, y+0.9, t, 2.4, anchor="start")
+for y, t in zip(ys, ["3V", "36", "37", "38", "39", "32", "33", "25", "26", "27", "G", "5V"]): s.text(xr-3.4, y+0.9, t, 2.4, anchor="end")
+button(s, 12.0, 135.0, 7.2, 6.0); button(s, 59.4, 135.0, 7.2, 6.0)
+s.rect(w-2.8, 104.0, 3.6, 7.0, "#DDDDDD", 0.6, "#AAAAAA", 0.4)
+s.text(12.0, 128.6, "IO0", 2.0); s.text(59.4, 128.6, "IO35", 2.0); s.text(w-5.0, 115.6, "RST", 2.0, anchor="end")
+for (a_, b_, r_, c_) in [(20, 117, 0, 1), (28, 117, 0, 0), (44, 117, 0, 0), (52, 117, 0, 1), (22, 124, 90, 0), (50, 124, 90, 1)]: (cap if c_ else res)(s, a_, b_, r_)
+t = S(); usbc(t, w/2, h-20.6); s.g(f"rotate(180 {f(w/2)} {f(h-10.6)})", t)
+put("LILYGO T-Display", s, w, h, pins)
+
 lcdboard("ESP32-C6-LCD-1.47", "C", "ESP32-C6")
 lcdboard("ESP32-S3-LCD-1.47", "A", "ESP32-S3")
 

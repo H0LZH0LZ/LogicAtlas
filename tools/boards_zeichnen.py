@@ -67,12 +67,14 @@ def button(s, x, y, w=8.4, h=6.0):   # SMD-Taster: Metallrahmen mit schwarzem St
     s.rect(x-w/2-0.8, y-h/2+0.6, 0.8, 1.6, "#AAAAAA"); s.rect(x+w/2, y-h/2+0.6, 0.8, 1.6, "#AAAAAA")
     s.rect(x-w/2-0.8, y+h/2-2.2, 0.8, 1.6, "#AAAAAA"); s.rect(x+w/2, y+h/2-2.2, 0.8, 1.6, "#AAAAAA")
     s.rect(x-w/2, y-h/2, w, h, "#DDDDDD", 0.5, "#AAAAAA"); s.circ(x, y, min(w, h)*0.3, "#333333")
-def usbc(s, x, y):   # USB-C-Buchse, Draufsicht, Öffnung oben (y = Vorderkante)
+def usbc(s, x, y):   # USB-C-Buchse in Draufsicht wie bei Fritzing: Blechgehäuse mit runden Ecken, Kante an der Steckseite, Lötfahnen
     w, d = 25.0, 20.0
-    s.rect(x-w/2-1.4, y+d*0.55, 1.6, 3.0, "#AAAAAA"); s.rect(x+w/2-0.2, y+d*0.55, 1.6, 3.0, "#AAAAAA")
-    s.rect(x-w/2, y, w, d, "#DDDDDD", 3.0, "#AAAAAA", 0.4); s.rect(x-w/2+1.5, y+1.2, w-3, d*0.42, "#CCCCCC", 2.2)
-    s.path(f"M{f(x-w/2+2)},{f(y+d*0.68)}h{f(w-4)}", stroke="#AAAAAA", sw=0.4)
-    for i in range(8): s.rect(x-7.0+i*2.0-0.4, y+d, 0.8, 1.6, "#9A916C")
+    for o in (-1, 1):
+        s.rect(x+o*(w/2+0.6)-0.8, y+d*0.30, 1.6, 2.6, "#AAAAAA"); s.rect(x+o*(w/2+0.6)-0.8, y+d*0.72, 1.6, 2.6, "#AAAAAA")
+    s.rect(x-w/2, y, w, d, "#D9D9D9", 3.2, "#9A9A9A", 0.5)
+    s.rect(x-w/2+0.6, y+0.6, w-1.2, 2.6, "#C4C4C4", 1.6)
+    s.path(f"M{f(x-w/2+3)},{f(y+d-4.2)}h{f(w-6)}", stroke="#AAAAAA", sw=0.5)
+    for o in (-1, 1): s.rect(x+o*6.5-1.0, y+d*0.42, 2.0, 2.0, "#B0B0B0", 0.4)
 def usbmicro(s, x, y):   # Micro-USB, Öffnung unten (y = Vorderkante)
     w, d = 21.0, 15.0
     s.rect(x-w/2-1.4, y-d*0.6, 1.6, 3.0, "#AAAAAA"); s.rect(x+w/2-0.2, y-d*0.6, 1.6, 3.0, "#AAAAAA")
@@ -94,8 +96,8 @@ def meander(s, x, y, w, h, n):
     d += f"V{f(y+h)}"; s.path(d, stroke="#9A916C", sw=1.1, extra=' stroke-linejoin="miter"')
 def ceramic(s, x, y, w=10.0, h=3.2, col="#E8B0A6"):
     s.rect(x-w/2, y-h/2, w, h, col, 0.4); s.rect(x-w/2, y-h/2, 1.4, h, "#CCCCCC"); s.rect(x+w/2-1.4, y-h/2, 1.4, h, "#CCCCCC")
-def display(s, x, y, w, h, lines):   # LCD in schwarzem Rahmen mit Glanz und Flexkabel
-    s.rect(x, y, w, h, "#1A1A1A", 1.2); s.rect(x+1.6, y+2.0, w-3.2, h-6.4, "#2E3440", 0.6)
+def display(s, x, y, w, h, lines):   # LCD in schwarzem Rahmen mit runden Ecken, Glanz und Flexkabel
+    s.rect(x, y, w, h, "#1A1A1A", 5.0); s.rect(x+1.6, y+2.0, w-3.2, h-6.4, "#2E3440", 3.6)
     s.path(f"M{f(x+2)},{f(y+h*0.45)}L{f(x+w*0.55)},{f(y+2.4)}H{f(x+w*0.75)}L{f(x+2)},{f(y+h*0.62)}z", "#FFFFFF", extra=' fill-opacity="0.06"')
     for i, t in enumerate(lines): s.text(x+w/2, y+h/2+(i-(len(lines)-1)/2)*4.2, t, 2.8, "#8C8C8C")
     s.rect(x+w/2-5, y+h-3.6, 10, 2.4, "#C9A04A", 0.4)
@@ -119,7 +121,7 @@ for (a, b, r) in [(6.0, 33, 90), (6.0, 40, 90), (25.5, 45.5, 0), (34.5, 45.5, 0)
 xs = [w/2-10.8, w/2-3.6, w/2+3.6, w/2+10.8]; yi, yo = h-10.8, h-3.6
 pins = [(x, yi) for x in xs]+[(x, yo) for x in xs]
 for x, y in pins: hdr(s, x, y)
-put("ESP-01", s, w, h, pins, k=32/7.2, side="B")
+put("ESP-01", s, w, h, pins, k=26/7.2, side="B")
 
 # ── ESP32-C3 SuperMini (22,52 × 18 mm): USB-C oben, links GPIO5–10, 20, 21, rechts 5V, GND, 3V3, GPIO4–0
 w, h = 18*MM, 22.52*MM+6
@@ -166,7 +168,7 @@ put("ESP32-DevKitC", s, w, h, pins)
 def lcdboard(id, top, chip):
     o = 6.0 if top == "C" else 30.0   # Platz über der Platine für Buchse bzw. Stecker
     w, h = 70.0, 118.0+o
-    s = S(); s.rect(0, o, w, h-o, "#262626", 2.5)
+    s = S(); s.rect(0, o, w, h-o, "#262626", 7.0)
     if top == "C": usbc(s, w/2, 0.5)
     else: usba_plug(s, w/2, o)
     ys = [o+30.0+7.2*i for i in range(9)]; xl, xr = 4.4, w-4.4

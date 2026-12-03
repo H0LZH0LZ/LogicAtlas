@@ -363,9 +363,9 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   const it=It/1000,uf=vd(c,it),rq=(U-uf)/it;B.querySelector(".ld-iv2").textContent=It+" mA";
   if(rq<=0){rr.innerHTML=two(`Bei ${f(U,1,"de")} V lassen sich ${It} mA nicht erreichen (U<sub>F</sub> ≈ ${f(uf,2,"de")} V).`,`${It} mA cannot be reached at ${f(U,1,"en")} V (V<sub>F</sub> ≈ ${f(uf,2,"en")} V).`).replace(/&lt;(\/?)sub&gt;/g,"<$1sub>");return}
   // errechneter Wert, darunter der nächstgelegene Wert der gewählten Normreihe mit dem Strom, der sich damit einstellt
-  const re=ser?snap(rq,ES[ser]):null,ie=re?solve(c,U,re)*1000:0,take=v=>{const j=RS.findIndex(x=>Math.abs(x-v)<=1e-6*v);return j<0?"":` <button type="button" class="ld-take" data-r="${j}">${two("übernehmen","apply")}</button>`};
+  const re=ser?snap(rq,ES[ser]):null,ie=re?solve(c,U,re)*1000:0,take=v=>{const j=RS.findIndex(x=>Math.abs(x-v)<=1e-6*v);return j<0?"":`<button type="button" class="ld-take" data-r="${j}">${two("Übernehmen","Apply")}</button>`};
   rr.innerHTML=`<div>${two(`errechnet: R = (${f(U,1,"de")} V − ${f(uf,2,"de")} V) / ${It} mA = `,`calculated: R = (${f(U,1,"en")} V − ${f(uf,2,"en")} V) / ${It} mA = `)}<b>${two(f(rq,0,"de")+" Ω",f(rq,0,"en")+" Ω")}</b></div>`+
-   (re?`<div>${two(`nächster ${ser}-Wert: `,`nearest ${ser} value: `)}<b>${fr(re,l)}</b>${two(` → ${f(ie,1,"de")} mA`,` → ${f(ie,1,"en")} mA`)}${take(re)}</div>`:"")}
+   (re?`<div>${two(`nächster ${ser}-Wert: `,`nearest ${ser} value: `)}<b>${fr(re,l)}</b>${two(` → ${f(ie,1,"de")} mA`,` → ${f(ie,1,"en")} mA`)}</div>${take(re)}`:"")}
  B.querySelector(".ld-cols").onclick=e=>{const b=e.target.closest("button");if(b){col=+b.dataset.i;draw()}};
  B.querySelector(".ld-tab").onclick=e=>{const t=e.target.closest("tr[data-i]");if(t){col=+t.dataset.i;draw()}};
  uI.oninput=()=>{U=+uI.value;draw()};rI.oninput=()=>{ri=+rI.value;draw()};iI.oninput=()=>{It=+iI.value;draw()};

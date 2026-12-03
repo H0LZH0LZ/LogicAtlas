@@ -663,6 +663,11 @@ def("REF01",{i:["VIN","T"],f:I=>({VOUT:Math.max(0,Math.min(10,I.VIN-2)),TEMP:I.V
 // LM4040-N 2,5 V (TI SNOS633N): über RS aus V+ gespeist; unter 2,5 V sperrt sie (VR = V+, IR ≈ 0), darüber VR = 2,5 V + IR · 0,3 Ω (ZR typ.)
 def("LM4040",{i:["V+","RS"],f:I=>{if(I["V+"]<=2.5)return {CATHODE:Math.max(0,I["V+"]),IR:0};
   const ir=(I["V+"]-2.5)/(I.RS+0.3);return {CATHODE:2.5+ir*0.3,IR:ir*1000}}});
+// LM336-2.5 (TI SLVS063E): Querregler 2,49 V, ZR 0,2 Ω typ.; LM385-2.5 (TI SLVS023L): 2,5 V, ab 20 µA, ZR ≤ 1 Ω (hier 0,6 Ω)
+def("LM336-2.5",{i:["V+","RS"],f:I=>{if(I["V+"]<=2.49)return {CATHODE:Math.max(0,I["V+"]),IR:0};const ir=(I["V+"]-2.49)/(I.RS+0.2);return {CATHODE:2.49+ir*0.2,IR:ir*1000}}});
+def("LM385-2.5",{i:["V+","RS"],f:I=>{if(I["V+"]<=2.5)return {CATHODE:Math.max(0,I["V+"]),IR:0};const ir=(I["V+"]-2.5)/(I.RS+0.6);return {CATHODE:2.5+ir*0.6,IR:ir*1000}}});
+// REF02 (TI SBVS003B): VOUT 5,000 V ab VIN = 8 V, darunter VIN − 3 V; TEMP 630 mV bei 25 °C, +2,1 mV/°C
+def("REF02",{i:["VIN","T"],f:I=>({VOUT:Math.max(0,Math.min(5,I.VIN-3)),TEMP:I.VIN>=4?0.63+0.0021*(I.T-25):0})});
 // LM4041-N ADJ (TI SNOS641I): VO = VREF · (1 + R1/R2) + IFB · R1, VREF = 1,240 V − 1,55 mV/V · (VO − 1,240 V) (Gl. 3, 1,233 V bei 5 V), IFB 60 nA;
 // liegt V+ unter dem Sollwert, sperrt die Referenz (VKA ≈ V+)
 def("LM4041",{i:["V+","R1","R2"],f:I=>{const k=1+I.R1/I.R2,s=k*1.24*1.00155/(1+0.00155*k)+60e-9*I.R1,v=Math.min(s,I["V+"]);

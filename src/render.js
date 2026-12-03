@@ -547,6 +547,7 @@ function drawTransistor(chip,opt={}){
   const txt=(r,x,y,an)=>{const ps=pinsOf(r).join(", "),[de,en]=ROLE_NAME[r];bi(g,ps?`${ps} ${de}§${ps} ${en}`:`Gehäuse = ${de}§Case = ${en}`,{x,y,"text-anchor":an,class:"trn"})};
   txt(R.ctl,cx-92,tc[1]-7,"start");txt(R.top,tt[0]+7,cy-70,"start");txt(R.bot,tb[0]+7,cy+80,"start");
   el("text",{x:cx-56,y:cy-58,"text-anchor":"middle",class:"trk"},g).textContent=k.toUpperCase();
+  g.querySelectorAll(".leg").forEach(e=>g.insertBefore(e,g.firstChild));   // Beinchen hinter das Gehäuse
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -555,7 +556,7 @@ function drawTransistor(chip,opt={}){
 //    (TL431, LM4040) als Z-Dioden-artiges Zeichen mit Kathode oben, Anode unten und Referenzeingang von links
 const REG_ROLE={INPUT:["IN","Eingang","Input"],VIN:["IN","Eingang","Input"],OUTPUT:["OUT","Ausgang","Output"],VOUT:["OUT","Ausgang","Output"],
   GND:["GND","Masse","Ground"],ADJUST:["ADJ","Einstellung","Adjust"],FEEDBACK:["FB","Rückführung","Feedback"],"~ON/OFF":["~ON/OFF","Ein/Aus","On/off"],
-  CATHODE:["K","Kathode","Cathode"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"]};
+  CATHODE:["K","Kathode","Cathode"],ADJ:["ADJ","Abgleich","Adjust"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"]};
 function drawReg(chip,opt={}){
   const names=pinNames(chip),n=names.length,pk=chip.pk,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,role=i=>REG_ROLE[names[i]]||[names[i],names[i],names[i]];
@@ -580,7 +581,7 @@ function drawReg(chip,opt={}){
     el("path",{d:`M${cx-22},${cy-18} L${cx-16},${cy-12} H${cx+16} L${cx+22},${cy-6}`,class:"gbar"},g);
     W2([[cx,cy-12],[cx,cy-82]],pin("CATHODE"));W2([[cx,cy+14],[cx,cy+82]],pin("ANODE"));
     txt("CATHODE",cx+8,cy-70,"start");txt("ANODE",cx+8,cy+80,"start");
-    const rf=names.includes("REF")?"REF":names.includes("FB")?"FB":null;
+    const rf=["REF","FB","ADJ"].find(k=>names.includes(k))||null;
     if(rf){W2([[cx-8,cy+2],[cx-110,cy+2]],pin(rf));txt(rf,cx-110,cy-5,"start")}
     else{const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:cx-130,y:cy+60,"text-anchor":"start",class:"trn"})}}
   else{// Regler: Kasten mit Typ und Kennwert oben, Eingang links, Ausgang rechts, Masse/Einstellung unten
@@ -594,6 +595,7 @@ function drawReg(chip,opt={}){
     if(bot){W2([[cx,by+bh],[cx,cy+86]],pin(bot));inl(role(names.indexOf(bot))[0],cx,by+bh-6,"middle");txt(bot,cx+8,cy+84,"start")}
     if(names.includes("FEEDBACK")){W2([[cx+bw/2,y2],[xr,y2]],pin("FEEDBACK"));inl("FB",cx+bw/2-5,y2+3,"end");txt("FEEDBACK",xr,y2+14,"end")}
     if(names.includes("~ON/OFF")){W2([[cx-bw/2,y2],[xl,y2]],pin("~ON/OFF"));inl("~ON/OFF",cx-bw/2+5,y2+3,"start");txt("~ON/OFF",xl,y2+14,"start")}}
+  g.querySelectorAll(".leg").forEach(e=>g.insertBefore(e,g.firstChild));   // Beinchen hinter das Gehäuse (runde Enden verdeckt)
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 

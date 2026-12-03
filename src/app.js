@@ -23,8 +23,8 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
   const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&k==="led")).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc","@lcalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
   const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
-  // Menü: Unterkapitel über den Pfeil auf- und zuklappen; Kapitel 7 und 8 beim Laden zugeklappt
-  const fold=sub&&s.n>=7,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
+  // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
+  const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
@@ -35,8 +35,7 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
   // Kapitel 7 und 8 beim Laden zugeklappt (öffnen per Klick, Menü, Suche oder Sprungmarke)
   secH+=`<div class="grp${s.sep?" sep":""}${s.n>=7?" closed":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="${s.n<7}"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
- const navTog=e=>{const b=e.target.closest(".navc");if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute("aria-expanded")!=="true";
-   b.setAttribute("aria-expanded",open);$("nav").querySelectorAll(".subnav.g"+b.dataset.g).forEach(a=>a.classList.toggle("fold",!open))};
+ const navTog=e=>{const b=e.target.closest(".navc");if(!b)return;e.preventDefault();e.stopPropagation();navMan[b.dataset.g]=b.getAttribute("aria-expanded")!=="true";navFold()};
  $("nav").addEventListener("click",navTog,true);$("nav").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("navc"))navTog(e)},true);
  $("links-h").parentNode.insertAdjacentHTML("afterend",secH)}
 
@@ -136,7 +135,13 @@ const navA=[...document.querySelectorAll('#nav a[href^="#"]')],navT=navA.map(a=>
 let jumped=-1,jumpAt=0;
 navA.forEach((a,i)=>a.addEventListener('click',()=>{menu(false);jumped=i;jumpAt=Date.now();setTimeout(spy,50)}));
 const scroller=()=>document.body.scrollHeight>document.body.clientHeight&&getComputedStyle(document.body).overflowY!=='visible'?document.body:document.scrollingElement;
-function spy(){const lim=document.querySelector('h1').getBoundingClientRect().bottom+100;let k=-1,last=-1;
+// Menü-Gruppen: offen = von Hand geöffnet, sonst das Kapitel, in dem man gerade liest
+const navMan={};let navCur=null;
+function navFold(){document.querySelectorAll('#nav .navc').forEach(b=>{const g=b.dataset.g,o=g in navMan?navMan[g]:g===navCur;
+  if(b.getAttribute('aria-expanded')!==String(o)){b.setAttribute('aria-expanded',o);document.querySelectorAll('#nav .subnav.g'+g).forEach(a=>a.classList.toggle('fold',!o))}})}
+function spy(){const lim=document.querySelector('h1').getBoundingClientRect().bottom+100;let k=-1,last=-1,cg=null;
+ navT.forEach((t,i)=>{if(!t||!t.offsetParent||t.getBoundingClientRect().top>lim)return;const a=navA[i],m=/(?:^| )g(\d+)/.exec(a.className)||/^#kap(\d+)$/.exec(a.getAttribute('href'));cg=m?m[1]:null});
+ if(cg!==navCur){navCur=cg;navFold()}
  navT.forEach((t,i)=>{if(!t||!t.offsetParent||!navA[i].offsetParent)return;last=i;if(t.getBoundingClientRect().top<=lim)k=i});
  const se=scroller();if(se.scrollTop+se.clientHeight>=se.scrollHeight-2)k=last;
  if(k<0)k=0;if(jumped>=0&&Date.now()-jumpAt<800)k=jumped;
@@ -403,7 +408,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const f=(v,l)=>(+v.toPrecision(3)).toString().replace(".",l==="de"?",":".");
  const show=(pf,l)=>pf>=1e6?f(pf/1e6,l)+" µF":pf>=1e3?f(pf/1e3,l)+" nF":f(pf,l)+" pF";
  // Aufdruck lesen: drei Ziffern (dritte = Zehnerpotenz, 8 = ×0,01, 9 = ×0,1), zwei Ziffern = pF, Kurzform 4p7/4n7/4u7/R47, dahinter Toleranzbuchstabe
- const parse=t=>{t=t.trim().toUpperCase().replace(/\s/g,"").replace(",",".");let tol=null,m=/^(.*?)([BCDFGJKMZ])$/.exec(t);if(m&&!/[PNU]$/.test(m[1]+"")){t=m[1];tol=m[2]}
+ const parse=t=>{t=t.trim().replace(/µ/g,"u").toUpperCase().replace(/\s/g,"").replace(",",".").replace(/([PNU])F/,"$1");let tol=null,m=/^(.*?)([BCDFGJKMZ])$/.exec(t);if(m&&!/[PNU]$/.test(m[1]+"")){t=m[1];tol=m[2]}
    if((m=/^(\d)(\d)(\d)$/.exec(t))){const e=+m[3];return {pf:(+m[1]*10+ +m[2])*(e===8?0.01:e===9?0.1:10**e),tol}}
    if((m=/^(\d{1,2})$/.exec(t)))return {pf:+m[1],tol};
    if((m=/^(\d*)([PNUR])(\d*)$/.exec(t))&&(m[1]||m[3])){const v=parseFloat((m[1]||"0")+"."+(m[3]||"0"));return {pf:v*({P:1,R:1,N:1e3,U:1e6})[m[2]],tol}}
@@ -411,24 +416,39 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  // Wert → Aufdruck: unter 10 pF als Kurzform (4R7), sonst zwei Ziffern und Zehnerpotenz
  const code=pf=>{if(!(pf>0))return "";if(pf<10)return (+pf.toPrecision(2)).toString().replace(".","R")+(Number.isInteger(+pf.toPrecision(2))?"R":"").replace(/R(?=R)/,"");
    let e=Math.floor(Math.log10(pf))-1,m=Math.round(pf/10**e);if(m>=100){m=Math.round(m/10);e++}return e>6?"":String(m)+e};
- B.innerHTML=`<p data-l="de">Keramik- und Folienkondensatoren tragen meist einen dreistelligen Zahlencode: zwei Ziffern und die Anzahl der Nullen, Ergebnis in Pikofarad (104 = 10 · 10⁴ pF = 100 nF). Kleine Werte stehen als Kurzform mit dem Einheitenbuchstaben an der Kommastelle (4p7 = 4,7 pF, 4n7 = 4,7 nF); ein Buchstabe dahinter gibt die Toleranz an.</p>
-  <p data-l="en">Ceramic and film capacitors usually carry a three-digit code: two digits and the number of zeros, result in picofarads (104 = 10 · 10⁴ pF = 100 nF). Small values use the short form with the unit letter at the decimal point (4p7 = 4.7 pF, 4n7 = 4.7 nF); a trailing letter gives the tolerance.</p>
+ B.innerHTML=`<p data-l="de">Keramik- und Folienkondensatoren tragen meist einen dreistelligen Zahlencode: zwei Ziffern und die Anzahl der Nullen, Ergebnis in Pikofarad (104 = 10 · 10⁴ pF = 100 nF). Kleine Werte stehen als Kurzform mit dem Einheitenbuchstaben an der Kommastelle (4p7 = 4,7 pF, 4n7 = 4,7 nF); ein Buchstabe dahinter gibt die Toleranz an. Elektrolytkondensatoren (Elkos) tragen Wert und Spannung im Klartext (100 µF 25 V); der helle Streifen mit „−“ markiert den Minuspol, das längere Bein ist Plus. Tantalkondensatoren nutzen wieder den Zahlencode in pF (106 = 10 µF), hier markiert der Streifen bzw. „+“ den Pluspol.</p>
+  <p data-l="en">Ceramic and film capacitors usually carry a three-digit code: two digits and the number of zeros, result in picofarads (104 = 10 · 10⁴ pF = 100 nF). Small values use the short form with the unit letter at the decimal point (4p7 = 4.7 pF, 4n7 = 4.7 nF); a trailing letter gives the tolerance. Electrolytic capacitors carry value and voltage in plain text (100 µF 25 V); the light stripe with “−” marks the negative terminal, the longer leg is positive. Tantalum capacitors use the pF code again (106 = 10 µF), but here the stripe or “+” marks the positive terminal.</p>
   <div class="cc-wrap"><svg class="cc-svg" viewBox="0 0 200 150" role="img" aria-label="Kondensator / capacitor"></svg>
-   <div class="cc-f"><label><span>${two("Aufdruck","Marking")}</span><input class="cc-code rc-val" type="text" autocomplete="off" value="104J" aria-label="Aufdruck / marking"></label>
+   <div class="cc-f"><label><span>${two("Bauform","Type")}</span><select class="cc-type rc-unit"><option value="ker" data-de="Keramik" data-en="Ceramic"></option><option value="fol" data-de="Folie" data-en="Film"></option><option value="elko" data-de="Elko (Aluminium)" data-en="Electrolytic (aluminium)"></option><option value="tan" data-de="Tantal" data-en="Tantalum"></option></select></label>
+    <label><span>${two("Aufdruck","Marking")}</span><input class="cc-code rc-val" type="text" autocomplete="off" value="104J" aria-label="Aufdruck / marking"></label>
     <label><span>${two("Kapazität","Capacitance")}</span><div class="rc-in"><input class="cc-val rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="cc-unit rc-unit" aria-label="Einheit / unit"><option value="1">pF</option><option value="1000" selected>nF</option><option value="1000000">µF</option></select></div></label>
-    <label><span>${two("Toleranz","Tolerance")}</span><select class="cc-tol rc-unit">${Object.keys(TOL).map(k=>`<option value="${k}">${k}</option>`).join("")}</select></label></div></div>
+    <label><span>${two("Toleranz","Tolerance")}</span><select class="cc-tol rc-unit">${Object.keys(TOL).map(k=>`<option value="${k}">${k}</option>`).join("")}</select></label>
+    <label class="cc-vl"><span>${two("Spannung","Voltage")}</span><select class="cc-v rc-unit">${[6.3,10,16,25,35,50,63,100,250,400].map(v=>`<option value="${v}">${v} V</option>`).join("")}</select></label></div></div>
   <div class="cc-res rc-res"></div>`;
- const svg=B.querySelector("svg"),ci=B.querySelector(".cc-code"),vi=B.querySelector(".cc-val"),ui=B.querySelector(".cc-unit"),ti=B.querySelector(".cc-tol"),res=B.querySelector(".cc-res");
- let pf=1e5,tol="J";
+ const svg=B.querySelector("svg"),ci=B.querySelector(".cc-code"),vi=B.querySelector(".cc-val"),ui=B.querySelector(".cc-unit"),ti=B.querySelector(".cc-tol"),res=B.querySelector(".cc-res"),ty=B.querySelector(".cc-type"),vs=B.querySelector(".cc-v");
+ // Bauform: Startwert, Toleranz und Spannung beim Umschalten (typische Werte)
+ const DEF={ker:[1e5,"J",50],fol:[1e5,"J",100],elko:[1e8,"M",25],tan:[1e7,"K",16]};
+ let pf=1e5,tol="J",typ="ker",volt=50;
+ const vt=v=>String(v).replace(".",root.lang==="de"?",":".")+"V";
  function draw(src){const l=root.lang,c=code(pf)+(tol||"");
-  svg.innerHTML=`<line class="cc-leg" x1="80" y1="96" x2="74" y2="146"/><line class="cc-leg" x1="120" y1="96" x2="126" y2="146"/><ellipse class="cc-body" cx="100" cy="58" rx="58" ry="50"/><ellipse class="cc-hl" cx="80" cy="36" rx="22" ry="10"/><text class="cc-txt" x="100" y="68" text-anchor="middle">${c||"?"}</text>`;
+  const sv=show(pf,l).replace(" ",""),mk=typ==="elko"?`${sv} ${vt(volt)}`:typ==="ker"?c:`${c} ${vt(volt)}`;
+  B.querySelector(".cc-vl").hidden=typ==="ker";ty.querySelectorAll("option").forEach(o=>o.textContent=o.dataset[l==="en"?"en":"de"]);
+  svg.innerHTML=typ==="ker"?`<line class="cc-leg" x1="80" y1="96" x2="74" y2="146"/><line class="cc-leg" x1="120" y1="96" x2="126" y2="146"/><ellipse class="cc-body" cx="100" cy="58" rx="58" ry="50"/><ellipse class="cc-hl" cx="80" cy="36" rx="22" ry="10"/><text class="cc-txt" x="100" y="68" text-anchor="middle">${c||"?"}</text>`
+   :typ==="fol"?`<line class="cc-leg" x1="72" y1="100" x2="72" y2="146"/><line class="cc-leg" x1="128" y1="100" x2="128" y2="146"/><rect class="cc-film" x="34" y="18" width="132" height="84" rx="8"/><text class="cc-lt" x="100" y="56" text-anchor="middle">${c||"?"}</text><text class="cc-sm" x="100" y="80" text-anchor="middle">${vt(volt)}</text>`
+   // Elko: Becher mit hellem Minusstreifen, Minusbein kürzer
+   :typ==="elko"?`<line class="cc-leg" x1="82" y1="110" x2="82" y2="134"/><line class="cc-leg" x1="118" y1="110" x2="118" y2="146"/><rect class="cc-elko" x="58" y="6" width="84" height="106" rx="9"/><rect class="cc-elstr" x="60" y="8" width="18" height="102" rx="7"/>`+
+     [30,58,86].map(y=>`<text class="cc-min" x="69" y="${y}" text-anchor="middle">−</text>`).join("")+`<text class="cc-lt" x="110" y="58" text-anchor="middle">${sv}</text><text class="cc-sm" x="110" y="80" text-anchor="middle">${vt(volt)}</text>`
+   // Tantal (getaucht): Tropfenform, „+“ und längeres Bein links
+   :`<line class="cc-leg" x1="84" y1="104" x2="84" y2="146"/><line class="cc-leg" x1="116" y1="104" x2="116" y2="134"/><path class="cc-tan" d="M100,8 C140,8 150,40 150,64 C150,92 128,108 100,108 C72,108 50,92 50,64 C50,40 60,8 100,8 Z"/><text class="cc-dk" x="70" y="40" text-anchor="middle">+</text><text class="cc-dk" x="100" y="66" text-anchor="middle">${c||"?"}</text><text class="cc-dks" x="100" y="88" text-anchor="middle">${vt(volt)}</text>`;
   ti.querySelectorAll("option").forEach(o=>o.textContent=o.value+" ("+TOL[o.value][l==="en"?1:0]+")");ti.value=tol||"J";
-  if(src!=="code")ci.value=c;
+  if(src!=="code")ci.value=typ==="elko"?sv:c;
   if(src!=="val"){const u=pf>=1e6?1e6:pf>=1e3?1e3:1;ui.value=String(u);vi.value=f(pf/u,l)}
-  res.innerHTML=pf>0?`<b>${two(show(pf,"de"),show(pf,"en"))}${tol?" "+two(TOL[tol][0],TOL[tol][1]):""}</b><span>${two(`= ${f(pf,"de")} pF = ${f(pf/1e3,"de")} nF = ${f(pf/1e6,"de")} µF`,`= ${f(pf,"en")} pF = ${f(pf/1e3,"en")} nF = ${f(pf/1e6,"en")} µF`)}</span><span>${two("Aufdruck: ","Marking: ")}<b class="rc-e">${c}</b></span>`:`<span>${two("Aufdruck nicht erkannt","Marking not recognised")}</span>`}
+  const pol=typ==="elko"?two(" · Streifen = Minuspol"," · stripe = negative"):typ==="tan"?two(" · Streifen/„+“ = Pluspol"," · stripe/“+” = positive"):"";
+  res.innerHTML=pf>0?`<b>${two(show(pf,"de"),show(pf,"en"))}${tol?" "+two(TOL[tol][0],TOL[tol][1]):""}${typ!=="ker"?" · "+vt(volt).replace("V"," V"):""}</b><span>${two(`= ${f(pf,"de")} pF = ${f(pf/1e3,"de")} nF = ${f(pf/1e6,"de")} µF`,`= ${f(pf,"en")} pF = ${f(pf/1e3,"en")} nF = ${f(pf/1e6,"en")} µF`)}</span><span>${two("Aufdruck: ","Marking: ")}<b class="rc-e">${mk}</b>${pol}</span>`:`<span>${two("Aufdruck nicht erkannt","Marking not recognised")}</span>`}
  ci.addEventListener("input",()=>{const r=parse(ci.value);if(r){pf=r.pf;if(r.tol)tol=r.tol}else pf=0;draw("code")});
  const fromVal=()=>{const v=parseFloat(vi.value.replace(",","."));if(v>0){pf=v*+ui.value;draw("val")}};
  vi.addEventListener("input",fromVal);ui.addEventListener("change",fromVal);ti.addEventListener("change",()=>{tol=ti.value;draw("tol")});
+ ty.addEventListener("change",()=>{typ=ty.value;[pf,tol,volt]=DEF[typ];vs.value=String(volt);draw()});vs.addEventListener("change",()=>{volt=+vs.value;draw("v")});
  new MutationObserver(()=>draw()).observe(root,{attributes:true,attributeFilter:["lang"]});
  draw()}}
 
@@ -438,7 +458,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const TOL={J:["±5 %","±5 %",10],K:["±10 %","±10 %",11],M:["±20 %","±20 %",0]};   // Toleranzring: Gold, Silber, Schwarz
  const f=(v,l)=>(+v.toPrecision(3)).toString().replace(".",l==="de"?",":".");
  const show=(uh,l)=>uh>=1e3?f(uh/1e3,l)+" mH":uh<1?f(uh*1e3,l)+" nH":f(uh,l)+" µH";
- const parse=t=>{t=t.trim().toUpperCase().replace(/\s/g,"").replace(",",".");let tol=null,m=/^(.*?)([JKM])$/.exec(t);if(m){t=m[1];tol=m[2]}
+ const parse=t=>{t=t.trim().replace(/µ/g,"u").toUpperCase().replace(/\s/g,"").replace(",",".").replace(/([PNU])F/,"$1");let tol=null,m=/^(.*?)([JKM])$/.exec(t);if(m){t=m[1];tol=m[2]}
    if((m=/^(\d)(\d)(\d)$/.exec(t)))return {uh:(+m[1]*10+ +m[2])*10**+m[3],tol};
    if((m=/^(\d*)R(\d*)$/.exec(t))&&(m[1]||m[2]))return {uh:parseFloat((m[1]||"0")+"."+(m[2]||"0")),tol};
    if((m=/^(\d+(?:\.\d+)?)$/.exec(t)))return {uh:+m[1],tol};return null};

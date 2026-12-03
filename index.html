@@ -2843,14 +2843,14 @@ const CHIPS = [
     "Like a 74595, but with eight DMOS power transistors instead of logic outputs: 150 mA continuous each (500 mA current limit), 50 V clamp for inductive loads, RDS(on) typ. 5 Ω. A bit = 1 turns the output on to ground. SRCK shifts, RCK loads the output register, ~G = H turns all outputs off. Cascadable through SER OUT. Pinout differs from the 74595."],
  u:["Relais, LED-Ketten und Lampen an höherer Spannung, große 7-Segment-Anzeigen, Magnetventile.","Relays, LED strings and lamps on higher voltages, large 7-segment displays, solenoids."]},
 {id:"RGB-LED",s:"mod",c:"led",pk:"5 mm",sym:"rgb",
- an:{U:[3,5.5,5,"V",0,"Versorgung (über 150 Ω / 100 Ω / 100 Ω)§Supply (via 150 Ω / 100 Ω / 100 Ω)"],PR:[0,100,100,"%",0,"Rot (PWM-Tastgrad)§Red (PWM duty)"],PG:[0,100,40,"%",0,"Grün (PWM-Tastgrad)§Green (PWM duty)"],PB:[0,100,0,"%",0,"Blau (PWM-Tastgrad)§Blue (PWM duty)"]},
+ an:{U:[3,5.5,5,"V",0,"Versorgung§Supply"],PR:[0,100,100,"%",0,"Rot (PWM-Tastgrad)§Red (PWM duty)"],PG:[0,100,40,"%",0,"Grün (PWM-Tastgrad)§Green (PWM duty)"],PB:[0,100,0,"%",0,"Blau (PWM-Tastgrad)§Blue (PWM duty)"]},
  ao:{R:[0,"U"],G:[0,"U"],B:[0,"U"],IR:[0,25,"mA",0,"Strom Rot (Mittelwert)§Red current (mean)"],IG:[0,25,"mA",0,"Strom Grün (Mittelwert)§Green current (mean)"],IB:[0,25,"mA",0,"Strom Blau (Mittelwert)§Blue current (mean)"]},
  p:"R|K|G|B",
  f:{1:"Anode der roten LED (UF ≈ 2 V)§Anode of the red LED (VF ≈ 2 V)",2:"Gemeinsame Kathode (längstes Bein), an Masse§Common cathode (longest leg), to ground",
     3:"Anode der grünen LED (UF ≈ 3 V)§Anode of the green LED (VF ≈ 3 V)",4:"Anode der blauen LED (UF ≈ 3 V)§Anode of the blue LED (VF ≈ 3 V)"},
  t:["RGB-LED 5 mm, gemeinsame Kathode","5 mm RGB LED, common cathode"],
- d:["Drei LEDs (Rot, Grün, Blau) in einem Gehäuse mit gemeinsamer Kathode am längsten Bein; jede Farbe braucht ihren eigenen Vorwiderstand, Mischfarben entstehen per PWM. Die Reihenfolge R–K–G–B ist verbreitet, aber nicht genormt – Datenblatt des jeweiligen Typs prüfen. Es gibt auch Ausführungen mit gemeinsamer Anode.",
-    "Three LEDs (red, green, blue) in one package with a common cathode on the longest leg; each colour needs its own series resistor, mixed colours come from PWM. The order R–K–G–B is common but not standardised – check the datasheet of the actual part. Common-anode versions exist too."],
+ d:["Drei LEDs (Rot, Grün, Blau) in einem Gehäuse mit gemeinsamer Kathode am längsten Bein; jede Farbe braucht ihren eigenen Vorwiderstand, Mischfarben entstehen per PWM. Die Simulation rechnet mit 150 Ω (Rot) bzw. 100 Ω (Grün, Blau) und typisch 2,0/3,0/3,1 V Durchlassspannung. Die Reihenfolge R–K–G–B ist verbreitet, aber nicht genormt – Datenblatt des jeweiligen Typs prüfen. Es gibt auch Ausführungen mit gemeinsamer Anode.",
+    "Three LEDs (red, green, blue) in one package with a common cathode on the longest leg; each colour needs its own series resistor, mixed colours come from PWM. The simulation uses 150 Ω (red) and 100 Ω (green, blue) with typical forward voltages of 2.0/3.0/3.1 V. The order R–K–G–B is common but not standardised – check the datasheet of the actual part. Common-anode versions exist too."],
  u:["Statusanzeigen mit mehreren Farben, Stimmungslicht.","Multi-colour status indicators, mood lighting."]},
 {id:"WS2812B",s:"mod",c:"led",pk:"5050",b:{d:"2026-12-03",s:"block"},
  v:{n:"Worldsemi WS2812B (Datenblatt V5)",q:"https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",d:"2026-12-03"},
@@ -2862,6 +2862,8 @@ const CHIPS = [
     "RGB LED with built-in driver in a 5×5 mm package: over a single data line (800 kbit/s) each LED takes 24 bits in green–red–blue order, keeps them and passes the rest on at DOUT – so long chains are driven from one pin. A reset is a pause of at least 50 µs."],
  u:["LED-Streifen und -Matrizen („NeoPixel“), Effektbeleuchtung.","LED strips and matrices (\"NeoPixel\"), effect lighting."]},
 {id:"SA56-11",s:"mod",c:"seg",pk:"0,56″",
+ an:{Z:[0,15,3,"#",0,"Ziffer 0–F (wie ein Dekoder)§Digit 0–F (like a decoder)"],P:[0,1,1,"#",0,"Dezimalpunkt (0/1)§Decimal point (0/1)"]},
+ ao:{A:[0,5],B:[0,5],C:[0,5],D:[0,5],E:[0,5],F:[0,5],G:[0,5],DP:[0,5],CA:[0,5]},
  v:{n:"Kingbright SA56-11EWA (DSAP8372)",q:"https://www.kingbrightusa.com/images/catalog/SPEC/SA56-11EWA.pdf",d:"2026-12-03"},
  p:"E|D|CA|C|DP|B|A|CA|F|G",
  hd:[["B",5,"Untere Reihe (Pin 1–5)§Bottom row (pins 1–5)"],["T",5,"Obere Reihe (Pin 10–6)§Top row (pins 10–6)"]],
@@ -4958,6 +4960,7 @@ function drawFz(chip){
     const o={R:[-q*0.85,0],L:[q*0.85,0],T:[0,q*0.85],B:[0,-q*0.85]}[e],an=e==="R"?"end":e==="L"?"start":"middle";
     el("text",{x:bx+x+o[0],y:by+y+o[1]+2.6,"text-anchor":an,class:"fzn"},g).textContent=`${i+1}·${i+2}`}
   svg._legend=tagLegendItems(names);
+  if(SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);   // z. B. 7-Segment-Anzeige: Regler und Vorschau unter dem Bild
   return svg}
 
 // ── Boards und Module: Draufsicht (Platine mit Bestückung nach ART, Stiftleisten, USB), jede Stiftleiste mit Kästchenreihen nach außen;
@@ -6167,6 +6170,7 @@ const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)([+-]\d+(?:
 const SI={"-12":"p","-9":"n","-6":"µ","-3":"m","0":"","3":"k","6":"M"};
 const anFmt=(v,l,u="V")=>{const d=x=>x.replace(".",l==="de"?",":".");
   if(/^(Hz|Ω|F|s)$/.test(u)){if(!v)return "0 "+u;const e=Math.max(-12,Math.min(6,Math.floor(Math.log10(Math.abs(v))/3)*3));return d(String(+(v/10**e).toPrecision(3)))+" "+SI[e]+u}
+  if(u==="#")return String(Math.round(v));   // Zahl ohne Einheit (Ziffer, 0/1)
   if(u==="%"||u==="mV")return d(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+" "+u;
   return d(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+" "+u};
 // Spezifikation: an[k] = [min, max, Start, Einheit, log, "Name de§en"], ao[k] = [min, max, Einheit, log, "Name de§en"]
@@ -6178,11 +6182,11 @@ function makeSim(svg,chip,n,d){
   for(const k in A)val[k]=A[k][2];
   d.i.forEach(k=>lv[pin[k]]=k.startsWith("~")?1:0);
   if(d.init)for(const k in d.init)lv[pin[k]]=d.init[k];   // Startwerte digitaler Eingänge (z. B. DIR = 1)
-  let prev={},ui=null;
+  let prev={},ui=null,lastO={};   // lastO: alle Ausgänge des letzten Laufs (auch Pins) für d.chart
   const run=()=>{for(const k in A){const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,val[k]))}
     const I={};d.i.forEach(k=>I[k]=k in A?val[k]:lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
-    const o=d.f(I,S,Re,Fe,chip.id)||{};
+    const o=d.f(I,S,Re,Fe,chip.id)||{};lastO=o;
     for(const k in o)if(pin[k])names.forEach((s,i)=>{if(s===k)lv[i+1]=o[k]});else if(k[0]==="@")net[k]=o[k];else if(k in AO)outv[k]=o[k];
     prev=I;
     svg.querySelectorAll("[data-n]").forEach(e=>{const d=e.dataset.n,nm=d[0]==="@"?null:names[+d-1],an=nm&&(nm in A||nm in AO);
@@ -6206,7 +6210,7 @@ function makeSim(svg,chip,n,d){
     const nww=Math.max(...[...Object.keys(A),...Object.keys(AO)].flatMap(k=>labOf(k).flatMap(x=>x.split(/\s+/).map(w=>w.length))));
     P.style.setProperty("--nw",(Math.max(Math.min(12,nwc),Math.min(16,nww))*0.62+0.6).toFixed(1)+"em");
     // Gruppe: "~" Versorgung, "#" Beschaltung/Kennwerte (keine Pins), sonst Einheit nach Präfix
-    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE|VCCA|VCCB|VREF1|VPU\d|VA)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
+    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE|VCCA|VCCB|VREF1|VPU\d|VA|U)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
       :chip.c==="sw"?["Schalter","Switch"]:["Einheit","Unit"];
     const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));
@@ -6231,7 +6235,7 @@ function makeSim(svg,chip,n,d){
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
       const box=document.createElement("div");box.className="dbox";const ct=d.chartTitle||["Kennlinie (Durchlassbereich) mit Arbeitsgerade","Characteristic (forward region) with load line"];box.innerHTML=`<p class="anh"><span data-l="de">${ct[0]}</span><span data-l="en">${ct[1]}</span></p>`;box.append(ch);P.append(box);
-      const u0=ui;ui=()=>{u0();d.chart(ch,val,outv)}}
+      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv})}}
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
     if(nm in A){if(svg._panel)svg._panel.open=true;const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
@@ -6258,7 +6262,18 @@ def("RGB-LED",{i:["U","PR","PG","PB"],chartTitle:["Mischfarbe","Mixed colour"],f
     el.innerHTML=`<defs><radialGradient id="rgbglow"><stop offset="0" stop-color="${rgb}" stop-opacity="${a}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient></defs>`+
       `<circle cx="150" cy="105" r="100" fill="url(#rgbglow)"/><path d="M118,170 V92 A32,32 0 0 1 182,92 V170 Z" fill="${m>0?rgb:"var(--card2)"}" fill-opacity="${m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):1}" stroke="var(--fg)" stroke-width="1.5"/>`+
       `<rect x="112" y="168" width="76" height="8" fill="var(--line)" stroke="var(--fg)" stroke-width="1"/>`;
-    const body=el.closest(".chip")?.querySelector("svg.chipsvg .rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});
+    const body=el.closest('[id^="c-"]')?.querySelector("svg.chipsvg .rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});
+
+// 7-Segment-Anzeige mit gemeinsamer Anode (SA56-11): Ziffer 0–F wie ein Dekoder (Segmenttabelle a–g), Segment leuchtet,
+// wenn seine Kathode auf 0 V liegt (Anode an 5 V); Vorschau der Anzeige mit leuchtenden Segmenten
+{const SEG=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg","abcefg","cdefg","adef","bcdeg","adefg","aefg"];
+def("SA56-11",{i:["Z","P"],chartTitle:["Anzeige","Display"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
+  for(const c of "abcdefg")o[c.toUpperCase()]=on.includes(c)?0:5;o.DP=Math.round(I.P)?0:5;return o},
+  chart:(el,val,out)=>{const L=k=>out[k]===0,f=k=>L(k)?"var(--ld1)":"var(--line)",sk=(k,d)=>`<path d="${d}" fill="${f(k)}"/>`;
+    // Segmente leicht geneigt wie im Original
+    el.innerHTML=`<g transform="translate(108 20) skewX(-8)">`+sk("A","M14,4 h56 l-8,10 h-40 z")+sk("B","M74,8 v80 l-10,-6 v-64 z")+sk("C","M74,104 v80 l-10,-10 v-64 z")+
+      sk("D","M14,190 h56 l-8,-10 h-40 z")+sk("E","M10,104 v80 l10,-10 v-64 z")+sk("F","M10,8 v80 l10,-6 v-64 z")+sk("G","M16,96 l8,-8 h36 l8,8 l-8,8 h-36 z")+
+      `</g><circle cx="196" cy="206" r="7" fill="${f("DP")}"/>`}})}
 // ───────────── Pinfunktionen für die Tabelle „Pinbelegung“ ─────────────
 // Reihenfolge: 1. c.f {Pinnummer: "de§en"} in data.js, 2. PF_CHIP[id][Pinname] (Sonderfälle),
 // 3. Versorgung, 4. Gatter aus g, 5. Regeln je Funktionsgruppe, 6. Wörterbuch der Signalnamen.

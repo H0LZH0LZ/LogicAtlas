@@ -834,6 +834,7 @@ function drawFz(chip){
     const o={R:[-q*0.85,0],L:[q*0.85,0],T:[0,q*0.85],B:[0,-q*0.85]}[e],an=e==="R"?"end":e==="L"?"start":"middle";
     el("text",{x:bx+x+o[0],y:by+y+o[1]+2.6,"text-anchor":an,class:"fzn"},g).textContent=`${i+1}·${i+2}`}
   svg._legend=tagLegendItems(names);
+  if(SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);   // z. B. 7-Segment-Anzeige: Regler und Vorschau unter dem Bild
   return svg}
 
 // ── Boards und Module: Draufsicht (Platine mit Bestückung nach ART, Stiftleisten, USB), jede Stiftleiste mit Kästchenreihen nach außen;

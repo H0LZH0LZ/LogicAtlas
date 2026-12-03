@@ -889,6 +889,7 @@ const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)([+-]\d+(?:
 const SI={"-12":"p","-9":"n","-6":"µ","-3":"m","0":"","3":"k","6":"M"};
 const anFmt=(v,l,u="V")=>{const d=x=>x.replace(".",l==="de"?",":".");
   if(/^(Hz|Ω|F|s)$/.test(u)){if(!v)return "0 "+u;const e=Math.max(-12,Math.min(6,Math.floor(Math.log10(Math.abs(v))/3)*3));return d(String(+(v/10**e).toPrecision(3)))+" "+SI[e]+u}
+  if(u==="#")return String(Math.round(v));   // Zahl ohne Einheit (Ziffer, 0/1)
   if(u==="%"||u==="mV")return d(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+" "+u;
   return d(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+" "+u};
 // Spezifikation: an[k] = [min, max, Start, Einheit, log, "Name de§en"], ao[k] = [min, max, Einheit, log, "Name de§en"]
@@ -900,11 +901,11 @@ function makeSim(svg,chip,n,d){
   for(const k in A)val[k]=A[k][2];
   d.i.forEach(k=>lv[pin[k]]=k.startsWith("~")?1:0);
   if(d.init)for(const k in d.init)lv[pin[k]]=d.init[k];   // Startwerte digitaler Eingänge (z. B. DIR = 1)
-  let prev={},ui=null;
+  let prev={},ui=null,lastO={};   // lastO: alle Ausgänge des letzten Laufs (auch Pins) für d.chart
   const run=()=>{for(const k in A){const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,val[k]))}
     const I={};d.i.forEach(k=>I[k]=k in A?val[k]:lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
-    const o=d.f(I,S,Re,Fe,chip.id)||{};
+    const o=d.f(I,S,Re,Fe,chip.id)||{};lastO=o;
     for(const k in o)if(pin[k])names.forEach((s,i)=>{if(s===k)lv[i+1]=o[k]});else if(k[0]==="@")net[k]=o[k];else if(k in AO)outv[k]=o[k];
     prev=I;
     svg.querySelectorAll("[data-n]").forEach(e=>{const d=e.dataset.n,nm=d[0]==="@"?null:names[+d-1],an=nm&&(nm in A||nm in AO);
@@ -953,7 +954,7 @@ function makeSim(svg,chip,n,d){
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
       const box=document.createElement("div");box.className="dbox";const ct=d.chartTitle||["Kennlinie (Durchlassbereich) mit Arbeitsgerade","Characteristic (forward region) with load line"];box.innerHTML=`<p class="anh"><span data-l="de">${ct[0]}</span><span data-l="en">${ct[1]}</span></p>`;box.append(ch);P.append(box);
-      const u0=ui;ui=()=>{u0();d.chart(ch,val,outv)}}
+      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv})}}
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
     if(nm in A){if(svg._panel)svg._panel.open=true;const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
@@ -981,3 +982,14 @@ def("RGB-LED",{i:["U","PR","PG","PB"],chartTitle:["Mischfarbe","Mixed colour"],f
       `<circle cx="150" cy="105" r="100" fill="url(#rgbglow)"/><path d="M118,170 V92 A32,32 0 0 1 182,92 V170 Z" fill="${m>0?rgb:"var(--card2)"}" fill-opacity="${m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):1}" stroke="var(--fg)" stroke-width="1.5"/>`+
       `<rect x="112" y="168" width="76" height="8" fill="var(--line)" stroke="var(--fg)" stroke-width="1"/>`;
     const body=el.closest('[id^="c-"]')?.querySelector("svg.chipsvg .rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});
+
+// 7-Segment-Anzeige mit gemeinsamer Anode (SA56-11): Ziffer 0–F wie ein Dekoder (Segmenttabelle a–g), Segment leuchtet,
+// wenn seine Kathode auf 0 V liegt (Anode an 5 V); Vorschau der Anzeige mit leuchtenden Segmenten
+{const SEG=["abcdef","bc","abdeg","abcdg","bcfg","acdfg","acdefg","abc","abcdefg","abcdfg","abcefg","cdefg","adef","bcdeg","adefg","aefg"];
+def("SA56-11",{i:["Z","P"],chartTitle:["Anzeige","Display"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
+  for(const c of "abcdefg")o[c.toUpperCase()]=on.includes(c)?0:5;o.DP=Math.round(I.P)?0:5;return o},
+  chart:(el,val,out)=>{const L=k=>out[k]===0,f=k=>L(k)?"var(--ld1)":"var(--line)",sk=(k,d)=>`<path d="${d}" fill="${f(k)}"/>`;
+    // Segmente leicht geneigt wie im Original
+    el.innerHTML=`<g transform="translate(108 20) skewX(-8)">`+sk("A","M14,4 h56 l-8,10 h-40 z")+sk("B","M74,8 v80 l-10,-6 v-64 z")+sk("C","M74,104 v80 l-10,-10 v-64 z")+
+      sk("D","M14,190 h56 l-8,-10 h-40 z")+sk("E","M10,104 v80 l10,-10 v-64 z")+sk("F","M10,8 v80 l10,-6 v-64 z")+sk("G","M16,96 l8,-8 h36 l8,8 l-8,8 h-36 z")+
+      `</g><circle cx="196" cy="206" r="7" fill="${f("DP")}"/>`}})}

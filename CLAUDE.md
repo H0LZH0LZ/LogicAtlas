@@ -56,7 +56,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   Takteingänge mit Präfix `>` im Block (oder Namen wie CLK, CP, CKA) treibt der globale Takt in der Kopfleiste mit.
 
 ## Gestaltung (verbindlich, wie ESP32 Mini CPU / Oscilloscope Clock, Vorlage Siemens iX)
-- Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --warn --warnbg --rad`, dazu `--pf-*`/`--tg-*` für Pinfunktionen, `--pcb --gold --icb --usbc` für Boards und `--rc0…--rc12`, `--rbody` für den Farbcode; `--warn`/`--warnbg` nur für den orangen Hinweis „Keine Simulation“),
+- Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --warn --warnbg --rad`, dazu `--pf-*`/`--tg-*` für Pinfunktionen, `--pcb --gold --icb --usbc` für Boards und `--rc0…--rc12`, `--rbody` für den Farbcode; `--warn`/`--warnbg` für den orangen Hinweis „Keine Simulation“ und LED-Warnungen, `--err`/`--errbg` für den roten Warnkasten),
   Akzent grau (#5f6368 / #a1a1aa), Darstellung standardmäßig automatisch (folgt dem System), Schrift Raleway (Google Fonts) 300/400/600/700.
 - Alle Abschnitte sind beim Laden aufgeklappt, nur die Pinbelegung und der Simulationsbereich je Chip sind zugeklappt.
 - Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).

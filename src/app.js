@@ -303,7 +303,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></div>
   <div class="ld-ctl"><label><span>${two("Versorgungsspannung","Supply voltage")}</span><b class="ld-uv"></b><input type="range" class="ld-u" min="0" max="12" step="0.1"></label>
    <label><span>${two("Vorwiderstand","Series resistor")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
-  <div class="ld-out"></div><p class="ld-msg"></p></details>
+  <div class="ld-out"></div><div class="ld-msg"></div></details>
   <details class="ldd" open><summary>${two("Vorwiderstand berechnen","Calculate the series resistor")}</summary>
   <div class="ld-rec"><label class="ld-sl"><span>${two("Normreihe","E series")}</span><select class="ld-ser"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}"${k==="E12"?" selected":""}>${k}</option>`).join("")}</select></label><label><span>${two("Gewünschter Strom","Desired current")}</span><b class="ld-iv2"></b><input type="range" class="ld-i" min="1" max="30" step="1"></label><div class="ld-rr"></div></div></details>
   <details class="ldd"><summary>${two("Farben und Kennwerte","Colours and characteristics")}</summary>
@@ -351,9 +351,11 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   B.querySelector(".ld-uv").textContent=f(U,1,l)+" V";B.querySelector(".ld-rv").textContent=fr(R,l);
   const P=I*I*R*1000,box=(de,en,v)=>`<div><span>${two(de,en)}</span><b>${v}</b></div>`;
   out.innerHTML=box("Strom","Current",f(mA,1,l)+" mA")+box("Spannung an der LED","LED voltage",f(Uf,2,l)+" V")+box("Spannung am Widerstand","Resistor voltage",f(Math.max(0,U-Uf),2,l)+" V")+box("Leistung im Widerstand","Resistor power",f(P,P<10?1:0,l)+" mW");
+  // Hinweise: über 20 mA im orangen, über 30 mA im roten Kasten (wie „Keine Simulation“), sonst schlichter Text
+  const wbox=(cls,de0,en0,de,en)=>`<div class="nosim ${cls}" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two(de0,en0)}</b> ${two(de,en)}</div></div>`;
   msg.innerHTML=mA<.05?two("Die Spannung reicht nicht über die Durchlassspannung – die LED bleibt dunkel.","The voltage does not exceed the forward voltage – the LED stays dark."):
-   mA>30?two("⚠ Zu viel Strom: Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","⚠ Too much current: the LED is overloaded and will age quickly or fail. Choose a larger resistor."):
-   mA>20?two("⚠ Über dem üblichen Dauerstrom von 20 mA – Datenblatt prüfen.","⚠ Above the usual 20 mA continuous rating – check the datasheet."):
+   mA>30?wbox("err","Zu viel Strom","Too much current","Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","The LED is overloaded and will age quickly or fail. Choose a larger resistor."):
+   mA>20?wbox("","Über 20 mA","Above 20 mA","Mehr als der übliche Dauerstrom – Datenblatt prüfen.","More than the usual continuous current – check the datasheet."):
    mA<1?two("Sehr wenig Strom: Die LED glimmt nur schwach.","Very little current: the LED only glows faintly."):two("Im üblichen Bereich.","Within the usual range.");
   // Empfehlung: Widerstand für den Wunschstrom, nächster größerer E12-Wert
   const it=It/1000,uf=vd(c,it),rq=(U-uf)/it;B.querySelector(".ld-iv2").textContent=It+" mA";

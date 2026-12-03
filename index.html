@@ -21,10 +21,10 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
-:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
+:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}
 *{box-sizing:border-box}
 b,strong{font-weight:600}
 html{background:var(--card)}
@@ -147,7 +147,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .ld-ctl b,.ld-rec b{color:var(--fg);font-size:15px}.ld-ctl input,.ld-rec input{grid-column:1/-1;width:100%;accent-color:var(--acc)}
 .ld-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:10px 0 0}
 .ld-out div{border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px;background:var(--card)}.ld-out span{display:block;font-size:12px;color:var(--mute)}.ld-out b{font-size:18px}
-.ld-msg{margin:8px 0 0;font-weight:600}
+.ld-msg{margin:10px 0 0;font-weight:600}
 .ld-rec{border-top:1px solid var(--line);padding-top:12px}.ld-sl select{grid-column:1/-1;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}.ld-rr div{margin:2px 0}.ld-rr{align-self:center;font-size:14px}
 .ld-take{font:inherit;font-size:13px;margin-left:6px;padding:4px 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);cursor:pointer}
 .ld-tab{width:100%;border-collapse:collapse;margin:16px 0 6px;font-size:14px}.ld-tab th,.ld-tab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
@@ -199,6 +199,8 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .fig svg{display:block;width:100%;height:auto;margin:0 auto}
 .nosim{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px;padding:9px 12px;border:1px solid var(--warn);border-left-width:4px;border-radius:var(--rad);background:var(--warnbg);font-size:13px;color:var(--fg)}
 .nosim b{color:var(--warn);font-weight:700;margin-right:4px}
+.nosim.err{border-color:var(--err);background:var(--errbg)}.nosim.err b{color:var(--err)}.nosim.err .ico{background:var(--err)}
+.ld-msg .nosim{margin:0;font-size:14px;font-weight:400}
 .nosim .ico{flex:none;width:18px;height:18px;border-radius:50%;background:var(--warn);color:var(--card);font-weight:700;font-size:12px;line-height:18px;text-align:center;margin-top:1px}
 .fig .hint{font-size:12px;color:var(--mute);text-align:center;margin:2px 0 4px}
 .chip p{margin:6px 0}
@@ -5808,7 +5810,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></div>
   <div class="ld-ctl"><label><span>${two("Versorgungsspannung","Supply voltage")}</span><b class="ld-uv"></b><input type="range" class="ld-u" min="0" max="12" step="0.1"></label>
    <label><span>${two("Vorwiderstand","Series resistor")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
-  <div class="ld-out"></div><p class="ld-msg"></p></details>
+  <div class="ld-out"></div><div class="ld-msg"></div></details>
   <details class="ldd" open><summary>${two("Vorwiderstand berechnen","Calculate the series resistor")}</summary>
   <div class="ld-rec"><label class="ld-sl"><span>${two("Normreihe","E series")}</span><select class="ld-ser"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}"${k==="E12"?" selected":""}>${k}</option>`).join("")}</select></label><label><span>${two("Gewünschter Strom","Desired current")}</span><b class="ld-iv2"></b><input type="range" class="ld-i" min="1" max="30" step="1"></label><div class="ld-rr"></div></div></details>
   <details class="ldd"><summary>${two("Farben und Kennwerte","Colours and characteristics")}</summary>
@@ -5856,9 +5858,11 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   B.querySelector(".ld-uv").textContent=f(U,1,l)+" V";B.querySelector(".ld-rv").textContent=fr(R,l);
   const P=I*I*R*1000,box=(de,en,v)=>`<div><span>${two(de,en)}</span><b>${v}</b></div>`;
   out.innerHTML=box("Strom","Current",f(mA,1,l)+" mA")+box("Spannung an der LED","LED voltage",f(Uf,2,l)+" V")+box("Spannung am Widerstand","Resistor voltage",f(Math.max(0,U-Uf),2,l)+" V")+box("Leistung im Widerstand","Resistor power",f(P,P<10?1:0,l)+" mW");
+  // Hinweise: über 20 mA im orangen, über 30 mA im roten Kasten (wie „Keine Simulation“), sonst schlichter Text
+  const wbox=(cls,de0,en0,de,en)=>`<div class="nosim ${cls}" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two(de0,en0)}</b> ${two(de,en)}</div></div>`;
   msg.innerHTML=mA<.05?two("Die Spannung reicht nicht über die Durchlassspannung – die LED bleibt dunkel.","The voltage does not exceed the forward voltage – the LED stays dark."):
-   mA>30?two("⚠ Zu viel Strom: Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","⚠ Too much current: the LED is overloaded and will age quickly or fail. Choose a larger resistor."):
-   mA>20?two("⚠ Über dem üblichen Dauerstrom von 20 mA – Datenblatt prüfen.","⚠ Above the usual 20 mA continuous rating – check the datasheet."):
+   mA>30?wbox("err","Zu viel Strom","Too much current","Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","The LED is overloaded and will age quickly or fail. Choose a larger resistor."):
+   mA>20?wbox("","Über 20 mA","Above 20 mA","Mehr als der übliche Dauerstrom – Datenblatt prüfen.","More than the usual continuous current – check the datasheet."):
    mA<1?two("Sehr wenig Strom: Die LED glimmt nur schwach.","Very little current: the LED only glows faintly."):two("Im üblichen Bereich.","Within the usual range.");
   // Empfehlung: Widerstand für den Wunschstrom, nächster größerer E12-Wert
   const it=It/1000,uf=vd(c,it),rq=(U-uf)/it;B.querySelector(".ld-iv2").textContent=It+" mA";

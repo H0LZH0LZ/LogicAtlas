@@ -300,9 +300,10 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const B=$("ledcalc");
  B.innerHTML=`<p data-l="de">Eine Leuchtdiode leitet nur in Durchlassrichtung (Anode an +) und braucht immer eine Strombegrenzung, meist einen Vorwiderstand: Oberhalb der Durchlassspannung U<sub>F</sub> steigt der Strom sehr steil an. U<sub>F</sub> hängt vom Halbleitermaterial und damit von der Farbe ab. Die Sperrspannung ist klein (typisch 5 V). Übliche 3- und 5-mm-LEDs sind für 20 mA Dauerstrom ausgelegt, für Anzeigen reichen oft 2–10 mA.</p>
   <p data-l="en">A light-emitting diode conducts only in the forward direction (anode to +) and always needs current limiting, usually a series resistor: above the forward voltage V<sub>F</sub> the current rises very steeply. V<sub>F</sub> depends on the semiconductor material and therefore on the colour. The reverse voltage rating is low (typically 5 V). Common 3 and 5 mm LEDs are rated for 20 mA continuous; 2–10 mA is often enough for indicators.</p>
-  <div class="ld-cols" role="radiogroup">${LED.map((c,i)=>`<button type="button" role="radio" data-i="${i}"><i style="background:var(--ld${i})"></i>${two(c[0],c[1])}</button>`).join("")}</div>
   <details class="ldd" open><summary>${two("Simulation: Quelle, Vorwiderstand und LED","Simulation: source, series resistor and LED")}</summary>
-  <div class="ld-grid"><div class="ld-pane"><svg class="ld-svg ld-pic" viewBox="0 0 240 200" role="img" aria-label="LED"></svg><svg class="ld-svg ld-sch" viewBox="0 0 300 92" role="img" aria-label="Schaltung / circuit"></svg></div>
+  <div class="ld-grid"><div class="ld-pane"><svg class="ld-svg ld-pic" viewBox="0 0 240 200" role="img" aria-label="LED" tabindex="0"></svg>
+   <div class="ld-sw"><button type="button" class="ld-prev" aria-label="Vorige Farbe / previous colour">‹</button><span class="ld-cn"></span><button type="button" class="ld-next" aria-label="Nächste Farbe / next colour">›</button></div>
+   <p class="ld-hint">${two("Über die LED wischen oder die Pfeile antippen, um die Farbe zu wechseln.","Swipe across the LED or tap the arrows to change the colour.")}</p><svg class="ld-svg ld-sch" viewBox="0 0 300 92" role="img" aria-label="Schaltung / circuit"></svg></div>
    <div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></div>
   <div class="ld-ctl"><label><span>${two("Versorgungsspannung","Supply voltage")}</span><b class="ld-uv"></b><input type="range" class="ld-u" min="0" max="12" step="0.1"></label>
    <label><span>${two("Vorwiderstand","Series resistor")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
@@ -319,7 +320,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`;
  function draw(){const c=LED[col],l=root.lang,R=RS[ri],I=solve(c,U,R),Uf=I>0?vd(c,I):U,mA=I*1000,br=Math.min(1,Math.sqrt(mA/20)),lit=mA>=.05;
   B.querySelectorAll(".ld-ser option[data-de]").forEach(o=>o.textContent=o.dataset[l==="en"?"en":"de"]);
-  B.querySelectorAll(".ld-cols button").forEach(b=>b.setAttribute("aria-checked",String(+b.dataset.i===col)));
+  B.querySelector(".ld-cn").innerHTML=`<i style="background:var(--ld${col})"></i><b>${two(c[0],c[1])}</b><span>${two(c[2],c[3])} · U<sub>F</sub> ${two(c[5],c[5].replace(/,/g,"."))} V</span>`;
   B.querySelectorAll(".ld-tab tr[data-i]").forEach(t=>t.classList.toggle("on",+t.dataset.i===col));
   // LED in Seitenansicht: Linse, Kragen mit Abflachung auf der Kathodenseite, langes Anodenbein, Amboss (Kathode) und Pfosten (Anode)
   pic.innerHTML=`<defs><radialGradient id="ldGlow"><stop offset="0" style="stop-color:var(--ld${col});stop-opacity:${(.9*br).toFixed(2)}"/><stop offset=".5" style="stop-color:var(--ld${col});stop-opacity:${(.35*br).toFixed(2)}"/><stop offset="1" style="stop-color:var(--ld${col});stop-opacity:0"/></radialGradient></defs>
@@ -369,7 +370,13 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   const re=ser?snap(rq,ES[ser]):null,ie=re?solve(c,U,re)*1000:0,take=v=>{const j=RS.findIndex(x=>Math.abs(x-v)<=1e-6*v);return j<0?"":`<button type="button" class="ld-take" data-r="${j}">${two("Übernehmen","Apply")}</button>`};
   rr.innerHTML=`<div>${two(`errechnet: R = (${f(U,1,"de")} V − ${f(uf,2,"de")} V) / ${It} mA = `,`calculated: R = (${f(U,1,"en")} V − ${f(uf,2,"en")} V) / ${It} mA = `)}<b>${two(f(rq,0,"de")+" Ω",f(rq,0,"en")+" Ω")}</b></div>`+
    (re?`<div>${two(`nächster ${ser}-Wert: `,`nearest ${ser} value: `)}<b>${fr(re,l)}</b>${two(` → ${f(ie,1,"de")} mA`,` → ${f(ie,1,"en")} mA`)}</div>${take(re)}`:"")}
- B.querySelector(".ld-cols").onclick=e=>{const b=e.target.closest("button");if(b){col=+b.dataset.i;draw()}};
+ // Farbe wechseln: waagrecht über die LED wischen (je 30 px eine Farbe), Pfeile antippen oder Pfeiltasten
+ const stepCol=d=>{col=(col+d+LED.length)%LED.length;draw()};
+ B.querySelector(".ld-prev").onclick=()=>stepCol(-1);B.querySelector(".ld-next").onclick=()=>stepCol(1);
+ let sw=null;pic.addEventListener("pointerdown",e=>{sw={x:e.clientX,id:e.pointerId}});
+ pic.addEventListener("pointermove",e=>{if(!sw)return;const d=e.clientX-sw.x;if(Math.abs(d)>=30){stepCol(d<0?1:-1);sw.x=e.clientX}});
+ ["pointerup","pointercancel","pointerleave"].forEach(t=>pic.addEventListener(t,()=>sw=null));
+ pic.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();stepCol(e.key==="ArrowRight"?1:-1)}});
  B.querySelector(".ld-tab").onclick=e=>{const t=e.target.closest("tr[data-i]");if(t){col=+t.dataset.i;draw()}};
  uI.oninput=()=>{U=+uI.value;draw()};rI.oninput=()=>{ri=+rI.value;draw()};iI.oninput=()=>{It=+iI.value;draw()};
  rr.onclick=e=>{const b=e.target.closest(".ld-take");if(b){ri=+b.dataset.r;rI.value=ri;draw()}};

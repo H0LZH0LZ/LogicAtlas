@@ -101,7 +101,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .rc-tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--acc)}
 .rc-wrap{max-width:560px;margin:8px auto 0}
 .rc-ser{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:13px;color:var(--mute);margin:8px 0 0}.rc-ser select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}
-.rc-res .rc-es{display:block;margin-top:2px}
+.rc-res .rc-es{display:block;margin-top:10px;font-size:14px;color:var(--fg)}.rc-res .rc-e{display:inline;font-size:18px}
 .rc-svg{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .rc-svg .rc-lead{stroke:var(--mute);stroke-width:5;stroke-linecap:round;opacity:.6}
 .rc-svg .rc-body{fill:var(--rbody)}.rc-svg .rc-edge{fill:none;stroke:var(--fg);stroke-width:1.2;opacity:.55}
@@ -120,6 +120,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .rc-res{text-align:center;margin:14px 0 4px}.rc-res b{font-size:22px;font-weight:700;display:block}.rc-res span{color:var(--mute);font-size:13px}
 
 /* LEDs */
+.xcalc{margin:4px 0 18px}
 .ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin:12px 0}
 .ld-cols button{display:flex;align-items:center;gap:8px;font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg);cursor:pointer;text-align:left}
 .ld-cols button[aria-checked="true"]{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
@@ -146,7 +147,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .ld-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:10px 0 0}
 .ld-out div{border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px;background:var(--card)}.ld-out span{display:block;font-size:12px;color:var(--mute)}.ld-out b{font-size:18px}
 .ld-msg{margin:8px 0 0;font-weight:600}
-.ld-rec{border-top:1px solid var(--line);padding-top:12px}.ld-rr{align-self:center;font-size:14px}
+.ld-rec{border-top:1px solid var(--line);padding-top:12px}.ld-sl select{grid-column:1/-1;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}.ld-rr div{margin:2px 0}.ld-rr{align-self:center;font-size:14px}
 .ld-take{font:inherit;font-size:13px;margin-left:6px;padding:4px 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);cursor:pointer}
 .ld-tab{width:100%;border-collapse:collapse;margin:16px 0 6px;font-size:14px}.ld-tab th,.ld-tab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 .ld-tab td:nth-child(3),.ld-tab td:first-child{white-space:nowrap}.ld-tab th{font-size:12px;color:var(--mute);font-weight:600}.ld-tab tr[data-i]{cursor:pointer}.ld-tab tr.on{background:var(--hov)}
@@ -372,8 +373,6 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <h3><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></h3>
  <a href="#projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span></a>
  <a href="#links-h"><span data-l="de">Allgemeine Informationen</span><span data-l="en">General information</span></a>
- <a href="#rechner-h"><span data-l="de">Widerstandsrechner</span><span data-l="en">Resistor calculator</span></a>
- <a href="#led-h"><span data-l="de">LEDs</span><span data-l="en">LEDs</span></a>
  <!--NAV-->
 </nav>
 <div id="shade"></div>
@@ -431,12 +430,6 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <p class="small" data-l="de">Schrift: Raleway (SIL Open Font License) über Google Fonts.</p>
  <p class="small" data-l="en">Typeface: Raleway (SIL Open Font License) via Google Fonts.</p>
 </section></div>
-
-<div class="grp"><h2 id="rechner-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Widerstandsrechner</span><span data-l="en">Resistor calculator</span></h2>
-<section class="doc" id="rcalc"></section></div>
-
-<div class="grp"><h2 id="led-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">LEDs</span><span data-l="en">LEDs</span></h2>
-<section class="doc" id="ledcalc"></section></div>
 
 <!--SECTIONS-->
 

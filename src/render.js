@@ -466,8 +466,11 @@ function drawSot(chip,opt={}){
 function drawRgb(chip,opt={}){
   const names=pinNames(chip),W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const col={R:1,G:5,B:6},xs=[83,101,119,137],kk=names.findIndex(n=>/^K/.test(n));
-  xs.forEach((x,i)=>{const y2=i===kk?200:i===1||i===2?188:180;el("line",{x1:x,y1:118,x2:x,y2,class:"leg","data-n":i+1},g);
-    el("text",{x,y:y2+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,y2+27,"middle",10,"trl")});
+  // Beinchen mit Nummer und ausgeschriebenem Namen (senkrecht, von oben nach unten lesbar)
+  const LN={R:"Rot§Red",G:"Grün§Green",B:"Blau§Blue",K:"Kathode§Cathode"};
+  xs.forEach((x,i)=>{const y2=i===kk?166:i===1||i===2?156:150;el("line",{x1:x,y1:118,x2:x,y2,class:"leg","data-n":i+1,...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
+    el("text",{x,y:y2+13,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
+    bi(g,LN[names[i][0]]||names[i],{x,y:y2+19,"text-anchor":"start","dominant-baseline":"central",class:"trl",transform:`rotate(90 ${x} ${y2+19})`})});
   el("path",{d:"M76,118 V62 A34,34 0 0 1 144,62 V118 Z",class:"rgbl"},g);el("rect",{x:70,y:112,width:80,height:8,class:"rgbr"},g);
   bi(g,"längstes Bein = Kathode§longest leg = cathode",{x:110,y:24,class:"tabt","text-anchor":"middle"});
   const xk=420,yk=[56,104,152];el("line",{x1:xk,y1:yk[0],x2:xk,y2:200,class:"w","data-n":kk+1},g);
@@ -479,6 +482,30 @@ function drawRgb(chip,opt={}){
     bi(g,`${i+1} ${({R:"Rot",G:"Grün",B:"Blau"})[c]}§${i+1} ${({R:"Red",G:"Green",B:"Blue"})[c]}`,{x:236,y:y-7,"text-anchor":"start",class:"trn"})});
   bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-6,y:216,"text-anchor":"end",class:"trn"});
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
+  return svg}
+
+// ── Potentiometer und Trimmer wie die Transistoren: links das Gehäuse in Vorderansicht (Achse, Schlitz bzw. Spindel) mit Beinchen 1–3,
+//    rechts das Schaltzeichen (DE Rechteck, EN Zickzack) mit Ende 3 oben, Anfang 1 unten und Schleifer 2 von links; der Schleifer folgt der Simulation
+function drawPot(chip,opt={}){
+  const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,kn=chip.knob;
+  [85,110,135].forEach((x,i)=>{el("line",{x1:x,y1:130,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+    el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
+  if(kn==="shaft"){el("rect",{x:98,y:12,width:24,height:52,rx:2,class:"potsh"},g);for(let y=18;y<60;y+=6)el("line",{x1:100,y1:y,x2:120,y2:y,class:"pke"},g);
+    el("rect",{x:92,y:56,width:36,height:12,class:"potsh"},g);el("rect",{x:62,y:66,width:96,height:72,rx:3,class:"pkb"},g)}
+  else if(kn==="slot"){el("rect",{x:68,y:58,width:84,height:80,rx:4,class:"potb"},g);el("circle",{cx:110,cy:98,r:26,class:"potr"},g);
+    el("line",{x1:96,y1:112,x2:124,y2:84,class:"potsl"},g)}
+  else{el("rect",{x:60,y:48,width:100,height:90,rx:3,class:"potb"},g);el("circle",{cx:76,cy:64,r:10,class:"potsc"},g);el("line",{x1:69,y1:64,x2:83,y2:64,class:"potsl"},g)}
+  const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
+  el("rect",{x:cx-9,y:cy-44,width:18,height:88,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${cy-44}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-9:9)},${cy-44+88*(k+.5)/8}`;d+=` L${cx},${cy+44}`;el("path",{d,class:"w","data-l":"en"},g)}
+  W2([[cx,cy-44],[cx,cy-96]],pin("CW"));W2([[cx,cy+44],[cx,cy+96]],pin("CCW"));
+  txt("CW","Ende (CW)","End (CW)",cx+8,cy-86,"start");txt("CCW","Anfang (CCW)","Start (CCW)",cx+8,cy+94,"start");
+  const gw=el("g",{class:"potw","data-span":70},g);W2([[cx-120,cy],[cx-14,cy]],pin("W")).remove();
+  el("polyline",{points:`${cx-120},${cy} ${cx-14},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
+  el("path",{d:`M${cx-12},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
 // ── WS2812B (5050, Draufsicht nach Worldsemi-Datenblatt): weißes Gehäuse mit runder Linse, Pin 1 VDD oben links, 2 DOUT unten links,
@@ -499,6 +526,7 @@ function drawWs(chip,opt={}){
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});
   bi(g,"24 Bit GRB§24-bit GRB",{x:cx,y:cy-bh/2+26,"text-anchor":"middle",class:"ep","font-size":7.5});
+  el("text",{x:cx,y:cy-bh/2+37,"text-anchor":"middle",class:"ep wshex",style:"font-size:7.5px"},g);   // aktueller 24-Bit-Wert aus der Simulation
   [["--ld1",-14],["--ld5",0],["--ld6",14]].forEach(([v,dx])=>el("path",{d:`M${cx+dx-5},${cy+4} h10 l-5,8 z`,style:`fill:var(${v});stroke:var(--fg);stroke-width:.8`},g));
   W2([[cx-bw/2,cy+20],[226,cy+20]],pin("DIN"));inl("DIN",cx-bw/2+5,cy+23,"start");txt("DIN","Daten ein","Data in",226,cy+13,"start");
   W2([[cx+bw/2,cy+20],[W-4,cy+20]],pin("DOUT"));inl("DOUT",cx+bw/2-5,cy+23,"end");txt("DOUT","Daten aus","Data out",W-4,cy+13,"end");
@@ -968,6 +996,7 @@ function drawChip(chip,opt={}){
   if(chip.sym&&TR_ROLE[chip.sym])return drawTransistor(chip,opt);
   if(chip.sym==="rgb")return drawRgb(chip,opt);
   if(chip.pk==="5050")return drawWs(chip,opt);
+  if(chip.sym==="pot")return drawPot(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);

@@ -21,7 +21,7 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
-:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--ok:#1e7e34;--okbg:#e9f6ec;--cau:#9a6b00;--caubg:#fff8db;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--lbody:#3f8f5a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--tg-seg:#c77700;--capc:#e8a33d;--film:#b8423a;--elko:#24418f;--elstr:#d5dbe8;--tant:#e2b33c;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
+:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--ok:#1e7e34;--okbg:#e9f6ec;--cau:#9a6b00;--caubg:#fff8db;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--lbody:#3f8f5a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--tg-seg:#c77700;--capc:#e8a33d;--film:#b8423a;--elko:#24418f;--elstr:#d5dbe8;--tant:#e2b33c;--potb:#2b5fb3;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--ok:#30d158;--okbg:#0d2416;--cau:#ffd60a;--caubg:#2a2405;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}}
 :root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--ok:#30d158;--okbg:#0d2416;--cau:#ffd60a;--caubg:#2a2405;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}
@@ -121,6 +121,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 
 /* Legende der Pinfunktionen unter Board- und Mikrocontroller-Bildern */
 .lgd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;max-width:520px;margin:10px auto 2px;font-size:12px;color:var(--fg)}
+.lgd:has(>span:nth-child(2):last-child){grid-template-columns:repeat(2,max-content);justify-content:center;gap:6px 28px}.lgd:has(>span:only-child){grid-template-columns:max-content;justify-content:center}   /* wenige Einträge mittig */
 .lgd span{display:flex;align-items:center;gap:7px;min-width:0}.lgd i{flex:none;width:16px;height:11px;border-radius:2px}
 .plus{color:var(--mute);font-weight:400;margin-left:1px}
 /* Kondensator-Rechner */
@@ -298,14 +299,14 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .tg{display:inline-block;font:700 12px var(--mono);padding:1px 5px;margin:1px 3px 1px 0;border-radius:3px;color:var(--tg-lt)}
 .tg.t-pwr{background:var(--tg-pwr)}.tg.t-gnd{background:var(--tg-gnd)}.tg.t-ctl{background:var(--tg-ctl);color:var(--tg-dk)}.tg.t-gpio{background:var(--tg-gpio)}
 .tg.t-adc{background:var(--tg-adc);color:var(--tg-dk)}.tg.t-uart{background:var(--tg-uart)}.tg.t-i2c{background:var(--tg-i2c)}.tg.t-spi{background:var(--tg-spi)}
-.tg.t-int{background:var(--tg-int);color:var(--tg-dk)}.tg.t-nc{background:var(--tg-nc);color:var(--tg-dk)}.tg.t-oth{background:var(--tg-oth)}
+.tg.t-int{background:var(--tg-int);color:var(--tg-dk)}.tg.t-nc{background:var(--tg-nc);color:var(--tg-dk)}.tg.t-oth{background:var(--tg-oth)}.tg.t-seg{background:var(--tg-seg)}
 
 .chipsvg .pin.pf{opacity:1}.chipsvg .pin.pfp{fill:var(--pf-pwr)}.chipsvg .pin.pfg{fill:var(--fg)}.chipsvg .pin.pfa{fill:var(--pf-ana)}.chipsvg .pin.pfc{fill:var(--pf-com)}.chipsvg .pin.pfr{fill:var(--pf-ctl)}
 .chipsvg .pad.pfp{fill:var(--pf-pwr)}.chipsvg .pad.pfg{fill:var(--fg)}.chipsvg .pad.pfa{fill:var(--pf-ana)}.chipsvg .pad.pfc{fill:var(--pf-com)}.chipsvg .pad.pfr{fill:var(--pf-ctl)}
 .chipsvg .pn.pfp,.chipsvg .lgt.pfp{fill:var(--pf-pwr)}.chipsvg .pn.pfa,.chipsvg .lgt.pfa{fill:var(--pf-ana)}.chipsvg .pn.pfc,.chipsvg .lgt.pfc{fill:var(--pf-com)}.chipsvg .pn.pfr,.chipsvg .lgt.pfr{fill:var(--pf-ctl)}
 .chipsvg .lgt{font:400 8px var(--sans);fill:var(--fg)}
 .chipsvg .band{fill:var(--fg)}
-.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
+.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
 .chipsvg .pkt{font:600 11px var(--sans);fill:var(--card)}.chipsvg .pkd{fill:var(--card)}
 .chipsvg .leg{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .chipsvg.live .leg.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
@@ -518,7 +519,7 @@ const CATS = {
  reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
  bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"],
  timer:["Timer","Timers"], opamp:["Operationsverstärker","Operational amplifiers"], cmp:["Komparatoren","Comparators"],
- drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], xcvr:["Schnittstellen (RS-485, CAN, USB-Seriell)","Interfaces (RS-485, CAN, USB-serial)"], diode:["Dioden","Diodes"], led:["LEDs","LEDs"], seg:["7-Segment-Anzeigen","7-segment displays"], bjt:["Transistoren","Transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp8266:["ESP8266-Boards","ESP8266 boards"], esp32:["ESP32-Boards","ESP32 boards"], rpi:["Raspberry Pi","Raspberry Pi"], stm:["STM32-Boards","STM32 boards"],
+ drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], xcvr:["Schnittstellen (RS-485, CAN, USB-Seriell)","Interfaces (RS-485, CAN, USB-serial)"], pot:["Potentiometer und Trimmer","Potentiometers and trimmers"], diode:["Dioden","Diodes"], led:["LEDs","LEDs"], seg:["7-Segment-Anzeigen","7-segment displays"], bjt:["Transistoren","Transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp8266:["ESP8266-Boards","ESP8266 boards"], esp32:["ESP32-Boards","ESP32 boards"], rpi:["Raspberry Pi","Raspberry Pi"], stm:["STM32-Boards","STM32 boards"],
  memory:["Speicher","Memory"], per:["Busbausteine (I²C, SPI)","Bus peripherals (I²C, SPI)"],
  cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"],
 };
@@ -2848,8 +2849,8 @@ const CHIPS = [
     "Like a 74595, but with eight DMOS power transistors instead of logic outputs: 150 mA continuous each (500 mA current limit), 50 V clamp for inductive loads, RDS(on) typ. 5 Ω. A bit = 1 turns the output on to ground. SRCK shifts, RCK loads the output register, ~G = H turns all outputs off. Cascadable through SER OUT. Pinout differs from the 74595."],
  u:["Relais, LED-Ketten und Lampen an höherer Spannung, große 7-Segment-Anzeigen, Magnetventile.","Relays, LED strings and lamps on higher voltages, large 7-segment displays, solenoids."]},
 {id:"RGB-LED",s:"mod",c:"led",pk:"5 mm",sym:"rgb",
- an:{U:[3,5.5,5,"V",0,"Versorgung§Supply"],PR:[0,100,100,"%",0,"Rot (PWM-Tastgrad)§Red (PWM duty)"],PG:[0,100,40,"%",0,"Grün (PWM-Tastgrad)§Green (PWM duty)"],PB:[0,100,0,"%",0,"Blau (PWM-Tastgrad)§Blue (PWM duty)"]},
- ao:{R:[0,"U"],G:[0,"U"],B:[0,"U"],IR:[0,25,"mA",0,"Strom Rot (Mittelwert)§Red current (mean)"],IG:[0,25,"mA",0,"Strom Grün (Mittelwert)§Green current (mean)"],IB:[0,25,"mA",0,"Strom Blau (Mittelwert)§Blue current (mean)"]},
+ an:{U:[3,5.5,5,"V",0,"U (über Vorwiderstände)§U (via series resistors)"],R:[0,100,100,"%",0,"Rot: PWM-Tastgrad§Red: PWM duty"],G:[0,100,40,"%",0,"Grün: PWM-Tastgrad§Green: PWM duty"],B:[0,100,0,"%",0,"Blau: PWM-Tastgrad§Blue: PWM duty"]},
+ ao:{IR:[0,25,"mA",0,"Strom Rot (Mittelwert)§Red current (mean)"],IG:[0,25,"mA",0,"Strom Grün (Mittelwert)§Green current (mean)"],IB:[0,25,"mA",0,"Strom Blau (Mittelwert)§Blue current (mean)"]},
  p:"R|K|G|B",
  f:{1:"Anode der roten LED (UF ≈ 2 V)§Anode of the red LED (VF ≈ 2 V)",2:"Gemeinsame Kathode (längstes Bein), an Masse§Common cathode (longest leg), to ground",
     3:"Anode der grünen LED (UF ≈ 3 V)§Anode of the green LED (VF ≈ 3 V)",4:"Anode der blauen LED (UF ≈ 3 V)§Anode of the blue LED (VF ≈ 3 V)"},
@@ -2858,7 +2859,7 @@ const CHIPS = [
     "Three LEDs (red, green, blue) in one package with a common cathode on the longest leg; each colour needs its own series resistor, mixed colours come from PWM. The simulation uses 150 Ω (red) and 100 Ω (green, blue) with typical forward voltages of 2.0/3.0/3.1 V. The order R–K–G–B is common but not standardised – check the datasheet of the actual part. Common-anode versions exist too."],
  u:["Statusanzeigen mit mehreren Farben, Stimmungslicht.","Multi-colour status indicators, mood lighting."]},
 {id:"WS2812B",s:"mod",c:"led",pk:"5050",
- an:{G8:[0,255,40,"#",0,"Grün (0–255)§Green (0–255)"],R8:[0,255,255,"#",0,"Rot (0–255)§Red (0–255)"],B8:[0,255,0,"#",0,"Blau (0–255)§Blue (0–255)"]},ao:{VDD:[0,5],VSS:[0,5]},b:{d:"2026-12-03",s:"block"},
+ an:{G8:[0,255,40,"#",0,"Grün (0–255)§Green (0–255)"],R8:[0,255,255,"#",0,"Rot (0–255)§Red (0–255)"],B8:[0,255,0,"#",0,"Blau (0–255)§Blue (0–255)"]},b:{d:"2026-12-03",s:"block"},
  v:{n:"Worldsemi WS2812B (Datenblatt V5)",q:"https://cdn-shop.adafruit.com/datasheets/WS2812B.pdf",d:"2026-12-03"},
  p:"VDD|DOUT|VSS|DIN",
  e:[["RGB-LED MIT TREIBER§RGB LED WITH DRIVER",["DIN"],["DOUT"],["24 Bit GRB§24-bit GRB"]]],
@@ -3190,6 +3191,36 @@ const CHIPS = [
  d:["Kleiner Bruder des TL431 für niedrige Spannungen: Mit einem Teiler R1/R2 an FB einstellbar von 1,24 bis 10 V, VKA ≈ 1,233 V · (1 + R1/R2); Strom 60 µA bis 12 mA über einen Vorwiderstand. Die ADJ-Version gibt es im SOT-23 und SC70; als feste 1,225-V-Version LM4041-1.2 auch im TO-92.",
     "Little brother of the TL431 for low voltages: adjustable from 1.24 to 10 V with an R1/R2 divider at FB, VKA ≈ 1.233 V · (1 + R1/R2); current 60 µA to 12 mA through a series resistor. The ADJ version comes in SOT-23 and SC70; the fixed 1.225 V LM4041-1.2 also in TO-92."],
  u:["Referenz für 3,3-V-Systeme, einstellbare Schwellen, Akku-Überwachung.","Reference for 3.3 V systems, adjustable thresholds, battery monitoring."]},
+{id:"PTV09A",s:"mod",c:"pot",pk:"9 mm",sym:"pot",knob:"shaft",
+ v:{n:"Bourns PTV09 Series (9 mm Potentiometer)",q:"https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf",d:"2026-12-03"},
+ p:"CCW|W|CW",
+ an:{U:[0,24,5,"V",0,"Spannung an 3 (1 an Masse)§Voltage at 3 (1 to ground)"],W:[0,100,50,"%",0,"Stellung (0 % = Linksanschlag)§Position (0 % = CCW stop)"],RT:[1e3,1e6,1e4,"Ω",1,"Nennwert§Nominal value"],RL:[100,1e7,1e6,"Ω",1,"Last am Schleifer§Load at the wiper"]},
+ ao:{CCW:[0,"U"],CW:[0,"U"],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,100,"mW",0,"Verlustleistung§Power dissipation"]},
+ f:{1:"Anfang der Widerstandsbahn (CCW): Schleifer am Linksanschlag hier§Start of the track (CCW): wiper is here at the left stop",2:"Schleifer (Wiper): abgegriffene Teilspannung§Wiper: tapped voltage",3:"Ende der Widerstandsbahn (CW): Rechtsdrehen bewegt den Schleifer hierher§End of the track (CW): turning clockwise moves the wiper here"},
+ t:["Drehpotentiometer 9 mm (Kohleschicht)","9 mm rotary potentiometer (carbon)"],
+ d:["Einstellwiderstand mit Achse: Die Bahn zwischen 1 und 3 hat den Nennwert (1 kΩ bis 1 MΩ, ±20 %), der Schleifer 2 greift eine Teilspannung ab. Drehwinkel 280°, Belastbarkeit 0,05 W, linear oder logarithmisch (Audio). Als Spannungsteiler liefert er U2 = U · Stellung, solange die Last am Schleifer groß gegen den Nennwert ist.",
+    "Adjustable resistor with a shaft: the track between 1 and 3 has the nominal value (1 kΩ to 1 MΩ, ±20 %), wiper 2 taps a partial voltage. Rotation 280°, rating 0.05 W, linear or logarithmic (audio). As a divider it gives V2 = V · position as long as the load at the wiper is large compared with the nominal value."],
+ u:["Lautstärke, Helligkeit, Sollwerte, Eingabe für A/D-Wandler.","Volume, brightness, set points, input for A/D converters."]},
+{id:"3362P",s:"mod",c:"pot",pk:"6,6 mm",sym:"pot",knob:"slot",
+ v:{n:"Bourns 3362 (1/4 in. Square Single-Turn Trimpot)",q:"https://www.bourns.com/docs/Product-Datasheets/3362.pdf",d:"2026-12-03"},
+ p:"CCW|W|CW",
+ an:{U:[0,24,5,"V",0,"Spannung an 3 (1 an Masse)§Voltage at 3 (1 to ground)"],W:[0,100,50,"%",0,"Stellung (0 % = Linksanschlag)§Position (0 % = CCW stop)"],RT:[10,2e6,1e4,"Ω",1,"Nennwert§Nominal value"],RL:[100,1e7,1e6,"Ω",1,"Last am Schleifer§Load at the wiper"]},
+ ao:{CCW:[0,"U"],CW:[0,"U"],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,500,"mW",0,"Verlustleistung§Power dissipation"]},
+ f:{1:"Anfang der Widerstandsbahn (CCW): Schleifer am Linksanschlag hier§Start of the track (CCW): wiper is here at the left stop",2:"Schleifer (Wiper): abgegriffene Teilspannung§Wiper: tapped voltage",3:"Ende der Widerstandsbahn (CW): Rechtsdrehen bewegt den Schleifer hierher§End of the track (CW): turning clockwise moves the wiper here"},
+ t:["Einstellregler 1-Gang (Trimmer)","Single-turn trimmer"],
+ d:["Kleiner Cermet-Trimmer zum einmaligen Abgleich auf der Platine: eine Umdrehung, 10 Ω bis 2 MΩ, ±10 %, 0,5 W bei 70 °C. Der Wert steht als Zahlencode auf dem Gehäuse (103 = 10 kΩ), gestellt wird mit dem Schraubendreher.",
+    "Small cermet trimmer for one-time adjustment on the board: single turn, 10 Ω to 2 MΩ, ±10 %, 0.5 W at 70 °C. The value is printed as a code (103 = 10 kΩ); adjust with a screwdriver."],
+ u:["Abgleich von Referenzen, Verstärkung, Kontrast von LCDs.","Trimming references and gain, LCD contrast."]},
+{id:"3296W",s:"mod",c:"pot",pk:"3/8″",sym:"pot",knob:"multi",
+ v:{n:"Bourns 3296 (3/8 in. Square Trimpot)",q:"https://www.bourns.com/docs/Product-Datasheets/3296.pdf",d:"2026-12-03"},
+ p:"CCW|W|CW",
+ an:{U:[0,24,5,"V",0,"Spannung an 3 (1 an Masse)§Voltage at 3 (1 to ground)"],W:[0,100,50,"%",0,"Stellung (0 % = Linksanschlag)§Position (0 % = CCW stop)"],RT:[10,2e6,1e4,"Ω",1,"Nennwert§Nominal value"],RL:[100,1e7,1e6,"Ω",1,"Last am Schleifer§Load at the wiper"]},
+ ao:{CCW:[0,"U"],CW:[0,"U"],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,500,"mW",0,"Verlustleistung§Power dissipation"]},
+ f:{1:"Anfang der Widerstandsbahn (CCW): Schleifer am Linksanschlag hier§Start of the track (CCW): wiper is here at the left stop",2:"Schleifer (Wiper): abgegriffene Teilspannung§Wiper: tapped voltage",3:"Ende der Widerstandsbahn (CW): Rechtsdrehen bewegt den Schleifer hierher§End of the track (CW): turning clockwise moves the wiper here"},
+ t:["Spindeltrimmer 25 Gänge","25-turn trimmer"],
+ d:["Mehrgang-Trimmer für feinen Abgleich: Die Messingschraube bewegt den Schleifer über 25 Umdrehungen, 10 Ω bis 2 MΩ, ±10 %, 0,5 W bei 70 °C. Wert als Zahlencode auf dem Gehäuse (103 = 10 kΩ); an den Enden läuft der Schleifer ohne Anschlag leer.",
+    "Multi-turn trimmer for fine adjustment: the brass screw moves the wiper over 25 turns, 10 Ω to 2 MΩ, ±10 %, 0.5 W at 70 °C. Value as a code on the housing (103 = 10 kΩ); at the ends the wiper idles without a hard stop."],
+ u:["Feinabgleich von Spannungsreglern, Referenzen und Messverstärkern.","Fine trimming of regulators, references and measurement amplifiers."]},
 {id:"1N4148",s:"mod",c:"diode",pk:"DO-35",sym:"diode",
  v:{n:"Vishay 1N4148 (Dok. 81857, Rev. 1.6)",q:"https://www.vishay.com/docs/81857/1n4148.pdf",d:"2026-12-03"},
  p:"A|K",
@@ -4619,8 +4650,11 @@ function drawSot(chip,opt={}){
 function drawRgb(chip,opt={}){
   const names=pinNames(chip),W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const col={R:1,G:5,B:6},xs=[83,101,119,137],kk=names.findIndex(n=>/^K/.test(n));
-  xs.forEach((x,i)=>{const y2=i===kk?200:i===1||i===2?188:180;el("line",{x1:x,y1:118,x2:x,y2,class:"leg","data-n":i+1},g);
-    el("text",{x,y:y2+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,y2+27,"middle",10,"trl")});
+  // Beinchen mit Nummer und ausgeschriebenem Namen (senkrecht, von oben nach unten lesbar)
+  const LN={R:"Rot§Red",G:"Grün§Green",B:"Blau§Blue",K:"Kathode§Cathode"};
+  xs.forEach((x,i)=>{const y2=i===kk?166:i===1||i===2?156:150;el("line",{x1:x,y1:118,x2:x,y2,class:"leg","data-n":i+1,...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
+    el("text",{x,y:y2+13,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
+    bi(g,LN[names[i][0]]||names[i],{x,y:y2+19,"text-anchor":"start","dominant-baseline":"central",class:"trl",transform:`rotate(90 ${x} ${y2+19})`})});
   el("path",{d:"M76,118 V62 A34,34 0 0 1 144,62 V118 Z",class:"rgbl"},g);el("rect",{x:70,y:112,width:80,height:8,class:"rgbr"},g);
   bi(g,"längstes Bein = Kathode§longest leg = cathode",{x:110,y:24,class:"tabt","text-anchor":"middle"});
   const xk=420,yk=[56,104,152];el("line",{x1:xk,y1:yk[0],x2:xk,y2:200,class:"w","data-n":kk+1},g);
@@ -4632,6 +4666,30 @@ function drawRgb(chip,opt={}){
     bi(g,`${i+1} ${({R:"Rot",G:"Grün",B:"Blau"})[c]}§${i+1} ${({R:"Red",G:"Green",B:"Blue"})[c]}`,{x:236,y:y-7,"text-anchor":"start",class:"trn"})});
   bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-6,y:216,"text-anchor":"end",class:"trn"});
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
+  return svg}
+
+// ── Potentiometer und Trimmer wie die Transistoren: links das Gehäuse in Vorderansicht (Achse, Schlitz bzw. Spindel) mit Beinchen 1–3,
+//    rechts das Schaltzeichen (DE Rechteck, EN Zickzack) mit Ende 3 oben, Anfang 1 unten und Schleifer 2 von links; der Schleifer folgt der Simulation
+function drawPot(chip,opt={}){
+  const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,kn=chip.knob;
+  [85,110,135].forEach((x,i)=>{el("line",{x1:x,y1:130,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+    el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
+  if(kn==="shaft"){el("rect",{x:98,y:12,width:24,height:52,rx:2,class:"potsh"},g);for(let y=18;y<60;y+=6)el("line",{x1:100,y1:y,x2:120,y2:y,class:"pke"},g);
+    el("rect",{x:92,y:56,width:36,height:12,class:"potsh"},g);el("rect",{x:62,y:66,width:96,height:72,rx:3,class:"pkb"},g)}
+  else if(kn==="slot"){el("rect",{x:68,y:58,width:84,height:80,rx:4,class:"potb"},g);el("circle",{cx:110,cy:98,r:26,class:"potr"},g);
+    el("line",{x1:96,y1:112,x2:124,y2:84,class:"potsl"},g)}
+  else{el("rect",{x:60,y:48,width:100,height:90,rx:3,class:"potb"},g);el("circle",{cx:76,cy:64,r:10,class:"potsc"},g);el("line",{x1:69,y1:64,x2:83,y2:64,class:"potsl"},g)}
+  const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
+  el("rect",{x:cx-9,y:cy-44,width:18,height:88,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${cy-44}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-9:9)},${cy-44+88*(k+.5)/8}`;d+=` L${cx},${cy+44}`;el("path",{d,class:"w","data-l":"en"},g)}
+  W2([[cx,cy-44],[cx,cy-96]],pin("CW"));W2([[cx,cy+44],[cx,cy+96]],pin("CCW"));
+  txt("CW","Ende (CW)","End (CW)",cx+8,cy-86,"start");txt("CCW","Anfang (CCW)","Start (CCW)",cx+8,cy+94,"start");
+  const gw=el("g",{class:"potw","data-span":70},g);W2([[cx-120,cy],[cx-14,cy]],pin("W")).remove();
+  el("polyline",{points:`${cx-120},${cy} ${cx-14},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
+  el("path",{d:`M${cx-12},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
 // ── WS2812B (5050, Draufsicht nach Worldsemi-Datenblatt): weißes Gehäuse mit runder Linse, Pin 1 VDD oben links, 2 DOUT unten links,
@@ -4652,6 +4710,7 @@ function drawWs(chip,opt={}){
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});
   bi(g,"24 Bit GRB§24-bit GRB",{x:cx,y:cy-bh/2+26,"text-anchor":"middle",class:"ep","font-size":7.5});
+  el("text",{x:cx,y:cy-bh/2+37,"text-anchor":"middle",class:"ep wshex",style:"font-size:7.5px"},g);   // aktueller 24-Bit-Wert aus der Simulation
   [["--ld1",-14],["--ld5",0],["--ld6",14]].forEach(([v,dx])=>el("path",{d:`M${cx+dx-5},${cy+4} h10 l-5,8 z`,style:`fill:var(${v});stroke:var(--fg);stroke-width:.8`},g));
   W2([[cx-bw/2,cy+20],[226,cy+20]],pin("DIN"));inl("DIN",cx-bw/2+5,cy+23,"start");txt("DIN","Daten ein","Data in",226,cy+13,"start");
   W2([[cx+bw/2,cy+20],[W-4,cy+20]],pin("DOUT"));inl("DOUT",cx+bw/2-5,cy+23,"end");txt("DOUT","Daten aus","Data out",W-4,cy+13,"end");
@@ -5121,6 +5180,7 @@ function drawChip(chip,opt={}){
   if(chip.sym&&TR_ROLE[chip.sym])return drawTransistor(chip,opt);
   if(chip.sym==="rgb")return drawRgb(chip,opt);
   if(chip.pk==="5050")return drawWs(chip,opt);
+  if(chip.sym==="pot")return drawPot(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);
@@ -6289,7 +6349,8 @@ function makeSim(svg,chip,n,d){
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
       const box=document.createElement("div");box.className="dbox";const ct=d.chartTitle||["Kennlinie (Durchlassbereich) mit Arbeitsgerade","Characteristic (forward region) with load line"];box.innerHTML=`<p class="anh"><span data-l="de">${ct[0]}</span><span data-l="en">${ct[1]}</span></p>`;box.append(ch);P.append(box);
-      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv},svg)}}   // svg: Schaltbild, z. B. zum Einfärben des Gehäuses
+      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv},svg)}}
+    if(d.paint){const u1=ui;ui=()=>{u1();d.paint(svg,val,{...lastO,...outv})}}   // Schaltbild selbst einfärben/verändern (z. B. Mischfarbe, Schleiferstellung)   // svg: Schaltbild, z. B. zum Einfärben des Gehäuses
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
     if(nm in A){if(svg._panel)svg._panel.open=true;const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
@@ -6308,15 +6369,11 @@ const simInputs=chip=>{const d=SIM[chip.id];if(!d)return new Set();const nm=pinN
   return new Set(d.i.map(k=>nm.indexOf(k)+1).filter(p=>p>0))};
 
 // RGB-LED (gemeinsame Kathode): je Farbe I = (U − UF)/RS, UF typisch Rot 2,0 V, Grün 3,0 V, Blau 3,1 V (vereinfacht, ohne Kennlinie);
-// PWM mit Tastgrad P: Mittelwert I·P, Helligkeit ∝ mittlerer Strom; die Mischfarbe färbt das Gehäuse und die Vorschau
-def("RGB-LED",{i:["U","PR","PG","PB"],chartTitle:["Mischfarbe","Mixed colour"],f:I=>{const o={K:0},ch={R:[2.0,150,"PR"],G:[3.0,100,"PG"],B:[3.1,100,"PB"]};
-  for(const k in ch){const [uf,rs,p]=ch[k],on=I[p]>0&&I.U>uf,i=on?(I.U-uf)/rs:0;o[k]=on?uf:0;o["I"+k]=i*1000*I[p]/100}return o},
-  chart:(el,val,out,svg)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),
-    rgb=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"var(--card2)",a=Math.sqrt(m).toFixed(2);
-    el.innerHTML=`<defs><radialGradient id="rgbglow"><stop offset="0" stop-color="${rgb}" stop-opacity="${a}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient></defs>`+
-      `<circle cx="150" cy="105" r="100" fill="url(#rgbglow)"/><path d="M118,170 V92 A32,32 0 0 1 182,92 V170 Z" fill="${m>0?rgb:"var(--card2)"}" fill-opacity="${m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):1}" stroke="var(--fg)" stroke-width="1.5"/>`+
-      `<rect x="112" y="168" width="76" height="8" fill="var(--line)" stroke="var(--fg)" stroke-width="1"/>`;
-    const body=svg&&svg.querySelector(".rgbl");if(body){body.style.fill=m>0?rgb:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}}});
+// PWM mit Tastgrad R/G/B in %: Mittelwert I·Tastgrad, Helligkeit ∝ mittlerer Strom; die Mischfarbe färbt das Gehäuse im Schaltbild
+def("RGB-LED",{i:["U","R","G","B"],f:I=>{const o={K:0},ch={R:[2.0,150],G:[3.0,100],B:[3.1,100]};
+  for(const k in ch){const [uf,rs]=ch[k],i=I[k]>0&&I.U>uf?(I.U-uf)/rs:0;o["I"+k]=i*1000*I[k]/100}return o},
+  paint:(svg,val,out)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),body=svg.querySelector(".rgbl");if(!body)return;
+    body.style.fill=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}});
 
 // 7-Segment-Anzeige mit gemeinsamer Anode (SA56-11): Ziffer 0–F wie ein Dekoder (Segmenttabelle a–g), Segment leuchtet,
 // wenn seine Kathode auf 0 V liegt (Anode an 5 V); Vorschau der Anzeige mit leuchtenden Segmenten
@@ -6329,14 +6386,17 @@ def("SA56-11",{i:["Z","P"],chartTitle:["Anzeige","Display"],f:I=>{const z=Math.r
       sk("D","M14,190 h56 l-8,-10 h-40 z")+sk("E","M10,104 v80 l10,-10 v-64 z")+sk("F","M10,8 v80 l10,-6 v-64 z")+sk("G","M16,96 l8,-8 h36 l8,8 l-8,8 h-36 z")+
       `</g><circle cx="196" cy="206" r="7" fill="${f("DP")}"/>`}})}
 
-// WS2812B: Farbe als 24 Bit (Grün, Rot, Blau je 0–255) über DIN; Vorschau der Farbe, Linse im Gehäuse eingefärbt
-def("WS2812B",{i:["G8","R8","B8"],chartTitle:["Farbe der LED","LED colour"],f:I=>({VDD:5,VSS:0}),
-  chart:(el,val,out,svg)=>{const c=k=>Math.round(val[k]||0),r=c("R8"),g=c("G8"),b=c("B8"),m=Math.max(r,g,b),rgb=m?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"var(--card2)",a=Math.sqrt(m/255).toFixed(2),
-    hx=[g,r,b].map(v=>v.toString(16).padStart(2,"0").toUpperCase()).join("");
-    el.innerHTML=`<defs><radialGradient id="wsglow"><stop offset="0" stop-color="${rgb}" stop-opacity="${a}"/><stop offset="1" stop-color="${rgb}" stop-opacity="0"/></radialGradient></defs>`+
-      `<circle cx="150" cy="100" r="95" fill="url(#wsglow)"/><rect x="100" y="50" width="100" height="100" fill="var(--card)" stroke="var(--fg)"/><circle cx="150" cy="100" r="38" fill="${rgb}" fill-opacity="${m?(0.35+0.65*Math.sqrt(m/255)).toFixed(2):1}" stroke="var(--mute)"/>`+
-      `<text x="150" y="190" text-anchor="middle" style="font:600 12px var(--mono);fill:var(--fg)">GRB = 0x${hx}</text>`;
-    const l=svg&&svg.querySelector(".wsl");if(l){l.style.fill=m?rgb:"";l.style.fillOpacity=m?(0.35+0.65*Math.sqrt(m/255)).toFixed(2):""}}});
+// WS2812B: Farbe als 24 Bit (Grün, Rot, Blau je 0–255) über DIN; die Linse im Gehäuse zeigt die Farbe
+def("WS2812B",{i:["G8","R8","B8"],f:()=>({}),
+  paint:(svg,val)=>{const c=k=>Math.round(val[k]||0),r=c("R8"),g=c("G8"),b=c("B8"),m=Math.max(r,g,b),l=svg.querySelector(".wsl");if(!l)return;
+    l.style.fill=m?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";l.style.fillOpacity=m?(0.35+0.65*Math.sqrt(m/255)).toFixed(2):"";
+    const t=svg.querySelector(".wshex");if(t)t.textContent="GRB = 0x"+[g,r,b].map(v=>v.toString(16).padStart(2,"0").toUpperCase()).join("")}});
+
+// Potentiometer/Trimmer: Bahn RT zwischen 1 (CCW, Masse) und 3 (CW, U), Schleifer bei Stellung W (0–100 %), Last RL am Schleifer gegen Masse:
+// U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung
+def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,rb=(1-a)*I.RT,rp=ra>0?ra*I.RL/(ra+I.RL):0,u2=I.U*rp/(rb+rp||1e-9),i=I.U/(rb+rp||1e-9);
+  return {CCW:0,CW:I.U,UW:u2,"@w":u2,P:Math.min(I.U*i*1000,1e4)}},
+  paint:(svg,val)=>{const a=svg.querySelector(".potw");if(a)a.setAttribute("transform",`translate(0 ${(-(val.W-50)/100*a.dataset.span).toFixed(1)})`)}});
 // ───────────── Pinfunktionen für die Tabelle „Pinbelegung“ ─────────────
 // Reihenfolge: 1. c.f {Pinnummer: "de§en"} in data.js, 2. PF_CHIP[id][Pinname] (Sonderfälle),
 // 3. Versorgung, 4. Gatter aus g, 5. Regeln je Funktionsgruppe, 6. Wörterbuch der Signalnamen.
@@ -6610,7 +6670,7 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
-  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&k==="led")).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc","@lcalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
+  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="pot"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc","@lcalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
   const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
@@ -6619,7 +6679,7 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${s.n}.${i+1} ${esc(en)}</h3><div class="subb">`}
-   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;if(k==="@led")for(const c of list.filter(c=>c.c==="led"))body+=chipHTML(c)}else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
+   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":"led","@rcalc":"pot"}[k];if(xk)for(const c of list.filter(c=>c.c===xk))body+=chipHTML(c)}   /* Potis und Trimmer unter „Widerstände“ */else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   // Kapitel 7 und 8 beim Laden zugeklappt (öffnen per Klick, Menü, Suche oder Sprungmarke)
   secH+=`<div class="grp${s.sep?" sep":""}${s.n>=7?" closed":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="${s.n<7}"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}

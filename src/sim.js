@@ -478,6 +478,86 @@ def("LM358",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={},top=I["V+
   for(const u of ["1","2"])o[u+"OUT"]=Math.max(0,Math.min(top,1e5*(I[u+"IN+"]-I[u+"IN−"])));return o}});
 def("4016 4066",{i:L("VDD,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
 
+// ── Ergänzung 74/40-Reihe (Dezember 2026)
+// 4044 (TI CD4044B SCHS041D, Wahrheitstabelle): ~S = 0 setzt, ~R = 0 setzt zurück, beide 0 → Reset gewinnt; EN = 0 → hochohmig
+def("4044",{i:L("~S1,~R1,EN,~R2,~S2,~S3,~R3,~R4,~S4"),f:(I,S)=>{const o={};
+  for(const u of["1","2","3","4"]){S[u]=S[u]||0;if(!I["~R"+u])S[u]=0;else if(!I["~S"+u])S[u]=1;o["Q"+u]=I.EN?S[u]:"z"}return o}});
+// 4078 (TI CD4078B SCHS059C): K = ODER, J = NOR aller acht Eingänge
+def("4078",{i:L("A,B,C,D,E,F,G,H"),f:I=>{const k=L("A,B,C,D,E,F,G,H").some(n=>I[n])?1:0;return {K:k,J:k?0:1}}});
+// 4014 (TI CD4014B SCHS024C): steigende Flanke – P/S = 1 lädt PI-1…PI-8, P/S = 0 schiebt (Stufe 1 ← SERIAL IN)
+def("4014",{i:L("PI-8,PI-4,PI-3,PI-2,PI-1,P/S,CLOCK,SERIAL IN,PI-5,PI-6,PI-7"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];
+  if(Re("CLOCK"))S.r=I["P/S"]?[1,2,3,4,5,6,7,8].map(k=>I["PI-"+k]?1:0):[I["SERIAL IN"]?1:0,...S.r.slice(0,7)];
+  return {Q6:S.r[5],Q7:S.r[6],Q8:S.r[7]}}});
+// 4024 (TI CD4024B): 7 Stufen, fallende Flanke
+SIM["4024"]=ripple(7,"CLK",[1,2,3,4,5,6,7]);
+// 4520 (TI CD4520B): wie 4518, binär 0–15
+def("4520",{i:L("1CLK,1EN,1RST,2CLK,2EN,2RST"),f:(I,S,Re,F)=>{const o={};
+  for(const u of["1","2"]){S[u]=S[u]||0;
+    if(I[u+"RST"])S[u]=0;else if((Re(u+"CLK")&&I[u+"EN"])||(F(u+"EN")&&!I[u+"CLK"]))S[u]=(S[u]+1)%16;
+    put(o,[u+"Q1",u+"Q2",u+"Q3",u+"Q4"],S[u])}return o}});
+// 4536 (TI CD4536B, onsemi MC14536B): fallende Flanke an IN1; SET: Ausgang 1 bis zur ersten Flanke, danach Zählen ab der zweiten;
+// DECODE OUT = gewählte Stufe (Monoflop aus, MONO IN an VSS); Stufe N = 9 + DCBA bzw. 1 + DCBA mit 8-BYPASS
+def("4536",{i:L("IN1,SET,RESET,8-BYPASS,CLOCK INHIBIT,OSC INHIBIT,A,B,C,D"),f:(I,S,Re,F)=>{S.c=S.c||0;
+  const n=bin(I,L("A,B,C,D"))+(I["8-BYPASS"]?1:9);
+  if(I.RESET){S.c=0;S.l=0}else if(I.SET){S.c=0;S.l=1}
+  else if(F("IN1")&&!I["CLOCK INHIBIT"]&&!I["OSC INHIBIT"]){if(S.l)S.l=0;else S.c=(S.c+1)%16777216}
+  return {"DECODE OUT":S.l?1:(S.c>>(n-1))&1}}});
+// 4541 (TI CD4541B): steigende Flanke an RS (externer Takt), N = 13/10/8/16 (BA = 00/01/10/11);
+// MODE = 1: Ausgang = Stufe N (f/2^N), MODE = 0: Ausgang kippt nach 2^(N−1) Takten einmal und bleibt; Q/Q̄ SELECT invertiert
+def("4541",{i:L("RS,MASTER RESET,A,B,MODE,Q/~Q SELECT"),f:(I,S,Re)=>{S.c=S.c||0;
+  const n=[13,10,8,16][(I.A?2:0)+(I.B?1:0)];
+  if(I["MASTER RESET"]){S.c=0;S.l=0}else if(Re("RS"))S.c=(S.c+1)%65536;
+  const q=(S.c>>(n-1))&1;if(I.MODE)S.l=0;else if(q)S.l=1;
+  return {OUTPUT:(I.MODE?q:S.l)^(I["Q/~Q SELECT"]?1:0)}}});
+// 4514/4515 (TI CD4514B/CD4515B SCHS074A): STROBE = 1 Latches transparent, INHIBIT = 1 alle Ausgänge 0 (4514) bzw. 1 (4515)
+def("4514 4515",{i:L("DATA 1,DATA 2,DATA 3,DATA 4,STROBE,INHIBIT"),f:(I,S,Re,Fe,id)=>{if(I.STROBE)S.v=bin(I,L("DATA 1,DATA 2,DATA 3,DATA 4"));
+  const v=S.v||0,lo=id==="4515",o={};for(let k=0;k<16;k++){const on=!I.INHIBIT&&v===k;o[(lo?"~S":"S")+k]=lo?(on?0:1):(on?1:0)}return o}});
+// 4543 (TI CD4543B SCHS086D): LD = 1 transparent, BI = 1 oder Code 10–15 dunkel, PH = 1 kehrt alle Segmente um; 6 mit a, 9 mit d
+def("4543",{i:L("A,B,C,D,LD,BI,PH"),f:(I,S)=>{if(I.LD)S.v=bin(I,L("A,B,C,D"));const v=S.v||0;
+  const o=seg({},L("a,b,c,d,e,f,g"),v,1,!!I.BI||v>9);if(I.PH)for(const k in o)o[k]^=1;return o}});
+// 4056 (TI CD4056B SCHS048C): STROBE = 1 transparent; Codes 10–15 = L, H, P, A, –, dunkel; DF IN = 1 kehrt die Segmente um
+const SEG56=[...SEG,0x38,0x76,0x73,0x77,0x40,0x00];
+def("4056",{i:L("2⁰,2¹,2²,2³,STROBE,DF IN"),f:(I,S)=>{if(I.STROBE)S.v=bin(I,L("2⁰,2¹,2²,2³"));
+  const o=seg({},L("a,b,c,d,e,f,g"),S.v||0,1,false,SEG56);if(I["DF IN"])for(const k in o)o[k]^=1;return o}});
+// 4517 (TI CD4517B SCHS075): steigende Flanke schiebt; WE = 1: Q16/Q32/Q48 sind Eingänge der Stufen 17/33/49, alle Abgriffe hochohmig
+def("4517",{i:L("DA,CLA,WEA,Q16A,Q32A,Q48A,DB,CLB,WEB,Q16B,Q32B,Q48B"),f:(I,S,Re)=>{const o={};
+  for(const u of["A","B"]){const r=S[u]=S[u]||Array(64).fill(0),we=!!I["WE"+u];
+    if(Re("CL"+u)){const n=[I["D"+u]?1:0,...r.slice(0,63)];if(we){n[16]=I["Q16"+u]===1?1:0;n[32]=I["Q32"+u]===1?1:0;n[48]=I["Q48"+u]===1?1:0}S[u]=n}
+    const q=S[u];if(!we){o["Q16"+u]=q[15];o["Q32"+u]=q[31];o["Q48"+u]=q[47];o["Q64"+u]=q[63]}
+    else if(S["w"+u]!==true)for(const t of["16","32","48","64"])o["Q"+t+u]="z";S["w"+u]=we}return o}});
+// 4067 (TI CD4067B SCHS052D): INHIBIT high = alle Kanäle aus; nur Richtung Kanal → COM simuliert
+def("4067",{i:L("VDD,A,B,C,D,INHIBIT,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15"),f:I=>({COM:I.INHIBIT?"z":I[String(I.A+2*I.B+4*I.C+8*I.D)]})});
+// 74145 (TI SDLS061): wie 7442, Ausgänge Open Collector (1 = aus); 10–15 alle aus
+def("74145",{i:L("A,B,C,D"),f:I=>{const a=bin(I,L("A,B,C,D")),o={};for(let k=0;k<10;k++)o["~"+k]=a===k?0:1;return o}});
+// 74247 (TI SDLS083): wie 7447, aber 6 mit Segment a und 9 mit Segment d
+const SEG247=SEG47.map((v,k)=>k===6?0x7d:k===9?0x6f:v);
+def("74247",{i:L("A,B,C,D,~LT,~RBI"),f:I=>{const v=bin(I,L("A,B,C,D")),names=L("~a,~b,~c,~d,~e,~f,~g");
+  if(!I["~LT"])return seg({"~BI/RBO":1},names,8,0,false,SEG247);
+  const bl=!I["~RBI"]&&v===0;return seg({"~BI/RBO":bl?0:1},names,v,0,bl,SEG247)}});
+// 74365: sechs nicht invertierende Treiber, aktiv nur mit G1 = G2 = 0
+def("74365",{i:L("~G1,~G2,A1,A2,A3,A4,A5,A6"),f:I=>{const o={},en=!I["~G1"]&&!I["~G2"];
+  for(let k=1;k<=6;k++)o["Y"+k]=en?+!!I["A"+k]:"z";return o}});
+// 74596 (TI SCASE44): wie 74595, QA–QH Open Drain (1 = aus, Pull-up angenommen), QH' Gegentakt
+def("74596",{i:L("SER,SRCLK,~SRCLR,RCLK,~OE"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
+  if(Re("RCLK"))S.l=S.r.slice();
+  if(!I["~SRCLR"])S.r.fill(0);else if(Re("SRCLK"))S.r=[I.SER,...S.r.slice(0,7)];
+  const o={"QH'":S.r[7]};"ABCDEFGH".split("").forEach((c,k)=>o["Q"+c]=I["~OE"]?"z":S.l[k]);return o}});
+// 74HC4020/4024/4040 (TI CD74HC40xx): wie 4020/4040, Takt CP (fallende Flanke), Rücksetzen MR
+{const hc=r=>({i:L("CP,MR"),f:(I,S,Re,Fe)=>r.f({CLK:I.CP,RST:I.MR},S,x=>Re(x==="CLK"?"CP":x),x=>Fe(x==="CLK"?"CP":x))});
+ SIM["74HC4020"]=hc(SIM["4020"]);SIM["74HC4040"]=hc(SIM["4040"]);SIM["74HC4024"]=hc(ripple(7,"CLK",[1,2,3,4,5,6,7]))}
+// 74HC4094 (TI CD74HC4094): wie 4094, Pinnamen DATA/STROBE und Q0–Q7
+def("74HC4094",{i:L("DATA,CP,STROBE,OE"),f:(I,S,Re,Fe)=>{const r=SIM["4094"].f({D:I.DATA,CP:I.CP,STR:I.STROBE,OE:I.OE},S,Re,Fe),o={QS1:r.QS1,QS2:r.QS2};
+  for(let k=0;k<8;k++)o["Q"+k]=r["QP"+k];return o}});
+// 74HC4511 (TI CD74HC4511 Table 7-1): wie 4511; L̅E̅ = low durchlässig, high hält; 6 ohne a, 9 ohne d
+def("74HC4511",{i:L("D0,D1,D2,D3,~LE,~LT,~BL"),f:(I,S)=>SIM["4511"].f({A:I.D0,B:I.D1,C:I.D2,D:I.D3,LE:I["~LE"],"~LT":I["~LT"],"~BL":I["~BL"]},S)});
+// 74HC4052/4053 (TI SCHS122O, Table 7-2/7-3): E̅ high = alle Kanäle aus; 4053: S0 → A, S1 → B, S2 → C; nur Richtung Kanal → gemeinsamer Anschluss simuliert
+def("74HC4052",{i:L("VCC,S0,S1,~E,A0,A1,A2,A3,B0,B1,B2,B3"),f:I=>{const n=I.S0+2*I.S1;return I["~E"]?{AN:"z",BN:"z"}:{AN:I["A"+n],BN:I["B"+n]}}});
+def("74HC4053",{i:L("VCC,S0,S1,S2,~E,A0,A1,B0,B1,C0,C1"),f:I=>{const o={};for(const [s,k] of [["S0","A"],["S1","B"],["S2","C"]])o[k+"N"]=I["~E"]?"z":I[k+(I[s]?"1":"0")];return o}});
+// 74HC4316 (TI SCHS212E, Table 16-1): Schalter n ein, wenn nS = 1 und E̅ = 0
+def("74HC4316",{i:L("VCC,1Y,1S,2Y,2S,3Y,3S,4Y,4S,~E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=!I["~E"]&&I[k+"S"]?I[k+"Y"]:"z";return o}});
+// 74LVC4245A (TI SCAS375K, Table 7-1): Funktion wie 74245, nur Richtung A → B simuliert
+def("74LVC4245A",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:(...a)=>SIM["74245"].f(...a)});
+
 // ── Pegelwandler und Spannungsregler (Abschnitt 7)
 // TXS0108E (TI SCES642L) / TXB0108 (TI SCES643L): richtungsunabhängig, nur Richtung A → B simuliert; OE = 0: alle Anschlüsse hochohmig
 def("TXS0108E TXB0108",{i:L("OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};

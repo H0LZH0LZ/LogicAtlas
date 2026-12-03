@@ -108,10 +108,19 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
    Übereinanderliegen nicht). Protokolleintrag mit Quelle und Ergebnis.
 8. Bauen, testen, committen, pushen, Pages-Lauf prüfen.
 
-Ideen für neue Chips: 4008 (Datenblatt Nexperia HEF4008B war nicht ladbar), 74HC4094, 74LS367, 74LS390, 74HC4020, 74HC14-Varianten, CD4026, CD4033,
-CD4543, CD4541, ICM7555, LM317 (TO-220 → nur wenn Gehäuseart unterstützt), TL431, LM555,
-MAX485, SN75176, ULN2004, TPIC6B595, 74HC165-Varianten, 23LC1024, AT28C64, 8255, 8253, Z80 PIO/CTC, 6551,
-AY-3-8910, SID 6581, ATmega8, ATtiny2313, PIC12F675.
+Ideen für neue Chips – noch fehlende Typen, die TI im Dezember 2026 noch führt (Status „Production“ bzw. „nicht für neue Designs“,
+geprüft über ti.com/product/<Typ>); Vorrang haben gängige Typen:
+- 4000er: 4022, 4025, 4026, 4033, 4068, 4075, 4082, 40174, 40175, 40192, 40193, 4099, 4532, 4556, 4018, 4035, 4076, 4063,
+  4007, 4009, 4010, 4019, 4031, 4034, 4041, 4045, 4048, 4054, 4055, 4085, 4086, 4089, 4097, 4502, 4508, 4521, 4522, 4527,
+  4572, 40102, 40103, 40105, 40110, 40117, 40147, 40160, 40161, 40194; außerdem 4008 (nur Nexperia).
+- 74er: 74279, 7438, 7437, 7426, 7425, 74293, 74378, 74348, 74122, 74HC4017, 74HC4060, 74HC4520, 74HC4538, 74HC4543,
+  74HC4514, 74HC4015, 74HC4016, 74LV4046A, 7419, 7431, 7433, 7445, 7497, 74124, 74128, 74260, 74292, 74294, 74297, 74354,
+  74356, 74518, 74520, 74569, 74575, 74577, 74598, 74620, 74621, 74624, 74628, 74629, 74638, 74639, 74641, 74642, 74648,
+  74652, 74653, 74657, 74666, 74667, 74674, 74697.
+- Weitere: ICM7555, MCP6002, TL071, LM35, LM331, XR2206, TDA2030A, L298N, TB6612FNG, TPIC6B595, MOC3021, 6N138, MAX485,
+  MCP2515, W25Qxx, 6264, 27C256, DS3231, PCF8591, ADS1115, MCP4725, HX711, 8085, 8255, 8253, 6551, AY-3-8910, SID 6581,
+  ATmega1284P, ATtiny84, PIC16F628A; Abschnitt 7: 7905, LM337, 78L05, MC34063, Raspberry Pi Pico, STM32 Blue Pill,
+  Transistoren (BC547, 2N2222, 2N7000, IRLZ44N, TIP120), Anzeigen und Module (HD44780, 7-Segment, SSD1306, nRF24L01, DS18B20).
 
 Hilfsmittel für einen Vorabgleich: KiCad-Symbolbibliothek (Spiegel `github.com/KiCad/kicad-symbols`, Format
 KiCad 5 `.lib`, z. B. `74xx.lib`, `4xxx.lib`) – sparse klonen. Sie ersetzt das Datenblatt nicht.

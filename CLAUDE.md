@@ -9,7 +9,7 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | `index.html` | **Erzeugt** – nie direkt bearbeiten. Eine Datei, CSS und JS inline |
 | `src/shell.html` | Seitengerüst, CSS, statische Abschnitte (Projekt, Links, 1 Schaltbilder lesen, 8 Herkunft) |
 | `src/data.js` | `SERIES`, `CATS`, `CHIPS` – alle Chipdaten (Format steht oben in der Datei) |
-| `src/render.js` | SVG-Zeichner: verdrahtete Gatter (`g`), Funktionsblöcke (`e`) mit Leitungen zu den Pins, Busse; `DRAW[id]` = eigene Innenschaltung (z. B. 555 mit Spannungsteiler, Komparatoren, Flipflop, Entladetransistor), wenn Blöcke die Schaltung nicht treffen |
+| `src/render.js` | SVG-Zeichner: verdrahtete Gatter (`g`), Funktionsblöcke (`e`) mit Leitungen zu den Pins, Busse; `DRAW[id]` = eigene Innenschaltung nach Datenblatt (z. B. 555 mit Spannungsteiler, Komparatoren, Flipflop, Entladetransistor; 74121 mit ODER, UND mit Schmitt-Trigger, Monoflop, Rint), wenn Blöcke die Schaltung nicht treffen. Hilfen: `sch.gate` (Gatter DE/EN an beliebiger Stelle), `sch.bus` (Sammelleitung mit Abzweigpunkten), `sch.res`, `sch.tri`, `hLines()` (freie Höhe für waagrechte Leitungen); Maße je Chip über `Object.assign(fn,{P, extra, bw})` |
 | `src/pins.js` | Spalte „Funktion“ der Pinbelegung: Gatter automatisch, sonst Regeln je Funktionsgruppe, Wörterbuch und Sonderfälle `PF_CHIP` |
 | `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
 | `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche (Nummer und Funktion) |
@@ -35,6 +35,11 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   steht oft auf der rechten Hälfte oder der Vorseite). Sekundärquelle mit Fehlern: ersetzt `v` nicht, Korrekturen nur nach
   Gegenprüfung mit einem Herstellerdatenblatt. Neue 74er-Chips zusätzlich mit dem Buch abgleichen und `k` setzen.
 - `f` (optional): Pinfunktion aus dem Datenblatt `{Pinnummer: "de§en"}` – hat Vorrang vor dem automatischen Text aus `src/pins.js`.
+- `b`: Innenschaltung mit dem Logik-/Blockschaltbild des Herstellerdatenblatts abgeglichen `{d: "JJJJ-MM-TT", s: "draw"|"block"}` –
+  `draw` = eigene Zeichnung `DRAW[id]` nach Datenblatt, `block` = Blockdarstellung (`g`/`e`) trifft die Funktion und bleibt.
+  Wird auf der Seite nicht angezeigt.
+- Innere Leitungen einer `DRAW`-Zeichnung tragen `data-n` mit „@“ (z. B. `"@t"`); gibt `SIM[id].f` gleichnamige Schlüssel zurück,
+  werden sie in der Simulation mit eingefärbt. Leitungen an Pins tragen die Pinnummer.
 - Digitale Chips bekommen nach Möglichkeit einen Eintrag in `SIM` (low-aktive Eingänge starten auf 1).
   Takteingänge mit Präfix `>` im Block (oder Namen wie CLK, CP, CKA) treibt der globale Takt in der Kopfleiste mit.
 
@@ -88,7 +93,16 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
    `g` oder `e`, `t/d/u` zweisprachig, `SIM` wenn digital, Pinfunktionen (`f`/`PF_CHIP`, falls der automatische
    Text nicht passt), und gleich gegen das Datenblatt geprüft (`v`). Schaltbild per Screenshot ansehen und
    `tools/schaltbild_check.py` ohne Befund.
-7. Bauen, testen, committen, pushen, Pages-Lauf prüfen.
+7. **Innenschaltung nach Datenblatt (ein Chip pro Nacht, zusätzlich):** den ersten Chip ohne `b` (Reihenfolge der Datei)
+   mit dem Logik- bzw. Blockschaltbild seines Datenblatts vergleichen (Seite als Bild rendern, bei dichten Bildern
+   Ausschnitte mit 600–800 dpi). Eigene Zeichnung `DRAW[id]` nur, wo die Blockdarstellung die Funktion nicht trifft:
+   Monoflops, Timer, Chips mit kleiner, aussagekräftiger Gatterlogik (Gatter, Verbindungen, Negationen, Schmitt-Trigger,
+   Widerstände wie im Datenblatt; Anordnung darf der Pinlage folgen). **Keine** Zeichnung für Decoder/Zähler/ALUs mit großer
+   Gattermatrix (z. B. 7447), Prozessoren, Speicher und Chips ohne Logikbild – dort `b` mit `s:"block"`, wenn der Block stimmt.
+   Bei einer Zeichnung: Simulation wenn möglich auf dieselbe Logik stützen und gegen die Funktionstabelle testen;
+   Screenshot DE und EN ansehen; `tools/schaltbild_check.py` ohne Befund (Kreuzungen ohne Punkt sind erlaubt,
+   Übereinanderliegen nicht). Protokolleintrag mit Quelle und Ergebnis.
+8. Bauen, testen, committen, pushen, Pages-Lauf prüfen.
 
 Ideen für neue Chips: 74HC4067, 74HC4094, 74LS367, 74LS390, 74HC4020, 74HC14-Varianten, CD4026, CD4033,
 CD4510, CD4516, CD4543, CD4541, ICM7555, LM317 (TO-220 → nur wenn Gehäuseart unterstützt), TL431, LM555,

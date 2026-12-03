@@ -6,6 +6,7 @@
 // t/d/u: Titel, Beschreibung, Einsatz – jeweils [de, en]
 // f: optional, Pinfunktion aus dem Datenblatt {Pinnummer: "de§en"}, Vorrang vor src/pins.js
 // k: Vorabgleich mit ECA „CMOS 7400 ICs Data & Comparison Tables“ (1992) {s: PDF-Seite, d: Datum} – Sekundärquelle, ersetzt v nicht
+// b: Innenschaltung mit Logik-/Blockschaltbild des Datenblatts abgeglichen {d: Datum, s: "draw" (eigene Zeichnung DRAW[id]) | "block" (Blockdarstellung stimmt)}
 // v: Prüfvermerk {n: Datenblatt (Hersteller, Typ, Dokumentnummer), q: URL, d: Datum JJJJ-MM-TT} – nur nach Abgleich aller Pins mit dem Datenblatt
 const SERIES = [
  {id:"ttl", n:2, de:"74xx-Logik", en:"74xx logic",
@@ -266,7 +267,7 @@ const CHIPS = [
  d:["Zwei JK-Flipflops mit gemeinsamem Takt (Pin 13) und gemeinsamem Löschen (Pin 1), aber getrennten Preset-Eingängen. Sie schalten an der fallenden Taktflanke; sind Preset und Clear gleichzeitig low, sind Q und Q̄ beide high.",
     "Two J-K flip-flops with a common clock (pin 13) and a common clear (pin 1), but separate preset inputs. They switch on the falling clock edge; with preset and clear both low, Q and Q̄ are both high."],
  u:["Synchrone Zähler und Teiler mit gemeinsamem Reset.","Synchronous counters and dividers with a common reset."]},
-{id:"74121",v:{n:"Texas Instruments SN74121 (SDLS042A)",q:"https://www.ti.com/lit/gpn/sn74121",d:"2026-12-03"},s:"ttl",c:"mono",p:"~Q|NC|~A1|~A2|B|Q|GND|NC|RINT|CEXT|REXT/CEXT|NC|NC|VCC",
+{id:"74121",b:{d:"2026-12-03",s:"draw"},v:{n:"Texas Instruments SN74121 (SDLS042A)",q:"https://www.ti.com/lit/gpn/sn74121",d:"2026-12-03"},s:"ttl",c:"mono",p:"~Q|NC|~A1|~A2|B|Q|GND|NC|RINT|CEXT|REXT/CEXT|NC|NC|VCC",
  e:[["TRIGGER",["~A1","~A2","B"],["T"]],["MONOFLOP",["T","RINT","CEXT","REXT/CEXT"],["Q","~Q"]]],
  t:["Monoflop","Monostable multivibrator"],
  d:["Erzeugt bei einer Triggerflanke einen Impuls fester Länge, die ein RC-Glied bestimmt. Der B-Eingang hat einen Schmitt-Trigger.","Produces a pulse of fixed length, set by an RC network, on a trigger edge. Input B has a Schmitt trigger."],
@@ -439,7 +440,7 @@ const CHIPS = [
  t:["BCD-zu-Dezimal-Dekoder","BCD-to-decimal decoder"],
  d:["Setzt eine BCD-Zahl (0–9) an A–D in einen von zehn low-aktiven Ausgängen um.","Converts a BCD number (0–9) on A–D into one of ten active-low outputs."],
  u:["Nixie-Ansteuerung über Treiber, Auswahl von 10 Kanälen.","Driving Nixie tubes via drivers, selecting 10 channels."]},
-{id:"7447",v:{n:"Texas Instruments SN7447A (SDLS111)",q:"https://www.ti.com/lit/gpn/sn7447a",d:"2026-12-03"},s:"ttl",c:"dec",p:"B|C|~LT|~BI/RBO|~RBI|D|A|GND|~e|~d|~c|~b|~a|~g|~f|VCC",
+{id:"7447",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN7447A (SDLS111)",q:"https://www.ti.com/lit/gpn/sn7447a",d:"2026-12-03"},s:"ttl",c:"dec",p:"B|C|~LT|~BI/RBO|~RBI|D|A|GND|~e|~d|~c|~b|~a|~g|~f|VCC",
  e:[["BCD → 7SEG",["A","B","C","D","~LT","~RBI"],["~a","~b","~c","~d","~e","~f","~g","~BI/RBO"]]],
  t:["BCD-zu-7-Segment-Dekoder/Treiber","BCD-to-7-segment decoder/driver"],
  d:["Wandelt eine BCD-Ziffer in die Segmentsignale a–g um. Die Open-Collector-Ausgänge treiben Anzeigen mit gemeinsamer Anode direkt. Die 6 erscheint ohne Segment a, die 9 ohne Segment d; die Eingänge 10–14 ergeben Sonderzeichen, 15 bleibt dunkel.","Converts a BCD digit into segment signals a–g. The open-collector outputs drive common-anode displays directly. The 6 is shown without segment a and the 9 without segment d; inputs 10–14 give special symbols, 15 is blank."],

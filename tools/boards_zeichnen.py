@@ -257,6 +257,31 @@ for cx, t in ((w/2-6.375*MM, "USB"), (w/2+6.375*MM, "UART")):
     u = S(); usbc(u, cx, 61.4*MM-12.0); s.g(f"rotate(180 {f(cx)} {f(61.4*MM-2.0)})", u)
 put("ESP32-C5-WIFI6-KIT", s, w, h, pins)
 
+# ── Arduino Nano 33 IoT (ABX00027, 43,16 × 17,77 mm nach Datenblatt Abschnitt 6): Micro-USB oben, Reihen im Abstand 15,24 mm,
+#    Bohrungen 1,27 mm von den Ecken, Pins im Raster 2,54 mm (Pin 1 D13 oben links neben USB, 16–30 rechts von unten nach oben, also oben 30);
+#    SAMD21G18A in der Mitte, Funkmodul NINA-W102 unten, Reset-Taster, LEDs; Bestückungsdruck: Pinnummern wie im Datenblatt
+o = 1.3*MM+1.0
+w, h = 17.77*MM, 43.16*MM+o
+s = S(); s.rect(0, o, w, h-o, "#0E7C86", 1.0)
+xl, xr = w/2-7.62*MM, w/2+7.62*MM; ys = [o+3.81*MM+2.54*MM*i for i in range(15)]
+pins = [(xl, y) for y in ys]+[(xr, y) for y in ys]   # Reihenfolge wie p: rechts von oben (Pin 30) nach unten (Pin 16)
+for x, y in pins:
+    e = 0 if x < w/2 else w
+    s.rect(min(e, x)-(0.3 if e else 0), y-0.85*MM, abs(x-e)+0.3, 1.7*MM, "#9A916C"); s.circ(e, y, 0.5*MM, "#FFFFFF"); hole(s, x, y, 0.5*MM)
+for x in (xl, xr):
+    for y in (o+1.27*MM, h-1.27*MM): s.circ(x, y, 0.83*MM+0.7, "#9A916C"); s.circ(x, y, 0.83*MM, "#FFFFFF")
+t = S(); usbmicro(t, w/2, 15.0); s.g(f"translate(0 {f(o-1.3*MM)}) rotate(180 {f(w/2)} 7.5)", t)
+led(s, 14.0, o+12.0, "#FFB020", 90); led(s, w-14.0, o+12.0, "#30D158", 90); s.text(14.0, o+17.6, "L", 1.8); s.text(w-14.0, o+17.6, "ON", 1.8)
+qfn(s, w/2-4.0, o+31.0, 6.0, 0); sot23(s, w/2+8.0, o+26.0, 90)   # Spannungsregler und Kryptochip
+button(s, w/2+2.0, o+44.0, 7.6, 5.0)
+qfn(s, w/2, o+66.0, 20.0, 0, "SAMD21G18A", 2.0)
+qfn(s, w/2-10.0, o+84.0, 7.0, 0)   # IMU
+for (a_, b_, r_, c_) in [(w/2+10, o+38, 90, 1), (w/2-10, o+46, 90, 0), (w/2+12, o+52, 0, 1), (w/2-12, o+66, 90, 1), (w/2+12, o+80, 90, 0), (w/2+4, o+84, 0, 1)]: (cap if c_ else res)(s, a_, b_, r_)
+shield(s, w/2-8.0*MM/2-4.2, h-17.5*MM+2.0, 8.0*MM+8.4, 13.4*MM, ["NINA-W102", "Wi-Fi · BLE"], 2.0)
+for i, (x, y) in enumerate(pins):   # Bestückungsdruck: Pinnummern innen neben den Pads
+    if y < h-17.5*MM: s.text(x+(3.0 if x < w/2 else -3.0), y+0.8, str(i+1 if i < 15 else 45-i), 2.2, anchor="start" if x < w/2 else "end")
+put("Arduino Nano 33 IoT", s, w, h, pins)
+
 lcdboard("ESP32-C6-LCD-1.47", "C", "ESP32-C6")
 lcdboard("ESP32-S3-LCD-1.47", "A", "ESP32-S3")
 

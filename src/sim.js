@@ -391,15 +391,15 @@ CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x
     let r=evalGate(t,a.map(p=>I[nm[p-1]]),en);if(t==="inv"&&op.tri&&!op.en)r=+!I[nm[a[0]-1]];o[nm[out-1]]=r});return o}}});
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
-  const lv=new Array(n+1).fill(0),S={};
+  const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
   d.i.forEach(k=>lv[pin[k]]=k.startsWith("~")?1:0);
   let prev={};
   const run=()=>{const I={};d.i.forEach(k=>I[k]=lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
     const o=d.f(I,S,Re,Fe,chip.id)||{};
-    for(const k in o)if(pin[k])lv[pin[k]]=o[k];
+    for(const k in o)if(pin[k])lv[pin[k]]=o[k];else if(k[0]==="@")net[k]=o[k];
     prev=I;
-    svg.querySelectorAll("[data-n]").forEach(e=>{const v=lv[+e.dataset.n];e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")})};
+    svg.querySelectorAll("[data-n]").forEach(e=>{const d=e.dataset.n,v=d[0]==="@"?net[d]:lv[+d];e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")})};
   prev=Object.fromEntries(d.i.map(k=>[k,lv[pin[k]]]));
   svg.classList.add("live");
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p;lv[p]=lv[p]?0:1;run()});

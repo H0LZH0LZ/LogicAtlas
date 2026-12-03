@@ -2014,7 +2014,21 @@ const sch={
     if(sB)el("text",{x:xb+dx,y:yB+3,"text-anchor":an,class:"gsign"},g).textContent=sB},
   txt:(g,x,y,t,an="start",fs=7.5)=>label(g,t,x,y,an,fs,"ep"),
   tri:(g,xb,xt,y1,y2,inv=[])=>{el("path",{d:`M${xb},${y1} L${xt},${(y1+y2)/2} L${xb},${y2} Z`,class:"gate"},g);
-    const dx=xt>xb?-2.5:2.5;inv.forEach(y=>el("circle",{cx:xb+dx,cy:y,r:2.5,class:"bub"},g))}};
+    const dx=xt>xb?-2.5:2.5;inv.forEach(y=>el("circle",{cx:xb+dx,cy:y,r:2.5,class:"bub"},g))},
+  // Gatter auf Gatterebene (Symbol wie gateBox, DE Rechteck / EN Kennform): x = Eingangskante, Eingänge auf Höhe ys,
+  // dir = 1 Signalfluss nach rechts, −1 nach links; inv = Eingänge mit Negationskreis. Gibt den Ausgangspunkt zurück
+  gate:(g,type,x,ys,{w=26,o={},dir=1,inv=[]}={})=>{const lo=Math.min(...ys),hi=Math.max(...ys),yc=(lo+hi)/2;
+    const h=ys.length>1?hi-lo+10:12,bx=dir>0?x:x-w;gateBox(g,type,bx,yc-h/2,w,h,o,dir>0);
+    inv.forEach(y=>el("circle",{cx:x-dir*2.5,cy:y,r:2.5,class:"bub"},g));
+    const xe=x+dir*w;if(NEG[type])el("circle",{cx:xe+dir*2.5,cy:yc,r:2.5,class:"bub"},g);
+    return {x:xe+dir*(NEG[type]?5:0),y:yc}},
+  // senkrechte Sammelleitung durch alle Anschlusshöhen, Punkt an inneren Abzweigen
+  bus:(g,x,ys,n)=>{const lo=Math.min(...ys),hi=Math.max(...ys);sch.w(g,[[x,lo],[x,hi]],n);
+    [...new Set(ys)].forEach(y=>{if(y>lo+.5&&y<hi-.5)sch.dot(g,x,y)})}};
+// Freie Höhe für eine waagrechte Leitung suchen: keine fremde Leitung auf (fast) gleicher Höhe im selben x-Bereich
+function hLines(){const H=[];return {H,
+  add:(y,a,b,n)=>H.push({y,a:Math.min(a,b),b:Math.max(a,b),n}),
+  free:(y,a,b,n)=>!H.some(s=>s.n!==n&&Math.abs(s.y-y)<3&&Math.min(Math.max(a,b),s.b)-Math.max(Math.min(a,b),s.a)>-1)}}
 
 DRAW["555"]=(g,x0,x1,yRow,yb)=>{
   // Wie „Simplified Schematic“ im TI-Datenblatt NE555 (SLFS022), gespiegelt, weil VCC/THRES/CONT im DIP-Gehäuse rechts liegen:
@@ -2051,6 +2065,28 @@ DRAW["555"]=(g,x0,x1,yRow,yb)=>{
   w(g,[[kx,by-12],[X(W-120),by-12],[X(W-120),y2],[x1,y2]],7);
   w(g,[[x0,y1],[X(52),y1]],1);sch.gnd(g,X(52),y1)};
 
+// 74121 wie „logic diagram (positive logic)“ im TI-Datenblatt SN74121 (SDLS042A):
+// A1, A2 negiert auf ODER, mit B auf UND mit Schmitt-Trigger, Monoflop; Rint (2 kΩ) zwischen Pin 9 und dem Knoten Rext/Cext
+DRAW["74121"]=Object.assign((g,x0,x1,yRow)=>{
+  const X=d=>x0+d,Y=yRow,w=sch.w;
+  const or=sch.gate(g,"or",X(42),[Y(2),Y(3)],{w:30,inv:[Y(2),Y(3)]});
+  w(g,[[x0,Y(2)],[X(37),Y(2)]],3);w(g,[[x0,Y(3)],[X(37),Y(3)]],4);
+  const and=sch.gate(g,"and",X(92),[or.y,Y(4)],{w:30,o:{st:1}});
+  w(g,[[or.x,or.y],[X(92),or.y]],"@t");w(g,[[x0,Y(4)],[X(92),Y(4)]],5);
+  // Monoflop: Q̄ und Q links zu Pin 1 und 6, RX/CX und CX rechts zu Pin 11 und 10
+  const mx=X(142),mw=84,mt=Y(0)-12,mb=Y(5)+12;
+  el("rect",{x:mx,y:mt,width:mw,height:mb-mt,class:"gate"},g);
+  el("text",{x:mx+mw/2-6,y:mt+15,"text-anchor":"middle",class:"gsym","font-size":11},g).textContent="1";
+  el("path",{d:`M${mx+mw/2},${mt+14} h4 v-8 h6 v8 h4`,class:"w"},g);
+  w(g,[[and.x,and.y],[mx,and.y]],"@m");
+  el("circle",{cx:mx-2.5,cy:Y(0),r:2.5,class:"bub"},g);w(g,[[x0,Y(0)],[mx-5,Y(0)]],1);sch.txt(g,mx+4,Y(0)+3,"~Q");
+  w(g,[[x0,Y(5)],[mx,Y(5)]],6);sch.txt(g,mx+4,Y(5)+3,"Q");
+  w(g,[[mx+mw,Y(3)],[x1,Y(3)]],11);sch.txt(g,mx+mw-4,Y(3)+3,"RX/CX","end");
+  w(g,[[mx+mw,Y(4)],[x1,Y(4)]],10);sch.txt(g,mx+mw-4,Y(4)+3,"CX","end");
+  const xr=x1-72;sch.dot(g,xr,Y(3));sch.res(g,xr,Y(3),Y(4)-4,"2k",11,9);w(g,[[xr,Y(4)-4],[xr,Y(5)],[x1,Y(5)]],9)},
+  {P:40,extra:0,bw:330});
+
+
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
   const names=pinNames(chip),n=names.length,rows=n/2;
@@ -2061,7 +2097,7 @@ function drawChip(chip,opt={}){
   const rw=Math.max(...names.slice(rows).map(s=>plain(s).length))*fs*MONO;
   let center=120,B=null,cL=0,cR=0,s=1;P=24;
   const cust=DRAW[chip.id];let extra=0;
-  if(cust){center=440-lw-rw-22;P=60;extra=104}
+  if(cust){center=(cust.bw||440)-lw-rw-22;P=cust.P||60;extra=cust.extra??104}
   else if(isW){if(new Set(chip.g.map(x=>pinPos(x[1][0],n).side)).size>1)center=168;
     if(chip.g.some(x=>pinPos(x[1][0],n).side!==pinPos(x[2],n).side))center=110}
   else if(es){B=prepBlocks(es,names,n);
@@ -2579,15 +2615,15 @@ CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x
     let r=evalGate(t,a.map(p=>I[nm[p-1]]),en);if(t==="inv"&&op.tri&&!op.en)r=+!I[nm[a[0]-1]];o[nm[out-1]]=r});return o}}});
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
-  const lv=new Array(n+1).fill(0),S={};
+  const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
   d.i.forEach(k=>lv[pin[k]]=k.startsWith("~")?1:0);
   let prev={};
   const run=()=>{const I={};d.i.forEach(k=>I[k]=lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
     const o=d.f(I,S,Re,Fe,chip.id)||{};
-    for(const k in o)if(pin[k])lv[pin[k]]=o[k];
+    for(const k in o)if(pin[k])lv[pin[k]]=o[k];else if(k[0]==="@")net[k]=o[k];
     prev=I;
-    svg.querySelectorAll("[data-n]").forEach(e=>{const v=lv[+e.dataset.n];e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")})};
+    svg.querySelectorAll("[data-n]").forEach(e=>{const d=e.dataset.n,v=d[0]==="@"?net[d]:lv[+d];e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")})};
   prev=Object.fromEntries(d.i.map(k=>[k,lv[pin[k]]]));
   svg.classList.add("live");
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p;lv[p]=lv[p]?0:1;run()});

@@ -121,7 +121,11 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 
 /* Ein Chip */
 .chip{padding:18px 0 16px;border-top:1px solid var(--line);scroll-margin-top:calc(env(safe-area-inset-top) + 76px)}
-.doc h3+.chip{border-top:0;padding-top:8px}
+.doc h3+.chip,.subb>.chip:first-child{border-top:0;padding-top:8px}
+.doc h3.coll{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
+.doc h3.coll::after{content:"";flex:none;width:7px;height:7px;margin:0 12px 3px 0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
+.sub.closed>h3.coll::after{transform:rotate(45deg)}
+.sub.closed>.subb{display:none}
 .chip.flash{animation:flash 1.6s ease-out}
 @keyframes flash{0%,40%{background:var(--hov)}100%{background:transparent}}
 .chd{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}

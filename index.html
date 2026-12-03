@@ -103,7 +103,8 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .rc-svg{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .rc-svg .rc-lead{stroke:var(--mute);stroke-width:5;stroke-linecap:round;opacity:.6}
 .rc-svg .rc-body{fill:var(--rbody)}.rc-svg .rc-edge{fill:none;stroke:var(--fg);stroke-width:1.2;opacity:.55}
-.rc-svg .rc-con{fill:none;stroke-width:2.2;stroke-linecap:round;opacity:.75}
+.rc-svg .rc-cono{fill:none;stroke:var(--mute);stroke-width:6;stroke-linecap:round;opacity:.35}.rc-svg .rc-con{fill:none;stroke-width:3.6;stroke-linecap:round}
+.rc-chips[data-n="6"] .rc-chip{font-size:11px;padding:8px 0;letter-spacing:-.2px}.rc-chips{gap:4px}
 .rc-svg .rc-hit{fill:transparent;cursor:ns-resize}
 .rc-chips{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin:0 2.17%}
 .rc-cell{display:flex;flex-direction:column;align-items:center;gap:2px;touch-action:none;cursor:ns-resize;user-select:none;-webkit-user-select:none}
@@ -5489,13 +5490,15 @@ $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
  const OPT={dig:[0,1,2,3,4,5,6,7,8,9],dig1:[1,2,3,4,5,6,7,8,9],mul:[0,1,2,3,4,5,6,7,8,9,10,11],tol:[1,2,3,4,5,6,7,8,10,11],tcr:[0,1,2,3,4,5,6,7,8]};
  const NAME={dig1:["1. Ziffer","1st digit"],dig2:["2. Ziffer","2nd digit"],dig3:["3. Ziffer","3rd digit"],mul:["Multiplikator","Multiplier"],tol:["Toleranz","Tolerance"],tcr:["Temp.-Koeff.","Temp. coeff."]};
  const LAY={3:["dig1","dig2","mul"],4:["dig1","dig2","mul","tol"],5:["dig1","dig2","dig3","mul","tol"],6:["dig1","dig2","dig3","mul","tol","tcr"]};
- const POS={3:[96,150,196],4:[96,150,196,352],5:[96,140,176,212,352],6:[96,140,176,212,330,370]};   // Ringmitten auf dem Körper
+ const POS={3:[96,146,180],4:[96,146,180,356],5:[96,146,176,206,356],6:[96,146,176,206,342,372]};   // Ringmitten: 1. Ring auf der linken Verdickung, dicht folgend; Toleranz/TK rechts
+ // Unterkante des Körpers an der Stelle x (Verdickungen 98, Mittelteil 86, Übergänge dazwischen)
+ const bodyBot=x=>x<=112||x>=348?98:x>=134&&x<=326?86:x<134?98-12*(x-112)/22:86+12*(x-326)/22;
  const opts=k=>k==="dig1"?OPT.dig1:k.startsWith("dig")?OPT.dig:OPT[k];
  const fmtN=(v,l)=>(+v.toPrecision(4)).toString().replace(".",l==="de"?",":".");
  const UNITS=[[1e9,"GΩ"],[1e6,"MΩ"],[1e3,"kΩ"],[1,"Ω"]],unitOf=v=>UNITS.find(([d])=>v>=d)||UNITS[3];
  const fmtR=(v,l)=>{const [d,u]=unitOf(v);return fmtN(v/d,l)+" "+u};
  const chip=(k,c,l)=>{const e=C[c];if(k.startsWith("dig"))return String(e[2]);if(k==="mul")return "×"+fmtR(e[3],l).replace(" "," ");
-   if(k==="tol")return "±"+fmtN(e[4],l)+" %";return e[5]+" ppm"};
+   if(k==="tol")return "±"+fmtN(e[4],l)+" %";return e[5]+"\u202fppm"};
  let n=4,st={dig1:4,dig2:7,dig3:0,mul:2,tol:10,tcr:1};
  const R=$("rcalc");
  R.innerHTML=`<p data-l="de">Ringe am Widerstand oder an ihrem Wertefeld nach oben oder unten wischen (am Rechner: Mausrad oder Pfeiltasten), ins Wertefeld tippen und eine Zahl eingeben – oder unten den Gesamtwert. Farben, Ziffern, Multiplikatoren, Toleranzen und Temperaturkoeffizienten nach IEC 60062; bei drei Ringen gilt ±20 %.</p>
@@ -5515,11 +5518,12 @@ $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
    <line class="rc-lead" x1="6" y1="60" x2="62" y2="60"/><line class="rc-lead" x1="398" y1="60" x2="454" y2="60"/><path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
   L.forEach((k,i)=>h+=`<rect x="${xs[i]-9}" y="18" width="18" height="84" style="fill:var(--rc${st[k]})"/>`);
   h+=`<path d="${BODY}" fill="url(#rcShade)"/></g><path class="rc-edge" d="${BODY}"/>`;
-  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<path class="rc-con" d="M${x},${i===0||k==="tol"||k==="tcr"?99:87} C${x},128 ${cx},118 ${cx},150" style="stroke:var(--rc${st[k]})"/>`});
+  L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw,y0=bodyBot(x)-1,d=`M${x},${y0} C${x},${y0+30} ${cx},118 ${cx},150`;
+   h+=`<path class="rc-cono" d="${d}"/><path class="rc-con" d="${d}" style="stroke:var(--rc${st[k]})"/>`});
   L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<rect class="rc-hit" data-k="${k}" x="${x-10}" y="10" width="20" height="96"/><rect class="rc-hit" data-k="${k}" x="${cx-cw/2+1}" y="108" width="${cw-2}" height="42"/>`});
   svg.innerHTML=h;
   // Wertefelder: eingebbar, wischbar, Ringname und Farbe darunter
-  chips.style.setProperty("--n",L.length);
+  chips.style.setProperty("--n",L.length);chips.dataset.n=L.length;
   chips.innerHTML=L.map(k=>{const c=st[k];return `<div class="rc-cell" data-k="${k}"><input class="rc-chip ${LIGHT.has(c)?"dk":"lt"}" style="background:var(--rc${c})" value="${chip(k,c,l)}" inputmode="${k.startsWith("dig")?"numeric":"text"}" autocomplete="off" aria-label="${NAME[k][l==="en"?1:0]}">
     <span class="rn">${two(NAME[k][0],NAME[k][1])}</span><span class="rn">${two(C[c][0],C[c][1])}</span></div>`}).join("");
   const v=value(),t=tol(),tc=n===6?` · ${C[st.tcr][5]} ppm/K`:"";

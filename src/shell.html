@@ -340,6 +340,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chip details.anpanel{margin:4px 0 10px}
 .anpanel>summary{margin:0 0 4px}
 .anpanel:not([open])>summary{margin:0}
+@media (max-width:600px){.anpanel>summary,.ldd>summary{display:flex;width:100%;box-sizing:border-box}}   /* Handy: Knopf über die ganze Breite */
 .anpanel:not([open]){padding:4px 8px}
 /* Funktionseinheiten (Versorgung, Verstärker 1, …): breit nebeneinander, schmal untereinander über die ganze Breite */
 .ancols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 24px}

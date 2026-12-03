@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LogicAtlas v1.0</title>
-<meta name="description" content="Anschlussbilder mit Innenschaltung klassischer Logik-ICs – 7400er- und 4000er-Logik, Analog, Treiber, Speicher und Prozessoren. Pinout diagrams with internal logic of classic ICs.">
+<meta name="description" content="Anschlussbilder mit Innenschaltung klassischer Logik-ICs – 7400er- und 4000er-Logik, Analog, Treiber, Speicher, Prozessoren, Pegelwandler, Regler und Boards. Pinout diagrams with internal logic of classic ICs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='26' rx='1' fill='%231c1c1e' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3C/svg%3E">
 <!-- Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen -->
 <script>
@@ -94,6 +94,10 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;border:0;background:transparent}
 .grp.closed>.tiles,.grp.closed>.stats{display:none}
 .grp>.stats{margin:0 0 12px}
+.grp>.tiles+.doc{margin-top:12px}
+/* abgesetzter Bereich: Bausteine in anderen Bauformen */
+.grp.sep{margin-top:40px;padding-top:22px;border-top:2px dashed var(--line)}
+#nav a.navsep{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px;padding:12px 14px;
  border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);background:var(--card);color:var(--fg);text-decoration:none;font-size:15px;font-weight:700}
 .row:hover{background:var(--hov)}
@@ -177,6 +181,15 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .bub{fill:var(--card);stroke:var(--fg);stroke-width:1.1}
 .chipsvg .mark,.chipsvg .clk{fill:none;stroke:var(--fg);stroke-width:.9}
 .chipsvg .hit{fill:transparent;cursor:pointer}
+.chipsvg .pcb{fill:var(--card2);stroke:var(--fg);stroke-width:1.6}
+.chipsvg .hdr{fill:var(--card);stroke:var(--mute);stroke-width:1}
+.chipsvg .pad{fill:var(--mute)}
+.chipsvg .usb{fill:var(--card);stroke:var(--fg);stroke-width:1.2}
+.chipsvg .ant{fill:none;stroke:var(--mute);stroke-width:1.4}
+.chipsvg .brdt{font:600 8px var(--sans);fill:var(--fg)}
+.chipsvg .tab{fill:var(--card2);stroke:var(--fg);stroke-width:1.6}
+.chipsvg .hole{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
+.chipsvg .tabt{font:600 8px var(--sans);fill:var(--mute)}
 .chipsvg .inp{cursor:pointer}
 .chipsvg.live .w.hi{stroke:var(--hi);stroke-width:2}
 .chipsvg.live .pin.hi{fill:var(--hi);opacity:1}
@@ -197,7 +210,8 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 @media (min-width:600px){.ancol.sup .anr{max-width:calc(50% - 12px)}}
 .ancol .anh{margin:0 0 4px;font-weight:600;color:var(--fg)}
 .anr{display:grid;grid-template-columns:var(--nw,3.8em) 1fr 4.6em;align-items:center;gap:10px;padding:3px 4px;border-radius:var(--rad)}
-.anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
+.anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.anr .ann.wrap{white-space:normal;line-height:1.2}
 .anr .anv{text-align:right;font-variant-numeric:tabular-nums}
 /* Balken: Füllstand --p in --hi; Eingangsbalken sind Schieberegler im gleichen Aussehen */
 .anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--line) var(--a,0%),var(--hi) var(--a,0%),var(--hi) var(--b,0%),var(--line) var(--b,0%));-webkit-appearance:none;appearance:none}
@@ -255,9 +269,8 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
   <select id="sTheme"><option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
  <h3><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></h3>
  <a href="#projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span></a>
- <a href="#links-h"><span data-l="de">Weitere Informationen</span><span data-l="en">More information</span></a>
- <a href="#kap1"><span data-l="de">1 Schaltbilder lesen</span><span data-l="en">1 Reading the diagrams</span></a>
-  <a href="#kap8"><span data-l="de">8 Herkunft und Hinweise</span><span data-l="en">8 Origin and notes</span></a>
+ <a href="#kap1"><span data-l="de">1 Lesen und Ausprobieren</span><span data-l="en">1 Reading and trying out</span></a>
+  <a href="#links-h"><span data-l="de">Weitere Informationen</span><span data-l="en">More information</span></a>
 </nav>
 <div id="shade"></div>
 
@@ -284,29 +297,34 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <div id="findres"></div>
 </section></div>
 
+<div class="grp"><h2 id="kap1" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">1 Lesen und Ausprobieren</span><span data-l="en">1 Reading and trying out</span></h2>
+<section class="doc">
+ <h3 data-l="de">Ansicht und Bauform</h3><h3 data-l="en">View and package</h3>
+ <p data-l="de">Chips mit zwei Pinreihen (DIP, SOIC, TSSOP …) sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Bauform steht neben der Typnummer. Regler im TO-220-, TO-92- oder SOT-223-Gehäuse sind von vorn gezeichnet, Beinchen unten, Pin 1 links; die Kühlfahne ist mit ihrem Anschluss beschriftet. Boards und Module erscheinen in der Draufsicht mit ihren Stiftleisten – die Beschriftung steht außen an der Leiste, bei Doppelleisten die innere Reihe innen.</p>
+ <p data-l="en">Chips with two rows of pins (DIP, SOIC, TSSOP …) are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. The package is shown next to the part number. Regulators in TO-220, TO-92 or SOT-223 packages are drawn from the front, leads down, pin 1 on the left; the tab is labelled with its connection. Boards and modules appear in top view with their pin headers – labels sit outside the header, on double headers the inner row is labelled inside.</p>
+ <h3 data-l="de">Symbole</h3><h3 data-l="en">Symbols</h3>
+ <p data-l="de">Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617), größere Funktionen erscheinen als beschriftete Blöcke. Dicke Linien sind Busse, Punkte markieren Abzweige. Wo Blöcke die Schaltung nicht treffen (z. B. 555, Monoflops, Optokoppler), ist die <b>Innenschaltung wie im Datenblatt</b> gezeichnet – mit Gattern, Transistoren, Dioden und Widerständen.</p>
+ <p data-l="en">Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets (the German version shows the rectangular IEC 60617 symbols); larger functions appear as labelled blocks. Thick lines are buses, dots mark junctions. Where blocks do not capture the circuit (e.g. 555, monostables, optocouplers), the <b>internal circuit is drawn as in the datasheet</b> – with gates, transistors, diodes and resistors.</p>
+ <div class="tw"><table class="leg" id="legend"></table></div>
+ <h3 data-l="de">Digitale Simulation</h3><h3 data-l="en">Digital simulation</h3>
+ <p data-l="de">Steht unter einem Schaltbild „Eingänge antippen“, läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, Leitungen mit Pegel 1 werden farbig, hochohmige Ausgänge gestrichelt. Low-aktive Eingänge (Überstrich) starten auf 1. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. „Takt“ in der Kopfleiste treibt alle Takteingänge gemeinsam (0,5 bis 10 Hz); Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161).</p>
+ <p data-l="en">If a diagram says “Tap the inputs”, it runs a simulation: tapping an input toggles it between 0 and 1, lines at logic 1 are coloured and high-impedance outputs dashed. Active-low inputs (overline) start at 1. Clock inputs react to edges – two taps make one clock pulse. “Clock” in the header drives all clock inputs together (0.5 to 10 Hz); counters still need their enables (e.g. ENP/ENT on the 74161).</p>
+ <h3 data-l="de">Analoge Simulation</h3><h3 data-l="en">Analogue simulation</h3>
+ <p data-l="de">Operationsverstärker, Komparatoren, Timer, Analogschalter, Optokoppler und Spannungsregler haben unter dem Schaltbild den aufklappbaren Bereich „Simulation“: Spannungen, Ströme und Bauteilwerte (R, C) stellt man an Balken ein, der Bereich folgt dem Herstellerdatenblatt; Ausgänge, Frequenzen und Zeiten erscheinen als Balken mit Wert. Die Leitungsfarbe zeigt die Spannung stufenlos, negative Spannungen füllen den Balken nach links. Ein Tipp auf einen Analogpin springt zu seinem Balken.</p>
+ <p data-l="en">Op-amps, comparators, timers, analogue switches, optocouplers and voltage regulators have a collapsible “Simulation” area below the diagram: voltages, currents and component values (R, C) are set with bars whose range follows the manufacturer's datasheet; outputs, frequencies and times appear as bars with values. The wire colour shows the voltage continuously; negative voltages fill the bar to the left. Tapping an analogue pin jumps to its bar.</p>
+ <p class="note" data-l="de">Ohne Simulation (orangener Hinweis unter dem Schaltbild) sind Bausteine, deren Verhalten von äußerer Beschaltung oder Software abhängt: Monoflops, Speicher, Prozessoren, Boards.</p>
+ <p class="note" data-l="en">Devices whose behaviour depends on external components or software carry an orange note instead of a simulation: monostables, memory, processors, boards.</p>
+</section></div>
+
+
 <div class="grp"><h2 id="links-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Weitere Informationen</span><span data-l="en">More information</span></h2>
 <div class="stats" id="stats"></div>
 <section class="tiles">
  <a class="row" href="https://github.com/H0LZH0LZ/LogicAtlas" target="_blank" rel="noopener"><span>GitHub<span class="note"><span data-l="de">Quelltext dieser Seite</span><span data-l="en">Source of this page</span></span></span><span>↗</span></a>
  <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Galerie, die zu dieser Seite angeregt hat</span><span data-l="en">Gallery that inspired this page</span></span></span><span>↗</span></a>
-</section></div>
-
-<div class="grp"><h2 id="kap1" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">1 Schaltbilder lesen</span><span data-l="en">1 Reading the diagrams</span></h2>
+</section>
 <section class="doc">
- <p data-l="de">Alle Chips sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617); in der englischen Fassung erscheinen die in den USA üblichen Kennformen nach ANSI/IEEE Std 91. Dicke Linien sind Busse.</p>
- <p data-l="en">All chips are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets; the German version shows the rectangular symbols of IEC 60617. Thick lines are buses.</p>
- <div class="tw"><table class="leg" id="legend"></table></div>
- <p class="note" data-l="de">Bei allen Chips mit dem Hinweis „Eingänge antippen“ läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, alle Leitungen mit Pegel 1 werden farbig. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. Oben in der Kopfleiste startet „Takt“ einen gemeinsamen Takt (0,5 bis 10 Hz) für alle Takteingänge; Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161). Low-aktive Eingänge (Überstrich) starten auf 1. Freigabeeingänge der Bustreiber 74240/244 gelten als aktiv. Bausteine ohne Simulation (z. B. Monoflops, Speicher, Prozessoren) tragen unter dem Schaltbild einen orangen Hinweis.</p>
- <p class="note" data-l="de"><b>Analogbausteine</b> (Operationsverstärker, Komparatoren, Timer, Analogschalter, Optokoppler …) haben unter dem Schaltbild den aufklappbaren Bereich „Simulation“: Eingangsspannungen, Ströme und Bauteilwerte (R, C) stellt man an Balken ein, der Bereich folgt dem Herstellerdatenblatt; Ausgänge, Frequenzen und Zeiten werden als Balken mit Wert angezeigt. Die Leitungsfarbe zeigt die Spannung stufenlos, negative Spannungen füllen den Balken nach links. Verstärker ohne Gegenkopplung verhalten sich wie im Leerlauf (Ausgang an der Aussteuergrenze).</p>
- <p class="note" data-l="de">Wo Funktionsblöcke die Schaltung nicht treffen (z. B. 555, Monoflops, Optokoppler), ist die <b>Innenschaltung wie im Datenblatt</b> gezeichnet – mit Gattern, Transistoren, Dioden und Widerständen.</p>
- <p class="note" data-l="en">Every chip marked “Tap the inputs” runs a simulation: tapping an input toggles it between 0 and 1, and every line at logic 1 is coloured. Clock inputs react to edges – two taps make one clock pulse. The “Clock” control in the header drives all clock inputs at a common rate (0.5 to 10 Hz); counters still need their enables (e.g. ENP/ENT on the 74161). Active-low inputs (overline) start at 1. The enable inputs of the 74240/244 bus drivers are assumed active. Devices without a simulation (e.g. monostables, memory, processors) carry an orange note below the diagram.</p>
- <p class="note" data-l="en"><b>Analogue devices</b> (op-amps, comparators, timers, analogue switches, optocouplers …) have a collapsible “Simulation” area below the diagram: input voltages, currents and component values (R, C) are set with bars whose range follows the manufacturer's datasheet; outputs, frequencies and times are shown as bars with values. The wire colour shows the voltage continuously; negative voltages fill the bar to the left. Amplifiers without feedback behave open-loop (output at its swing limit).</p>
- <p class="note" data-l="en">Where function blocks do not capture the circuit (e.g. 555, monostables, optocouplers), the <b>internal circuit is drawn as in the datasheet</b> – with gates, transistors, diodes and resistors.</p>
-</section></div>
-
-
-<div class="grp"><h2 id="kap8" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">8 Herkunft und Hinweise</span><span data-l="en">8 Origin and notes</span></h2>
-<section class="doc">
+ <h3 data-l="de">Herkunft und Hinweise</h3><h3 data-l="en">Origin and notes</h3>
  <p data-l="de">Alle Schaltbilder sind selbst gezeichnet und entstehen im Browser als SVG – es werden keine Datenblatt-Scans verwendet. Herstellernamen und Marken gehören ihren Inhabern.</p>
  <p data-l="en">All diagrams are original drawings generated in the browser as SVG – no datasheet scans are used. Manufacturer names and trademarks belong to their owners.</p>
  <p class="warn" data-l="de">Angaben ohne Gewähr. Pinbelegungen können je nach Hersteller und Gehäuse abweichen – maßgeblich ist immer das Datenblatt.</p>
@@ -314,6 +332,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <p class="small" data-l="de">Schrift: Raleway (SIL Open Font License) über Google Fonts.</p>
  <p class="small" data-l="en">Typeface: Raleway (SIL Open Font License) via Google Fonts.</p>
 </section></div>
+
 </main>
 <footer class="copy">© Christian Holz</footer>
 
@@ -338,11 +357,14 @@ const SERIES = [
  {id:"analog", n:4, de:"Analog", en:"Analog",
   ide:"Timer, Operationsverstärker, Komparatoren sowie Audioverstärker, Tondecoder und LED-Balkenanzeige.", ien:"Timers, operational amplifiers, comparators plus an audio amplifier, a tone decoder and an LED bar driver."},
  {id:"iface", n:5, de:"Treiber und Schnittstellen", en:"Drivers and interfaces",
-  ide:"Leistungstreiber, Pegelwandler und Optokoppler.", ien:"Power drivers, level shifters and optocouplers."},
+  ide:"Leistungstreiber, Anzeigetreiber und Optokoppler.", ien:"Power drivers, display drivers and optocouplers."},
  {id:"mem", n:6, de:"Speicher und I²C-Bausteine", en:"Memory and I²C devices",
   ide:"Statischer RAM, EEPROM und Bausteine am I²C-Bus.", ien:"Static RAM, EEPROM and devices on the I²C bus."},
  {id:"cpu", n:7, de:"Prozessoren und Mikrocontroller", en:"Processors and microcontrollers",
   ide:"Vom Z80 bis zum ATmega328P des Arduino Uno.", ien:"From the Z80 to the ATmega328P of the Arduino Uno."},
+ {id:"mod", n:8, sep:true, de:"Pegelwandler, Regler und Boards", en:"Level shifters, regulators and boards",
+  ide:"Außerhalb der klassischen DIP-Reihen: Pegelwandler zwischen 1,8, 3,3 und 5 V, Spannungsregler im TO-220-, TO-92- oder SOT-223-Gehäuse sowie Arduino- und ESP-Boards mit ihren Stiftleisten – jeweils in der echten Bauform gezeichnet.",
+  ien:"Beyond the classic DIP families: level shifters between 1.8, 3.3 and 5 V, voltage regulators in TO-220, TO-92 or SOT-223 packages, and Arduino and ESP boards with their pin headers – each drawn in its real package."},
 ];
 const CATS = {
  gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],
@@ -350,7 +372,7 @@ const CATS = {
  reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
  bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"],
  timer:["Timer","Timers"], opamp:["Operationsverstärker","Operational amplifiers"], cmp:["Komparatoren","Comparators"],
- drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], lvl:["Pegelwandler","Level shifters"],
+ drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], lvl:["Pegelwandler","Level shifters"], vreg:["Spannungsregler und Referenzen","Voltage regulators and references"], ard:["Arduino-Boards","Arduino boards"], esp:["ESP-Module und -Boards","ESP modules and boards"],
  memory:["Speicher","Memory"], per:["Busbausteine (I²C, SPI)","Bus peripherals (I²C, SPI)"],
  cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"],
 };
@@ -1840,7 +1862,7 @@ const CHIPS = [
  t:["4-fach-Halbbrücke für Motoren","Quad half-H motor driver"],
  d:["Vier Halbbrücken mit Freilaufdioden, je 600 mA. Paarweise ergeben sie zwei H-Brücken. Die Masse-Pins in der Mitte dienen als Kühlfläche.","Four half bridges with flyback diodes, 600 mA each. In pairs they form two H bridges. The centre ground pins act as a heat sink."],
  u:["Gleichstrom- und Schrittmotoren, Roboterbausätze.","DC and stepper motors, robot kits."]},
-{id:"MAX232",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments MAX232 (SLLS047N)",q:"https://www.ti.com/lit/gpn/max232",d:"2026-12-03"},s:"iface",c:"lvl",p:"C1+|VS+|C1−|C2+|C2−|VS−|T2OUT|R2IN|R2OUT|T2IN|T1IN|R1OUT|R1IN|T1OUT|GND|VCC",
+{id:"MAX232",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments MAX232 (SLLS047N)",q:"https://www.ti.com/lit/gpn/max232",d:"2026-12-03"},s:"mod",c:"lvl",p:"C1+|VS+|C1−|C2+|C2−|VS−|T2OUT|R2IN|R2OUT|T2IN|T1IN|R1OUT|R1IN|T1OUT|GND|VCC",
  e:[["LADUNGSPUMPE§CHARGE PUMP",["C1+","C1−","C2+","C2−"],["VS+","VS−"]],["SENDER§DRIVER",["T1IN"],["!T1OUT"]],["SENDER§DRIVER",["T2IN"],["!T2OUT"]],["EMPFÄNGER§RECEIVER",["R1IN"],["!R1OUT"]],["EMPFÄNGER§RECEIVER",["R2IN"],["!R2OUT"]]],
  f:{2:"Ausgang Ladungspumpe + (nur Speicherkondensator)§Positive charge-pump output (storage capacitor only)",6:"Ausgang Ladungspumpe − (nur Speicherkondensator)§Negative charge-pump output (storage capacitor only)"},
  t:["RS-232-Pegelwandler","RS-232 line driver/receiver"],
@@ -1954,6 +1976,326 @@ const CHIPS = [
  t:["8-Bit-PIC-Mikrocontroller","8-bit PIC microcontroller"],
  d:["Klassischer Bastler-Mikrocontroller mit Flash-Programmspeicher: 1 K Befehlswörter, 68 B RAM, 64 B EEPROM und 13 I/O-Pins.","Classic hobbyist microcontroller with flash program memory: 1 K instruction words, 68 B RAM, 64 B EEPROM and 13 I/O pins."],
  u:["Einsteigerprojekte der 1990er und 2000er.","Beginner projects of the 1990s and 2000s."]},
+{id:"TXS0108E",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments TXS0108E (SCES642L)",q:"https://www.ti.com/lit/gpn/txs0108e",d:"2026-12-03"},s:"mod",c:"lvl",pk:"TSSOP-20",
+ p:"A1|VCCA|A2|A3|A4|A5|A6|A7|A8|OE|GND|B8|B7|B6|B5|B4|B3|B2|VCCB|B1",
+ e:[["8 × A↔B§8 × A↔B",["OE",...R(1,8,i=>"A"+i)],R(1,8,i=>"B"+i)]],
+ f:{...Object.fromEntries(R(1,8,i=>[[i===1?1:i+1,`Kanal ${i}, Seite A (bezogen auf VCCA)§Channel ${i}, A side (referenced to VCCA)`],[i===1?20:20-i,`Kanal ${i}, Seite B (bezogen auf VCCB)§Channel ${i}, B side (referenced to VCCB)`]]).flat()),
+  2:"Versorgung Seite A (1,4–3,6 V, VCCA ≤ VCCB)§A-side supply (1.4–3.6 V, VCCA ≤ VCCB)",
+  10:"Freigabe (low = alle Anschlüsse hochohmig, bezogen auf VCCA)§Output enable (low = all ports high impedance, referenced to VCCA)",
+  19:"Versorgung Seite B (1,65–5,5 V)§B-side supply (1.65–5.5 V)"},
+ t:["8-Bit-Pegelwandler, bidirektional (auch Open-Drain)","8-bit bidirectional level translator (open-drain capable)"],
+ d:["Acht bidirektionale Kanäle ohne Richtungsanschluss zwischen Seite A (VCCA 1,4–3,6 V) und Seite B (VCCB 1,65–5,5 V, VCCA ≤ VCCB). Jeder Kanal ist ein Durchgangstransistor mit eingebauten Pull-up-Widerständen und Flankenbeschleunigern, daher auch für Open-Drain-Leitungen geeignet. OE = 0 schaltet alle Anschlüsse hochohmig. Die Simulation zeigt nur die Richtung A → B.",
+    "Eight bidirectional channels without a direction pin between side A (VCCA 1.4–3.6 V) and side B (VCCB 1.65–5.5 V, VCCA ≤ VCCB). Each channel is a pass transistor with built-in pull-up resistors and edge-rate accelerators, so it also handles open-drain lines. OE = 0 puts all ports in high impedance. The simulation shows the A → B direction only."],
+ u:["3,3-V-Mikrocontroller an 5-V-Logik, I²C und andere Open-Drain-Leitungen, fertige Pegelwandler-Platinen.","3.3 V microcontrollers to 5 V logic, I²C and other open-drain lines, ready-made level shifter boards."]},
+{id:"TXB0108",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments TXB0108 (SCES643L)",q:"https://www.ti.com/lit/gpn/txb0108",d:"2026-12-03"},s:"mod",c:"lvl",pk:"TSSOP-20",
+ p:"A1|VCCA|A2|A3|A4|A5|A6|A7|A8|OE|GND|B8|B7|B6|B5|B4|B3|B2|VCCB|B1",
+ e:[["8 × A↔B§8 × A↔B",["OE",...R(1,8,i=>"A"+i)],R(1,8,i=>"B"+i)]],
+ f:{...Object.fromEntries(R(1,8,i=>[[i===1?1:i+1,`Kanal ${i}, Seite A (bezogen auf VCCA)§Channel ${i}, A side (referenced to VCCA)`],[i===1?20:20-i,`Kanal ${i}, Seite B (bezogen auf VCCB)§Channel ${i}, B side (referenced to VCCB)`]]).flat()),
+  2:"Versorgung Seite A (1,2–3,6 V, VCCA ≤ VCCB)§A-side supply (1.2–3.6 V, VCCA ≤ VCCB)",
+  10:"Freigabe (low = alle Anschlüsse hochohmig, bezogen auf VCCA)§Output enable (low = all ports high impedance, referenced to VCCA)",
+  19:"Versorgung Seite B (1,65–5,5 V)§B-side supply (1.65–5.5 V)"},
+ t:["8-Bit-Pegelwandler, bidirektional (Push-Pull)","8-bit bidirectional level translator (push-pull)"],
+ d:["Acht bidirektionale Kanäle ohne Richtungsanschluss zwischen Seite A (VCCA 1,2–3,6 V) und Seite B (VCCB 1,65–5,5 V, VCCA ≤ VCCB). Gepufferte Ausführung mit schwachen Treibern und Flankenbeschleunigern: nur für Push-Pull-Signale, nicht für Open-Drain wie I²C (dafür TXS0108E). OE = 0 schaltet alle Anschlüsse hochohmig. Die Simulation zeigt nur die Richtung A → B.",
+    "Eight bidirectional channels without a direction pin between side A (VCCA 1.2–3.6 V) and side B (VCCB 1.65–5.5 V, VCCA ≤ VCCB). Buffered design with weak drivers and edge-rate accelerators: for push-pull signals only, not for open-drain such as I²C (use the TXS0108E). OE = 0 puts all ports in high impedance. The simulation shows the A → B direction only."],
+ u:["SPI, UART und GPIO zwischen 1,8/3,3 V und 5 V.","SPI, UART and GPIO between 1.8/3.3 V and 5 V."]},
+{id:"PCA9306",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments PCA9306 (SCPS113O)",q:"https://www.ti.com/lit/gpn/pca9306",d:"2026-12-03"},s:"mod",c:"lvl",pk:"SSOP-8",
+ p:"GND|VREF1|SCL1|SDA1|SDA2|SCL2|VREF2|EN",
+ e:[["FREIGABE§ENABLE",["EN"],[]],["SCHALTER§SWITCH",["SCL1"],["SCL2"]],["SCHALTER§SWITCH",["SDA1"],["SDA2"]]],
+ f:{2:"Referenzspannung der Niedervolt-Seite (SCL1, SDA1)§Low-voltage-side reference supply (SCL1, SDA1)",
+  3:"I²C-Takt, Niedervolt-Seite (Open-Drain)§I²C clock, low-voltage side (open drain)",
+  4:"I²C-Daten, Niedervolt-Seite (Open-Drain)§I²C data, low-voltage side (open drain)",
+  5:"I²C-Daten, Hochvolt-Seite (Open-Drain)§I²C data, high-voltage side (open drain)",
+  6:"I²C-Takt, Hochvolt-Seite (Open-Drain)§I²C clock, high-voltage side (open drain)",
+  7:"Referenzspannung der Hochvolt-Seite (über 200 kΩ an die Pull-up-Spannung)§High-voltage-side reference (via 200 kΩ to the pull-up voltage)",
+  8:"Freigabe der Schalter (high = verbunden, low = getrennt)§Switch enable (high = connected, low = isolated)"},
+ t:["2-Bit-I²C-Pegelwandler","Dual bidirectional I²C level translator"],
+ d:["Zwei Durchgangsschalter für SCL und SDA zwischen der Niedervolt-Seite (VREF1 ab 1,2 V) und der Hochvolt-Seite (VREF2 1,8–5,5 V), ohne Richtungsanschluss. Low-Pegel werden in beide Richtungen durchgereicht, High-Pegel liefern die Pull-up-Widerstände der jeweiligen Seite. EN = 0 trennt beide Seiten. Die Simulation zeigt nur die Richtung 1 → 2.",
+    "Two pass switches for SCL and SDA between the low-voltage side (VREF1 from 1.2 V) and the high-voltage side (VREF2 1.8–5.5 V), without a direction pin. Lows pass in both directions, highs come from the pull-up resistors on each side. EN = 0 isolates both sides. The simulation shows the 1 → 2 direction only."],
+ u:["I²C- und SMBus-Pegelwandlung, z. B. 3,3-V-Controller an 5-V-Sensoren; Abtrennen eines Busteils.","I²C and SMBus level translation, e.g. 3.3 V controller to 5 V sensors; isolating part of a bus."]},
+{id:"74LVC245A",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LVC245A (SCAS218X)",q:"https://www.ti.com/lit/gpn/sn74lvc245a",d:"2026-12-03"},s:"mod",c:"lvl",pk:"DIP-20",
+ p:"DIR|A1|A2|A3|A4|A5|A6|A7|A8|GND|B8|B7|B6|B5|B4|B3|B2|B1|~OE|VCC",
+ e:[["STEUERUNG§CONTROL",["DIR","~OE"],[]],["8 × ⇄",R(1,8,i=>"A"+i),R(1,8,i=>"B"+i)]],
+ f:{...F8BIDIR(),1:"Richtung: high = A → B, low = B → A§Direction: high = A → B, low = B → A",
+  19:"Freigabe (high = alle Anschlüsse hochohmig)§Enable (high = all ports high impedance)",
+  20:"Versorgungsspannung 1,65–3,6 V (Eingänge bis 5,5 V)§Supply voltage 1.65–3.6 V (inputs up to 5.5 V)"},
+ t:["8-Bit-Bus-Transceiver, 5-V-tolerant","Octal bus transceiver, 5 V tolerant"],
+ d:["Pinbelegung und Funktion wie der 74245, aber für 1,65–3,6 V Versorgung. Alle Ein- und Ausgänge vertragen bis 5,5 V, daher als Pegelwandler von 5 V auf 3,3 V (oder von 5/3,3 V auf 1,8 V) geeignet. DIR bestimmt die Richtung (1 = A → B, 0 = B → A), OE auf 1 trennt beide Busse. Die Simulation zeigt nur die Richtung A → B.",
+    "Same pinout and function as the 74245 but for a 1.65–3.6 V supply. All inputs and outputs tolerate up to 5.5 V, so it works as a level shifter from 5 V down to 3.3 V (or from 5/3.3 V to 1.8 V). DIR sets the direction (1 = A → B, 0 = B → A), OE at 1 isolates both buses. The simulation shows the A → B direction only."],
+ u:["5-V-Bussignale an 3,3-V-Mikrocontroller (z. B. Raspberry Pi, ESP32), Datenbus-Puffer.","5 V bus signals to 3.3 V microcontrollers (e.g. Raspberry Pi, ESP32), data bus buffer."]},
+{id:"MAX3232",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments MAX3232 (SLLS410O)",q:"https://www.ti.com/lit/gpn/max3232",d:"2026-12-03"},s:"mod",c:"lvl",pk:"SOIC-16",
+ p:"C1+|V+|C1−|C2+|C2−|V−|DOUT2|RIN2|ROUT2|DIN2|DIN1|ROUT1|RIN1|DOUT1|GND|VCC",
+ e:[["LADUNGSPUMPE§CHARGE PUMP",["C1+","C1−","C2+","C2−"],["V+","V−"]],["SENDER§DRIVER",["DIN1"],["!DOUT1"]],["SENDER§DRIVER",["DIN2"],["!DOUT2"]],["EMPFÄNGER§RECEIVER",["RIN1"],["!ROUT1"]],["EMPFÄNGER§RECEIVER",["RIN2"],["!ROUT2"]]],
+ f:{1:"Ladungspumpe C1 +§Charge pump C1 +",3:"Ladungspumpe C1 −§Charge pump C1 −",4:"Ladungspumpe C2 +§Charge pump C2 +",5:"Ladungspumpe C2 −§Charge pump C2 −",
+  2:"Ausgang Ladungspumpe + (nur Speicherkondensator)§Positive charge-pump output (storage capacitor only)",
+  6:"Ausgang Ladungspumpe − (nur Speicherkondensator)§Negative charge-pump output (storage capacitor only)",
+  7:"RS-232-Ausgang Sender 2 (zur Gegenstelle)§RS-232 output, driver 2 (to remote system)",14:"RS-232-Ausgang Sender 1 (zur Gegenstelle)§RS-232 output, driver 1 (to remote system)",
+  8:"RS-232-Eingang Empfänger 2 (von der Gegenstelle)§RS-232 input, receiver 2 (from remote system)",13:"RS-232-Eingang Empfänger 1 (von der Gegenstelle)§RS-232 input, receiver 1 (from remote system)",
+  9:"Logikausgang Empfänger 2 (zum UART)§Logic output, receiver 2 (to UART)",12:"Logikausgang Empfänger 1 (zum UART)§Logic output, receiver 1 (to UART)",
+  10:"Logikeingang Sender 2 (vom UART)§Logic input, driver 2 (from UART)",11:"Logikeingang Sender 1 (vom UART)§Logic input, driver 1 (from UART)",
+  16:"Versorgungsspannung 3–5,5 V§Supply voltage 3–5.5 V"},
+ t:["RS-232-Pegelwandler für 3 bis 5,5 V","RS-232 line driver/receiver for 3 to 5.5 V"],
+ d:["Wie der MAX232 mit gleicher Pinlage, aber ab 3 V Versorgung und mit kleinen Kondensatoren (0,1 µF). Eine Ladungspumpe erzeugt aus VCC die RS-232-Spannungen V+ und V−; je zwei invertierende Sender und Empfänger, bis 250 kbit/s. Ein offener Empfängereingang ergibt high am Ausgang.",
+    "Like the MAX232 with the same pin positions, but running from 3 V and with small capacitors (0.1 µF). A charge pump derives the RS-232 voltages V+ and V− from VCC; two inverting drivers and two receivers, up to 250 kbit/s. An open receiver input gives a high output."],
+ u:["Serielle Schnittstelle von 3,3-V-Mikrocontrollern zu PC und Geräten mit RS-232.","Serial link from 3.3 V microcontrollers to PCs and RS-232 equipment."]},
+{id:"7805",s:"mod",c:"vreg",pk:"TO-220",tab:"GND",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Texas Instruments LM340/LM7805 (SNOSBT0L)",q:"https://www.ti.com/lit/gpn/lm340",d:"2026-12-03"},
+ p:"INPUT|GND|OUTPUT",
+ e:[["FESTSPANNUNGSREGLER§FIXED REGULATOR",["INPUT","GND"],["OUTPUT"],["5 V, 1,5 A§5 V, 1.5 A"]]],
+ an:{INPUT:[0,35,9,"V",0,"VIN§VIN"]},ao:{OUTPUT:[0,6,"V",0,"VOUT§VOUT"]},
+ f:{1:"Eingangsspannung (bis 35 V)§Input voltage (up to 35 V)",
+    2:"Masse, Bezug der Ausgangsspannung (auch Kühlfahne)§Ground, reference for the output voltage (also the tab)",
+    3:"Geregelte Ausgangsspannung 5 V§Regulated 5 V output"},
+ t:["Festspannungsregler 5 V","5 V fixed voltage regulator"],
+ d:["Linearregler mit fester Ausgangsspannung 5 V und über 1,5 A Ausgangsstrom. Strombegrenzung, Übertemperaturabschaltung und Schutz des Ausgangstransistors sind eingebaut. Der Eingang muss etwa 2 V über dem Ausgang liegen.",
+    "Linear regulator with a fixed 5 V output and more than 1.5 A output current. Current limiting, thermal shutdown and safe-area protection are built in. The input must be about 2 V above the output."],
+ u:["5-V-Versorgung für Logik und Mikrocontroller aus 7–35 V.","5 V supply for logic and microcontrollers from 7–35 V."]},
+{id:"LM317",s:"mod",c:"vreg",pk:"TO-220",tab:"OUTPUT",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Texas Instruments LM317 (SLVS044Z)",q:"https://www.ti.com/lit/gpn/lm317",d:"2026-12-03"},
+ p:"ADJUST|OUTPUT|INPUT",
+ e:[["EINSTELLBARER REGLER§ADJUSTABLE REGULATOR",["INPUT","ADJUST"],["OUTPUT"],["VREF 1,25 V§VREF 1.25 V"]]],
+ an:{INPUT:[0,40,12,"V",0,"VIN§VIN"],R1:[100,1e4,240,"Ω",1,"R1 (OUTPUT–ADJUST)§R1 (OUTPUT–ADJUST)"],R2:[100,1e5,720,"Ω",1,"R2 (ADJUST–GND)§R2 (ADJUST–GND)"]},
+ ao:{OUTPUT:[0,40,"V",0,"VOUT§VOUT"],ADJUST:[0,40,"V",0,"VADJ§VADJ"]},
+ f:{1:"Einstellanschluss: Spannungsteiler R1/R2 legt VOUT fest§Adjust pin: R1/R2 divider sets VOUT",
+    2:"Geregelte Ausgangsspannung 1,25–37 V (auch Kühlfahne)§Regulated output 1.25–37 V (also the tab)",
+    3:"Eingangsspannung (VIN − VOUT 3–40 V)§Input voltage (VIN − VOUT 3–40 V)"},
+ t:["Einstellbarer Spannungsregler","Adjustable voltage regulator"],
+ d:["Linearregler, der 1,25 V zwischen OUTPUT und ADJUST hält; zwei Widerstände stellen 1,25 bis 37 V bei bis zu 1,5 A ein: VOUT = 1,25 V · (1 + R2/R1). Hat keinen Masseanschluss.",
+    "Linear regulator that keeps 1.25 V between OUTPUT and ADJUST; two resistors set 1.25 to 37 V at up to 1.5 A: VOUT = 1.25 V · (1 + R2/R1). Has no ground pin."],
+ u:["Labornetzteile, einstellbare Versorgungen, Konstantstromquellen (z. B. LED, Akkuladung).","Bench supplies, adjustable rails, constant-current sources (e.g. LEDs, battery charging)."]},
+{id:"AMS1117",s:"mod",c:"vreg",pk:"SOT-223",
+ v:{n:"Advanced Monolithic Systems AMS1117 (DS1117)",q:"http://www.advanced-monolithic.com/pdf/ds1117.pdf",d:"2026-12-03"},
+ p:"GND|VOUT|VIN",
+ e:[["LDO-REGLER§LDO REGULATOR",["VIN","GND"],["VOUT"],["3,3 V, 1 A§3.3 V, 1 A"]]],
+ an:{VIN:[0,15,5,"V",0,"VIN§VIN"]},ao:{VOUT:[0,3.5,"V",0,"VOUT§VOUT"]},
+ f:{1:"Masse (bei der einstellbaren Version ADJ)§Ground (ADJ on the adjustable version)",
+    2:"Geregelte Ausgangsspannung 3,3 V (auch Kühlfahne)§Regulated 3.3 V output (also the tab)",
+    3:"Eingangsspannung (bis 15 V)§Input voltage (up to 15 V)"},
+ t:["LDO-Spannungsregler 3,3 V","3.3 V low-dropout regulator"],
+ d:["Linearregler mit kleiner Spannungsdifferenz: 1 A Ausgangsstrom, Dropout typisch 1,1 V (max. 1,3 V bei 0,8 A). Die 3,3-V-Version macht aus 5 V sauber 3,3 V; es gibt auch 1,5/1,8/2,5/2,85/5 V und eine einstellbare Version.",
+    "Low-dropout linear regulator: 1 A output current, dropout typically 1.1 V (max. 1.3 V at 0.8 A). The 3.3 V version turns 5 V into a clean 3.3 V; 1.5/1.8/2.5/2.85/5 V and an adjustable version also exist."],
+ u:["3,3-V-Versorgung auf Mikrocontroller- und ESP-Boards aus 5 V (USB).","3.3 V rail on microcontroller and ESP boards from 5 V (USB)."]},
+{id:"LM2596",s:"mod",c:"vreg",pk:"TO-220-5",tab:"GND",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Texas Instruments LM2596 (SNVS124G)",q:"https://www.ti.com/lit/gpn/lm2596",d:"2026-12-03"},
+ p:"VIN|OUTPUT|GND|FEEDBACK|~ON/OFF",
+ e:[["ABWÄRTSREGLER§STEP-DOWN REGULATOR",["VIN","FEEDBACK","~ON/OFF"],["OUTPUT"],["150 kHz, 3 A§150 kHz, 3 A","VREF 1,23 V§VREF 1.23 V"]]],
+ an:{VIN:[4.5,40,12,"V",0,"VIN§VIN"],"~ON/OFF":[0,25,0,"V",0,"ON/OFF§ON/OFF"],R1:[240,1500,1000,"Ω",1,"R1 (FEEDBACK–GND)§R1 (FEEDBACK–GND)"],R2:[100,1e5,3060,"Ω",1,"R2 (VOUT–FEEDBACK)§R2 (VOUT–FEEDBACK)"]},
+ ao:{FEEDBACK:[0,1.5,"V",0,"VFB§VFB"],VOUT:[0,40,"V",0,"VOUT (nach Spule)§VOUT (after inductor)"],D:[0,100,"%",0,"Tastgrad§Duty cycle"]},
+ f:{1:"Eingangsspannung 4,5–40 V (Eingangskondensator nötig)§Input voltage 4.5–40 V (input capacitor required)",
+    2:"Schalterausgang: pendelt zwischen ≈ VIN − VSAT und ≈ −0,5 V, an Spule und Schottkydiode§Switch output: swings between ≈ VIN − VSAT and ≈ −0.5 V, to inductor and Schottky diode",
+    3:"Masse (auch Kühlfahne)§Ground (also the tab)",
+    4:"Rückführung: Spannungsteiler vom Ausgang, Regelung auf 1,23 V§Feedback: divider from the output, regulated to 1.23 V",
+    5:"Abschalten: über ≈ 1,3 V aus, darunter oder offen ein (max. 25 V)§Shutdown: above ≈ 1.3 V off, below or open on (max. 25 V)"},
+ t:["Schaltregler abwärts 3 A","3 A step-down switching regulator"],
+ d:["Abwärts-Schaltregler (Buck) mit eingebautem 3-A-Schalter und 150-kHz-Oszillator; braucht außen nur Spule, Schottkydiode und Kondensatoren. Die einstellbare Version regelt FEEDBACK auf 1,23 V: VOUT = 1,23 V · (1 + R2/R1). Fest gibt es 3,3, 5 und 12 V.",
+    "Step-down (buck) switching regulator with a built-in 3 A switch and 150 kHz oscillator; needs only an inductor, a Schottky diode and capacitors. The adjustable version regulates FEEDBACK to 1.23 V: VOUT = 1.23 V · (1 + R2/R1). Fixed 3.3, 5 and 12 V versions exist."],
+ u:["Effiziente Versorgung aus 12–24 V, fertige Step-down-Module.","Efficient supply from 12–24 V, ready-made step-down modules."]},
+{id:"TL431",s:"mod",c:"vreg",pk:"TO-92",b:{d:"2026-12-03",s:"block"},
+ v:{n:"onsemi TL431A, B Series (TL431/D Rev. 45)",q:"https://www.onsemi.com/download/data-sheet/pdf/tl431-d.pdf",d:"2026-12-03"},
+ p:"REF|ANODE|CATHODE",
+ e:[["SPANNUNGSREFERENZ§SHUNT REFERENCE",["REF","ANODE"],["CATHODE"],["VREF 2,495 V§VREF 2.495 V"]]],
+ an:{"V+":[3,36,12,"V",0,"V+ (über Vorwiderstand)§V+ (via series resistor)"],R1:[1e3,1e6,1e4,"Ω",1,"R1 (CATHODE–REF)§R1 (CATHODE–REF)"],R2:[1e3,1e6,1e4,"Ω",1,"R2 (REF–ANODE)§R2 (REF–ANODE)"]},
+ ao:{CATHODE:[0,36,"V",0,"VKA§VKA"],REF:[0,3,"V",0,"VREF§VREF"]},
+ f:{1:"Referenzeingang: regelt auf 2,495 V gegenüber ANODE§Reference input: regulates to 2.495 V with respect to ANODE",
+    2:"Anode, gemeinsamer Anschluss (meist Masse)§Anode, common pin (usually ground)",
+    3:"Kathode: Querregler-Ausgang 2,5–36 V, über Vorwiderstand speisen (1–100 mA)§Cathode: shunt output 2.5–36 V, feed via series resistor (1–100 mA)"},
+ t:["Einstellbare Spannungsreferenz","Programmable shunt reference"],
+ d:["Präzise Querregler-Referenz („einstellbare Z-Diode“): Mit REF an der Kathode hält sie 2,495 V, mit Teiler R1/R2 bis 36 V: VKA = 2,495 V · (1 + R1/R2). Kathodenstrom 1 bis 100 mA über einen Vorwiderstand.",
+    "Precision shunt reference (a programmable zener): with REF tied to the cathode it holds 2.495 V, with an R1/R2 divider up to 36 V: VKA = 2.495 V · (1 + R1/R2). Cathode current 1 to 100 mA through a series resistor."],
+ u:["Referenz und Fehlerverstärker in Schaltnetzteilen (mit Optokoppler), Präzisionsreferenz, Überspannungsschwelle.","Reference and error amplifier in switch-mode supplies (with an optocoupler), precision reference, overvoltage threshold."]},
+{id:"Arduino Uno",v:{n:"Arduino UNO R3 (A000066, Datenblatt + Full Pinout)",q:"https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",d:"2026-12-03"},s:"mod",c:"ard",pk:"Board",usb:"L",mcu:"ATmega328P",
+ p:"SCL|SDA|AREF|GND|D13 SCK|D12 MISO|D11 MOSI|D10 SS|D9|D8|D7|D6|D5|D4|D3 INT1|D2 INT0|D1 TX|D0 RX|NC|IOREF|~RESET|3V3|5V|GND|GND|VIN|A0|A1|A2|A3|A4 SDA|A5 SCL",
+ hd:[["T",10,"Digital D8–D13, AREF, I²C§Digital D8–D13, AREF, I²C"],["T",8,"Digital D0–D7§Digital D0–D7"],["B",8,"Stromversorgung§Power"],["B",6,"Analog A0–A5§Analogue A0–A5"]],
+ f:{1:"I²C-Takt SCL, mit A5 verbunden§I²C clock SCL, connected to A5",2:"I²C-Daten SDA, mit A4 verbunden§I²C data SDA, connected to A4",3:"Referenzspannung für den A/D-Wandler§Reference voltage for the A/D converter",4:"Masse§Ground",5:"Digitaler Ein-/Ausgang D13; SPI-Takt SCK; eingebaute LED (LED_BUILTIN)§Digital I/O D13; SPI clock SCK; built-in LED (LED_BUILTIN)",6:"Digitaler Ein-/Ausgang D12; SPI-Daten MISO (CIPO)§Digital I/O D12; SPI data MISO (CIPO)",7:"Digitaler Ein-/Ausgang D11; PWM-Ausgang; SPI-Daten MOSI (COPI)§Digital I/O D11; PWM output; SPI data MOSI (COPI)",8:"Digitaler Ein-/Ausgang D10; PWM-Ausgang; SPI-Slave-Auswahl SS§Digital I/O D10; PWM output; SPI slave select SS",9:"Digitaler Ein-/Ausgang D9; PWM-Ausgang§Digital I/O D9; PWM output",10:"Digitaler Ein-/Ausgang D8§Digital I/O D8",11:"Digitaler Ein-/Ausgang D7§Digital I/O D7",12:"Digitaler Ein-/Ausgang D6; PWM-Ausgang§Digital I/O D6; PWM output",13:"Digitaler Ein-/Ausgang D5; PWM-Ausgang§Digital I/O D5; PWM output",14:"Digitaler Ein-/Ausgang D4§Digital I/O D4",15:"Digitaler Ein-/Ausgang D3; PWM-Ausgang; externer Interrupt INT1§Digital I/O D3; PWM output; external interrupt INT1",16:"Digitaler Ein-/Ausgang D2; externer Interrupt INT0§Digital I/O D2; external interrupt INT0",17:"Digitaler Ein-/Ausgang D1; UART-Sendeausgang TX (auch zum USB-Wandler ATmega16U2)§Digital I/O D1; UART transmit TX (also to the ATmega16U2 USB bridge)",18:"Digitaler Ein-/Ausgang D0; UART-Empfangseingang RX (auch vom USB-Wandler ATmega16U2)§Digital I/O D0; UART receive RX (also from the ATmega16U2 USB bridge)",19:"Nicht angeschlossen§Not connected",20:"Referenz für die Logikspannung der Shields, mit 5 V verbunden§Logic-voltage reference for shields, connected to 5 V",21:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",22:"3,3-V-Ausgang (max. 50 mA)§3.3 V output (max. 50 mA)",23:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",24:"Masse§Ground",25:"Masse§Ground",26:"Versorgungseingang 7–12 V (über den Spannungsregler; bei Hohlstecker-Speisung liegt dessen Spannung hier an)§Supply input 7–12 V (through the regulator; carries the barrel-jack voltage when powered from it)",27:"Analogeingang A0; auch digitaler Ein-/Ausgang§Analogue input A0; also digital I/O",28:"Analogeingang A1; auch digitaler Ein-/Ausgang§Analogue input A1; also digital I/O",29:"Analogeingang A2; auch digitaler Ein-/Ausgang§Analogue input A2; also digital I/O",30:"Analogeingang A3; auch digitaler Ein-/Ausgang§Analogue input A3; also digital I/O",31:"Analogeingang A4; auch digitaler Ein-/Ausgang; I²C-Daten SDA§Analogue input A4; also digital I/O; I²C data SDA",32:"Analogeingang A5; auch digitaler Ein-/Ausgang; I²C-Takt SCL§Analogue input A5; also digital I/O; I²C clock SCL"},
+ t:["Arduino Uno R3", "Arduino Uno R3"],
+ d:["Das Standard-Arduino-Board: ATmega328P mit 16 MHz, USB-B über einen ATmega16U2 als USB-Seriell-Wandler, 14 digitale Ein-/Ausgänge (6 mit PWM), 6 Analogeingänge, Hohlstecker 7–12 V. Logikpegel 5 V.", "The standard Arduino board: ATmega328P at 16 MHz, USB-B through an ATmega16U2 as USB-serial bridge, 14 digital I/O (6 with PWM), 6 analogue inputs, barrel jack 7–12 V. 5 V logic."],
+ u:["Einstieg, Prototypen, Shields im Uno-Format.", "Getting started, prototypes, Uno-format shields."]},
+{id:"Arduino Nano",v:{n:"Arduino Nano (A000005, Datenblatt + Full Pinout)",q:"https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf",d:"2026-12-03"},s:"mod",c:"ard",pk:"Board",usb:"T",mcu:"ATmega328",
+ p:"D13 SCK|3V3|AREF|A0|A1|A2|A3|A4 SDA|A5 SCL|A6|A7|5V|~RST|GND|VIN|D12 MISO|D11 MOSI|D10 SS|D9|D8|D7|D6|D5|D4|D3 INT1|D2 INT0|GND|~RST|D0 RX|D1 TX",
+ hd:[["L",15,"Linke Leiste§Left header"],["R",15,"Rechte Leiste§Right header"]],
+ f:{1:"Digitaler Ein-/Ausgang D13; SPI-Takt SCK; eingebaute LED (LED_BUILTIN)§Digital I/O D13; SPI clock SCK; built-in LED (LED_BUILTIN)",2:"3,3-V-Ausgang (max. 50 mA)§3.3 V output (max. 50 mA)",3:"Referenzspannung für den A/D-Wandler§Reference voltage for the A/D converter",4:"Analogeingang A0; auch digitaler Ein-/Ausgang§Analogue input A0; also digital I/O",5:"Analogeingang A1; auch digitaler Ein-/Ausgang§Analogue input A1; also digital I/O",6:"Analogeingang A2; auch digitaler Ein-/Ausgang§Analogue input A2; also digital I/O",7:"Analogeingang A3; auch digitaler Ein-/Ausgang§Analogue input A3; also digital I/O",8:"Analogeingang A4; auch digitaler Ein-/Ausgang; I²C-Daten SDA§Analogue input A4; also digital I/O; I²C data SDA",9:"Analogeingang A5; auch digitaler Ein-/Ausgang; I²C-Takt SCL§Analogue input A5; also digital I/O; I²C clock SCL",10:"Nur Analogeingang A6 (ADC6), kein digitaler Ein-/Ausgang§Analogue input A6 only (ADC6), no digital I/O",11:"Nur Analogeingang A7 (ADC7), kein digitaler Ein-/Ausgang§Analogue input A7 only (ADC7), no digital I/O",12:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",13:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",14:"Masse§Ground",15:"Versorgungseingang 7–12 V (über den Spannungsregler; bei Hohlstecker-Speisung liegt dessen Spannung hier an)§Supply input 7–12 V (through the regulator; carries the barrel-jack voltage when powered from it)",16:"Digitaler Ein-/Ausgang D12; SPI-Daten MISO (CIPO)§Digital I/O D12; SPI data MISO (CIPO)",17:"Digitaler Ein-/Ausgang D11; PWM-Ausgang; SPI-Daten MOSI (COPI)§Digital I/O D11; PWM output; SPI data MOSI (COPI)",18:"Digitaler Ein-/Ausgang D10; PWM-Ausgang; SPI-Slave-Auswahl SS§Digital I/O D10; PWM output; SPI slave select SS",19:"Digitaler Ein-/Ausgang D9; PWM-Ausgang§Digital I/O D9; PWM output",20:"Digitaler Ein-/Ausgang D8§Digital I/O D8",21:"Digitaler Ein-/Ausgang D7§Digital I/O D7",22:"Digitaler Ein-/Ausgang D6; PWM-Ausgang§Digital I/O D6; PWM output",23:"Digitaler Ein-/Ausgang D5; PWM-Ausgang§Digital I/O D5; PWM output",24:"Digitaler Ein-/Ausgang D4§Digital I/O D4",25:"Digitaler Ein-/Ausgang D3; PWM-Ausgang; externer Interrupt INT1§Digital I/O D3; PWM output; external interrupt INT1",26:"Digitaler Ein-/Ausgang D2; externer Interrupt INT0§Digital I/O D2; external interrupt INT0",27:"Masse§Ground",28:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",29:"Digitaler Ein-/Ausgang D0; UART-Empfangseingang RX (auch vom USB-Wandler FT232RL)§Digital I/O D0; UART receive RX (also from the FT232RL USB bridge)",30:"Digitaler Ein-/Ausgang D1; UART-Sendeausgang TX (auch zum USB-Wandler FT232RL)§Digital I/O D1; UART transmit TX (also to the FT232RL USB bridge)"},
+ t:["Arduino Nano", "Arduino Nano"],
+ d:["Kleines steckbrettfreundliches Board mit ATmega328 (16 MHz) und Mini-USB über einen FT232RL: 14 digitale Ein-/Ausgänge (6 mit PWM) und 8 Analogeingänge (A6/A7 nur analog). Logikpegel 5 V, VIN 7–12 V.", "Small breadboard-friendly board with an ATmega328 (16 MHz) and Mini-USB through an FT232RL: 14 digital I/O (6 with PWM) and 8 analogue inputs (A6/A7 analogue only). 5 V logic, VIN 7–12 V."],
+ u:["Steckbrett-Aufbauten, kompakte Geräte.", "Breadboard builds, compact devices."]},
+{id:"Arduino Pro Mini",s:"mod",c:"ard",pk:"Board",mcu:"ATmega328P",
+ p:"D9|D8|D7|D6|D5|D4|D3 INT1|D2 INT0|GND|~RST|D0 RXI|D1 TXO|D10 SS|D11 MOSI|D12 MISO|D13 SCK|A0|A1|A2|A3|VCC|~RST|GND|RAW|GND|GND|VCC|RXI|TXO|DTR",
+ hd:[["T",12,"Obere Leiste (D2–D9)§Top header (D2–D9)"],["B",12,"Untere Leiste (D10–D13, A0–A3, Versorgung)§Bottom header (D10–D13, A0–A3, power)"],["R",6,"FTDI-Leiste (BLK oben, GRN unten)§FTDI header (BLK top, GRN bottom)"]],
+ f:{1:"Digitaler Ein-/Ausgang D9; PWM-Ausgang§Digital I/O D9; PWM output",2:"Digitaler Ein-/Ausgang D8§Digital I/O D8",3:"Digitaler Ein-/Ausgang D7§Digital I/O D7",4:"Digitaler Ein-/Ausgang D6; PWM-Ausgang§Digital I/O D6; PWM output",5:"Digitaler Ein-/Ausgang D5; PWM-Ausgang§Digital I/O D5; PWM output",6:"Digitaler Ein-/Ausgang D4§Digital I/O D4",7:"Digitaler Ein-/Ausgang D3; PWM-Ausgang; externer Interrupt INT1§Digital I/O D3; PWM output; external interrupt INT1",8:"Digitaler Ein-/Ausgang D2; externer Interrupt INT0§Digital I/O D2; external interrupt INT0",9:"Masse§Ground",10:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",11:"Digitaler Ein-/Ausgang D0; UART-Empfangseingang RXD§Digital I/O D0; UART receive RXD",12:"Digitaler Ein-/Ausgang D1; UART-Sendeausgang TXD§Digital I/O D1; UART transmit TXD",13:"Digitaler Ein-/Ausgang D10; PWM-Ausgang; SPI-Slave-Auswahl SS§Digital I/O D10; PWM output; SPI slave select SS",14:"Digitaler Ein-/Ausgang D11; PWM-Ausgang; SPI-Daten MOSI§Digital I/O D11; PWM output; SPI data MOSI",15:"Digitaler Ein-/Ausgang D12; SPI-Daten MISO§Digital I/O D12; SPI data MISO",16:"Digitaler Ein-/Ausgang D13; SPI-Takt SCK; LED auf dem Board§Digital I/O D13; SPI clock SCK; on-board LED",17:"Analogeingang A0; auch digitaler Ein-/Ausgang§Analogue input A0; also digital I/O",18:"Analogeingang A1; auch digitaler Ein-/Ausgang§Analogue input A1; also digital I/O",19:"Analogeingang A2; auch digitaler Ein-/Ausgang§Analogue input A2; also digital I/O",20:"Analogeingang A3; auch digitaler Ein-/Ausgang§Analogue input A3; also digital I/O",21:"Geregelte Betriebsspannung 3,3 V bzw. 5 V (je nach Ausführung): Ausgang des Reglers oder Einspeisung geregelter Spannung§Regulated supply 3.3 V or 5 V (depending on version): regulator output or regulated supply input",22:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",23:"Masse§Ground",24:"Ungeregelter Versorgungseingang zum Spannungsregler MIC5205 (bis 12 V laut Arduino-Doku)§Unregulated supply input to the MIC5205 regulator (up to 12 V per Arduino docs)",25:"Masse (FTDI-Leiste, Ader schwarz BLK)§Ground (FTDI header, black wire BLK)",26:"Masse (FTDI-Leiste, CTS des Kabels liegt an Masse)§Ground (FTDI header, cable CTS is tied to ground)",27:"Versorgung vom FTDI-Adapter (mit VCC verbunden)§Supply from the FTDI adapter (connected to VCC)",28:"Seriell-Empfang vom FTDI-Adapter, mit D0 (RXD) verbunden§Serial receive from the FTDI adapter, connected to D0 (RXD)",29:"Seriell-Senden zum FTDI-Adapter, mit D1 (TXD) verbunden§Serial transmit to the FTDI adapter, connected to D1 (TXD)",30:"DTR vom FTDI-Adapter, über 0,1 µF an Reset (automatischer Reset beim Hochladen; Ader grün GRN)§DTR from the FTDI adapter, to reset via 0.1 µF (auto-reset for uploading; green wire GRN)"},
+ t:["Arduino Pro Mini", "Arduino Pro Mini"],
+ d:["Minimal-Board von SparkFun mit ATmega328P ohne USB: als 3,3 V/8 MHz oder 5 V/16 MHz, programmiert über einen FTDI-Adapter an der sechspoligen Leiste. 14 digitale Ein-/Ausgänge (6 mit PWM); A4–A7 liegen auf zusätzlichen Lötpunkten innerhalb des Boards.", "Minimal SparkFun board with an ATmega328P and no USB: 3.3 V/8 MHz or 5 V/16 MHz, programmed through an FTDI adapter on the six-pin header. 14 digital I/O (6 with PWM); A4–A7 are on extra pads inside the board."],
+ u:["Fest eingebaute Schaltungen, batteriebetriebene Geräte.", "Permanently installed circuits, battery-powered devices."]},
+{id:"Arduino Mega 2560",v:{n:"Arduino Mega 2560 Rev3 (A000067, Datenblatt + Full Pinout)",q:"https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf",d:"2026-12-03"},s:"mod",c:"ard",pk:"Board",usb:"L",mcu:"ATmega2560",
+ p:"SCL|SDA|AREF|GND|D13|D12|D11|D10|D9|D8|D7|D6|D5|D4|D3|D2|D1 TX0|D0 RX0|D14 TX3|D15 RX3|D16 TX2|D17 RX2|D18 TX1|D19 RX1|D20 SDA|D21 SCL|NC|IOREF|~RESET|3V3|5V|GND|GND|VIN|A0|A1|A2|A3|A4|A5|A6|A7|A8|A9|A10|A11|A12|A13|A14|A15|5V|D23|D25|D27|D29|D31|D33|D35|D37|D39|D41|D43|D45|D47|D49|D51 MOSI|D53 SS|GND|5V|D22|D24|D26|D28|D30|D32|D34|D36|D38|D40|D42|D44|D46|D48|D50 MISO|D52 SCK|GND",
+ hd:[["T",10,"Digital D8–D13, AREF, I²C§Digital D8–D13, AREF, I²C"],["T",8,"Digital D0–D7§Digital D0–D7"],["T",8,"Kommunikation D14–D21§Communication D14–D21"],["B",8,"Stromversorgung§Power"],["B",8,"Analog A0–A7§Analogue A0–A7"],["B",8,"Analog A8–A15§Analogue A8–A15"],["R",18,"Doppelleiste außen (ungerade D23–D53)§Double header outer (odd D23–D53)"],["R2",18,"Doppelleiste innen (gerade D22–D52)§Double header inner (even D22–D52)"]],
+ f:{1:"I²C-Takt SCL, mit D21 verbunden§I²C clock SCL, connected to D21",2:"I²C-Daten SDA, mit D20 verbunden§I²C data SDA, connected to D20",3:"Referenzspannung für den A/D-Wandler§Reference voltage for the A/D converter",4:"Masse§Ground",5:"Digitaler Ein-/Ausgang D13; PWM-Ausgang; eingebaute LED (LED_BUILTIN)§Digital I/O D13; PWM output; built-in LED (LED_BUILTIN)",6:"Digitaler Ein-/Ausgang D12; PWM-Ausgang§Digital I/O D12; PWM output",7:"Digitaler Ein-/Ausgang D11; PWM-Ausgang§Digital I/O D11; PWM output",8:"Digitaler Ein-/Ausgang D10; PWM-Ausgang§Digital I/O D10; PWM output",9:"Digitaler Ein-/Ausgang D9; PWM-Ausgang§Digital I/O D9; PWM output",10:"Digitaler Ein-/Ausgang D8; PWM-Ausgang§Digital I/O D8; PWM output",11:"Digitaler Ein-/Ausgang D7; PWM-Ausgang§Digital I/O D7; PWM output",12:"Digitaler Ein-/Ausgang D6; PWM-Ausgang§Digital I/O D6; PWM output",13:"Digitaler Ein-/Ausgang D5; PWM-Ausgang§Digital I/O D5; PWM output",14:"Digitaler Ein-/Ausgang D4; PWM-Ausgang§Digital I/O D4; PWM output",15:"Digitaler Ein-/Ausgang D3; PWM-Ausgang; externer Interrupt (Arduino-Interrupt 1, INT5 des ATmega2560)§Digital I/O D3; PWM output; external interrupt (Arduino interrupt 1, ATmega2560 INT5)",16:"Digitaler Ein-/Ausgang D2; PWM-Ausgang; externer Interrupt (Arduino-Interrupt 0, INT4 des ATmega2560)§Digital I/O D2; PWM output; external interrupt (Arduino interrupt 0, ATmega2560 INT4)",17:"Digitaler Ein-/Ausgang D1; UART 0 senden TX0 (auch zum USB-Wandler ATmega16U2)§Digital I/O D1; UART 0 transmit TX0 (also to the ATmega16U2 USB bridge)",18:"Digitaler Ein-/Ausgang D0; UART 0 empfangen RX0 (auch vom USB-Wandler ATmega16U2)§Digital I/O D0; UART 0 receive RX0 (also from the ATmega16U2 USB bridge)",19:"Digitaler Ein-/Ausgang D14; UART 3 senden TX3§Digital I/O D14; UART 3 transmit TX3",20:"Digitaler Ein-/Ausgang D15; UART 3 empfangen RX3§Digital I/O D15; UART 3 receive RX3",21:"Digitaler Ein-/Ausgang D16; UART 2 senden TX2§Digital I/O D16; UART 2 transmit TX2",22:"Digitaler Ein-/Ausgang D17; UART 2 empfangen RX2§Digital I/O D17; UART 2 receive RX2",23:"Digitaler Ein-/Ausgang D18; UART 1 senden TX1; externer Interrupt (Arduino-Interrupt 5, INT3)§Digital I/O D18; UART 1 transmit TX1; external interrupt (Arduino interrupt 5, INT3)",24:"Digitaler Ein-/Ausgang D19; UART 1 empfangen RX1; externer Interrupt (Arduino-Interrupt 4, INT2)§Digital I/O D19; UART 1 receive RX1; external interrupt (Arduino interrupt 4, INT2)",25:"Digitaler Ein-/Ausgang D20; I²C-Daten SDA; externer Interrupt (Arduino-Interrupt 3, INT1)§Digital I/O D20; I²C data SDA; external interrupt (Arduino interrupt 3, INT1)",26:"Digitaler Ein-/Ausgang D21; I²C-Takt SCL; externer Interrupt (Arduino-Interrupt 2, INT0)§Digital I/O D21; I²C clock SCL; external interrupt (Arduino interrupt 2, INT0)",27:"Nicht angeschlossen§Not connected",28:"Referenz für die Logikspannung der Shields, mit 5 V verbunden§Logic-voltage reference for shields, connected to 5 V",29:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",30:"3,3-V-Ausgang (max. 50 mA)§3.3 V output (max. 50 mA)",31:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",32:"Masse§Ground",33:"Masse§Ground",34:"Versorgungseingang 7–12 V (über den Spannungsregler; bei Hohlstecker-Speisung liegt dessen Spannung hier an)§Supply input 7–12 V (through the regulator; carries the barrel-jack voltage when powered from it)",35:"Analogeingang A0; auch digitaler Ein-/Ausgang§Analogue input A0; also digital I/O",36:"Analogeingang A1; auch digitaler Ein-/Ausgang§Analogue input A1; also digital I/O",37:"Analogeingang A2; auch digitaler Ein-/Ausgang§Analogue input A2; also digital I/O",38:"Analogeingang A3; auch digitaler Ein-/Ausgang§Analogue input A3; also digital I/O",39:"Analogeingang A4; auch digitaler Ein-/Ausgang§Analogue input A4; also digital I/O",40:"Analogeingang A5; auch digitaler Ein-/Ausgang§Analogue input A5; also digital I/O",41:"Analogeingang A6; auch digitaler Ein-/Ausgang§Analogue input A6; also digital I/O",42:"Analogeingang A7; auch digitaler Ein-/Ausgang§Analogue input A7; also digital I/O",43:"Analogeingang A8; auch digitaler Ein-/Ausgang§Analogue input A8; also digital I/O",44:"Analogeingang A9; auch digitaler Ein-/Ausgang§Analogue input A9; also digital I/O",45:"Analogeingang A10; auch digitaler Ein-/Ausgang§Analogue input A10; also digital I/O",46:"Analogeingang A11; auch digitaler Ein-/Ausgang§Analogue input A11; also digital I/O",47:"Analogeingang A12; auch digitaler Ein-/Ausgang§Analogue input A12; also digital I/O",48:"Analogeingang A13; auch digitaler Ein-/Ausgang§Analogue input A13; also digital I/O",49:"Analogeingang A14; auch digitaler Ein-/Ausgang§Analogue input A14; also digital I/O",50:"Analogeingang A15; auch digitaler Ein-/Ausgang§Analogue input A15; also digital I/O",51:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",52:"Digitaler Ein-/Ausgang D23§Digital I/O D23",53:"Digitaler Ein-/Ausgang D25§Digital I/O D25",54:"Digitaler Ein-/Ausgang D27§Digital I/O D27",55:"Digitaler Ein-/Ausgang D29§Digital I/O D29",56:"Digitaler Ein-/Ausgang D31§Digital I/O D31",57:"Digitaler Ein-/Ausgang D33§Digital I/O D33",58:"Digitaler Ein-/Ausgang D35§Digital I/O D35",59:"Digitaler Ein-/Ausgang D37§Digital I/O D37",60:"Digitaler Ein-/Ausgang D39§Digital I/O D39",61:"Digitaler Ein-/Ausgang D41§Digital I/O D41",62:"Digitaler Ein-/Ausgang D43§Digital I/O D43",63:"Digitaler Ein-/Ausgang D45; PWM-Ausgang§Digital I/O D45; PWM output",64:"Digitaler Ein-/Ausgang D47§Digital I/O D47",65:"Digitaler Ein-/Ausgang D49§Digital I/O D49",66:"Digitaler Ein-/Ausgang D51; SPI-Daten MOSI (COPI)§Digital I/O D51; SPI data MOSI (COPI)",67:"Digitaler Ein-/Ausgang D53; SPI-Slave-Auswahl SS§Digital I/O D53; SPI slave select SS",68:"Masse§Ground",69:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",70:"Digitaler Ein-/Ausgang D22§Digital I/O D22",71:"Digitaler Ein-/Ausgang D24§Digital I/O D24",72:"Digitaler Ein-/Ausgang D26§Digital I/O D26",73:"Digitaler Ein-/Ausgang D28§Digital I/O D28",74:"Digitaler Ein-/Ausgang D30§Digital I/O D30",75:"Digitaler Ein-/Ausgang D32§Digital I/O D32",76:"Digitaler Ein-/Ausgang D34§Digital I/O D34",77:"Digitaler Ein-/Ausgang D36§Digital I/O D36",78:"Digitaler Ein-/Ausgang D38§Digital I/O D38",79:"Digitaler Ein-/Ausgang D40§Digital I/O D40",80:"Digitaler Ein-/Ausgang D42§Digital I/O D42",81:"Digitaler Ein-/Ausgang D44; PWM-Ausgang§Digital I/O D44; PWM output",82:"Digitaler Ein-/Ausgang D46; PWM-Ausgang§Digital I/O D46; PWM output",83:"Digitaler Ein-/Ausgang D48§Digital I/O D48",84:"Digitaler Ein-/Ausgang D50; SPI-Daten MISO (CIPO)§Digital I/O D50; SPI data MISO (CIPO)",85:"Digitaler Ein-/Ausgang D52; SPI-Takt SCK§Digital I/O D52; SPI clock SCK",86:"Masse§Ground"},
+ t:["Arduino Mega 2560 Rev3", "Arduino Mega 2560 Rev3"],
+ d:["Großes Arduino-Board mit ATmega2560 (16 MHz, 256 KB Flash), USB-B über ATmega16U2: 54 digitale Ein-/Ausgänge (15 mit PWM), 16 Analogeingänge, vier UARTs. Uno-kompatible Leisten plus Doppelleiste D22–D53. Logikpegel 5 V, VIN 7–12 V.", "Large Arduino board with an ATmega2560 (16 MHz, 256 KB flash), USB-B through an ATmega16U2: 54 digital I/O (15 with PWM), 16 analogue inputs, four UARTs. Uno-compatible headers plus the D22–D53 double header. 5 V logic, VIN 7–12 V."],
+ u:["Projekte mit vielen Ein-/Ausgängen: 3D-Drucker, Roboter, LED-Matrizen.", "Projects with many I/Os: 3D printers, robots, LED matrices."]},
+{id:"ESP-01",s:"mod",c:"esp",pk:"Modul",mcu:"ESP8266EX",ant:"T",
+ v:{n:"Ai-Thinker ESP-01 V1.2 (Maßzeichnung) + ESP-01S Specification V1.1",q:"https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/WiFi/esp8266/Specification/ESP-01%20Specification-20220807.pdf",d:"2026-12-03"},
+ p:"GND|GPIO2 TXD1|GPIO0 BOOT|RXD GPIO3|TXD GPIO1|EN|~RST|VCC 3V3",
+ hd:[["B2",4,"Stiftleiste innen (Pin 1–4)§Header inner row (pins 1–4)"],["B",4,"Stiftleiste außen (Pin 5–8)§Header outer row (pins 5–8)"]],
+ f:{1:"Masse§Ground",
+    2:"GPIO2, UART1-Sendeleitung (TXD1); Strapping-Pin: beim Start High (Pull-up). ESP-01S: blaue LED an GPIO2§GPIO2, UART1 transmit (TXD1); strapping pin: must be high at boot (pull-up). ESP-01S: blue LED on GPIO2",
+    3:"GPIO0; Strapping-Pin: Low beim Start = Download-Modus (Flashen), High/offen = Normalbetrieb§GPIO0; strapping pin: low at boot = download (flash) mode, high/floating = normal run",
+    4:"UART0-Empfang (RXD) / GPIO3§UART0 receive (RXD) / GPIO3",
+    5:"UART0-Senden (TXD) / GPIO1; beim Einschalten nicht extern auf Low ziehen§UART0 transmit (TXD) / GPIO1; do not pull low externally at power-up",
+    6:"Chip-Freigabe (CH_PD), High-aktiv: High = Betrieb, Low = abgeschaltet. ESP-01S: Pull-up auf dem Modul§Chip enable (CH_PD), active high: high = running, low = power-down. ESP-01S: pull-up on the module",
+    7:"Reset, low-aktiv (EXT_RSTB). ESP-01S: Pull-up auf dem Modul§Reset, active low (EXT_RSTB). ESP-01S: pull-up on the module",
+    8:"Versorgung 3,3 V (3,0–3,6 V); Netzteil für mindestens 300 mA (Sendespitzen), empfohlen > 500 mA§Supply 3.3 V (3.0–3.6 V); supply rated for at least 300 mA (transmit peaks), > 500 mA recommended"},
+ t:["WLAN-Modul mit ESP8266","Wi-Fi module with ESP8266"],
+ d:["Kleinstes ESP8266-Modul von Ai-Thinker: 32-Bit-CPU bis 160 MHz, WLAN 802.11 b/g/n mit Leiterplattenantenne, 8 Mbit (1 MB) SPI-Flash, ab Werk AT-Befehle über UART (115200 Bd). Nur GPIO0, GPIO2 und die UART sind herausgeführt; Versorgung ausschließlich 3,3 V. Die Variante ESP-01S hat dieselbe Belegung mit Pull-ups an EN, RST und GPIO0 auf dem Modul.",
+    "Smallest ESP8266 module from Ai-Thinker: 32-bit CPU up to 160 MHz, 802.11 b/g/n Wi-Fi with PCB antenna, 8 Mbit (1 MB) SPI flash, AT commands over UART (115200 Bd) out of the box. Only GPIO0, GPIO2 and the UART are broken out; supply 3.3 V only. The ESP-01S variant has the same pinout with pull-ups on EN, RST and GPIO0 on the module."],
+ u:["WLAN-Anbindung für Mikrocontroller per AT-Befehle, kleine eigenständige IoT-Schalter und Sensoren.","Wi-Fi for microcontrollers via AT commands, small standalone IoT switches and sensors."]},
+{id:"NodeMCU",s:"mod",c:"esp",pk:"Board",mcu:"ESP-12E",usb:"L",ant:"R",
+ v:{n:"NodeMCU Team NodeMCU DEVKIT V1.0 (Schaltplan NODEMCU_DEVKIT_V1.0.PDF, Pin-Map)",q:"https://github.com/nodemcu/nodemcu-devkit-v1.0",d:"2026-12-03"},
+ p:"VIN|GND|~RST|EN|3V3|GND|CLK GPIO6|SD0 GPIO7|CMD GPIO11|SD1 GPIO8|SD2 GPIO9|SD3 GPIO10|RSV|RSV|A0 ADC0"
+  +"|3V3|GND|D10 TX GPIO1|D9 RX GPIO3|D8 GPIO15 CS|D7 GPIO13 MOSI|D6 GPIO12 MISO|D5 GPIO14 SCK|GND|3V3|D4 GPIO2 TXD1|D3 GPIO0 FLASH|D2 GPIO4|D1 GPIO5|D0 GPIO16 WAKE",
+ hd:[["T",15,"J1§J1"],["B",15,"J2§J2"]],
+ f:{1:"Versorgungseingang 5 V (VDD5V), Eingang des Reglers NCP1117 auf 3,3 V; über Schottkydiode D1 mit der USB-Spannung verbunden§5 V supply input (VDD5V) to the NCP1117 3.3 V regulator; connected to USB power via Schottky diode D1", // J1-15
+    2:"Masse§Ground", // J1-14
+    3:"Reset, low-aktiv (nRST, Pull-up 12 kΩ, Taste RST)§Reset, active low (nRST, 12 kΩ pull-up, RST button)", // J1-13
+    4:"Chip-Freigabe EN (CH_PD), High-aktiv, Pull-up 12 kΩ§Chip enable EN (CH_PD), active high, 12 kΩ pull-up", // J1-12
+    5:"3,3 V vom Regler (Ausgang)§3.3 V from the regulator (output)", // J1-11
+    6:"Masse§Ground", // J1-10
+    7:"SPI-Flash-Takt (SD_CLK, GPIO6) – vom Flash belegt, nicht verwenden§SPI flash clock (SD_CLK, GPIO6) – used by the flash, do not use", // J1-9
+    8:"SPI-Flash MISO (SD_D0, GPIO7) – vom Flash belegt§SPI flash MISO (SD_D0, GPIO7) – used by the flash", // J1-8
+    9:"SPI-Flash Chip-Select (SD_CMD, GPIO11) – vom Flash belegt§SPI flash chip select (SD_CMD, GPIO11) – used by the flash", // J1-7
+    10:"SPI-Flash MOSI (SD_D1, GPIO8) – vom Flash belegt§SPI flash MOSI (SD_D1, GPIO8) – used by the flash", // J1-6
+    11:"SD_D2 / GPIO9 (Flash-Datenleitung; im DIO-Modus des Flashs eingeschränkt nutzbar)§SD_D2 / GPIO9 (flash data line; usable with care when the flash runs in DIO mode)", // J1-5
+    12:"SD_D3 / GPIO10 (Flash-Datenleitung; im DIO-Modus des Flashs eingeschränkt nutzbar)§SD_D3 / GPIO10 (flash data line; usable with care when the flash runs in DIO mode)", // J1-4
+    13:"Reserviert, nicht beschaltet (RESV)§Reserved, not connected (RESV)", // J1-3
+    14:"Reserviert; laut Schaltplan direkt am ADC-Eingang (TOUT) des ESP-12E, ohne Spannungsteiler (max. 1,0 V)§Reserved; per schematic wired directly to the ESP-12E ADC input (TOUT), without divider (max. 1.0 V)", // J1-2
+    15:"Analogeingang A0 (ADC0) über Spannungsteiler 220 kΩ/100 kΩ → Messbereich 0–3,2 V§Analogue input A0 (ADC0) via 220 kΩ/100 kΩ divider → range 0–3.2 V", // J1-1
+    16:"3,3 V vom Regler (Ausgang)§3.3 V from the regulator (output)", // J2-15
+    17:"Masse§Ground", // J2-14
+    18:"D10: UART0-Senden (TXD0, GPIO1), am USB-Seriell-Wandler CP2102§D10: UART0 transmit (TXD0, GPIO1), to the CP2102 USB-serial bridge", // J2-13
+    19:"D9: UART0-Empfang (RXD0, GPIO3), am USB-Seriell-Wandler CP2102§D9: UART0 receive (RXD0, GPIO3), to the CP2102 USB-serial bridge", // J2-12
+    20:"D8: GPIO15, HSPI-CS, TXD2; Strapping-Pin: muss beim Start Low sein (Pull-down 12 kΩ)§D8: GPIO15, HSPI CS, TXD2; strapping pin: must be low at boot (12 kΩ pull-down)", // J2-11
+    21:"D7: GPIO13, HSPI-MOSI, RXD2§D7: GPIO13, HSPI MOSI, RXD2", // J2-10
+    22:"D6: GPIO12, HSPI-MISO§D6: GPIO12, HSPI MISO", // J2-9
+    23:"D5: GPIO14, HSPI-Takt§D5: GPIO14, HSPI clock", // J2-8
+    24:"Masse§Ground", // J2-7
+    25:"3,3 V vom Regler (Ausgang)§3.3 V from the regulator (output)", // J2-6
+    26:"D4: GPIO2, TXD1; Strapping-Pin: muss beim Start High sein (Pull-up 12 kΩ)§D4: GPIO2, TXD1; strapping pin: must be high at boot (12 kΩ pull-up)", // J2-5
+    27:"D3: GPIO0, Taste FLASH; Strapping-Pin: Low beim Start = Flash-Modus, High = Normalbetrieb (Pull-up 12 kΩ)§D3: GPIO0, FLASH button; strapping pin: low at boot = flash mode, high = normal run (12 kΩ pull-up)", // J2-4
+    28:"D2: GPIO4 (Arduino-Core: I²C SDA)§D2: GPIO4 (Arduino core: I²C SDA)", // J2-3
+    29:"D1: GPIO5 (Arduino-Core: I²C SCL)§D1: GPIO5 (Arduino core: I²C SCL)", // J2-2
+    30:"D0: GPIO16 (WAKE), blaue LED LED1 (low-aktiv); nur einfacher Ein-/Ausgang, kein Interrupt/PWM/I²C; für Deep-Sleep-Wecken mit RST verbinden§D0: GPIO16 (WAKE), blue LED LED1 (active low); plain I/O only, no interrupt/PWM/I²C; connect to RST for deep-sleep wake-up"}, // J2-1
+ t:["ESP8266-Entwicklungsboard","ESP8266 development board"],
+ d:["Offenes Entwicklungsboard mit dem Modul ESP-12E (ESP8266, 4 MB Flash), USB-Seriell-Wandler CP2102 an Micro-USB, Regler NCP1117 für 3,3 V und Tasten RST und FLASH; die Programmierschaltung setzt Reset und GPIO0 über DTR/RTS automatisch. Die Pins heißen D0–D10 wie bei Arduino, die Logik arbeitet mit 3,3 V.",
+    "Open development board with the ESP-12E module (ESP8266, 4 MB flash), CP2102 USB-serial bridge on micro-USB, NCP1117 3.3 V regulator and RST and FLASH buttons; the auto-program circuit drives reset and GPIO0 from DTR/RTS. The pins are named D0–D10 like on an Arduino, logic is 3.3 V."],
+ u:["WLAN-Projekte mit NodeMCU-Lua, Arduino oder MicroPython auf dem Steckbrett.","Wi-Fi projects with NodeMCU Lua, Arduino or MicroPython on a breadboard."]},
+{id:"D1 mini",s:"mod",c:"esp",pk:"Board",mcu:"ESP8266EX",usb:"L",ant:"R",
+ v:{n:"WEMOS LOLIN D1 mini V3.1.0 (Pin-Tabelle) / V4.0.0 (Pinbild, Schaltplan sch_d1_mini_v4.0.0)",q:"https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html",d:"2026-12-03"},
+ p:"3V3|D8 GPIO15 SS|D7 GPIO13 MOSI|D6 GPIO12 MISO|D5 GPIO14 SCK|D0 GPIO16|A0|~RST"
+  +"|5V|GND|D4 GPIO2 LED|D3 GPIO0|D2 GPIO4 SDA|D1 GPIO5 SCL|RX GPIO3|TX GPIO1",
+ hd:[["T",8,"J2§J2"],["B",8,"J3§J3"]],
+ f:{1:"3,3 V vom Regler (Ausgang; alle I/O arbeiten mit 3,3 V)§3.3 V from the regulator (output; all I/O run at 3.3 V)", // J2-8
+    2:"D8: GPIO15, SPI-SS; Strapping-Pin: muss beim Start Low sein (Pull-down 10 kΩ auf dem Board)§D8: GPIO15, SPI SS; strapping pin: must be low at boot (10 kΩ pull-down on the board)", // J2-7
+    3:"D7: GPIO13, SPI-MOSI§D7: GPIO13, SPI MOSI", // J2-6
+    4:"D6: GPIO12, SPI-MISO§D6: GPIO12, SPI MISO", // J2-5
+    5:"D5: GPIO14, SPI-Takt (SCK)§D5: GPIO14, SPI clock (SCK)", // J2-4
+    6:"D0: GPIO16; einfacher Ein-/Ausgang ohne Interrupt/PWM/I²C/1-Wire; für Deep-Sleep-Wecken mit RST verbinden§D0: GPIO16; plain I/O without interrupt/PWM/I²C/1-wire; connect to RST for deep-sleep wake-up", // J2-3
+    7:"Analogeingang (ADC, TOUT über Spannungsteiler), max. 3,2 V§Analogue input (ADC, TOUT via divider), max. 3.2 V", // J2-2
+    8:"Reset, low-aktiv (EXT_RSTB), Taste RESET/RST§Reset, active low (EXT_RSTB), RESET/RST button", // J2-1
+    9:"5 V von USB (V4: VBUS) bzw. Versorgungseingang 5 V für den 3,3-V-Regler§5 V from USB (V4: VBUS) or 5 V supply input for the 3.3 V regulator", // J3-8
+    10:"Masse (Aufdruck G bzw. GND)§Ground (marked G or GND)", // J3-7
+    11:"D4: GPIO2, eingebaute LED (BUILTIN_LED, low-aktiv); Strapping-Pin: muss beim Start High sein (Pull-up 10 kΩ)§D4: GPIO2, built-in LED (BUILTIN_LED, active low); strapping pin: must be high at boot (10 kΩ pull-up)", // J3-6
+    12:"D3: GPIO0; Strapping-Pin: Low beim Start = Flash-Modus (Pull-up 10 kΩ; die USB-Schaltung setzt ihn zum Hochladen automatisch)§D3: GPIO0; strapping pin: low at boot = flash mode (10 kΩ pull-up; the USB circuit drives it automatically for uploads)", // J3-5
+    13:"D2: GPIO4, I²C SDA§D2: GPIO4, I²C SDA", // J3-4
+    14:"D1: GPIO5, I²C SCL§D1: GPIO5, I²C SCL", // J3-3
+    15:"UART0-Empfang (RXD, GPIO3), am USB-Seriell-Wandler CH340§UART0 receive (RXD, GPIO3), to the CH340 USB-serial bridge", // J3-2
+    16:"UART0-Senden (TXD, GPIO1), am USB-Seriell-Wandler CH340§UART0 transmit (TXD, GPIO1), to the CH340 USB-serial bridge"}, // J3-1
+ t:["Kleines ESP8266-Board","Small ESP8266 board"],
+ d:["Sehr kleines WLAN-Board (34,2 × 25,6 mm) mit ESP8266EX und 4 MB Flash, USB-Seriell-Wandler CH340 und 3,3-V-Regler; 11 digitale I/O (Interrupt, PWM, I²C, 1-Wire außer D0) und ein Analogeingang bis 3,2 V. Aufsteckplatinen („Shields“) passen auf die beiden 8-poligen Leisten; Version 4 hat USB-C und zusätzlich einen I²C-Stecker.",
+    "Very small Wi-Fi board (34.2 × 25.6 mm) with ESP8266EX and 4 MB flash, CH340 USB-serial bridge and 3.3 V regulator; 11 digital I/O (interrupt, PWM, I²C, 1-wire except D0) and one analogue input up to 3.2 V. Shields plug onto the two 8-pin headers; version 4 has USB-C and an extra I²C connector."],
+ u:["Kompakte WLAN-Sensoren und -Aktoren, Hausautomation, Projekte mit Aufsteckplatinen.","Compact Wi-Fi sensors and actuators, home automation, projects with shields."]},
+{id:"ESP32-DevKitC",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-WROOM-32E",usb:"L",ant:"R",
+ v:{n:"Espressif ESP32-DevKitC V4 User Guide (esp-dev-kits, Header Block J2/J3)",q:"https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",d:"2026-12-03"},
+ p:"5V|CMD GPIO11|D3 GPIO10|D2 GPIO9|GPIO13|GND|GPIO12 MTDI|GPIO14|GPIO27|GPIO26 DAC2|GPIO25 DAC1|GPIO33|GPIO32|GPIO35|GPIO34|VN GPIO39|VP GPIO36|EN|3V3"
+  +"|CLK GPIO6|D0 GPIO7|D1 GPIO8|GPIO15 MTDO|GPIO2|GPIO0 BOOT|GPIO4|GPIO16|GPIO17|GPIO5 SS|GPIO18 SCK|GPIO19 MISO|GND|GPIO21 SDA|RX GPIO3|TX GPIO1|GPIO22 SCL|GPIO23 MOSI|GND",
+ hd:[["T",19,"J2§J2"],["B",19,"J3§J3"]],
+ f:{1:"5-V-Versorgung (Eingang/Ausgang); nur eine Versorgungsart gleichzeitig: USB, 5V/GND oder 3V3/GND§5 V supply (input/output); use only one supply at a time: USB, 5V/GND or 3V3/GND", // J2-19
+    2:"GPIO11, SD_CMD – intern für den SPI-Flash, nicht verwenden§GPIO11, SD_CMD – used internally for the SPI flash, do not use", // J2-18
+    3:"GPIO10, SD_DATA3 – intern für den SPI-Flash, nicht verwenden§GPIO10, SD_DATA3 – used internally for the SPI flash, do not use", // J2-17
+    4:"GPIO9, SD_DATA2 – intern für den SPI-Flash, nicht verwenden§GPIO9, SD_DATA2 – used internally for the SPI flash, do not use", // J2-16
+    5:"GPIO13, ADC2_CH4, Touch 4, JTAG MTCK§GPIO13, ADC2_CH4, touch 4, JTAG MTCK", // J2-15
+    6:"Masse§Ground", // J2-14
+    7:"GPIO12, ADC2_CH5, Touch 5, JTAG MTDI; Strapping-Pin: Spannung des Flash-LDO (VDD_SDIO), beim Start Low lassen (interner Pull-down)§GPIO12, ADC2_CH5, touch 5, JTAG MTDI; strapping pin: flash LDO voltage (VDD_SDIO), keep low at boot (internal pull-down)", // J2-13
+    8:"GPIO14, ADC2_CH6, Touch 6, JTAG MTMS§GPIO14, ADC2_CH6, touch 6, JTAG MTMS", // J2-12
+    9:"GPIO27, ADC2_CH7, Touch 7§GPIO27, ADC2_CH7, touch 7", // J2-11
+    10:"GPIO26, ADC2_CH9, DAC-Ausgang 2§GPIO26, ADC2_CH9, DAC output 2", // J2-10
+    11:"GPIO25, ADC2_CH8, DAC-Ausgang 1§GPIO25, ADC2_CH8, DAC output 1", // J2-9
+    12:"GPIO33, ADC1_CH5, Touch 8, 32-kHz-Quarz (XTAL_32K_N)§GPIO33, ADC1_CH5, touch 8, 32 kHz crystal (XTAL_32K_N)", // J2-8
+    13:"GPIO32, ADC1_CH4, Touch 9, 32-kHz-Quarz (XTAL_32K_P)§GPIO32, ADC1_CH4, touch 9, 32 kHz crystal (XTAL_32K_P)", // J2-7
+    14:"GPIO35, ADC1_CH7 – nur Eingang§GPIO35, ADC1_CH7 – input only", // J2-6
+    15:"GPIO34, ADC1_CH6 – nur Eingang§GPIO34, ADC1_CH6 – input only", // J2-5
+    16:"GPIO39 (SENSOR_VN), ADC1_CH3 – nur Eingang§GPIO39 (SENSOR_VN), ADC1_CH3 – input only", // J2-4
+    17:"GPIO36 (SENSOR_VP), ADC1_CH0 – nur Eingang§GPIO36 (SENSOR_VP), ADC1_CH0 – input only", // J2-3
+    18:"Chip-Freigabe CHIP_PU, High = Betrieb; Low bzw. Taste EN = Reset§Chip enable CHIP_PU, high = running; low or EN button = reset", // J2-2
+    19:"3,3-V-Versorgung (Ausgang des Reglers oder Eingang)§3.3 V supply (regulator output or input)", // J2-1
+    20:"GPIO6, SD_CLK – intern für den SPI-Flash, nicht verwenden§GPIO6, SD_CLK – used internally for the SPI flash, do not use", // J3-19
+    21:"GPIO7, SD_DATA0 – intern für den SPI-Flash, nicht verwenden§GPIO7, SD_DATA0 – used internally for the SPI flash, do not use", // J3-18
+    22:"GPIO8, SD_DATA1 – intern für den SPI-Flash, nicht verwenden§GPIO8, SD_DATA1 – used internally for the SPI flash, do not use", // J3-17
+    23:"GPIO15, ADC2_CH3, Touch 3, JTAG MTDO; Strapping-Pin: Boot-Meldungen auf U0TXD und SDIO-Timing (interner Pull-up)§GPIO15, ADC2_CH3, touch 3, JTAG MTDO; strapping pin: boot log on U0TXD and SDIO timing (internal pull-up)", // J3-16
+    24:"GPIO2, ADC2_CH2, Touch 2; Strapping-Pin (Boot-Modus): für den Download-Modus Low oder offen (interner Pull-down)§GPIO2, ADC2_CH2, touch 2; strapping pin (boot mode): low or floating for download mode (internal pull-down)", // J3-15
+    25:"GPIO0, ADC2_CH1, Touch 1; Strapping-Pin: Low beim Start = Download-Modus (Taste Boot halten, EN drücken), sonst interner Pull-up§GPIO0, ADC2_CH1, touch 1; strapping pin: low at boot = download mode (hold Boot, press EN), otherwise internal pull-up", // J3-14
+    26:"GPIO4, ADC2_CH0, Touch 0§GPIO4, ADC2_CH0, touch 0", // J3-13
+    27:"GPIO16 – nur bei ESP32-WROOM/-SOLO-1 frei; bei WROVER-Modulen intern für PSRAM belegt§GPIO16 – free only with ESP32-WROOM/-SOLO-1; reserved for PSRAM on WROVER modules", // J3-12
+    28:"GPIO17 – nur bei ESP32-WROOM/-SOLO-1 frei; bei WROVER-Modulen intern für PSRAM belegt§GPIO17 – free only with ESP32-WROOM/-SOLO-1; reserved for PSRAM on WROVER modules", // J3-11
+    29:"GPIO5, VSPI-SS; Strapping-Pin: SDIO-Timing (interner Pull-up)§GPIO5, VSPI SS; strapping pin: SDIO timing (internal pull-up)", // J3-10
+    30:"GPIO18, VSPI-Takt (SCK)§GPIO18, VSPI clock (SCK)", // J3-9
+    31:"GPIO19, VSPI-MISO§GPIO19, VSPI MISO", // J3-8
+    32:"Masse§Ground", // J3-7
+    33:"GPIO21, I²C SDA (Arduino-Voreinstellung)§GPIO21, I²C SDA (Arduino default)", // J3-6
+    34:"GPIO3, UART0-Empfang (U0RXD), am USB-Seriell-Wandler§GPIO3, UART0 receive (U0RXD), to the USB-serial bridge", // J3-5
+    35:"GPIO1, UART0-Senden (U0TXD), am USB-Seriell-Wandler§GPIO1, UART0 transmit (U0TXD), to the USB-serial bridge", // J3-4
+    36:"GPIO22, I²C SCL (Arduino-Voreinstellung)§GPIO22, I²C SCL (Arduino default)", // J3-3
+    37:"GPIO23, VSPI-MOSI§GPIO23, VSPI MOSI", // J3-2
+    38:"Masse§Ground"}, // J3-1
+ t:["ESP32-Entwicklungsboard von Espressif","Espressif ESP32 development board"],
+ d:["Referenzboard von Espressif mit Modul ESP32-WROOM-32E (Zweikern-Xtensa bis 240 MHz, WLAN, Bluetooth Classic und BLE, 4 MB Flash), USB-Seriell-Wandler an Micro-USB und Tasten EN (Reset) und Boot. Fast alle Modulpins liegen auf zwei 19-poligen Leisten; die sechs Flash-Pins (CLK, D0–D3, CMD) bei der USB-Buchse sind belegt. GPIO34–39 sind reine Eingänge.",
+    "Espressif reference board with the ESP32-WROOM-32E module (dual-core Xtensa up to 240 MHz, Wi-Fi, Bluetooth Classic and BLE, 4 MB flash), USB-serial bridge on micro-USB and EN (reset) and Boot buttons. Almost all module pins are on two 19-pin headers; the six flash pins (CLK, D0–D3, CMD) next to the USB socket are in use. GPIO34–39 are input only."],
+ u:["Entwicklung mit ESP-IDF, Arduino oder MicroPython; WLAN-/Bluetooth-Projekte auf dem Steckbrett.","Development with ESP-IDF, Arduino or MicroPython; Wi-Fi/Bluetooth projects on a breadboard."]},
+{id:"ESP32-C3-DevKitM-1",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-C3-MINI-1",usb:"L",ant:"R",
+ v:{n:"Espressif ESP32-C3-DevKitM-1 User Guide (esp-dev-kits, Header Block J1/J3)",q:"https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html",d:"2026-12-03"},
+ p:"GND|5V|5V|GND|GPIO10|GPIO1|GPIO0|GND|RST|GND|GPIO3|GPIO2|3V3|3V3|GND"
+  +"|GND|GPIO19 USB_D+|GPIO18 USB_D-|GND|GPIO4|GPIO5|GPIO6|GPIO7|GND|GPIO8 LED|GPIO9 BOOT|GND|RX GPIO20|TX GPIO21|GND",
+ hd:[["T",15,"J1§J1"],["B",15,"J3§J3"]],
+ f:{1:"Masse§Ground", // J1-15
+    2:"5-V-Versorgung (von USB bzw. Eingang für den 3,3-V-Regler)§5 V supply (from USB or input to the 3.3 V regulator)", // J1-14
+    3:"5-V-Versorgung (von USB bzw. Eingang für den 3,3-V-Regler)§5 V supply (from USB or input to the 3.3 V regulator)", // J1-13
+    4:"Masse§Ground", // J1-12
+    5:"GPIO10, FSPICS0§GPIO10, FSPICS0", // J1-11
+    6:"GPIO1, ADC1_CH1, 32-kHz-Quarz (XTAL_32K_N)§GPIO1, ADC1_CH1, 32 kHz crystal (XTAL_32K_N)", // J1-10
+    7:"GPIO0, ADC1_CH0, 32-kHz-Quarz (XTAL_32K_P)§GPIO0, ADC1_CH0, 32 kHz crystal (XTAL_32K_P)", // J1-9
+    8:"Masse§Ground", // J1-8
+    9:"Reset/Chip-Freigabe (CHIP_PU): High = Betrieb, Low bzw. Taste RST = Reset§Reset/chip enable (CHIP_PU): high = running, low or RST button = reset", // J1-7
+    10:"Masse§Ground", // J1-6
+    11:"GPIO3, ADC1_CH3§GPIO3, ADC1_CH3", // J1-5
+    12:"GPIO2, ADC1_CH2, FSPIQ; Strapping-Pin (Boot-Konfiguration)§GPIO2, ADC1_CH2, FSPIQ; strapping pin (boot configuration)", // J1-4
+    13:"3,3-V-Versorgung§3.3 V supply", // J1-3
+    14:"3,3-V-Versorgung§3.3 V supply", // J1-2
+    15:"Masse§Ground", // J1-1
+    16:"Masse§Ground", // J3-15
+    17:"GPIO19, USB D+ (eingebautes USB-Serial/JTAG des ESP32-C3)§GPIO19, USB D+ (built-in USB Serial/JTAG of the ESP32-C3)", // J3-14
+    18:"GPIO18, USB D− (eingebautes USB-Serial/JTAG des ESP32-C3)§GPIO18, USB D− (built-in USB Serial/JTAG of the ESP32-C3)", // J3-13
+    19:"Masse§Ground", // J3-12
+    20:"GPIO4, ADC1_CH4, FSPIHD, JTAG MTMS§GPIO4, ADC1_CH4, FSPIHD, JTAG MTMS", // J3-11
+    21:"GPIO5, ADC2_CH0, FSPIWP, JTAG MTDI§GPIO5, ADC2_CH0, FSPIWP, JTAG MTDI", // J3-10
+    22:"GPIO6, FSPICLK, JTAG MTCK§GPIO6, FSPICLK, JTAG MTCK", // J3-9
+    23:"GPIO7, FSPID, JTAG MTDO§GPIO7, FSPID, JTAG MTDO", // J3-8
+    24:"Masse§Ground", // J3-7
+    25:"GPIO8, adressierbare RGB-LED auf dem Board; Strapping-Pin (Boot-Meldungen; für den Download-Modus High)§GPIO8, addressable RGB LED on the board; strapping pin (boot log; high for download mode)", // J3-6
+    26:"GPIO9, Taste Boot; Strapping-Pin: Low beim Start = Download-Modus (Boot halten, RST drücken), sonst interner Pull-up§GPIO9, Boot button; strapping pin: low at boot = download mode (hold Boot, press RST), otherwise internal pull-up", // J3-5
+    27:"Masse§Ground", // J3-4
+    28:"GPIO20, UART0-Empfang (U0RXD), am USB-Seriell-Wandler§GPIO20, UART0 receive (U0RXD), to the USB-serial bridge", // J3-3
+    29:"GPIO21, UART0-Senden (U0TXD), am USB-Seriell-Wandler§GPIO21, UART0 transmit (U0TXD), to the USB-serial bridge", // J3-2
+    30:"Masse§Ground"}, // J3-1
+ t:["ESP32-C3-Entwicklungsboard von Espressif","Espressif ESP32-C3 development board"],
+ d:["Einsteigerboard von Espressif mit Modul ESP32-C3-MINI-1 (RISC-V-Einkern bis 160 MHz, WLAN, Bluetooth LE 5, 4 MB Flash im Chipgehäuse), USB-Seriell-Wandler an Micro-USB, 5-V-auf-3,3-V-Regler, RGB-LED an GPIO8 und Tasten Boot und Reset. Alle freien GPIOs liegen auf zwei 15-poligen Leisten.",
+    "Espressif entry-level board with the ESP32-C3-MINI-1 module (single-core RISC-V up to 160 MHz, Wi-Fi, Bluetooth LE 5, 4 MB flash in the chip package), USB-serial bridge on micro-USB, 5 V to 3.3 V regulator, RGB LED on GPIO8 and Boot and Reset buttons. All free GPIOs are on two 15-pin headers."],
+ u:["Kostengünstige WLAN-/BLE-Projekte mit ESP-IDF, Arduino oder MicroPython.","Low-cost Wi-Fi/BLE projects with ESP-IDF, Arduino or MicroPython."]},
 ];
 // ───────────── Zeichnen: Anschlussbild mit Innenleben (SVG) ─────────────
 // Gattersymbole nach DIN EN 60617 (Rechteck mit Funktionszeichen), Farben aus CSS-Variablen
@@ -2327,8 +2669,97 @@ DRAW["7451"]=Object.assign((g,x0,x1,yRow)=>{
   {P:40,extra:0,bw:300});
 
 
+
+// ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
+//    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
+const ROWPK=/^(TO-220|TO-92|SOT-223)/;
+function drawRow(chip,opt={}){
+  const names=pinNames(chip),n=names.length,pk=chip.pk,fs=8;
+  const pitch=n>3?46:56,tw=(n-1)*pitch,bodyW=Math.max(tw+64,180),M=26,x0=M;
+  const top=pk.startsWith("TO-220")?54:pk==="SOT-223"?34:14,bh=116,plen=30;
+  const W=bodyW+2*M,Hh=top+bh+plen+22,xs=i=>x0+(bodyW-tw)/2+i*pitch,yb=top+bh;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const ana=!!chip.an,io=simInputs(chip);
+  // Kühlfahne (TO-220) bzw. Tab (SOT-223)
+  if(chip.tab||pk.startsWith("TO-220")||pk==="SOT-223"){const tl=chip.tab?`Kühlfahne: ${chip.tab}§Tab: ${chip.tab}`:"";
+    if(pk.startsWith("TO-220")){el("rect",{x:x0+10,y:6,width:bodyW-20,height:top,class:"tab"},g);el("circle",{cx:x0+bodyW/2,cy:6+(top-6)/2,r:9,class:"hole"},g);
+      if(tl)bi(g,tl,{x:x0+bodyW/2+16,y:6+(top-6)/2+3,class:"tabt"})}
+    else{const w=Math.min(bodyW-40,tw+40);el("rect",{x:x0+(bodyW-w)/2,y:6,width:w,height:top,class:"tab"},g);if(tl)bi(g,tl,{x:x0+bodyW/2,y:6+(top-6)/2+3,class:"tabt","text-anchor":"middle"})}}
+  // Gehäuse
+  if(pk==="TO-92")el("path",{d:`M${x0},${yb} V${top+34} A${bodyW/2},${30} 0 0 1 ${x0+bodyW},${top+34} V${yb} Z`,class:"body"},g);
+  else el("rect",{x:x0,y:top,width:bodyW,height:bh,class:"body"},g);
+  // Block mit Titel und Anschlussnamen unten
+  const bx=x0+16,bw=bodyW-32,by=top+(pk==="TO-92"?40:16),bb=yb-26;
+  el("rect",{x:bx,y:by,width:bw,height:bb-by,class:"eb"},g);
+  const e=(chip.e||[])[0]||[chip.id];bi(g,e[0],{x:bx+bw/2,y:by+14,class:"et","text-anchor":"middle"});
+  (e[3]||[]).forEach((t,i)=>bi(g,t,{x:bx+bw/2,y:by+28+i*11,class:"ep","font-size":7.5,"text-anchor":"middle"}));
+  for(let i=0;i<n;i++){const x=xs(i),inp=io.has(i+1);
+    label(g,names[i],x,bb-5,"middle",7.5,"ep");
+    el("line",{x1:x,y1:bb,x2:x,y2:yb,class:"w","data-n":i+1},g);
+    el("rect",{x:x-3.5,y:yb,width:7,height:plen,class:"pin"+(inp?" inp":""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
+    el("text",{x,y:yb+plen+13,"text-anchor":"middle",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1;
+    if(inp)el("rect",{x:x-pitch/2+2,y:bb-14,width:pitch-4,height:Hh-bb+14,class:"hit","data-p":i+1},g)}
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
+// ── Boards und Module: Draufsicht mit Stiftleisten (chip.hd = [[Kante, Anzahl, Name], …], Kanten L/R von oben, T/B von links,
+//    L2/R2/T2/B2 = innere Reihe einer Doppelleiste). Beschriftung außen, innere Reihe innen; Hauptchip (mcu), USB-Buchse (usb), Antenne (ant)
+function drawBoard(chip){
+  const names=pinNames(chip),n=names.length,fs=8,cw=fs*MONO,P=19,G=16,pad=14;
+  let k=0;const S={};chip.hd.forEach(([sd,cnt])=>{(S[sd]=S[sd]||[]).push({i0:k,cnt});k+=cnt});
+  const len=sd=>(S[sd]||[]).reduce((a,h)=>a+h.cnt*P,0)+Math.max(0,(S[sd]||[]).length-1)*G;
+  const lab=sd=>Math.max(0,...(S[sd]||[]).flatMap(h=>names.slice(h.i0,h.i0+h.cnt).map(s=>plain(s).length)))*cw;
+  const out=sd=>S[sd]?lab(sd)+10:6;                                   // Platz für Beschriftung außen
+  const inn=sd=>(S[sd]?P:0)+(S[sd+"2"]?P+lab(sd+"2")+8:0);           // Platz innen für Leiste(n)
+  const core=chip.ant?96:76;
+  const bw=Math.max(Math.max(len("T"),len("B"),len("T2"),len("B2"))+inn("L")+inn("R")+2*pad,inn("L")+inn("R")+core+2*pad+20,150);
+  const bh=Math.max(Math.max(len("L"),len("R"),len("L2"),len("R2"))+inn("T")+inn("B")+2*pad,inn("T")+inn("B")+core+2*pad,110);
+  const usbOut=(sd,o)=>chip.usb===sd&&!S[sd]?o:0;
+  const mL=out("L")+usbOut("L",10),mR=out("R")+usbOut("R",10),mT=out("T")+usbOut("T",10)+2,mB=out("B")+usbOut("B",10)+2;
+  const W=bw+mL+mR,Hh=bh+mT+mB,bx=mL,by=mT;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  el("rect",{x:bx,y:by,width:bw,height:bh,rx:9,class:"pcb"},g);
+  // freie Innenfläche
+  const fx0=bx+inn("L")+pad,fx1=bx+bw-inn("R")-pad,fy0=by+inn("T")+pad,fy1=by+bh-inn("B")-pad;
+  // USB-Buchse an der Kante, Antenne an der gegenüberliegenden oder angegebenen Kante
+  if(chip.usb){const sd=chip.usb,hz=sd==="L"||sd==="R",w=hz?26:34,h=hz?34:26,cx=(fx0+fx1)/2,cy=(fy0+fy1)/2;
+    const x=sd==="L"?bx-(S.L?-4:10):sd==="R"?bx+bw-w+(S.R?-4:10):cx-w/2,y=sd==="T"?by-(S.T?-4:10):sd==="B"?by+bh-h+(S.B?-4:10):cy-h/2;
+    el("rect",{x,y,width:w,height:h,rx:2,class:"usb"},g);el("text",{x:x+w/2,y:y+h/2+3,"text-anchor":"middle",class:"brdt"},g).textContent="USB"}
+  let ax0=fx0,ax1=fx1,ay0=fy0,ay1=fy1;
+  if(chip.ant){const sd=chip.ant,d=30;let x,y,w,h;
+    if(sd==="R"){x=fx1-d;y=fy0;w=d;h=fy1-fy0;ax1=x-8}else if(sd==="L"){x=fx0;y=fy0;w=d;h=fy1-fy0;ax0=x+d+8}
+    else if(sd==="T"){x=fx0;y=fy0;w=fx1-fx0;h=d;ay0=y+d+8}else{x=fx0;y=fy1-d;w=fx1-fx0;h=d;ay1=y-8}
+    // Leiterbahnantenne als Mäander
+    let dd="";const hz=sd==="T"||sd==="B",N=hz?Math.max(3,Math.floor(w/12)):Math.max(3,Math.floor(h/12));
+    for(let i=0;i<=N;i++){if(hz){const xx=x+4+i*(w-8)/N;dd+=(i?`L${xx},${i%2?y+4:y+h-4}`:`M${xx},${y+h-4}`)+`L${xx},${i%2?y+h-4:y+4}`}
+      else{const yy=y+4+i*(h-8)/N;dd+=(i?`L${i%2?x+4:x+w-4},${yy}`:`M${x+w-4},${yy}`)+`L${i%2?x+w-4:x+4},${yy}`}}
+    el("path",{d:dd,class:"ant"},g)}
+  if(chip.mcu){const sz=Math.max(40,Math.min(76,ax1-ax0-8,ay1-ay0-8)),cx=(ax0+ax1)/2,cy=(ay0+ay1)/2;
+    el("rect",{x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,rx:2,class:"eb"},g);
+    const parts=chip.mcu.length*5.2>sz-6?chip.mcu.split(/(?<=-)/):[chip.mcu];
+    parts.forEach((t,i)=>el("text",{x:cx,y:cy+3+(i-(parts.length-1)/2)*10,"text-anchor":"middle",class:"brdt"},g).textContent=t)}
+  // Stiftleisten
+  const edge=sd=>sd[0],inner=sd=>sd.length>1;
+  for(const sd in S){const e=edge(sd),hz=e==="T"||e==="B",L0=len(sd);
+    const a0=hz?fx0-pad+(fx1-fx0+2*pad-L0)/2:fy0-pad+(fy1-fy0+2*pad-L0)/2;
+    let pos=a0;
+    S[sd].forEach(h=>{const row=inner(sd)?1.5*P:P/2,c0=e==="L"?bx+row:e==="R"?bx+bw-row:e==="T"?by+row:by+bh-row;
+      const fr=hz?{x:pos+1,y:c0-P/2+1,width:h.cnt*P-2,height:P-2}:{x:c0-P/2+1,y:pos+1,width:P-2,height:h.cnt*P-2};
+      el("rect",{...fr,rx:2,class:"hdr"},g);
+      for(let j=0;j<h.cnt;j++){const i=h.i0+j,q=pos+P/2+j*P,x=hz?q:c0,y=hz?c0:q;
+        el("rect",{x:x-3.5,y:y-3.5,width:7,height:7,class:"pad","data-n":i+1},g);
+        const nm=names[i];
+        if(hz){const yy=inner(sd)?(e==="T"?c0+P/2+4:c0-P/2-4):(e==="T"?by-5:by+bh+5),anc=(e==="T")!==inner(sd)?"start":"end";
+          const r=el("g",{transform:`rotate(-90 ${x} ${yy})`},g);label(r,nm,x,yy+3,anc,fs,"pn")}
+        else{const xx=inner(sd)?(e==="L"?c0+P/2+4:c0-P/2-4):(e==="L"?bx-5:bx+bw+5),anc=(e==="L")===inner(sd)?"start":"end";
+          label(g,nm,xx,y+3,anc,fs,"pn")}}
+      pos+=h.cnt*P+G})}
+  return svg}
+
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
+  if(chip.hd)return drawBoard(chip);
+  if(ROWPK.test(chip.pk||""))return drawRow(chip,opt);
   const names=pinNames(chip),n=names.length,rows=n/2;
   const isW=wired(chip,n);
   const es=chip.e||(chip.g&&!isW?gatesAsBlocks(chip):null);
@@ -2942,6 +3373,34 @@ def("LM358",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={},top=I["V+
   for(const u of ["1","2"])o[u+"OUT"]=Math.max(0,Math.min(top,1e5*(I[u+"IN+"]-I[u+"IN−"])));return o}});
 def("4016 4066",{i:L("VDD,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
 
+// ── Pegelwandler und Spannungsregler (Bereich 8)
+// TXS0108E (TI SCES642L) / TXB0108 (TI SCES643L): richtungsunabhängig, nur Richtung A → B simuliert; OE = 0: alle Anschlüsse hochohmig
+def("TXS0108E TXB0108",{i:L("OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
+  for(let k=1;k<=8;k++)o["B"+k]=I.OE?I["A"+k]:"z";return o}});
+// PCA9306 (TI SCPS113O): EN = 1 → SCL1/SDA1 mit SCL2/SDA2 verbunden (Pull-ups auf beiden Seiten angenommen), EN = 0 → getrennt; nur Richtung 1 → 2
+def("PCA9306",{i:L("EN,SCL1,SDA1"),f:I=>({SCL2:I.EN?I.SCL1:"z",SDA2:I.EN?I.SDA1:"z"})});
+// 74LVC245A (TI SCAS218X): Funktion wie 74245, nur Richtung A → B simuliert
+def("74LVC245A",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:(...a)=>SIM["74245"].f(...a)});
+// MAX3232 (TI SLLS410O): Sender und Empfänger invertierend (Logikpegel; RS-232-Spannungen nicht nachgebildet)
+def("MAX3232",{i:L("DIN1,DIN2,RIN1,RIN2"),f:I=>({DOUT1:+!I.DIN1,DOUT2:+!I.DIN2,ROUT1:+!I.RIN1,ROUT2:+!I.RIN2})});
+// LM7805 (TI SNOSBT0L, 6.6): VO 5 V typ.; Dropout 2 V typ. (TJ = 25 °C, IO = 1 A) → unter VIN = 7 V folgt VOUT ≈ VIN − 2 V
+def("7805",{i:["INPUT"],f:I=>({OUTPUT:I.INPUT>=7?5:Math.max(0,I.INPUT-2)})});
+// LM317 (TI SLVS044Z, Gl. 2): VOUT = 1,25 V·(1 + R2/R1) + IADJ·R2, IADJ typ. 50 µA; Dropout ≈ 2 V (Bild 6-18, IO = 1 A, 25 °C);
+// ADJUST = VOUT − 1,25 V (in Regelung), sonst Teiler VOUT·R2/(R1 + R2)
+def("LM317",{i:["INPUT","R1","R2"],f:I=>{const v=Math.max(0,Math.min(1.25*(1+I.R2/I.R1)+50e-6*I.R2,I.INPUT-2));
+  return {OUTPUT:v,ADJUST:Math.max(0,v-Math.min(1.25,v*I.R1/(I.R1+I.R2)))}}});
+// AMS1117-3.3 (AMS DS1117): VOUT 3,3 V; Dropout 1,1 V typ. (max. 1,3 V) bei IOUT = 0,8 A → unter VIN = 4,4 V folgt VOUT ≈ VIN − 1,1 V
+def("AMS1117",{i:["VIN"],f:I=>({VOUT:I.VIN>=4.4?3.3:Math.max(0,I.VIN-1.1)})});
+// LM2596-ADJ (TI SNVS124G): VOUT = 1,23 V·(1 + R2/R1) (Gl. 5); höchstens VIN − VSAT (VSAT 1,16 V typ. bei 3 A, Tastgrad bis 100 %);
+// ~ON/OFF über ≈ 1,3 V schaltet ab (Tabelle 6-1); Tastgrad ≈ (VOUT + VD)/(VIN − VSAT + VD), VD = 0,5 V (Gl. 8); FEEDBACK = VOUT·R1/(R1 + R2)
+def("LM2596",{i:["VIN","~ON/OFF","R1","R2"],f:I=>{if(I["~ON/OFF"]>1.3)return {VOUT:0,FEEDBACK:0,D:0};
+  const v=Math.max(0,Math.min(1.23*(1+I.R2/I.R1),I.VIN-1.16));
+  return {VOUT:v,FEEDBACK:v*I.R1/(I.R1+I.R2),D:Math.min(100,(v+0.5)/(I.VIN-1.16+0.5)*100)}}});
+// TL431 (onsemi TL431/D, Kennwerte S. 2–3): VKA = Vref·(1 + R1/R2) + Iref·R1, Vref 2,495 V, Iref 1,8 µA typ.; VKA bis 36 V;
+// Speisung über Vorwiderstand aus V+: liegt V+ unter dem Sollwert, sperrt der TL431 (VKA ≈ V+, Teilerstrom vernachlässigt)
+def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=Math.min(s,I["V+"]);
+  return {CATHODE:k,REF:s>I["V+"]?k*I.R2/(I.R1+I.R2):2.495}}});
+
 // Live-Simulation an ein Schaltbild hängen
 // Gatterbausteine, die als Blöcke gezeichnet werden (Gatter über beide Gehäuseseiten, z. B. 7410, 7411, 7427):
 // Simulation direkt aus g, damit sie genauso bedienbar sind wie die verdrahtet gezeichneten Gatter
@@ -2989,7 +3448,8 @@ function makeSim(svg,chip,n,d){
     P.innerHTML=`<summary><span data-l="de">Simulation: Spannungen und Werte</span><span data-l="en">Simulation: voltages and values</span></summary><p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
     const labOf=k=>{const l=anSpec(A,AO,k).lab;return l?l.split("§"):[k,k]};
-    P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
+    const nwc=Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))));
+    P.style.setProperty("--nw",(Math.min(12,nwc)*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen, höchstens 12 Zeichen breit (längere umbrechen)   // Namensspalte nach längstem Namen
     // Gruppe: "~" Versorgung, "#" Beschaltung/Kennwerte (keine Pins), sonst Einheit nach Präfix
     const SUP=/^(V\+|V−|VCC|VDD|VS|VEE)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
@@ -3000,13 +3460,13 @@ function makeSim(svg,chip,n,d){
       g.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(g);grp[u]=g}
     for(const k in A){const r=document.createElement("label");r.className="anr";
       r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);
+      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);if(nwc>12)r.querySelector(".ann").classList.add("wrap");
       const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
       // logarithmische Balken (Bauteilwerte, Frequenzen): Regler läuft über log10
       inp.addEventListener("input",()=>{val[k]=anSpec(A,AO,k).log?+(10**+inp.value).toPrecision(3):+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
     for(const k in AO){const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);grp[unit(k)].append(r);rows[k]=r}
+      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);if(nwc>12)r.querySelector(".ann").classList.add("wrap");grp[unit(k)].append(r);rows[k]=r}
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:pin[k]?lv[pin[k]]:outv[k],sp=anSpec(A,AO,k),L=x=>Math.log10(x);
       if(inp){if(sp.log){inp.step=0.01;inp.min=L(lo);inp.max=L(hi);inp.value=L(v)}else{inp.min=lo;inp.max=hi;inp.value=v}}
       const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),f=x=>Math.max(0,Math.min(100,sp.log?(L(Math.max(x,1e-30))-L(lo))/((L(hi)-L(lo))||1)*100:(x-lo)/((hi-lo)||1)*100));
@@ -3286,10 +3746,12 @@ const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&qu
 const two=(de,en,tag="span",cls="")=>`<${tag}${cls?` class="${cls}"`:""} data-l="de">${esc(de)}</${tag}><${tag}${cls?` class="${cls}"`:""} data-l="en">${esc(en)}</${tag}>`;
 const ol=name=>esc(name).split(" ").map(t=>{const k=t.indexOf("~");return k<0?t:t.slice(0,k)+`<span class="ol">${t.slice(k+1).replace(/~/g,"")}</span>`}).join(" ");
 const ttl=x=>x.replace(/^~/,"");
+const cid=c=>c.id.replace(/\s+/g,"-");   // Sprungmarke (Boards haben Leerzeichen im Namen)
 const isLive=c=>!!SIM[c.id]||(wired(c,pinNames(c).length)&&!c.g.some(x=>x[0]==="opamp"||x[0]==="cmp"));
 // Warum ein Chip nicht simuliert wird (Hinweiskasten unter dem Schaltbild)
 const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Beschaltung ab und wird nicht nachgebildet.","The timing depends on the external RC network and is not modelled."]
  :c.c==="sw"||c.s==="analog"||c.id==="4046"?["Analoges Verhalten wird nicht simuliert.","Analogue behaviour is not simulated."]
+ :c.hd?["Boards und Module werden nicht simuliert – das Bild zeigt die Stiftleisten in der Draufsicht.","Boards and modules are not simulated – the drawing shows the pin headers in top view."]
  :c.s==="cpu"?["Prozessoren und Mikrocontroller werden nicht simuliert.","Processors and microcontrollers are not simulated."]
  :c.s==="mem"?["Speicher und Busbausteine (I²C, SPI, Datenbus) werden nicht simuliert.","Memory and bus devices (I²C, SPI, data bus) are not simulated."]
  :c.s==="iface"?["Treiber, Optokoppler und Schnittstellenbausteine werden nicht simuliert.","Drivers, optocouplers and interface devices are not simulated."]
@@ -3299,15 +3761,15 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
 {let navH="",secH="";
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   const cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)),sub=cats.length>1;
-  navH+=`<a href="#kap${s.n}"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></a>`;
+  navH+=`<a href="#kap${s.n}"${s.sep?' class="navsep"':''}><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></a>`;
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=CATS[k];
    if(sub){navH+=`<a class="subnav" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="subnav" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${s.n}.${i+1} ${esc(en)}</h3><div class="subb">`}
    for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
-  secH+=`<div class="grp"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
- $("nav").querySelector('a[href="#kap8"]').insertAdjacentHTML("beforebegin",navH);
+  secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
+ $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("beforebegin",navH);
  $("kap1").parentNode.insertAdjacentHTML("afterend",secH)}
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
@@ -3315,10 +3777,15 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
  const half=n/2,side=(list,de,en)=>`<table class="pins"><caption>${two(de,en)}</caption><tr><th class="n">Pin</th><th>Name</th>${two("Funktion","Function","th")}</tr>`
   +list.map(i=>`<tr><td class="n">${i+1}</td><td class="pnm">${ol(nm[i])}</td>${two(fn[i][0],fn[i][1],"td","fn")}</tr>`).join("")+`</table>`;
  const L=R(0,half-1,i=>i),Rr=R(0,half-1,i=>n-1-i);
- const pins=side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
+ // Boards: eine Tabelle je Stiftleiste (Reihenfolge wie im Bild), einreihige Gehäuse: eine Tabelle
+ const dir={L:["von oben","top to bottom"],R:["von oben","top to bottom"],T:["von links","left to right"],B:["von links","left to right"]};
+ let k=0;const pins=c.hd?c.hd.map(([sd,cnt,lab])=>{const ix=R(0,cnt-1,i=>k+i),[de,en]=(lab||sd).split("§"),d=dir[sd[0]];k+=cnt;
+   return side(ix,`${de} (${d[0]})`,`${en||de} (${d[1]})`).replace(/<td class="n">(\d+)<\/td>/g,(m,x)=>`<td class="n">${+x-ix[0]}</td>`)}).join("")
+  :ROWPK.test(c.pk||"")?side(R(0,n-1,i=>i),`Pin 1–${n} von links (Vorderansicht)`,`Pins 1–${n} from the left (front view)`)
+  :side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
- return `<article class="chip" id="c-${esc(c.id)}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">DIP-${n}</span></div>
+ return `<article class="chip" id="c-${esc(cid(c))}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
@@ -3355,7 +3822,7 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
   td.append(s)})}
 
 // Kennzahlen und Suchliste
-$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
+$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("Simulationen","simulations")}</div>`;
 $("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}" label="${esc(c.t[0])}">`).join("");
 
 // Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –
@@ -3449,14 +3916,14 @@ function findChips(q){q=norm(q.trim());if(!q)return [];
  const words=q.split(/\s+/),score=e=>{let sc=0;for(const w of words){const wn=w.replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74");
    if(wn.length>1&&e.id.startsWith(wn))sc+=3;else if(e.t.includes(w))sc+=2;else if(e.x.includes(w))sc+=1;else return 0}return sc};
  return SIDX.map(e=>[e,score(e)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0].c)}
-function goChip(c){const a=$('c-'+c.id);openFor(a);$('q').blur();
+function goChip(c){const a=$('c-'+cid(c));openFor(a);$('q').blur();
  requestAnimationFrame(()=>{a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
-  a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');history.replaceState(null,'','#c-'+c.id);setTimeout(spy,600)})}
+  a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');history.replaceState(null,'','#c-'+cid(c));setTimeout(spy,600)})}
 $('find').onsubmit=e=>{e.preventDefault();const q=$('q').value,list=findChips(q),m=$('findmsg'),r=$('findres');r.innerHTML="";
  if(!list.length){m.textContent=root.lang==='en'?`No device found for “${q}”.`:`Kein Baustein zu „${q}“ gefunden.`;return}
  if(list.length===1){m.textContent="";goChip(list[0]);return}
  m.textContent=root.lang==='en'?`${list.length} devices found:`:`${list.length} Bausteine gefunden:`;
- r.innerHTML=list.map(c=>`<a href="#c-${esc(c.id)}" data-id="${esc(c.id)}"><b>${esc(c.id)}</b>${two(c.t[0],c.t[1])}</a>`).join("")};
+ r.innerHTML=list.map(c=>`<a href="#c-${esc(cid(c))}" data-id="${esc(c.id)}"><b>${esc(c.id)}</b>${two(c.t[0],c.t[1])}</a>`).join("")};
 $('findres').onclick=e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();goChip(CHIPS.find(c=>c.id===a.dataset.id))};
 $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
 </script>

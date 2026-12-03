@@ -478,6 +478,34 @@ def("LM358",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={},top=I["V+
   for(const u of ["1","2"])o[u+"OUT"]=Math.max(0,Math.min(top,1e5*(I[u+"IN+"]-I[u+"IN−"])));return o}});
 def("4016 4066",{i:L("VDD,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
 
+// ── Pegelwandler und Spannungsregler (Bereich 8)
+// TXS0108E (TI SCES642L) / TXB0108 (TI SCES643L): richtungsunabhängig, nur Richtung A → B simuliert; OE = 0: alle Anschlüsse hochohmig
+def("TXS0108E TXB0108",{i:L("OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
+  for(let k=1;k<=8;k++)o["B"+k]=I.OE?I["A"+k]:"z";return o}});
+// PCA9306 (TI SCPS113O): EN = 1 → SCL1/SDA1 mit SCL2/SDA2 verbunden (Pull-ups auf beiden Seiten angenommen), EN = 0 → getrennt; nur Richtung 1 → 2
+def("PCA9306",{i:L("EN,SCL1,SDA1"),f:I=>({SCL2:I.EN?I.SCL1:"z",SDA2:I.EN?I.SDA1:"z"})});
+// 74LVC245A (TI SCAS218X): Funktion wie 74245, nur Richtung A → B simuliert
+def("74LVC245A",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:(...a)=>SIM["74245"].f(...a)});
+// MAX3232 (TI SLLS410O): Sender und Empfänger invertierend (Logikpegel; RS-232-Spannungen nicht nachgebildet)
+def("MAX3232",{i:L("DIN1,DIN2,RIN1,RIN2"),f:I=>({DOUT1:+!I.DIN1,DOUT2:+!I.DIN2,ROUT1:+!I.RIN1,ROUT2:+!I.RIN2})});
+// LM7805 (TI SNOSBT0L, 6.6): VO 5 V typ.; Dropout 2 V typ. (TJ = 25 °C, IO = 1 A) → unter VIN = 7 V folgt VOUT ≈ VIN − 2 V
+def("7805",{i:["INPUT"],f:I=>({OUTPUT:I.INPUT>=7?5:Math.max(0,I.INPUT-2)})});
+// LM317 (TI SLVS044Z, Gl. 2): VOUT = 1,25 V·(1 + R2/R1) + IADJ·R2, IADJ typ. 50 µA; Dropout ≈ 2 V (Bild 6-18, IO = 1 A, 25 °C);
+// ADJUST = VOUT − 1,25 V (in Regelung), sonst Teiler VOUT·R2/(R1 + R2)
+def("LM317",{i:["INPUT","R1","R2"],f:I=>{const v=Math.max(0,Math.min(1.25*(1+I.R2/I.R1)+50e-6*I.R2,I.INPUT-2));
+  return {OUTPUT:v,ADJUST:Math.max(0,v-Math.min(1.25,v*I.R1/(I.R1+I.R2)))}}});
+// AMS1117-3.3 (AMS DS1117): VOUT 3,3 V; Dropout 1,1 V typ. (max. 1,3 V) bei IOUT = 0,8 A → unter VIN = 4,4 V folgt VOUT ≈ VIN − 1,1 V
+def("AMS1117",{i:["VIN"],f:I=>({VOUT:I.VIN>=4.4?3.3:Math.max(0,I.VIN-1.1)})});
+// LM2596-ADJ (TI SNVS124G): VOUT = 1,23 V·(1 + R2/R1) (Gl. 5); höchstens VIN − VSAT (VSAT 1,16 V typ. bei 3 A, Tastgrad bis 100 %);
+// ~ON/OFF über ≈ 1,3 V schaltet ab (Tabelle 6-1); Tastgrad ≈ (VOUT + VD)/(VIN − VSAT + VD), VD = 0,5 V (Gl. 8); FEEDBACK = VOUT·R1/(R1 + R2)
+def("LM2596",{i:["VIN","~ON/OFF","R1","R2"],f:I=>{if(I["~ON/OFF"]>1.3)return {VOUT:0,FEEDBACK:0,D:0};
+  const v=Math.max(0,Math.min(1.23*(1+I.R2/I.R1),I.VIN-1.16));
+  return {VOUT:v,FEEDBACK:v*I.R1/(I.R1+I.R2),D:Math.min(100,(v+0.5)/(I.VIN-1.16+0.5)*100)}}});
+// TL431 (onsemi TL431/D, Kennwerte S. 2–3): VKA = Vref·(1 + R1/R2) + Iref·R1, Vref 2,495 V, Iref 1,8 µA typ.; VKA bis 36 V;
+// Speisung über Vorwiderstand aus V+: liegt V+ unter dem Sollwert, sperrt der TL431 (VKA ≈ V+, Teilerstrom vernachlässigt)
+def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=Math.min(s,I["V+"]);
+  return {CATHODE:k,REF:s>I["V+"]?k*I.R2/(I.R1+I.R2):2.495}}});
+
 // Live-Simulation an ein Schaltbild hängen
 // Gatterbausteine, die als Blöcke gezeichnet werden (Gatter über beide Gehäuseseiten, z. B. 7410, 7411, 7427):
 // Simulation direkt aus g, damit sie genauso bedienbar sind wie die verdrahtet gezeichneten Gatter
@@ -525,7 +553,8 @@ function makeSim(svg,chip,n,d){
     P.innerHTML=`<summary><span data-l="de">Simulation: Spannungen und Werte</span><span data-l="en">Simulation: voltages and values</span></summary><p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
     const labOf=k=>{const l=anSpec(A,AO,k).lab;return l?l.split("§"):[k,k]};
-    P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
+    const nwc=Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))));
+    P.style.setProperty("--nw",(Math.min(12,nwc)*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen, höchstens 12 Zeichen breit (längere umbrechen)   // Namensspalte nach längstem Namen
     // Gruppe: "~" Versorgung, "#" Beschaltung/Kennwerte (keine Pins), sonst Einheit nach Präfix
     const SUP=/^(V\+|V−|VCC|VDD|VS|VEE)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
@@ -536,13 +565,13 @@ function makeSim(svg,chip,n,d){
       g.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(g);grp[u]=g}
     for(const k in A){const r=document.createElement("label");r.className="anr";
       r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);
+      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);if(nwc>12)r.querySelector(".ann").classList.add("wrap");
       const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
       // logarithmische Balken (Bauteilwerte, Frequenzen): Regler läuft über log10
       inp.addEventListener("input",()=>{val[k]=anSpec(A,AO,k).log?+(10**+inp.value).toPrecision(3):+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
     for(const k in AO){const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);grp[unit(k)].append(r);rows[k]=r}
+      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);if(nwc>12)r.querySelector(".ann").classList.add("wrap");grp[unit(k)].append(r);rows[k]=r}
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:pin[k]?lv[pin[k]]:outv[k],sp=anSpec(A,AO,k),L=x=>Math.log10(x);
       if(inp){if(sp.log){inp.step=0.01;inp.min=L(lo);inp.max=L(hi);inp.value=L(v)}else{inp.min=lo;inp.max=hi;inp.value=v}}
       const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),f=x=>Math.max(0,Math.min(100,sp.log?(L(Math.max(x,1e-30))-L(lo))/((L(hi)-L(lo))||1)*100:(x-lo)/((hi-lo)||1)*100));

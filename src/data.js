@@ -18,11 +18,14 @@ const SERIES = [
  {id:"analog", n:4, de:"Analog", en:"Analog",
   ide:"Timer, Operationsverstärker, Komparatoren sowie Audioverstärker, Tondecoder und LED-Balkenanzeige.", ien:"Timers, operational amplifiers, comparators plus an audio amplifier, a tone decoder and an LED bar driver."},
  {id:"iface", n:5, de:"Treiber und Schnittstellen", en:"Drivers and interfaces",
-  ide:"Leistungstreiber, Pegelwandler und Optokoppler.", ien:"Power drivers, level shifters and optocouplers."},
+  ide:"Leistungstreiber, Anzeigetreiber und Optokoppler.", ien:"Power drivers, display drivers and optocouplers."},
  {id:"mem", n:6, de:"Speicher und I²C-Bausteine", en:"Memory and I²C devices",
   ide:"Statischer RAM, EEPROM und Bausteine am I²C-Bus.", ien:"Static RAM, EEPROM and devices on the I²C bus."},
  {id:"cpu", n:7, de:"Prozessoren und Mikrocontroller", en:"Processors and microcontrollers",
   ide:"Vom Z80 bis zum ATmega328P des Arduino Uno.", ien:"From the Z80 to the ATmega328P of the Arduino Uno."},
+ {id:"mod", n:8, sep:true, de:"Pegelwandler, Regler und Boards", en:"Level shifters, regulators and boards",
+  ide:"Außerhalb der klassischen DIP-Reihen: Pegelwandler zwischen 1,8, 3,3 und 5 V, Spannungsregler im TO-220-, TO-92- oder SOT-223-Gehäuse sowie Arduino- und ESP-Boards mit ihren Stiftleisten – jeweils in der echten Bauform gezeichnet.",
+  ien:"Beyond the classic DIP families: level shifters between 1.8, 3.3 and 5 V, voltage regulators in TO-220, TO-92 or SOT-223 packages, and Arduino and ESP boards with their pin headers – each drawn in its real package."},
 ];
 const CATS = {
  gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],
@@ -30,7 +33,7 @@ const CATS = {
  reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
  bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"],
  timer:["Timer","Timers"], opamp:["Operationsverstärker","Operational amplifiers"], cmp:["Komparatoren","Comparators"],
- drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], lvl:["Pegelwandler","Level shifters"],
+ drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], lvl:["Pegelwandler","Level shifters"], vreg:["Spannungsregler und Referenzen","Voltage regulators and references"], ard:["Arduino-Boards","Arduino boards"], esp:["ESP-Module und -Boards","ESP modules and boards"],
  memory:["Speicher","Memory"], per:["Busbausteine (I²C, SPI)","Bus peripherals (I²C, SPI)"],
  cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"],
 };
@@ -1520,7 +1523,7 @@ const CHIPS = [
  t:["4-fach-Halbbrücke für Motoren","Quad half-H motor driver"],
  d:["Vier Halbbrücken mit Freilaufdioden, je 600 mA. Paarweise ergeben sie zwei H-Brücken. Die Masse-Pins in der Mitte dienen als Kühlfläche.","Four half bridges with flyback diodes, 600 mA each. In pairs they form two H bridges. The centre ground pins act as a heat sink."],
  u:["Gleichstrom- und Schrittmotoren, Roboterbausätze.","DC and stepper motors, robot kits."]},
-{id:"MAX232",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments MAX232 (SLLS047N)",q:"https://www.ti.com/lit/gpn/max232",d:"2026-12-03"},s:"iface",c:"lvl",p:"C1+|VS+|C1−|C2+|C2−|VS−|T2OUT|R2IN|R2OUT|T2IN|T1IN|R1OUT|R1IN|T1OUT|GND|VCC",
+{id:"MAX232",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments MAX232 (SLLS047N)",q:"https://www.ti.com/lit/gpn/max232",d:"2026-12-03"},s:"mod",c:"lvl",p:"C1+|VS+|C1−|C2+|C2−|VS−|T2OUT|R2IN|R2OUT|T2IN|T1IN|R1OUT|R1IN|T1OUT|GND|VCC",
  e:[["LADUNGSPUMPE§CHARGE PUMP",["C1+","C1−","C2+","C2−"],["VS+","VS−"]],["SENDER§DRIVER",["T1IN"],["!T1OUT"]],["SENDER§DRIVER",["T2IN"],["!T2OUT"]],["EMPFÄNGER§RECEIVER",["R1IN"],["!R1OUT"]],["EMPFÄNGER§RECEIVER",["R2IN"],["!R2OUT"]]],
  f:{2:"Ausgang Ladungspumpe + (nur Speicherkondensator)§Positive charge-pump output (storage capacitor only)",6:"Ausgang Ladungspumpe − (nur Speicherkondensator)§Negative charge-pump output (storage capacitor only)"},
  t:["RS-232-Pegelwandler","RS-232 line driver/receiver"],
@@ -1634,4 +1637,324 @@ const CHIPS = [
  t:["8-Bit-PIC-Mikrocontroller","8-bit PIC microcontroller"],
  d:["Klassischer Bastler-Mikrocontroller mit Flash-Programmspeicher: 1 K Befehlswörter, 68 B RAM, 64 B EEPROM und 13 I/O-Pins.","Classic hobbyist microcontroller with flash program memory: 1 K instruction words, 68 B RAM, 64 B EEPROM and 13 I/O pins."],
  u:["Einsteigerprojekte der 1990er und 2000er.","Beginner projects of the 1990s and 2000s."]},
+{id:"TXS0108E",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments TXS0108E (SCES642L)",q:"https://www.ti.com/lit/gpn/txs0108e",d:"2026-12-03"},s:"mod",c:"lvl",pk:"TSSOP-20",
+ p:"A1|VCCA|A2|A3|A4|A5|A6|A7|A8|OE|GND|B8|B7|B6|B5|B4|B3|B2|VCCB|B1",
+ e:[["8 × A↔B§8 × A↔B",["OE",...R(1,8,i=>"A"+i)],R(1,8,i=>"B"+i)]],
+ f:{...Object.fromEntries(R(1,8,i=>[[i===1?1:i+1,`Kanal ${i}, Seite A (bezogen auf VCCA)§Channel ${i}, A side (referenced to VCCA)`],[i===1?20:20-i,`Kanal ${i}, Seite B (bezogen auf VCCB)§Channel ${i}, B side (referenced to VCCB)`]]).flat()),
+  2:"Versorgung Seite A (1,4–3,6 V, VCCA ≤ VCCB)§A-side supply (1.4–3.6 V, VCCA ≤ VCCB)",
+  10:"Freigabe (low = alle Anschlüsse hochohmig, bezogen auf VCCA)§Output enable (low = all ports high impedance, referenced to VCCA)",
+  19:"Versorgung Seite B (1,65–5,5 V)§B-side supply (1.65–5.5 V)"},
+ t:["8-Bit-Pegelwandler, bidirektional (auch Open-Drain)","8-bit bidirectional level translator (open-drain capable)"],
+ d:["Acht bidirektionale Kanäle ohne Richtungsanschluss zwischen Seite A (VCCA 1,4–3,6 V) und Seite B (VCCB 1,65–5,5 V, VCCA ≤ VCCB). Jeder Kanal ist ein Durchgangstransistor mit eingebauten Pull-up-Widerständen und Flankenbeschleunigern, daher auch für Open-Drain-Leitungen geeignet. OE = 0 schaltet alle Anschlüsse hochohmig. Die Simulation zeigt nur die Richtung A → B.",
+    "Eight bidirectional channels without a direction pin between side A (VCCA 1.4–3.6 V) and side B (VCCB 1.65–5.5 V, VCCA ≤ VCCB). Each channel is a pass transistor with built-in pull-up resistors and edge-rate accelerators, so it also handles open-drain lines. OE = 0 puts all ports in high impedance. The simulation shows the A → B direction only."],
+ u:["3,3-V-Mikrocontroller an 5-V-Logik, I²C und andere Open-Drain-Leitungen, fertige Pegelwandler-Platinen.","3.3 V microcontrollers to 5 V logic, I²C and other open-drain lines, ready-made level shifter boards."]},
+{id:"TXB0108",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments TXB0108 (SCES643L)",q:"https://www.ti.com/lit/gpn/txb0108",d:"2026-12-03"},s:"mod",c:"lvl",pk:"TSSOP-20",
+ p:"A1|VCCA|A2|A3|A4|A5|A6|A7|A8|OE|GND|B8|B7|B6|B5|B4|B3|B2|VCCB|B1",
+ e:[["8 × A↔B§8 × A↔B",["OE",...R(1,8,i=>"A"+i)],R(1,8,i=>"B"+i)]],
+ f:{...Object.fromEntries(R(1,8,i=>[[i===1?1:i+1,`Kanal ${i}, Seite A (bezogen auf VCCA)§Channel ${i}, A side (referenced to VCCA)`],[i===1?20:20-i,`Kanal ${i}, Seite B (bezogen auf VCCB)§Channel ${i}, B side (referenced to VCCB)`]]).flat()),
+  2:"Versorgung Seite A (1,2–3,6 V, VCCA ≤ VCCB)§A-side supply (1.2–3.6 V, VCCA ≤ VCCB)",
+  10:"Freigabe (low = alle Anschlüsse hochohmig, bezogen auf VCCA)§Output enable (low = all ports high impedance, referenced to VCCA)",
+  19:"Versorgung Seite B (1,65–5,5 V)§B-side supply (1.65–5.5 V)"},
+ t:["8-Bit-Pegelwandler, bidirektional (Push-Pull)","8-bit bidirectional level translator (push-pull)"],
+ d:["Acht bidirektionale Kanäle ohne Richtungsanschluss zwischen Seite A (VCCA 1,2–3,6 V) und Seite B (VCCB 1,65–5,5 V, VCCA ≤ VCCB). Gepufferte Ausführung mit schwachen Treibern und Flankenbeschleunigern: nur für Push-Pull-Signale, nicht für Open-Drain wie I²C (dafür TXS0108E). OE = 0 schaltet alle Anschlüsse hochohmig. Die Simulation zeigt nur die Richtung A → B.",
+    "Eight bidirectional channels without a direction pin between side A (VCCA 1.2–3.6 V) and side B (VCCB 1.65–5.5 V, VCCA ≤ VCCB). Buffered design with weak drivers and edge-rate accelerators: for push-pull signals only, not for open-drain such as I²C (use the TXS0108E). OE = 0 puts all ports in high impedance. The simulation shows the A → B direction only."],
+ u:["SPI, UART und GPIO zwischen 1,8/3,3 V und 5 V.","SPI, UART and GPIO between 1.8/3.3 V and 5 V."]},
+{id:"PCA9306",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments PCA9306 (SCPS113O)",q:"https://www.ti.com/lit/gpn/pca9306",d:"2026-12-03"},s:"mod",c:"lvl",pk:"SSOP-8",
+ p:"GND|VREF1|SCL1|SDA1|SDA2|SCL2|VREF2|EN",
+ e:[["FREIGABE§ENABLE",["EN"],[]],["SCHALTER§SWITCH",["SCL1"],["SCL2"]],["SCHALTER§SWITCH",["SDA1"],["SDA2"]]],
+ f:{2:"Referenzspannung der Niedervolt-Seite (SCL1, SDA1)§Low-voltage-side reference supply (SCL1, SDA1)",
+  3:"I²C-Takt, Niedervolt-Seite (Open-Drain)§I²C clock, low-voltage side (open drain)",
+  4:"I²C-Daten, Niedervolt-Seite (Open-Drain)§I²C data, low-voltage side (open drain)",
+  5:"I²C-Daten, Hochvolt-Seite (Open-Drain)§I²C data, high-voltage side (open drain)",
+  6:"I²C-Takt, Hochvolt-Seite (Open-Drain)§I²C clock, high-voltage side (open drain)",
+  7:"Referenzspannung der Hochvolt-Seite (über 200 kΩ an die Pull-up-Spannung)§High-voltage-side reference (via 200 kΩ to the pull-up voltage)",
+  8:"Freigabe der Schalter (high = verbunden, low = getrennt)§Switch enable (high = connected, low = isolated)"},
+ t:["2-Bit-I²C-Pegelwandler","Dual bidirectional I²C level translator"],
+ d:["Zwei Durchgangsschalter für SCL und SDA zwischen der Niedervolt-Seite (VREF1 ab 1,2 V) und der Hochvolt-Seite (VREF2 1,8–5,5 V), ohne Richtungsanschluss. Low-Pegel werden in beide Richtungen durchgereicht, High-Pegel liefern die Pull-up-Widerstände der jeweiligen Seite. EN = 0 trennt beide Seiten. Die Simulation zeigt nur die Richtung 1 → 2.",
+    "Two pass switches for SCL and SDA between the low-voltage side (VREF1 from 1.2 V) and the high-voltage side (VREF2 1.8–5.5 V), without a direction pin. Lows pass in both directions, highs come from the pull-up resistors on each side. EN = 0 isolates both sides. The simulation shows the 1 → 2 direction only."],
+ u:["I²C- und SMBus-Pegelwandlung, z. B. 3,3-V-Controller an 5-V-Sensoren; Abtrennen eines Busteils.","I²C and SMBus level translation, e.g. 3.3 V controller to 5 V sensors; isolating part of a bus."]},
+{id:"74LVC245A",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LVC245A (SCAS218X)",q:"https://www.ti.com/lit/gpn/sn74lvc245a",d:"2026-12-03"},s:"mod",c:"lvl",pk:"DIP-20",
+ p:"DIR|A1|A2|A3|A4|A5|A6|A7|A8|GND|B8|B7|B6|B5|B4|B3|B2|B1|~OE|VCC",
+ e:[["STEUERUNG§CONTROL",["DIR","~OE"],[]],["8 × ⇄",R(1,8,i=>"A"+i),R(1,8,i=>"B"+i)]],
+ f:{...F8BIDIR(),1:"Richtung: high = A → B, low = B → A§Direction: high = A → B, low = B → A",
+  19:"Freigabe (high = alle Anschlüsse hochohmig)§Enable (high = all ports high impedance)",
+  20:"Versorgungsspannung 1,65–3,6 V (Eingänge bis 5,5 V)§Supply voltage 1.65–3.6 V (inputs up to 5.5 V)"},
+ t:["8-Bit-Bus-Transceiver, 5-V-tolerant","Octal bus transceiver, 5 V tolerant"],
+ d:["Pinbelegung und Funktion wie der 74245, aber für 1,65–3,6 V Versorgung. Alle Ein- und Ausgänge vertragen bis 5,5 V, daher als Pegelwandler von 5 V auf 3,3 V (oder von 5/3,3 V auf 1,8 V) geeignet. DIR bestimmt die Richtung (1 = A → B, 0 = B → A), OE auf 1 trennt beide Busse. Die Simulation zeigt nur die Richtung A → B.",
+    "Same pinout and function as the 74245 but for a 1.65–3.6 V supply. All inputs and outputs tolerate up to 5.5 V, so it works as a level shifter from 5 V down to 3.3 V (or from 5/3.3 V to 1.8 V). DIR sets the direction (1 = A → B, 0 = B → A), OE at 1 isolates both buses. The simulation shows the A → B direction only."],
+ u:["5-V-Bussignale an 3,3-V-Mikrocontroller (z. B. Raspberry Pi, ESP32), Datenbus-Puffer.","5 V bus signals to 3.3 V microcontrollers (e.g. Raspberry Pi, ESP32), data bus buffer."]},
+{id:"MAX3232",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments MAX3232 (SLLS410O)",q:"https://www.ti.com/lit/gpn/max3232",d:"2026-12-03"},s:"mod",c:"lvl",pk:"SOIC-16",
+ p:"C1+|V+|C1−|C2+|C2−|V−|DOUT2|RIN2|ROUT2|DIN2|DIN1|ROUT1|RIN1|DOUT1|GND|VCC",
+ e:[["LADUNGSPUMPE§CHARGE PUMP",["C1+","C1−","C2+","C2−"],["V+","V−"]],["SENDER§DRIVER",["DIN1"],["!DOUT1"]],["SENDER§DRIVER",["DIN2"],["!DOUT2"]],["EMPFÄNGER§RECEIVER",["RIN1"],["!ROUT1"]],["EMPFÄNGER§RECEIVER",["RIN2"],["!ROUT2"]]],
+ f:{1:"Ladungspumpe C1 +§Charge pump C1 +",3:"Ladungspumpe C1 −§Charge pump C1 −",4:"Ladungspumpe C2 +§Charge pump C2 +",5:"Ladungspumpe C2 −§Charge pump C2 −",
+  2:"Ausgang Ladungspumpe + (nur Speicherkondensator)§Positive charge-pump output (storage capacitor only)",
+  6:"Ausgang Ladungspumpe − (nur Speicherkondensator)§Negative charge-pump output (storage capacitor only)",
+  7:"RS-232-Ausgang Sender 2 (zur Gegenstelle)§RS-232 output, driver 2 (to remote system)",14:"RS-232-Ausgang Sender 1 (zur Gegenstelle)§RS-232 output, driver 1 (to remote system)",
+  8:"RS-232-Eingang Empfänger 2 (von der Gegenstelle)§RS-232 input, receiver 2 (from remote system)",13:"RS-232-Eingang Empfänger 1 (von der Gegenstelle)§RS-232 input, receiver 1 (from remote system)",
+  9:"Logikausgang Empfänger 2 (zum UART)§Logic output, receiver 2 (to UART)",12:"Logikausgang Empfänger 1 (zum UART)§Logic output, receiver 1 (to UART)",
+  10:"Logikeingang Sender 2 (vom UART)§Logic input, driver 2 (from UART)",11:"Logikeingang Sender 1 (vom UART)§Logic input, driver 1 (from UART)",
+  16:"Versorgungsspannung 3–5,5 V§Supply voltage 3–5.5 V"},
+ t:["RS-232-Pegelwandler für 3 bis 5,5 V","RS-232 line driver/receiver for 3 to 5.5 V"],
+ d:["Wie der MAX232 mit gleicher Pinlage, aber ab 3 V Versorgung und mit kleinen Kondensatoren (0,1 µF). Eine Ladungspumpe erzeugt aus VCC die RS-232-Spannungen V+ und V−; je zwei invertierende Sender und Empfänger, bis 250 kbit/s. Ein offener Empfängereingang ergibt high am Ausgang.",
+    "Like the MAX232 with the same pin positions, but running from 3 V and with small capacitors (0.1 µF). A charge pump derives the RS-232 voltages V+ and V− from VCC; two inverting drivers and two receivers, up to 250 kbit/s. An open receiver input gives a high output."],
+ u:["Serielle Schnittstelle von 3,3-V-Mikrocontrollern zu PC und Geräten mit RS-232.","Serial link from 3.3 V microcontrollers to PCs and RS-232 equipment."]},
+{id:"7805",s:"mod",c:"vreg",pk:"TO-220",tab:"GND",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Texas Instruments LM340/LM7805 (SNOSBT0L)",q:"https://www.ti.com/lit/gpn/lm340",d:"2026-12-03"},
+ p:"INPUT|GND|OUTPUT",
+ e:[["FESTSPANNUNGSREGLER§FIXED REGULATOR",["INPUT","GND"],["OUTPUT"],["5 V, 1,5 A§5 V, 1.5 A"]]],
+ an:{INPUT:[0,35,9,"V",0,"VIN§VIN"]},ao:{OUTPUT:[0,6,"V",0,"VOUT§VOUT"]},
+ f:{1:"Eingangsspannung (bis 35 V)§Input voltage (up to 35 V)",
+    2:"Masse, Bezug der Ausgangsspannung (auch Kühlfahne)§Ground, reference for the output voltage (also the tab)",
+    3:"Geregelte Ausgangsspannung 5 V§Regulated 5 V output"},
+ t:["Festspannungsregler 5 V","5 V fixed voltage regulator"],
+ d:["Linearregler mit fester Ausgangsspannung 5 V und über 1,5 A Ausgangsstrom. Strombegrenzung, Übertemperaturabschaltung und Schutz des Ausgangstransistors sind eingebaut. Der Eingang muss etwa 2 V über dem Ausgang liegen.",
+    "Linear regulator with a fixed 5 V output and more than 1.5 A output current. Current limiting, thermal shutdown and safe-area protection are built in. The input must be about 2 V above the output."],
+ u:["5-V-Versorgung für Logik und Mikrocontroller aus 7–35 V.","5 V supply for logic and microcontrollers from 7–35 V."]},
+{id:"LM317",s:"mod",c:"vreg",pk:"TO-220",tab:"OUTPUT",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Texas Instruments LM317 (SLVS044Z)",q:"https://www.ti.com/lit/gpn/lm317",d:"2026-12-03"},
+ p:"ADJUST|OUTPUT|INPUT",
+ e:[["EINSTELLBARER REGLER§ADJUSTABLE REGULATOR",["INPUT","ADJUST"],["OUTPUT"],["VREF 1,25 V§VREF 1.25 V"]]],
+ an:{INPUT:[0,40,12,"V",0,"VIN§VIN"],R1:[100,1e4,240,"Ω",1,"R1 (OUTPUT–ADJUST)§R1 (OUTPUT–ADJUST)"],R2:[100,1e5,720,"Ω",1,"R2 (ADJUST–GND)§R2 (ADJUST–GND)"]},
+ ao:{OUTPUT:[0,40,"V",0,"VOUT§VOUT"],ADJUST:[0,40,"V",0,"VADJ§VADJ"]},
+ f:{1:"Einstellanschluss: Spannungsteiler R1/R2 legt VOUT fest§Adjust pin: R1/R2 divider sets VOUT",
+    2:"Geregelte Ausgangsspannung 1,25–37 V (auch Kühlfahne)§Regulated output 1.25–37 V (also the tab)",
+    3:"Eingangsspannung (VIN − VOUT 3–40 V)§Input voltage (VIN − VOUT 3–40 V)"},
+ t:["Einstellbarer Spannungsregler","Adjustable voltage regulator"],
+ d:["Linearregler, der 1,25 V zwischen OUTPUT und ADJUST hält; zwei Widerstände stellen 1,25 bis 37 V bei bis zu 1,5 A ein: VOUT = 1,25 V · (1 + R2/R1). Hat keinen Masseanschluss.",
+    "Linear regulator that keeps 1.25 V between OUTPUT and ADJUST; two resistors set 1.25 to 37 V at up to 1.5 A: VOUT = 1.25 V · (1 + R2/R1). Has no ground pin."],
+ u:["Labornetzteile, einstellbare Versorgungen, Konstantstromquellen (z. B. LED, Akkuladung).","Bench supplies, adjustable rails, constant-current sources (e.g. LEDs, battery charging)."]},
+{id:"AMS1117",s:"mod",c:"vreg",pk:"SOT-223",
+ v:{n:"Advanced Monolithic Systems AMS1117 (DS1117)",q:"http://www.advanced-monolithic.com/pdf/ds1117.pdf",d:"2026-12-03"},
+ p:"GND|VOUT|VIN",
+ e:[["LDO-REGLER§LDO REGULATOR",["VIN","GND"],["VOUT"],["3,3 V, 1 A§3.3 V, 1 A"]]],
+ an:{VIN:[0,15,5,"V",0,"VIN§VIN"]},ao:{VOUT:[0,3.5,"V",0,"VOUT§VOUT"]},
+ f:{1:"Masse (bei der einstellbaren Version ADJ)§Ground (ADJ on the adjustable version)",
+    2:"Geregelte Ausgangsspannung 3,3 V (auch Kühlfahne)§Regulated 3.3 V output (also the tab)",
+    3:"Eingangsspannung (bis 15 V)§Input voltage (up to 15 V)"},
+ t:["LDO-Spannungsregler 3,3 V","3.3 V low-dropout regulator"],
+ d:["Linearregler mit kleiner Spannungsdifferenz: 1 A Ausgangsstrom, Dropout typisch 1,1 V (max. 1,3 V bei 0,8 A). Die 3,3-V-Version macht aus 5 V sauber 3,3 V; es gibt auch 1,5/1,8/2,5/2,85/5 V und eine einstellbare Version.",
+    "Low-dropout linear regulator: 1 A output current, dropout typically 1.1 V (max. 1.3 V at 0.8 A). The 3.3 V version turns 5 V into a clean 3.3 V; 1.5/1.8/2.5/2.85/5 V and an adjustable version also exist."],
+ u:["3,3-V-Versorgung auf Mikrocontroller- und ESP-Boards aus 5 V (USB).","3.3 V rail on microcontroller and ESP boards from 5 V (USB)."]},
+{id:"LM2596",s:"mod",c:"vreg",pk:"TO-220-5",tab:"GND",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Texas Instruments LM2596 (SNVS124G)",q:"https://www.ti.com/lit/gpn/lm2596",d:"2026-12-03"},
+ p:"VIN|OUTPUT|GND|FEEDBACK|~ON/OFF",
+ e:[["ABWÄRTSREGLER§STEP-DOWN REGULATOR",["VIN","FEEDBACK","~ON/OFF"],["OUTPUT"],["150 kHz, 3 A§150 kHz, 3 A","VREF 1,23 V§VREF 1.23 V"]]],
+ an:{VIN:[4.5,40,12,"V",0,"VIN§VIN"],"~ON/OFF":[0,25,0,"V",0,"ON/OFF§ON/OFF"],R1:[240,1500,1000,"Ω",1,"R1 (FEEDBACK–GND)§R1 (FEEDBACK–GND)"],R2:[100,1e5,3060,"Ω",1,"R2 (VOUT–FEEDBACK)§R2 (VOUT–FEEDBACK)"]},
+ ao:{FEEDBACK:[0,1.5,"V",0,"VFB§VFB"],VOUT:[0,40,"V",0,"VOUT (nach Spule)§VOUT (after inductor)"],D:[0,100,"%",0,"Tastgrad§Duty cycle"]},
+ f:{1:"Eingangsspannung 4,5–40 V (Eingangskondensator nötig)§Input voltage 4.5–40 V (input capacitor required)",
+    2:"Schalterausgang: pendelt zwischen ≈ VIN − VSAT und ≈ −0,5 V, an Spule und Schottkydiode§Switch output: swings between ≈ VIN − VSAT and ≈ −0.5 V, to inductor and Schottky diode",
+    3:"Masse (auch Kühlfahne)§Ground (also the tab)",
+    4:"Rückführung: Spannungsteiler vom Ausgang, Regelung auf 1,23 V§Feedback: divider from the output, regulated to 1.23 V",
+    5:"Abschalten: über ≈ 1,3 V aus, darunter oder offen ein (max. 25 V)§Shutdown: above ≈ 1.3 V off, below or open on (max. 25 V)"},
+ t:["Schaltregler abwärts 3 A","3 A step-down switching regulator"],
+ d:["Abwärts-Schaltregler (Buck) mit eingebautem 3-A-Schalter und 150-kHz-Oszillator; braucht außen nur Spule, Schottkydiode und Kondensatoren. Die einstellbare Version regelt FEEDBACK auf 1,23 V: VOUT = 1,23 V · (1 + R2/R1). Fest gibt es 3,3, 5 und 12 V.",
+    "Step-down (buck) switching regulator with a built-in 3 A switch and 150 kHz oscillator; needs only an inductor, a Schottky diode and capacitors. The adjustable version regulates FEEDBACK to 1.23 V: VOUT = 1.23 V · (1 + R2/R1). Fixed 3.3, 5 and 12 V versions exist."],
+ u:["Effiziente Versorgung aus 12–24 V, fertige Step-down-Module.","Efficient supply from 12–24 V, ready-made step-down modules."]},
+{id:"TL431",s:"mod",c:"vreg",pk:"TO-92",b:{d:"2026-12-03",s:"block"},
+ v:{n:"onsemi TL431A, B Series (TL431/D Rev. 45)",q:"https://www.onsemi.com/download/data-sheet/pdf/tl431-d.pdf",d:"2026-12-03"},
+ p:"REF|ANODE|CATHODE",
+ e:[["SPANNUNGSREFERENZ§SHUNT REFERENCE",["REF","ANODE"],["CATHODE"],["VREF 2,495 V§VREF 2.495 V"]]],
+ an:{"V+":[3,36,12,"V",0,"V+ (über Vorwiderstand)§V+ (via series resistor)"],R1:[1e3,1e6,1e4,"Ω",1,"R1 (CATHODE–REF)§R1 (CATHODE–REF)"],R2:[1e3,1e6,1e4,"Ω",1,"R2 (REF–ANODE)§R2 (REF–ANODE)"]},
+ ao:{CATHODE:[0,36,"V",0,"VKA§VKA"],REF:[0,3,"V",0,"VREF§VREF"]},
+ f:{1:"Referenzeingang: regelt auf 2,495 V gegenüber ANODE§Reference input: regulates to 2.495 V with respect to ANODE",
+    2:"Anode, gemeinsamer Anschluss (meist Masse)§Anode, common pin (usually ground)",
+    3:"Kathode: Querregler-Ausgang 2,5–36 V, über Vorwiderstand speisen (1–100 mA)§Cathode: shunt output 2.5–36 V, feed via series resistor (1–100 mA)"},
+ t:["Einstellbare Spannungsreferenz","Programmable shunt reference"],
+ d:["Präzise Querregler-Referenz („einstellbare Z-Diode“): Mit REF an der Kathode hält sie 2,495 V, mit Teiler R1/R2 bis 36 V: VKA = 2,495 V · (1 + R1/R2). Kathodenstrom 1 bis 100 mA über einen Vorwiderstand.",
+    "Precision shunt reference (a programmable zener): with REF tied to the cathode it holds 2.495 V, with an R1/R2 divider up to 36 V: VKA = 2.495 V · (1 + R1/R2). Cathode current 1 to 100 mA through a series resistor."],
+ u:["Referenz und Fehlerverstärker in Schaltnetzteilen (mit Optokoppler), Präzisionsreferenz, Überspannungsschwelle.","Reference and error amplifier in switch-mode supplies (with an optocoupler), precision reference, overvoltage threshold."]},
+{id:"Arduino Uno",v:{n:"Arduino UNO R3 (A000066, Datenblatt + Full Pinout)",q:"https://docs.arduino.cc/resources/datasheets/A000066-datasheet.pdf",d:"2026-12-03"},s:"mod",c:"ard",pk:"Board",usb:"L",mcu:"ATmega328P",
+ p:"SCL|SDA|AREF|GND|D13 SCK|D12 MISO|D11 MOSI|D10 SS|D9|D8|D7|D6|D5|D4|D3 INT1|D2 INT0|D1 TX|D0 RX|NC|IOREF|~RESET|3V3|5V|GND|GND|VIN|A0|A1|A2|A3|A4 SDA|A5 SCL",
+ hd:[["T",10,"Digital D8–D13, AREF, I²C§Digital D8–D13, AREF, I²C"],["T",8,"Digital D0–D7§Digital D0–D7"],["B",8,"Stromversorgung§Power"],["B",6,"Analog A0–A5§Analogue A0–A5"]],
+ f:{1:"I²C-Takt SCL, mit A5 verbunden§I²C clock SCL, connected to A5",2:"I²C-Daten SDA, mit A4 verbunden§I²C data SDA, connected to A4",3:"Referenzspannung für den A/D-Wandler§Reference voltage for the A/D converter",4:"Masse§Ground",5:"Digitaler Ein-/Ausgang D13; SPI-Takt SCK; eingebaute LED (LED_BUILTIN)§Digital I/O D13; SPI clock SCK; built-in LED (LED_BUILTIN)",6:"Digitaler Ein-/Ausgang D12; SPI-Daten MISO (CIPO)§Digital I/O D12; SPI data MISO (CIPO)",7:"Digitaler Ein-/Ausgang D11; PWM-Ausgang; SPI-Daten MOSI (COPI)§Digital I/O D11; PWM output; SPI data MOSI (COPI)",8:"Digitaler Ein-/Ausgang D10; PWM-Ausgang; SPI-Slave-Auswahl SS§Digital I/O D10; PWM output; SPI slave select SS",9:"Digitaler Ein-/Ausgang D9; PWM-Ausgang§Digital I/O D9; PWM output",10:"Digitaler Ein-/Ausgang D8§Digital I/O D8",11:"Digitaler Ein-/Ausgang D7§Digital I/O D7",12:"Digitaler Ein-/Ausgang D6; PWM-Ausgang§Digital I/O D6; PWM output",13:"Digitaler Ein-/Ausgang D5; PWM-Ausgang§Digital I/O D5; PWM output",14:"Digitaler Ein-/Ausgang D4§Digital I/O D4",15:"Digitaler Ein-/Ausgang D3; PWM-Ausgang; externer Interrupt INT1§Digital I/O D3; PWM output; external interrupt INT1",16:"Digitaler Ein-/Ausgang D2; externer Interrupt INT0§Digital I/O D2; external interrupt INT0",17:"Digitaler Ein-/Ausgang D1; UART-Sendeausgang TX (auch zum USB-Wandler ATmega16U2)§Digital I/O D1; UART transmit TX (also to the ATmega16U2 USB bridge)",18:"Digitaler Ein-/Ausgang D0; UART-Empfangseingang RX (auch vom USB-Wandler ATmega16U2)§Digital I/O D0; UART receive RX (also from the ATmega16U2 USB bridge)",19:"Nicht angeschlossen§Not connected",20:"Referenz für die Logikspannung der Shields, mit 5 V verbunden§Logic-voltage reference for shields, connected to 5 V",21:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",22:"3,3-V-Ausgang (max. 50 mA)§3.3 V output (max. 50 mA)",23:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",24:"Masse§Ground",25:"Masse§Ground",26:"Versorgungseingang 7–12 V (über den Spannungsregler; bei Hohlstecker-Speisung liegt dessen Spannung hier an)§Supply input 7–12 V (through the regulator; carries the barrel-jack voltage when powered from it)",27:"Analogeingang A0; auch digitaler Ein-/Ausgang§Analogue input A0; also digital I/O",28:"Analogeingang A1; auch digitaler Ein-/Ausgang§Analogue input A1; also digital I/O",29:"Analogeingang A2; auch digitaler Ein-/Ausgang§Analogue input A2; also digital I/O",30:"Analogeingang A3; auch digitaler Ein-/Ausgang§Analogue input A3; also digital I/O",31:"Analogeingang A4; auch digitaler Ein-/Ausgang; I²C-Daten SDA§Analogue input A4; also digital I/O; I²C data SDA",32:"Analogeingang A5; auch digitaler Ein-/Ausgang; I²C-Takt SCL§Analogue input A5; also digital I/O; I²C clock SCL"},
+ t:["Arduino Uno R3", "Arduino Uno R3"],
+ d:["Das Standard-Arduino-Board: ATmega328P mit 16 MHz, USB-B über einen ATmega16U2 als USB-Seriell-Wandler, 14 digitale Ein-/Ausgänge (6 mit PWM), 6 Analogeingänge, Hohlstecker 7–12 V. Logikpegel 5 V.", "The standard Arduino board: ATmega328P at 16 MHz, USB-B through an ATmega16U2 as USB-serial bridge, 14 digital I/O (6 with PWM), 6 analogue inputs, barrel jack 7–12 V. 5 V logic."],
+ u:["Einstieg, Prototypen, Shields im Uno-Format.", "Getting started, prototypes, Uno-format shields."]},
+{id:"Arduino Nano",v:{n:"Arduino Nano (A000005, Datenblatt + Full Pinout)",q:"https://docs.arduino.cc/resources/datasheets/A000005-datasheet.pdf",d:"2026-12-03"},s:"mod",c:"ard",pk:"Board",usb:"T",mcu:"ATmega328",
+ p:"D13 SCK|3V3|AREF|A0|A1|A2|A3|A4 SDA|A5 SCL|A6|A7|5V|~RST|GND|VIN|D12 MISO|D11 MOSI|D10 SS|D9|D8|D7|D6|D5|D4|D3 INT1|D2 INT0|GND|~RST|D0 RX|D1 TX",
+ hd:[["L",15,"Linke Leiste§Left header"],["R",15,"Rechte Leiste§Right header"]],
+ f:{1:"Digitaler Ein-/Ausgang D13; SPI-Takt SCK; eingebaute LED (LED_BUILTIN)§Digital I/O D13; SPI clock SCK; built-in LED (LED_BUILTIN)",2:"3,3-V-Ausgang (max. 50 mA)§3.3 V output (max. 50 mA)",3:"Referenzspannung für den A/D-Wandler§Reference voltage for the A/D converter",4:"Analogeingang A0; auch digitaler Ein-/Ausgang§Analogue input A0; also digital I/O",5:"Analogeingang A1; auch digitaler Ein-/Ausgang§Analogue input A1; also digital I/O",6:"Analogeingang A2; auch digitaler Ein-/Ausgang§Analogue input A2; also digital I/O",7:"Analogeingang A3; auch digitaler Ein-/Ausgang§Analogue input A3; also digital I/O",8:"Analogeingang A4; auch digitaler Ein-/Ausgang; I²C-Daten SDA§Analogue input A4; also digital I/O; I²C data SDA",9:"Analogeingang A5; auch digitaler Ein-/Ausgang; I²C-Takt SCL§Analogue input A5; also digital I/O; I²C clock SCL",10:"Nur Analogeingang A6 (ADC6), kein digitaler Ein-/Ausgang§Analogue input A6 only (ADC6), no digital I/O",11:"Nur Analogeingang A7 (ADC7), kein digitaler Ein-/Ausgang§Analogue input A7 only (ADC7), no digital I/O",12:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",13:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",14:"Masse§Ground",15:"Versorgungseingang 7–12 V (über den Spannungsregler; bei Hohlstecker-Speisung liegt dessen Spannung hier an)§Supply input 7–12 V (through the regulator; carries the barrel-jack voltage when powered from it)",16:"Digitaler Ein-/Ausgang D12; SPI-Daten MISO (CIPO)§Digital I/O D12; SPI data MISO (CIPO)",17:"Digitaler Ein-/Ausgang D11; PWM-Ausgang; SPI-Daten MOSI (COPI)§Digital I/O D11; PWM output; SPI data MOSI (COPI)",18:"Digitaler Ein-/Ausgang D10; PWM-Ausgang; SPI-Slave-Auswahl SS§Digital I/O D10; PWM output; SPI slave select SS",19:"Digitaler Ein-/Ausgang D9; PWM-Ausgang§Digital I/O D9; PWM output",20:"Digitaler Ein-/Ausgang D8§Digital I/O D8",21:"Digitaler Ein-/Ausgang D7§Digital I/O D7",22:"Digitaler Ein-/Ausgang D6; PWM-Ausgang§Digital I/O D6; PWM output",23:"Digitaler Ein-/Ausgang D5; PWM-Ausgang§Digital I/O D5; PWM output",24:"Digitaler Ein-/Ausgang D4§Digital I/O D4",25:"Digitaler Ein-/Ausgang D3; PWM-Ausgang; externer Interrupt INT1§Digital I/O D3; PWM output; external interrupt INT1",26:"Digitaler Ein-/Ausgang D2; externer Interrupt INT0§Digital I/O D2; external interrupt INT0",27:"Masse§Ground",28:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",29:"Digitaler Ein-/Ausgang D0; UART-Empfangseingang RX (auch vom USB-Wandler FT232RL)§Digital I/O D0; UART receive RX (also from the FT232RL USB bridge)",30:"Digitaler Ein-/Ausgang D1; UART-Sendeausgang TX (auch zum USB-Wandler FT232RL)§Digital I/O D1; UART transmit TX (also to the FT232RL USB bridge)"},
+ t:["Arduino Nano", "Arduino Nano"],
+ d:["Kleines steckbrettfreundliches Board mit ATmega328 (16 MHz) und Mini-USB über einen FT232RL: 14 digitale Ein-/Ausgänge (6 mit PWM) und 8 Analogeingänge (A6/A7 nur analog). Logikpegel 5 V, VIN 7–12 V.", "Small breadboard-friendly board with an ATmega328 (16 MHz) and Mini-USB through an FT232RL: 14 digital I/O (6 with PWM) and 8 analogue inputs (A6/A7 analogue only). 5 V logic, VIN 7–12 V."],
+ u:["Steckbrett-Aufbauten, kompakte Geräte.", "Breadboard builds, compact devices."]},
+{id:"Arduino Pro Mini",s:"mod",c:"ard",pk:"Board",mcu:"ATmega328P",
+ p:"D9|D8|D7|D6|D5|D4|D3 INT1|D2 INT0|GND|~RST|D0 RXI|D1 TXO|D10 SS|D11 MOSI|D12 MISO|D13 SCK|A0|A1|A2|A3|VCC|~RST|GND|RAW|GND|GND|VCC|RXI|TXO|DTR",
+ hd:[["T",12,"Obere Leiste (D2–D9)§Top header (D2–D9)"],["B",12,"Untere Leiste (D10–D13, A0–A3, Versorgung)§Bottom header (D10–D13, A0–A3, power)"],["R",6,"FTDI-Leiste (BLK oben, GRN unten)§FTDI header (BLK top, GRN bottom)"]],
+ f:{1:"Digitaler Ein-/Ausgang D9; PWM-Ausgang§Digital I/O D9; PWM output",2:"Digitaler Ein-/Ausgang D8§Digital I/O D8",3:"Digitaler Ein-/Ausgang D7§Digital I/O D7",4:"Digitaler Ein-/Ausgang D6; PWM-Ausgang§Digital I/O D6; PWM output",5:"Digitaler Ein-/Ausgang D5; PWM-Ausgang§Digital I/O D5; PWM output",6:"Digitaler Ein-/Ausgang D4§Digital I/O D4",7:"Digitaler Ein-/Ausgang D3; PWM-Ausgang; externer Interrupt INT1§Digital I/O D3; PWM output; external interrupt INT1",8:"Digitaler Ein-/Ausgang D2; externer Interrupt INT0§Digital I/O D2; external interrupt INT0",9:"Masse§Ground",10:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",11:"Digitaler Ein-/Ausgang D0; UART-Empfangseingang RXD§Digital I/O D0; UART receive RXD",12:"Digitaler Ein-/Ausgang D1; UART-Sendeausgang TXD§Digital I/O D1; UART transmit TXD",13:"Digitaler Ein-/Ausgang D10; PWM-Ausgang; SPI-Slave-Auswahl SS§Digital I/O D10; PWM output; SPI slave select SS",14:"Digitaler Ein-/Ausgang D11; PWM-Ausgang; SPI-Daten MOSI§Digital I/O D11; PWM output; SPI data MOSI",15:"Digitaler Ein-/Ausgang D12; SPI-Daten MISO§Digital I/O D12; SPI data MISO",16:"Digitaler Ein-/Ausgang D13; SPI-Takt SCK; LED auf dem Board§Digital I/O D13; SPI clock SCK; on-board LED",17:"Analogeingang A0; auch digitaler Ein-/Ausgang§Analogue input A0; also digital I/O",18:"Analogeingang A1; auch digitaler Ein-/Ausgang§Analogue input A1; also digital I/O",19:"Analogeingang A2; auch digitaler Ein-/Ausgang§Analogue input A2; also digital I/O",20:"Analogeingang A3; auch digitaler Ein-/Ausgang§Analogue input A3; also digital I/O",21:"Geregelte Betriebsspannung 3,3 V bzw. 5 V (je nach Ausführung): Ausgang des Reglers oder Einspeisung geregelter Spannung§Regulated supply 3.3 V or 5 V (depending on version): regulator output or regulated supply input",22:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",23:"Masse§Ground",24:"Ungeregelter Versorgungseingang zum Spannungsregler MIC5205 (bis 12 V laut Arduino-Doku)§Unregulated supply input to the MIC5205 regulator (up to 12 V per Arduino docs)",25:"Masse (FTDI-Leiste, Ader schwarz BLK)§Ground (FTDI header, black wire BLK)",26:"Masse (FTDI-Leiste, CTS des Kabels liegt an Masse)§Ground (FTDI header, cable CTS is tied to ground)",27:"Versorgung vom FTDI-Adapter (mit VCC verbunden)§Supply from the FTDI adapter (connected to VCC)",28:"Seriell-Empfang vom FTDI-Adapter, mit D0 (RXD) verbunden§Serial receive from the FTDI adapter, connected to D0 (RXD)",29:"Seriell-Senden zum FTDI-Adapter, mit D1 (TXD) verbunden§Serial transmit to the FTDI adapter, connected to D1 (TXD)",30:"DTR vom FTDI-Adapter, über 0,1 µF an Reset (automatischer Reset beim Hochladen; Ader grün GRN)§DTR from the FTDI adapter, to reset via 0.1 µF (auto-reset for uploading; green wire GRN)"},
+ t:["Arduino Pro Mini", "Arduino Pro Mini"],
+ d:["Minimal-Board von SparkFun mit ATmega328P ohne USB: als 3,3 V/8 MHz oder 5 V/16 MHz, programmiert über einen FTDI-Adapter an der sechspoligen Leiste. 14 digitale Ein-/Ausgänge (6 mit PWM); A4–A7 liegen auf zusätzlichen Lötpunkten innerhalb des Boards.", "Minimal SparkFun board with an ATmega328P and no USB: 3.3 V/8 MHz or 5 V/16 MHz, programmed through an FTDI adapter on the six-pin header. 14 digital I/O (6 with PWM); A4–A7 are on extra pads inside the board."],
+ u:["Fest eingebaute Schaltungen, batteriebetriebene Geräte.", "Permanently installed circuits, battery-powered devices."]},
+{id:"Arduino Mega 2560",v:{n:"Arduino Mega 2560 Rev3 (A000067, Datenblatt + Full Pinout)",q:"https://docs.arduino.cc/resources/datasheets/A000067-datasheet.pdf",d:"2026-12-03"},s:"mod",c:"ard",pk:"Board",usb:"L",mcu:"ATmega2560",
+ p:"SCL|SDA|AREF|GND|D13|D12|D11|D10|D9|D8|D7|D6|D5|D4|D3|D2|D1 TX0|D0 RX0|D14 TX3|D15 RX3|D16 TX2|D17 RX2|D18 TX1|D19 RX1|D20 SDA|D21 SCL|NC|IOREF|~RESET|3V3|5V|GND|GND|VIN|A0|A1|A2|A3|A4|A5|A6|A7|A8|A9|A10|A11|A12|A13|A14|A15|5V|D23|D25|D27|D29|D31|D33|D35|D37|D39|D41|D43|D45|D47|D49|D51 MOSI|D53 SS|GND|5V|D22|D24|D26|D28|D30|D32|D34|D36|D38|D40|D42|D44|D46|D48|D50 MISO|D52 SCK|GND",
+ hd:[["T",10,"Digital D8–D13, AREF, I²C§Digital D8–D13, AREF, I²C"],["T",8,"Digital D0–D7§Digital D0–D7"],["T",8,"Kommunikation D14–D21§Communication D14–D21"],["B",8,"Stromversorgung§Power"],["B",8,"Analog A0–A7§Analogue A0–A7"],["B",8,"Analog A8–A15§Analogue A8–A15"],["R",18,"Doppelleiste außen (ungerade D23–D53)§Double header outer (odd D23–D53)"],["R2",18,"Doppelleiste innen (gerade D22–D52)§Double header inner (even D22–D52)"]],
+ f:{1:"I²C-Takt SCL, mit D21 verbunden§I²C clock SCL, connected to D21",2:"I²C-Daten SDA, mit D20 verbunden§I²C data SDA, connected to D20",3:"Referenzspannung für den A/D-Wandler§Reference voltage for the A/D converter",4:"Masse§Ground",5:"Digitaler Ein-/Ausgang D13; PWM-Ausgang; eingebaute LED (LED_BUILTIN)§Digital I/O D13; PWM output; built-in LED (LED_BUILTIN)",6:"Digitaler Ein-/Ausgang D12; PWM-Ausgang§Digital I/O D12; PWM output",7:"Digitaler Ein-/Ausgang D11; PWM-Ausgang§Digital I/O D11; PWM output",8:"Digitaler Ein-/Ausgang D10; PWM-Ausgang§Digital I/O D10; PWM output",9:"Digitaler Ein-/Ausgang D9; PWM-Ausgang§Digital I/O D9; PWM output",10:"Digitaler Ein-/Ausgang D8; PWM-Ausgang§Digital I/O D8; PWM output",11:"Digitaler Ein-/Ausgang D7; PWM-Ausgang§Digital I/O D7; PWM output",12:"Digitaler Ein-/Ausgang D6; PWM-Ausgang§Digital I/O D6; PWM output",13:"Digitaler Ein-/Ausgang D5; PWM-Ausgang§Digital I/O D5; PWM output",14:"Digitaler Ein-/Ausgang D4; PWM-Ausgang§Digital I/O D4; PWM output",15:"Digitaler Ein-/Ausgang D3; PWM-Ausgang; externer Interrupt (Arduino-Interrupt 1, INT5 des ATmega2560)§Digital I/O D3; PWM output; external interrupt (Arduino interrupt 1, ATmega2560 INT5)",16:"Digitaler Ein-/Ausgang D2; PWM-Ausgang; externer Interrupt (Arduino-Interrupt 0, INT4 des ATmega2560)§Digital I/O D2; PWM output; external interrupt (Arduino interrupt 0, ATmega2560 INT4)",17:"Digitaler Ein-/Ausgang D1; UART 0 senden TX0 (auch zum USB-Wandler ATmega16U2)§Digital I/O D1; UART 0 transmit TX0 (also to the ATmega16U2 USB bridge)",18:"Digitaler Ein-/Ausgang D0; UART 0 empfangen RX0 (auch vom USB-Wandler ATmega16U2)§Digital I/O D0; UART 0 receive RX0 (also from the ATmega16U2 USB bridge)",19:"Digitaler Ein-/Ausgang D14; UART 3 senden TX3§Digital I/O D14; UART 3 transmit TX3",20:"Digitaler Ein-/Ausgang D15; UART 3 empfangen RX3§Digital I/O D15; UART 3 receive RX3",21:"Digitaler Ein-/Ausgang D16; UART 2 senden TX2§Digital I/O D16; UART 2 transmit TX2",22:"Digitaler Ein-/Ausgang D17; UART 2 empfangen RX2§Digital I/O D17; UART 2 receive RX2",23:"Digitaler Ein-/Ausgang D18; UART 1 senden TX1; externer Interrupt (Arduino-Interrupt 5, INT3)§Digital I/O D18; UART 1 transmit TX1; external interrupt (Arduino interrupt 5, INT3)",24:"Digitaler Ein-/Ausgang D19; UART 1 empfangen RX1; externer Interrupt (Arduino-Interrupt 4, INT2)§Digital I/O D19; UART 1 receive RX1; external interrupt (Arduino interrupt 4, INT2)",25:"Digitaler Ein-/Ausgang D20; I²C-Daten SDA; externer Interrupt (Arduino-Interrupt 3, INT1)§Digital I/O D20; I²C data SDA; external interrupt (Arduino interrupt 3, INT1)",26:"Digitaler Ein-/Ausgang D21; I²C-Takt SCL; externer Interrupt (Arduino-Interrupt 2, INT0)§Digital I/O D21; I²C clock SCL; external interrupt (Arduino interrupt 2, INT0)",27:"Nicht angeschlossen§Not connected",28:"Referenz für die Logikspannung der Shields, mit 5 V verbunden§Logic-voltage reference for shields, connected to 5 V",29:"Reset-Eingang (low-aktiv), wie der Reset-Taster§Reset input (active low), same as the reset button",30:"3,3-V-Ausgang (max. 50 mA)§3.3 V output (max. 50 mA)",31:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",32:"Masse§Ground",33:"Masse§Ground",34:"Versorgungseingang 7–12 V (über den Spannungsregler; bei Hohlstecker-Speisung liegt dessen Spannung hier an)§Supply input 7–12 V (through the regulator; carries the barrel-jack voltage when powered from it)",35:"Analogeingang A0; auch digitaler Ein-/Ausgang§Analogue input A0; also digital I/O",36:"Analogeingang A1; auch digitaler Ein-/Ausgang§Analogue input A1; also digital I/O",37:"Analogeingang A2; auch digitaler Ein-/Ausgang§Analogue input A2; also digital I/O",38:"Analogeingang A3; auch digitaler Ein-/Ausgang§Analogue input A3; also digital I/O",39:"Analogeingang A4; auch digitaler Ein-/Ausgang§Analogue input A4; also digital I/O",40:"Analogeingang A5; auch digitaler Ein-/Ausgang§Analogue input A5; also digital I/O",41:"Analogeingang A6; auch digitaler Ein-/Ausgang§Analogue input A6; also digital I/O",42:"Analogeingang A7; auch digitaler Ein-/Ausgang§Analogue input A7; also digital I/O",43:"Analogeingang A8; auch digitaler Ein-/Ausgang§Analogue input A8; also digital I/O",44:"Analogeingang A9; auch digitaler Ein-/Ausgang§Analogue input A9; also digital I/O",45:"Analogeingang A10; auch digitaler Ein-/Ausgang§Analogue input A10; also digital I/O",46:"Analogeingang A11; auch digitaler Ein-/Ausgang§Analogue input A11; also digital I/O",47:"Analogeingang A12; auch digitaler Ein-/Ausgang§Analogue input A12; also digital I/O",48:"Analogeingang A13; auch digitaler Ein-/Ausgang§Analogue input A13; also digital I/O",49:"Analogeingang A14; auch digitaler Ein-/Ausgang§Analogue input A14; also digital I/O",50:"Analogeingang A15; auch digitaler Ein-/Ausgang§Analogue input A15; also digital I/O",51:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",52:"Digitaler Ein-/Ausgang D23§Digital I/O D23",53:"Digitaler Ein-/Ausgang D25§Digital I/O D25",54:"Digitaler Ein-/Ausgang D27§Digital I/O D27",55:"Digitaler Ein-/Ausgang D29§Digital I/O D29",56:"Digitaler Ein-/Ausgang D31§Digital I/O D31",57:"Digitaler Ein-/Ausgang D33§Digital I/O D33",58:"Digitaler Ein-/Ausgang D35§Digital I/O D35",59:"Digitaler Ein-/Ausgang D37§Digital I/O D37",60:"Digitaler Ein-/Ausgang D39§Digital I/O D39",61:"Digitaler Ein-/Ausgang D41§Digital I/O D41",62:"Digitaler Ein-/Ausgang D43§Digital I/O D43",63:"Digitaler Ein-/Ausgang D45; PWM-Ausgang§Digital I/O D45; PWM output",64:"Digitaler Ein-/Ausgang D47§Digital I/O D47",65:"Digitaler Ein-/Ausgang D49§Digital I/O D49",66:"Digitaler Ein-/Ausgang D51; SPI-Daten MOSI (COPI)§Digital I/O D51; SPI data MOSI (COPI)",67:"Digitaler Ein-/Ausgang D53; SPI-Slave-Auswahl SS§Digital I/O D53; SPI slave select SS",68:"Masse§Ground",69:"5-V-Versorgung: geregelter Ausgang oder Einspeisung 5 V§5 V supply: regulated output or 5 V input",70:"Digitaler Ein-/Ausgang D22§Digital I/O D22",71:"Digitaler Ein-/Ausgang D24§Digital I/O D24",72:"Digitaler Ein-/Ausgang D26§Digital I/O D26",73:"Digitaler Ein-/Ausgang D28§Digital I/O D28",74:"Digitaler Ein-/Ausgang D30§Digital I/O D30",75:"Digitaler Ein-/Ausgang D32§Digital I/O D32",76:"Digitaler Ein-/Ausgang D34§Digital I/O D34",77:"Digitaler Ein-/Ausgang D36§Digital I/O D36",78:"Digitaler Ein-/Ausgang D38§Digital I/O D38",79:"Digitaler Ein-/Ausgang D40§Digital I/O D40",80:"Digitaler Ein-/Ausgang D42§Digital I/O D42",81:"Digitaler Ein-/Ausgang D44; PWM-Ausgang§Digital I/O D44; PWM output",82:"Digitaler Ein-/Ausgang D46; PWM-Ausgang§Digital I/O D46; PWM output",83:"Digitaler Ein-/Ausgang D48§Digital I/O D48",84:"Digitaler Ein-/Ausgang D50; SPI-Daten MISO (CIPO)§Digital I/O D50; SPI data MISO (CIPO)",85:"Digitaler Ein-/Ausgang D52; SPI-Takt SCK§Digital I/O D52; SPI clock SCK",86:"Masse§Ground"},
+ t:["Arduino Mega 2560 Rev3", "Arduino Mega 2560 Rev3"],
+ d:["Großes Arduino-Board mit ATmega2560 (16 MHz, 256 KB Flash), USB-B über ATmega16U2: 54 digitale Ein-/Ausgänge (15 mit PWM), 16 Analogeingänge, vier UARTs. Uno-kompatible Leisten plus Doppelleiste D22–D53. Logikpegel 5 V, VIN 7–12 V.", "Large Arduino board with an ATmega2560 (16 MHz, 256 KB flash), USB-B through an ATmega16U2: 54 digital I/O (15 with PWM), 16 analogue inputs, four UARTs. Uno-compatible headers plus the D22–D53 double header. 5 V logic, VIN 7–12 V."],
+ u:["Projekte mit vielen Ein-/Ausgängen: 3D-Drucker, Roboter, LED-Matrizen.", "Projects with many I/Os: 3D printers, robots, LED matrices."]},
+{id:"ESP-01",s:"mod",c:"esp",pk:"Modul",mcu:"ESP8266EX",ant:"T",
+ v:{n:"Ai-Thinker ESP-01 V1.2 (Maßzeichnung) + ESP-01S Specification V1.1",q:"https://aithinker-static.oss-cn-shenzhen.aliyuncs.com/docs/Public%20Document%20Center/WiFi/esp8266/Specification/ESP-01%20Specification-20220807.pdf",d:"2026-12-03"},
+ p:"GND|GPIO2 TXD1|GPIO0 BOOT|RXD GPIO3|TXD GPIO1|EN|~RST|VCC 3V3",
+ hd:[["B2",4,"Stiftleiste innen (Pin 1–4)§Header inner row (pins 1–4)"],["B",4,"Stiftleiste außen (Pin 5–8)§Header outer row (pins 5–8)"]],
+ f:{1:"Masse§Ground",
+    2:"GPIO2, UART1-Sendeleitung (TXD1); Strapping-Pin: beim Start High (Pull-up). ESP-01S: blaue LED an GPIO2§GPIO2, UART1 transmit (TXD1); strapping pin: must be high at boot (pull-up). ESP-01S: blue LED on GPIO2",
+    3:"GPIO0; Strapping-Pin: Low beim Start = Download-Modus (Flashen), High/offen = Normalbetrieb§GPIO0; strapping pin: low at boot = download (flash) mode, high/floating = normal run",
+    4:"UART0-Empfang (RXD) / GPIO3§UART0 receive (RXD) / GPIO3",
+    5:"UART0-Senden (TXD) / GPIO1; beim Einschalten nicht extern auf Low ziehen§UART0 transmit (TXD) / GPIO1; do not pull low externally at power-up",
+    6:"Chip-Freigabe (CH_PD), High-aktiv: High = Betrieb, Low = abgeschaltet. ESP-01S: Pull-up auf dem Modul§Chip enable (CH_PD), active high: high = running, low = power-down. ESP-01S: pull-up on the module",
+    7:"Reset, low-aktiv (EXT_RSTB). ESP-01S: Pull-up auf dem Modul§Reset, active low (EXT_RSTB). ESP-01S: pull-up on the module",
+    8:"Versorgung 3,3 V (3,0–3,6 V); Netzteil für mindestens 300 mA (Sendespitzen), empfohlen > 500 mA§Supply 3.3 V (3.0–3.6 V); supply rated for at least 300 mA (transmit peaks), > 500 mA recommended"},
+ t:["WLAN-Modul mit ESP8266","Wi-Fi module with ESP8266"],
+ d:["Kleinstes ESP8266-Modul von Ai-Thinker: 32-Bit-CPU bis 160 MHz, WLAN 802.11 b/g/n mit Leiterplattenantenne, 8 Mbit (1 MB) SPI-Flash, ab Werk AT-Befehle über UART (115200 Bd). Nur GPIO0, GPIO2 und die UART sind herausgeführt; Versorgung ausschließlich 3,3 V. Die Variante ESP-01S hat dieselbe Belegung mit Pull-ups an EN, RST und GPIO0 auf dem Modul.",
+    "Smallest ESP8266 module from Ai-Thinker: 32-bit CPU up to 160 MHz, 802.11 b/g/n Wi-Fi with PCB antenna, 8 Mbit (1 MB) SPI flash, AT commands over UART (115200 Bd) out of the box. Only GPIO0, GPIO2 and the UART are broken out; supply 3.3 V only. The ESP-01S variant has the same pinout with pull-ups on EN, RST and GPIO0 on the module."],
+ u:["WLAN-Anbindung für Mikrocontroller per AT-Befehle, kleine eigenständige IoT-Schalter und Sensoren.","Wi-Fi for microcontrollers via AT commands, small standalone IoT switches and sensors."]},
+{id:"NodeMCU",s:"mod",c:"esp",pk:"Board",mcu:"ESP-12E",usb:"L",ant:"R",
+ v:{n:"NodeMCU Team NodeMCU DEVKIT V1.0 (Schaltplan NODEMCU_DEVKIT_V1.0.PDF, Pin-Map)",q:"https://github.com/nodemcu/nodemcu-devkit-v1.0",d:"2026-12-03"},
+ p:"VIN|GND|~RST|EN|3V3|GND|CLK GPIO6|SD0 GPIO7|CMD GPIO11|SD1 GPIO8|SD2 GPIO9|SD3 GPIO10|RSV|RSV|A0 ADC0"
+  +"|3V3|GND|D10 TX GPIO1|D9 RX GPIO3|D8 GPIO15 CS|D7 GPIO13 MOSI|D6 GPIO12 MISO|D5 GPIO14 SCK|GND|3V3|D4 GPIO2 TXD1|D3 GPIO0 FLASH|D2 GPIO4|D1 GPIO5|D0 GPIO16 WAKE",
+ hd:[["T",15,"J1§J1"],["B",15,"J2§J2"]],
+ f:{1:"Versorgungseingang 5 V (VDD5V), Eingang des Reglers NCP1117 auf 3,3 V; über Schottkydiode D1 mit der USB-Spannung verbunden§5 V supply input (VDD5V) to the NCP1117 3.3 V regulator; connected to USB power via Schottky diode D1", // J1-15
+    2:"Masse§Ground", // J1-14
+    3:"Reset, low-aktiv (nRST, Pull-up 12 kΩ, Taste RST)§Reset, active low (nRST, 12 kΩ pull-up, RST button)", // J1-13
+    4:"Chip-Freigabe EN (CH_PD), High-aktiv, Pull-up 12 kΩ§Chip enable EN (CH_PD), active high, 12 kΩ pull-up", // J1-12
+    5:"3,3 V vom Regler (Ausgang)§3.3 V from the regulator (output)", // J1-11
+    6:"Masse§Ground", // J1-10
+    7:"SPI-Flash-Takt (SD_CLK, GPIO6) – vom Flash belegt, nicht verwenden§SPI flash clock (SD_CLK, GPIO6) – used by the flash, do not use", // J1-9
+    8:"SPI-Flash MISO (SD_D0, GPIO7) – vom Flash belegt§SPI flash MISO (SD_D0, GPIO7) – used by the flash", // J1-8
+    9:"SPI-Flash Chip-Select (SD_CMD, GPIO11) – vom Flash belegt§SPI flash chip select (SD_CMD, GPIO11) – used by the flash", // J1-7
+    10:"SPI-Flash MOSI (SD_D1, GPIO8) – vom Flash belegt§SPI flash MOSI (SD_D1, GPIO8) – used by the flash", // J1-6
+    11:"SD_D2 / GPIO9 (Flash-Datenleitung; im DIO-Modus des Flashs eingeschränkt nutzbar)§SD_D2 / GPIO9 (flash data line; usable with care when the flash runs in DIO mode)", // J1-5
+    12:"SD_D3 / GPIO10 (Flash-Datenleitung; im DIO-Modus des Flashs eingeschränkt nutzbar)§SD_D3 / GPIO10 (flash data line; usable with care when the flash runs in DIO mode)", // J1-4
+    13:"Reserviert, nicht beschaltet (RESV)§Reserved, not connected (RESV)", // J1-3
+    14:"Reserviert; laut Schaltplan direkt am ADC-Eingang (TOUT) des ESP-12E, ohne Spannungsteiler (max. 1,0 V)§Reserved; per schematic wired directly to the ESP-12E ADC input (TOUT), without divider (max. 1.0 V)", // J1-2
+    15:"Analogeingang A0 (ADC0) über Spannungsteiler 220 kΩ/100 kΩ → Messbereich 0–3,2 V§Analogue input A0 (ADC0) via 220 kΩ/100 kΩ divider → range 0–3.2 V", // J1-1
+    16:"3,3 V vom Regler (Ausgang)§3.3 V from the regulator (output)", // J2-15
+    17:"Masse§Ground", // J2-14
+    18:"D10: UART0-Senden (TXD0, GPIO1), am USB-Seriell-Wandler CP2102§D10: UART0 transmit (TXD0, GPIO1), to the CP2102 USB-serial bridge", // J2-13
+    19:"D9: UART0-Empfang (RXD0, GPIO3), am USB-Seriell-Wandler CP2102§D9: UART0 receive (RXD0, GPIO3), to the CP2102 USB-serial bridge", // J2-12
+    20:"D8: GPIO15, HSPI-CS, TXD2; Strapping-Pin: muss beim Start Low sein (Pull-down 12 kΩ)§D8: GPIO15, HSPI CS, TXD2; strapping pin: must be low at boot (12 kΩ pull-down)", // J2-11
+    21:"D7: GPIO13, HSPI-MOSI, RXD2§D7: GPIO13, HSPI MOSI, RXD2", // J2-10
+    22:"D6: GPIO12, HSPI-MISO§D6: GPIO12, HSPI MISO", // J2-9
+    23:"D5: GPIO14, HSPI-Takt§D5: GPIO14, HSPI clock", // J2-8
+    24:"Masse§Ground", // J2-7
+    25:"3,3 V vom Regler (Ausgang)§3.3 V from the regulator (output)", // J2-6
+    26:"D4: GPIO2, TXD1; Strapping-Pin: muss beim Start High sein (Pull-up 12 kΩ)§D4: GPIO2, TXD1; strapping pin: must be high at boot (12 kΩ pull-up)", // J2-5
+    27:"D3: GPIO0, Taste FLASH; Strapping-Pin: Low beim Start = Flash-Modus, High = Normalbetrieb (Pull-up 12 kΩ)§D3: GPIO0, FLASH button; strapping pin: low at boot = flash mode, high = normal run (12 kΩ pull-up)", // J2-4
+    28:"D2: GPIO4 (Arduino-Core: I²C SDA)§D2: GPIO4 (Arduino core: I²C SDA)", // J2-3
+    29:"D1: GPIO5 (Arduino-Core: I²C SCL)§D1: GPIO5 (Arduino core: I²C SCL)", // J2-2
+    30:"D0: GPIO16 (WAKE), blaue LED LED1 (low-aktiv); nur einfacher Ein-/Ausgang, kein Interrupt/PWM/I²C; für Deep-Sleep-Wecken mit RST verbinden§D0: GPIO16 (WAKE), blue LED LED1 (active low); plain I/O only, no interrupt/PWM/I²C; connect to RST for deep-sleep wake-up"}, // J2-1
+ t:["ESP8266-Entwicklungsboard","ESP8266 development board"],
+ d:["Offenes Entwicklungsboard mit dem Modul ESP-12E (ESP8266, 4 MB Flash), USB-Seriell-Wandler CP2102 an Micro-USB, Regler NCP1117 für 3,3 V und Tasten RST und FLASH; die Programmierschaltung setzt Reset und GPIO0 über DTR/RTS automatisch. Die Pins heißen D0–D10 wie bei Arduino, die Logik arbeitet mit 3,3 V.",
+    "Open development board with the ESP-12E module (ESP8266, 4 MB flash), CP2102 USB-serial bridge on micro-USB, NCP1117 3.3 V regulator and RST and FLASH buttons; the auto-program circuit drives reset and GPIO0 from DTR/RTS. The pins are named D0–D10 like on an Arduino, logic is 3.3 V."],
+ u:["WLAN-Projekte mit NodeMCU-Lua, Arduino oder MicroPython auf dem Steckbrett.","Wi-Fi projects with NodeMCU Lua, Arduino or MicroPython on a breadboard."]},
+{id:"D1 mini",s:"mod",c:"esp",pk:"Board",mcu:"ESP8266EX",usb:"L",ant:"R",
+ v:{n:"WEMOS LOLIN D1 mini V3.1.0 (Pin-Tabelle) / V4.0.0 (Pinbild, Schaltplan sch_d1_mini_v4.0.0)",q:"https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html",d:"2026-12-03"},
+ p:"3V3|D8 GPIO15 SS|D7 GPIO13 MOSI|D6 GPIO12 MISO|D5 GPIO14 SCK|D0 GPIO16|A0|~RST"
+  +"|5V|GND|D4 GPIO2 LED|D3 GPIO0|D2 GPIO4 SDA|D1 GPIO5 SCL|RX GPIO3|TX GPIO1",
+ hd:[["T",8,"J2§J2"],["B",8,"J3§J3"]],
+ f:{1:"3,3 V vom Regler (Ausgang; alle I/O arbeiten mit 3,3 V)§3.3 V from the regulator (output; all I/O run at 3.3 V)", // J2-8
+    2:"D8: GPIO15, SPI-SS; Strapping-Pin: muss beim Start Low sein (Pull-down 10 kΩ auf dem Board)§D8: GPIO15, SPI SS; strapping pin: must be low at boot (10 kΩ pull-down on the board)", // J2-7
+    3:"D7: GPIO13, SPI-MOSI§D7: GPIO13, SPI MOSI", // J2-6
+    4:"D6: GPIO12, SPI-MISO§D6: GPIO12, SPI MISO", // J2-5
+    5:"D5: GPIO14, SPI-Takt (SCK)§D5: GPIO14, SPI clock (SCK)", // J2-4
+    6:"D0: GPIO16; einfacher Ein-/Ausgang ohne Interrupt/PWM/I²C/1-Wire; für Deep-Sleep-Wecken mit RST verbinden§D0: GPIO16; plain I/O without interrupt/PWM/I²C/1-wire; connect to RST for deep-sleep wake-up", // J2-3
+    7:"Analogeingang (ADC, TOUT über Spannungsteiler), max. 3,2 V§Analogue input (ADC, TOUT via divider), max. 3.2 V", // J2-2
+    8:"Reset, low-aktiv (EXT_RSTB), Taste RESET/RST§Reset, active low (EXT_RSTB), RESET/RST button", // J2-1
+    9:"5 V von USB (V4: VBUS) bzw. Versorgungseingang 5 V für den 3,3-V-Regler§5 V from USB (V4: VBUS) or 5 V supply input for the 3.3 V regulator", // J3-8
+    10:"Masse (Aufdruck G bzw. GND)§Ground (marked G or GND)", // J3-7
+    11:"D4: GPIO2, eingebaute LED (BUILTIN_LED, low-aktiv); Strapping-Pin: muss beim Start High sein (Pull-up 10 kΩ)§D4: GPIO2, built-in LED (BUILTIN_LED, active low); strapping pin: must be high at boot (10 kΩ pull-up)", // J3-6
+    12:"D3: GPIO0; Strapping-Pin: Low beim Start = Flash-Modus (Pull-up 10 kΩ; die USB-Schaltung setzt ihn zum Hochladen automatisch)§D3: GPIO0; strapping pin: low at boot = flash mode (10 kΩ pull-up; the USB circuit drives it automatically for uploads)", // J3-5
+    13:"D2: GPIO4, I²C SDA§D2: GPIO4, I²C SDA", // J3-4
+    14:"D1: GPIO5, I²C SCL§D1: GPIO5, I²C SCL", // J3-3
+    15:"UART0-Empfang (RXD, GPIO3), am USB-Seriell-Wandler CH340§UART0 receive (RXD, GPIO3), to the CH340 USB-serial bridge", // J3-2
+    16:"UART0-Senden (TXD, GPIO1), am USB-Seriell-Wandler CH340§UART0 transmit (TXD, GPIO1), to the CH340 USB-serial bridge"}, // J3-1
+ t:["Kleines ESP8266-Board","Small ESP8266 board"],
+ d:["Sehr kleines WLAN-Board (34,2 × 25,6 mm) mit ESP8266EX und 4 MB Flash, USB-Seriell-Wandler CH340 und 3,3-V-Regler; 11 digitale I/O (Interrupt, PWM, I²C, 1-Wire außer D0) und ein Analogeingang bis 3,2 V. Aufsteckplatinen („Shields“) passen auf die beiden 8-poligen Leisten; Version 4 hat USB-C und zusätzlich einen I²C-Stecker.",
+    "Very small Wi-Fi board (34.2 × 25.6 mm) with ESP8266EX and 4 MB flash, CH340 USB-serial bridge and 3.3 V regulator; 11 digital I/O (interrupt, PWM, I²C, 1-wire except D0) and one analogue input up to 3.2 V. Shields plug onto the two 8-pin headers; version 4 has USB-C and an extra I²C connector."],
+ u:["Kompakte WLAN-Sensoren und -Aktoren, Hausautomation, Projekte mit Aufsteckplatinen.","Compact Wi-Fi sensors and actuators, home automation, projects with shields."]},
+{id:"ESP32-DevKitC",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-WROOM-32E",usb:"L",ant:"R",
+ v:{n:"Espressif ESP32-DevKitC V4 User Guide (esp-dev-kits, Header Block J2/J3)",q:"https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",d:"2026-12-03"},
+ p:"5V|CMD GPIO11|D3 GPIO10|D2 GPIO9|GPIO13|GND|GPIO12 MTDI|GPIO14|GPIO27|GPIO26 DAC2|GPIO25 DAC1|GPIO33|GPIO32|GPIO35|GPIO34|VN GPIO39|VP GPIO36|EN|3V3"
+  +"|CLK GPIO6|D0 GPIO7|D1 GPIO8|GPIO15 MTDO|GPIO2|GPIO0 BOOT|GPIO4|GPIO16|GPIO17|GPIO5 SS|GPIO18 SCK|GPIO19 MISO|GND|GPIO21 SDA|RX GPIO3|TX GPIO1|GPIO22 SCL|GPIO23 MOSI|GND",
+ hd:[["T",19,"J2§J2"],["B",19,"J3§J3"]],
+ f:{1:"5-V-Versorgung (Eingang/Ausgang); nur eine Versorgungsart gleichzeitig: USB, 5V/GND oder 3V3/GND§5 V supply (input/output); use only one supply at a time: USB, 5V/GND or 3V3/GND", // J2-19
+    2:"GPIO11, SD_CMD – intern für den SPI-Flash, nicht verwenden§GPIO11, SD_CMD – used internally for the SPI flash, do not use", // J2-18
+    3:"GPIO10, SD_DATA3 – intern für den SPI-Flash, nicht verwenden§GPIO10, SD_DATA3 – used internally for the SPI flash, do not use", // J2-17
+    4:"GPIO9, SD_DATA2 – intern für den SPI-Flash, nicht verwenden§GPIO9, SD_DATA2 – used internally for the SPI flash, do not use", // J2-16
+    5:"GPIO13, ADC2_CH4, Touch 4, JTAG MTCK§GPIO13, ADC2_CH4, touch 4, JTAG MTCK", // J2-15
+    6:"Masse§Ground", // J2-14
+    7:"GPIO12, ADC2_CH5, Touch 5, JTAG MTDI; Strapping-Pin: Spannung des Flash-LDO (VDD_SDIO), beim Start Low lassen (interner Pull-down)§GPIO12, ADC2_CH5, touch 5, JTAG MTDI; strapping pin: flash LDO voltage (VDD_SDIO), keep low at boot (internal pull-down)", // J2-13
+    8:"GPIO14, ADC2_CH6, Touch 6, JTAG MTMS§GPIO14, ADC2_CH6, touch 6, JTAG MTMS", // J2-12
+    9:"GPIO27, ADC2_CH7, Touch 7§GPIO27, ADC2_CH7, touch 7", // J2-11
+    10:"GPIO26, ADC2_CH9, DAC-Ausgang 2§GPIO26, ADC2_CH9, DAC output 2", // J2-10
+    11:"GPIO25, ADC2_CH8, DAC-Ausgang 1§GPIO25, ADC2_CH8, DAC output 1", // J2-9
+    12:"GPIO33, ADC1_CH5, Touch 8, 32-kHz-Quarz (XTAL_32K_N)§GPIO33, ADC1_CH5, touch 8, 32 kHz crystal (XTAL_32K_N)", // J2-8
+    13:"GPIO32, ADC1_CH4, Touch 9, 32-kHz-Quarz (XTAL_32K_P)§GPIO32, ADC1_CH4, touch 9, 32 kHz crystal (XTAL_32K_P)", // J2-7
+    14:"GPIO35, ADC1_CH7 – nur Eingang§GPIO35, ADC1_CH7 – input only", // J2-6
+    15:"GPIO34, ADC1_CH6 – nur Eingang§GPIO34, ADC1_CH6 – input only", // J2-5
+    16:"GPIO39 (SENSOR_VN), ADC1_CH3 – nur Eingang§GPIO39 (SENSOR_VN), ADC1_CH3 – input only", // J2-4
+    17:"GPIO36 (SENSOR_VP), ADC1_CH0 – nur Eingang§GPIO36 (SENSOR_VP), ADC1_CH0 – input only", // J2-3
+    18:"Chip-Freigabe CHIP_PU, High = Betrieb; Low bzw. Taste EN = Reset§Chip enable CHIP_PU, high = running; low or EN button = reset", // J2-2
+    19:"3,3-V-Versorgung (Ausgang des Reglers oder Eingang)§3.3 V supply (regulator output or input)", // J2-1
+    20:"GPIO6, SD_CLK – intern für den SPI-Flash, nicht verwenden§GPIO6, SD_CLK – used internally for the SPI flash, do not use", // J3-19
+    21:"GPIO7, SD_DATA0 – intern für den SPI-Flash, nicht verwenden§GPIO7, SD_DATA0 – used internally for the SPI flash, do not use", // J3-18
+    22:"GPIO8, SD_DATA1 – intern für den SPI-Flash, nicht verwenden§GPIO8, SD_DATA1 – used internally for the SPI flash, do not use", // J3-17
+    23:"GPIO15, ADC2_CH3, Touch 3, JTAG MTDO; Strapping-Pin: Boot-Meldungen auf U0TXD und SDIO-Timing (interner Pull-up)§GPIO15, ADC2_CH3, touch 3, JTAG MTDO; strapping pin: boot log on U0TXD and SDIO timing (internal pull-up)", // J3-16
+    24:"GPIO2, ADC2_CH2, Touch 2; Strapping-Pin (Boot-Modus): für den Download-Modus Low oder offen (interner Pull-down)§GPIO2, ADC2_CH2, touch 2; strapping pin (boot mode): low or floating for download mode (internal pull-down)", // J3-15
+    25:"GPIO0, ADC2_CH1, Touch 1; Strapping-Pin: Low beim Start = Download-Modus (Taste Boot halten, EN drücken), sonst interner Pull-up§GPIO0, ADC2_CH1, touch 1; strapping pin: low at boot = download mode (hold Boot, press EN), otherwise internal pull-up", // J3-14
+    26:"GPIO4, ADC2_CH0, Touch 0§GPIO4, ADC2_CH0, touch 0", // J3-13
+    27:"GPIO16 – nur bei ESP32-WROOM/-SOLO-1 frei; bei WROVER-Modulen intern für PSRAM belegt§GPIO16 – free only with ESP32-WROOM/-SOLO-1; reserved for PSRAM on WROVER modules", // J3-12
+    28:"GPIO17 – nur bei ESP32-WROOM/-SOLO-1 frei; bei WROVER-Modulen intern für PSRAM belegt§GPIO17 – free only with ESP32-WROOM/-SOLO-1; reserved for PSRAM on WROVER modules", // J3-11
+    29:"GPIO5, VSPI-SS; Strapping-Pin: SDIO-Timing (interner Pull-up)§GPIO5, VSPI SS; strapping pin: SDIO timing (internal pull-up)", // J3-10
+    30:"GPIO18, VSPI-Takt (SCK)§GPIO18, VSPI clock (SCK)", // J3-9
+    31:"GPIO19, VSPI-MISO§GPIO19, VSPI MISO", // J3-8
+    32:"Masse§Ground", // J3-7
+    33:"GPIO21, I²C SDA (Arduino-Voreinstellung)§GPIO21, I²C SDA (Arduino default)", // J3-6
+    34:"GPIO3, UART0-Empfang (U0RXD), am USB-Seriell-Wandler§GPIO3, UART0 receive (U0RXD), to the USB-serial bridge", // J3-5
+    35:"GPIO1, UART0-Senden (U0TXD), am USB-Seriell-Wandler§GPIO1, UART0 transmit (U0TXD), to the USB-serial bridge", // J3-4
+    36:"GPIO22, I²C SCL (Arduino-Voreinstellung)§GPIO22, I²C SCL (Arduino default)", // J3-3
+    37:"GPIO23, VSPI-MOSI§GPIO23, VSPI MOSI", // J3-2
+    38:"Masse§Ground"}, // J3-1
+ t:["ESP32-Entwicklungsboard von Espressif","Espressif ESP32 development board"],
+ d:["Referenzboard von Espressif mit Modul ESP32-WROOM-32E (Zweikern-Xtensa bis 240 MHz, WLAN, Bluetooth Classic und BLE, 4 MB Flash), USB-Seriell-Wandler an Micro-USB und Tasten EN (Reset) und Boot. Fast alle Modulpins liegen auf zwei 19-poligen Leisten; die sechs Flash-Pins (CLK, D0–D3, CMD) bei der USB-Buchse sind belegt. GPIO34–39 sind reine Eingänge.",
+    "Espressif reference board with the ESP32-WROOM-32E module (dual-core Xtensa up to 240 MHz, Wi-Fi, Bluetooth Classic and BLE, 4 MB flash), USB-serial bridge on micro-USB and EN (reset) and Boot buttons. Almost all module pins are on two 19-pin headers; the six flash pins (CLK, D0–D3, CMD) next to the USB socket are in use. GPIO34–39 are input only."],
+ u:["Entwicklung mit ESP-IDF, Arduino oder MicroPython; WLAN-/Bluetooth-Projekte auf dem Steckbrett.","Development with ESP-IDF, Arduino or MicroPython; Wi-Fi/Bluetooth projects on a breadboard."]},
+{id:"ESP32-C3-DevKitM-1",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-C3-MINI-1",usb:"L",ant:"R",
+ v:{n:"Espressif ESP32-C3-DevKitM-1 User Guide (esp-dev-kits, Header Block J1/J3)",q:"https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html",d:"2026-12-03"},
+ p:"GND|5V|5V|GND|GPIO10|GPIO1|GPIO0|GND|RST|GND|GPIO3|GPIO2|3V3|3V3|GND"
+  +"|GND|GPIO19 USB_D+|GPIO18 USB_D-|GND|GPIO4|GPIO5|GPIO6|GPIO7|GND|GPIO8 LED|GPIO9 BOOT|GND|RX GPIO20|TX GPIO21|GND",
+ hd:[["T",15,"J1§J1"],["B",15,"J3§J3"]],
+ f:{1:"Masse§Ground", // J1-15
+    2:"5-V-Versorgung (von USB bzw. Eingang für den 3,3-V-Regler)§5 V supply (from USB or input to the 3.3 V regulator)", // J1-14
+    3:"5-V-Versorgung (von USB bzw. Eingang für den 3,3-V-Regler)§5 V supply (from USB or input to the 3.3 V regulator)", // J1-13
+    4:"Masse§Ground", // J1-12
+    5:"GPIO10, FSPICS0§GPIO10, FSPICS0", // J1-11
+    6:"GPIO1, ADC1_CH1, 32-kHz-Quarz (XTAL_32K_N)§GPIO1, ADC1_CH1, 32 kHz crystal (XTAL_32K_N)", // J1-10
+    7:"GPIO0, ADC1_CH0, 32-kHz-Quarz (XTAL_32K_P)§GPIO0, ADC1_CH0, 32 kHz crystal (XTAL_32K_P)", // J1-9
+    8:"Masse§Ground", // J1-8
+    9:"Reset/Chip-Freigabe (CHIP_PU): High = Betrieb, Low bzw. Taste RST = Reset§Reset/chip enable (CHIP_PU): high = running, low or RST button = reset", // J1-7
+    10:"Masse§Ground", // J1-6
+    11:"GPIO3, ADC1_CH3§GPIO3, ADC1_CH3", // J1-5
+    12:"GPIO2, ADC1_CH2, FSPIQ; Strapping-Pin (Boot-Konfiguration)§GPIO2, ADC1_CH2, FSPIQ; strapping pin (boot configuration)", // J1-4
+    13:"3,3-V-Versorgung§3.3 V supply", // J1-3
+    14:"3,3-V-Versorgung§3.3 V supply", // J1-2
+    15:"Masse§Ground", // J1-1
+    16:"Masse§Ground", // J3-15
+    17:"GPIO19, USB D+ (eingebautes USB-Serial/JTAG des ESP32-C3)§GPIO19, USB D+ (built-in USB Serial/JTAG of the ESP32-C3)", // J3-14
+    18:"GPIO18, USB D− (eingebautes USB-Serial/JTAG des ESP32-C3)§GPIO18, USB D− (built-in USB Serial/JTAG of the ESP32-C3)", // J3-13
+    19:"Masse§Ground", // J3-12
+    20:"GPIO4, ADC1_CH4, FSPIHD, JTAG MTMS§GPIO4, ADC1_CH4, FSPIHD, JTAG MTMS", // J3-11
+    21:"GPIO5, ADC2_CH0, FSPIWP, JTAG MTDI§GPIO5, ADC2_CH0, FSPIWP, JTAG MTDI", // J3-10
+    22:"GPIO6, FSPICLK, JTAG MTCK§GPIO6, FSPICLK, JTAG MTCK", // J3-9
+    23:"GPIO7, FSPID, JTAG MTDO§GPIO7, FSPID, JTAG MTDO", // J3-8
+    24:"Masse§Ground", // J3-7
+    25:"GPIO8, adressierbare RGB-LED auf dem Board; Strapping-Pin (Boot-Meldungen; für den Download-Modus High)§GPIO8, addressable RGB LED on the board; strapping pin (boot log; high for download mode)", // J3-6
+    26:"GPIO9, Taste Boot; Strapping-Pin: Low beim Start = Download-Modus (Boot halten, RST drücken), sonst interner Pull-up§GPIO9, Boot button; strapping pin: low at boot = download mode (hold Boot, press RST), otherwise internal pull-up", // J3-5
+    27:"Masse§Ground", // J3-4
+    28:"GPIO20, UART0-Empfang (U0RXD), am USB-Seriell-Wandler§GPIO20, UART0 receive (U0RXD), to the USB-serial bridge", // J3-3
+    29:"GPIO21, UART0-Senden (U0TXD), am USB-Seriell-Wandler§GPIO21, UART0 transmit (U0TXD), to the USB-serial bridge", // J3-2
+    30:"Masse§Ground"}, // J3-1
+ t:["ESP32-C3-Entwicklungsboard von Espressif","Espressif ESP32-C3 development board"],
+ d:["Einsteigerboard von Espressif mit Modul ESP32-C3-MINI-1 (RISC-V-Einkern bis 160 MHz, WLAN, Bluetooth LE 5, 4 MB Flash im Chipgehäuse), USB-Seriell-Wandler an Micro-USB, 5-V-auf-3,3-V-Regler, RGB-LED an GPIO8 und Tasten Boot und Reset. Alle freien GPIOs liegen auf zwei 15-poligen Leisten.",
+    "Espressif entry-level board with the ESP32-C3-MINI-1 module (single-core RISC-V up to 160 MHz, Wi-Fi, Bluetooth LE 5, 4 MB flash in the chip package), USB-serial bridge on micro-USB, 5 V to 3.3 V regulator, RGB LED on GPIO8 and Boot and Reset buttons. All free GPIOs are on two 15-pin headers."],
+ u:["Kostengünstige WLAN-/BLE-Projekte mit ESP-IDF, Arduino oder MicroPython.","Low-cost Wi-Fi/BLE projects with ESP-IDF, Arduino or MicroPython."]},
 ];

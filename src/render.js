@@ -370,8 +370,97 @@ DRAW["7451"]=Object.assign((g,x0,x1,yRow)=>{
   {P:40,extra:0,bw:300});
 
 
+
+// ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
+//    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
+const ROWPK=/^(TO-220|TO-92|SOT-223)/;
+function drawRow(chip,opt={}){
+  const names=pinNames(chip),n=names.length,pk=chip.pk,fs=8;
+  const pitch=n>3?46:56,tw=(n-1)*pitch,bodyW=Math.max(tw+64,180),M=26,x0=M;
+  const top=pk.startsWith("TO-220")?54:pk==="SOT-223"?34:14,bh=116,plen=30;
+  const W=bodyW+2*M,Hh=top+bh+plen+22,xs=i=>x0+(bodyW-tw)/2+i*pitch,yb=top+bh;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const ana=!!chip.an,io=simInputs(chip);
+  // Kühlfahne (TO-220) bzw. Tab (SOT-223)
+  if(chip.tab||pk.startsWith("TO-220")||pk==="SOT-223"){const tl=chip.tab?`Kühlfahne: ${chip.tab}§Tab: ${chip.tab}`:"";
+    if(pk.startsWith("TO-220")){el("rect",{x:x0+10,y:6,width:bodyW-20,height:top,class:"tab"},g);el("circle",{cx:x0+bodyW/2,cy:6+(top-6)/2,r:9,class:"hole"},g);
+      if(tl)bi(g,tl,{x:x0+bodyW/2+16,y:6+(top-6)/2+3,class:"tabt"})}
+    else{const w=Math.min(bodyW-40,tw+40);el("rect",{x:x0+(bodyW-w)/2,y:6,width:w,height:top,class:"tab"},g);if(tl)bi(g,tl,{x:x0+bodyW/2,y:6+(top-6)/2+3,class:"tabt","text-anchor":"middle"})}}
+  // Gehäuse
+  if(pk==="TO-92")el("path",{d:`M${x0},${yb} V${top+34} A${bodyW/2},${30} 0 0 1 ${x0+bodyW},${top+34} V${yb} Z`,class:"body"},g);
+  else el("rect",{x:x0,y:top,width:bodyW,height:bh,class:"body"},g);
+  // Block mit Titel und Anschlussnamen unten
+  const bx=x0+16,bw=bodyW-32,by=top+(pk==="TO-92"?40:16),bb=yb-26;
+  el("rect",{x:bx,y:by,width:bw,height:bb-by,class:"eb"},g);
+  const e=(chip.e||[])[0]||[chip.id];bi(g,e[0],{x:bx+bw/2,y:by+14,class:"et","text-anchor":"middle"});
+  (e[3]||[]).forEach((t,i)=>bi(g,t,{x:bx+bw/2,y:by+28+i*11,class:"ep","font-size":7.5,"text-anchor":"middle"}));
+  for(let i=0;i<n;i++){const x=xs(i),inp=io.has(i+1);
+    label(g,names[i],x,bb-5,"middle",7.5,"ep");
+    el("line",{x1:x,y1:bb,x2:x,y2:yb,class:"w","data-n":i+1},g);
+    el("rect",{x:x-3.5,y:yb,width:7,height:plen,class:"pin"+(inp?" inp":""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
+    el("text",{x,y:yb+plen+13,"text-anchor":"middle",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1;
+    if(inp)el("rect",{x:x-pitch/2+2,y:bb-14,width:pitch-4,height:Hh-bb+14,class:"hit","data-p":i+1},g)}
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
+// ── Boards und Module: Draufsicht mit Stiftleisten (chip.hd = [[Kante, Anzahl, Name], …], Kanten L/R von oben, T/B von links,
+//    L2/R2/T2/B2 = innere Reihe einer Doppelleiste). Beschriftung außen, innere Reihe innen; Hauptchip (mcu), USB-Buchse (usb), Antenne (ant)
+function drawBoard(chip){
+  const names=pinNames(chip),n=names.length,fs=8,cw=fs*MONO,P=19,G=16,pad=14;
+  let k=0;const S={};chip.hd.forEach(([sd,cnt])=>{(S[sd]=S[sd]||[]).push({i0:k,cnt});k+=cnt});
+  const len=sd=>(S[sd]||[]).reduce((a,h)=>a+h.cnt*P,0)+Math.max(0,(S[sd]||[]).length-1)*G;
+  const lab=sd=>Math.max(0,...(S[sd]||[]).flatMap(h=>names.slice(h.i0,h.i0+h.cnt).map(s=>plain(s).length)))*cw;
+  const out=sd=>S[sd]?lab(sd)+10:6;                                   // Platz für Beschriftung außen
+  const inn=sd=>(S[sd]?P:0)+(S[sd+"2"]?P+lab(sd+"2")+8:0);           // Platz innen für Leiste(n)
+  const core=chip.ant?96:76;
+  const bw=Math.max(Math.max(len("T"),len("B"),len("T2"),len("B2"))+inn("L")+inn("R")+2*pad,inn("L")+inn("R")+core+2*pad+20,150);
+  const bh=Math.max(Math.max(len("L"),len("R"),len("L2"),len("R2"))+inn("T")+inn("B")+2*pad,inn("T")+inn("B")+core+2*pad,110);
+  const usbOut=(sd,o)=>chip.usb===sd&&!S[sd]?o:0;
+  const mL=out("L")+usbOut("L",10),mR=out("R")+usbOut("R",10),mT=out("T")+usbOut("T",10)+2,mB=out("B")+usbOut("B",10)+2;
+  const W=bw+mL+mR,Hh=bh+mT+mB,bx=mL,by=mT;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  el("rect",{x:bx,y:by,width:bw,height:bh,rx:9,class:"pcb"},g);
+  // freie Innenfläche
+  const fx0=bx+inn("L")+pad,fx1=bx+bw-inn("R")-pad,fy0=by+inn("T")+pad,fy1=by+bh-inn("B")-pad;
+  // USB-Buchse an der Kante, Antenne an der gegenüberliegenden oder angegebenen Kante
+  if(chip.usb){const sd=chip.usb,hz=sd==="L"||sd==="R",w=hz?26:34,h=hz?34:26,cx=(fx0+fx1)/2,cy=(fy0+fy1)/2;
+    const x=sd==="L"?bx-(S.L?-4:10):sd==="R"?bx+bw-w+(S.R?-4:10):cx-w/2,y=sd==="T"?by-(S.T?-4:10):sd==="B"?by+bh-h+(S.B?-4:10):cy-h/2;
+    el("rect",{x,y,width:w,height:h,rx:2,class:"usb"},g);el("text",{x:x+w/2,y:y+h/2+3,"text-anchor":"middle",class:"brdt"},g).textContent="USB"}
+  let ax0=fx0,ax1=fx1,ay0=fy0,ay1=fy1;
+  if(chip.ant){const sd=chip.ant,d=30;let x,y,w,h;
+    if(sd==="R"){x=fx1-d;y=fy0;w=d;h=fy1-fy0;ax1=x-8}else if(sd==="L"){x=fx0;y=fy0;w=d;h=fy1-fy0;ax0=x+d+8}
+    else if(sd==="T"){x=fx0;y=fy0;w=fx1-fx0;h=d;ay0=y+d+8}else{x=fx0;y=fy1-d;w=fx1-fx0;h=d;ay1=y-8}
+    // Leiterbahnantenne als Mäander
+    let dd="";const hz=sd==="T"||sd==="B",N=hz?Math.max(3,Math.floor(w/12)):Math.max(3,Math.floor(h/12));
+    for(let i=0;i<=N;i++){if(hz){const xx=x+4+i*(w-8)/N;dd+=(i?`L${xx},${i%2?y+4:y+h-4}`:`M${xx},${y+h-4}`)+`L${xx},${i%2?y+h-4:y+4}`}
+      else{const yy=y+4+i*(h-8)/N;dd+=(i?`L${i%2?x+4:x+w-4},${yy}`:`M${x+w-4},${yy}`)+`L${i%2?x+w-4:x+4},${yy}`}}
+    el("path",{d:dd,class:"ant"},g)}
+  if(chip.mcu){const sz=Math.max(40,Math.min(76,ax1-ax0-8,ay1-ay0-8)),cx=(ax0+ax1)/2,cy=(ay0+ay1)/2;
+    el("rect",{x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,rx:2,class:"eb"},g);
+    const parts=chip.mcu.length*5.2>sz-6?chip.mcu.split(/(?<=-)/):[chip.mcu];
+    parts.forEach((t,i)=>el("text",{x:cx,y:cy+3+(i-(parts.length-1)/2)*10,"text-anchor":"middle",class:"brdt"},g).textContent=t)}
+  // Stiftleisten
+  const edge=sd=>sd[0],inner=sd=>sd.length>1;
+  for(const sd in S){const e=edge(sd),hz=e==="T"||e==="B",L0=len(sd);
+    const a0=hz?fx0-pad+(fx1-fx0+2*pad-L0)/2:fy0-pad+(fy1-fy0+2*pad-L0)/2;
+    let pos=a0;
+    S[sd].forEach(h=>{const row=inner(sd)?1.5*P:P/2,c0=e==="L"?bx+row:e==="R"?bx+bw-row:e==="T"?by+row:by+bh-row;
+      const fr=hz?{x:pos+1,y:c0-P/2+1,width:h.cnt*P-2,height:P-2}:{x:c0-P/2+1,y:pos+1,width:P-2,height:h.cnt*P-2};
+      el("rect",{...fr,rx:2,class:"hdr"},g);
+      for(let j=0;j<h.cnt;j++){const i=h.i0+j,q=pos+P/2+j*P,x=hz?q:c0,y=hz?c0:q;
+        el("rect",{x:x-3.5,y:y-3.5,width:7,height:7,class:"pad","data-n":i+1},g);
+        const nm=names[i];
+        if(hz){const yy=inner(sd)?(e==="T"?c0+P/2+4:c0-P/2-4):(e==="T"?by-5:by+bh+5),anc=(e==="T")!==inner(sd)?"start":"end";
+          const r=el("g",{transform:`rotate(-90 ${x} ${yy})`},g);label(r,nm,x,yy+3,anc,fs,"pn")}
+        else{const xx=inner(sd)?(e==="L"?c0+P/2+4:c0-P/2-4):(e==="L"?bx-5:bx+bw+5),anc=(e==="L")===inner(sd)?"start":"end";
+          label(g,nm,xx,y+3,anc,fs,"pn")}}
+      pos+=h.cnt*P+G})}
+  return svg}
+
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
+  if(chip.hd)return drawBoard(chip);
+  if(ROWPK.test(chip.pk||""))return drawRow(chip,opt);
   const names=pinNames(chip),n=names.length,rows=n/2;
   const isW=wired(chip,n);
   const es=chip.e||(chip.g&&!isW?gatesAsBlocks(chip):null);

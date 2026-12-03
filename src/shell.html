@@ -21,10 +21,10 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
-:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;
+:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--tg-lt:#fff;--tg-dk:#111;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d}}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}
 *{box-sizing:border-box}
 b,strong{font-weight:600}
 html{background:var(--card)}
@@ -206,6 +206,26 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .pcb{fill:var(--card2);stroke:var(--fg);stroke-width:1.6}
 .chipsvg .hdr{fill:var(--card);stroke:var(--mute);stroke-width:1}
 .chipsvg .pad{fill:var(--mute)}
+/* Board-Pinouts: Platine und Funktionskästchen */
+.chipsvg .pcb{fill:var(--pcb);stroke:var(--fg);stroke-width:1.2}.chipsvg .pcbh{fill:var(--pcbh)}
+.chipsvg.board .hdr{fill:var(--icb);stroke:none}.chipsvg .ph{fill:var(--gold)}.chipsvg .phh{fill:var(--icb)}
+.chipsvg .ic{fill:var(--icb)}.chipsvg .icl{stroke:var(--usbc);stroke-width:1.4;fill:none}.chipsvg .icd{fill:var(--usbc)}
+.chipsvg .brdl{font:600 8px var(--sans);fill:var(--usbc)}
+.chipsvg.board .usb{fill:var(--usbc);stroke:var(--fg);stroke-width:.8}.chipsvg .usbi{fill:var(--icb)}
+.chipsvg.board .ant{stroke:var(--gold);stroke-width:2}
+.chipsvg .lcdf{fill:var(--icb)}.chipsvg.board .lcd{fill:var(--mute)}
+.chipsvg .ldr{stroke:var(--mute);stroke-width:1}
+.chipsvg .tg-pwr{fill:var(--tg-pwr)}.chipsvg .tg-gnd{fill:var(--tg-gnd)}.chipsvg .tg-ctl{fill:var(--tg-ctl)}.chipsvg .tg-gpio{fill:var(--tg-gpio)}
+.chipsvg .tg-adc{fill:var(--tg-adc)}.chipsvg .tg-uart{fill:var(--tg-uart)}.chipsvg .tg-i2c{fill:var(--tg-i2c)}.chipsvg .tg-spi{fill:var(--tg-spi)}
+.chipsvg .tg-int{fill:var(--tg-int)}.chipsvg .tg-nc{fill:var(--tg-nc)}.chipsvg .tg-oth{fill:var(--tg-oth)}
+.chipsvg .tgt{font-family:var(--mono);font-weight:700}.chipsvg .tgw.lt .tgt{fill:var(--tg-lt)}.chipsvg .tgw.dk .tgt{fill:var(--tg-dk)}
+.chipsvg .tgw.lt .ovl{stroke:var(--tg-lt)}.chipsvg .tgw.dk .ovl{stroke:var(--tg-dk)}
+/* Pinbelegungstabelle: Funktionskästchen */
+.tg{display:inline-block;font:700 12px var(--mono);padding:1px 5px;margin:1px 3px 1px 0;border-radius:3px;color:var(--tg-lt)}
+.tg.t-pwr{background:var(--tg-pwr)}.tg.t-gnd{background:var(--tg-gnd)}.tg.t-ctl{background:var(--tg-ctl);color:var(--tg-dk)}.tg.t-gpio{background:var(--tg-gpio)}
+.tg.t-adc{background:var(--tg-adc);color:var(--tg-dk)}.tg.t-uart{background:var(--tg-uart)}.tg.t-i2c{background:var(--tg-i2c)}.tg.t-spi{background:var(--tg-spi)}
+.tg.t-int{background:var(--tg-int);color:var(--tg-dk)}.tg.t-nc{background:var(--tg-nc);color:var(--tg-dk)}.tg.t-oth{background:var(--tg-oth)}
+
 .chipsvg .pin.pf{opacity:1}.chipsvg .pin.pfp{fill:var(--pf-pwr)}.chipsvg .pin.pfg{fill:var(--fg)}.chipsvg .pin.pfa{fill:var(--pf-ana)}.chipsvg .pin.pfc{fill:var(--pf-com)}.chipsvg .pin.pfr{fill:var(--pf-ctl)}
 .chipsvg .pad.pfp{fill:var(--pf-pwr)}.chipsvg .pad.pfg{fill:var(--fg)}.chipsvg .pad.pfa{fill:var(--pf-ana)}.chipsvg .pad.pfc{fill:var(--pf-com)}.chipsvg .pad.pfr{fill:var(--pf-ctl)}
 .chipsvg .pn.pfp,.chipsvg .lgt.pfp{fill:var(--pf-pwr)}.chipsvg .pn.pfa,.chipsvg .lgt.pfa{fill:var(--pf-ana)}.chipsvg .pn.pfc,.chipsvg .lgt.pfc{fill:var(--pf-com)}.chipsvg .pn.pfr,.chipsvg .lgt.pfr{fill:var(--pf-ctl)}

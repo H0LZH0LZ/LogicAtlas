@@ -30,10 +30,10 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
  $("nav").querySelector('a[href="#rechner-h"]').insertAdjacentHTML("afterend",navH);
  $("rechner-h").parentNode.insertAdjacentHTML("afterend",secH)}
 
-function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
+function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.hd||c.c==="mcu";   // Boards/Mikrocontroller: Funktionskästchen
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)
  const half=n/2,side=(list,de,en)=>`<table class="pins"><caption>${two(de,en)}</caption><tr><th class="n">Pin</th><th>Name</th>${two("Funktion","Function","th")}</tr>`
-  +list.map(i=>`<tr><td class="n">${i+1}</td><td class="pnm">${ol(nm[i])}</td>${two(fn[i][0],fn[i][1],"td","fn")}</tr>`).join("")+`</table>`;
+  +list.map(i=>`<tr><td class="n">${i+1}</td><td class="pnm">${tagged?tokens(nm[i]).map(t=>`<span class="tg t-${tagOf(t)}">${ol(t)}</span>`).join(""):ol(nm[i])}</td>${two(fn[i][0],fn[i][1],"td","fn")}</tr>`).join("")+`</table>`;
  const L=R(0,half-1,i=>i),Rr=R(0,half-1,i=>n-1-i);
  // Boards: eine Tabelle je Stiftleiste (Reihenfolge wie im Bild), einreihige Gehäuse: eine Tabelle
  let k=0;const pins=c.hd?c.hd.map(([sd,cnt,lab])=>{const ix=R(0,cnt-1,i=>k+i),[de,en]=(lab||sd).split("§");k+=cnt;

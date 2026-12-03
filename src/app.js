@@ -81,7 +81,7 @@ function syncNav(){const w=wideNav.matches,on=w?!root.classList.contains('navoff
  $('menuBtn').setAttribute('aria-expanded',on);$('nav').setAttribute('aria-hidden',!on);$('menuBtn').textContent=!w&&on?'✕':'☰'}
 function menu(o){$('nav').classList.toggle('open',o);$('shade').classList.toggle('open',o);syncNav()}
 wideNav.addEventListener('change',syncNav);syncNav();
-$('menuBtn').onclick=()=>{if(wideNav.matches){const off=root.classList.toggle('navoff');try{localStorage.setItem('navoff',off?'1':'0')}catch(x){}syncNav()}
+$('menuBtn').onclick=()=>{if(wideNav.matches){const off=root.classList.toggle('navoff');try{localStorage.setItem(KEY+'navoff',off?'1':'0')}catch(x){}syncNav()}
  else menu(!$('nav').classList.contains('open'))};
 $('shade').onclick=()=>menu(false);$('navClose').onclick=()=>{menu(false);$('menuBtn').focus()};
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
@@ -120,7 +120,7 @@ document.addEventListener('click',()=>setTimeout(spy,350));
 const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']};
 // Globaler Takt: schaltet alle Takteingänge der bedienbaren Schaltbilder im gewählten Rhythmus um
 {let timer=null,lvl=0;const btn=$('clkBtn'),hz=$('clkHz'),led=$('clkLed');
- try{const v=localStorage.getItem('clkHz');if(v&&[...hz.options].some(o=>o.value===v))hz.value=v}catch(x){}
+ try{const v=localStorage.getItem(KEY+'clkHz');if(v&&[...hz.options].some(o=>o.value===v))hz.value=v}catch(x){}
  const tick=()=>{lvl^=1;led.classList.toggle('on',!!lvl);
    document.querySelectorAll('svg.live').forEach(s=>{if(s._clk)s._clk.forEach(p=>s._set(p,lvl))})};
  const start=()=>{clearInterval(timer);timer=setInterval(tick,500/+hz.value)};
@@ -128,7 +128,7 @@ const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']}
    btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
    [...hz.options].forEach(o=>o.textContent=(en?o.value:o.value.replace('.',','))+' Hz')};
  btn.onclick=()=>{if(timer){clearInterval(timer);timer=null}else{start();tick()}clkLabel()};
- hz.onchange=()=>{try{localStorage.setItem('clkHz',hz.value)}catch(x){}if(timer)start()};
+ hz.onchange=()=>{try{localStorage.setItem(KEY+'clkHz',hz.value)}catch(x){}if(timer)start()};
  clkLabel()}
 function langTexts(){const en=root.lang==='en';window.clkLabel&&clkLabel();[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
  $('q').placeholder=en?'Number or function, e.g. 74595 or NAND':'Nummer oder Funktion, z. B. 74595 oder NAND';$('q').setAttribute('aria-label',en?'Find a chip':'Chip suchen');
@@ -142,10 +142,10 @@ function keepView(fn){const hb=$('h1')?.getBoundingClientRect().bottom||64,m=doc
     if(anc)break}
   const t0=anc?anc.getBoundingClientRect().top:0;fn();
   if(anc)window.scrollBy({top:anc.getBoundingClientRect().top-t0,behavior:'instant'})}
-$('sLang').onchange=e=>{keepView(()=>{root.lang=e.target.value;langTexts()});spy();try{localStorage.setItem('lang',root.lang)}catch(x){}};
+$('sLang').onchange=e=>{keepView(()=>{root.lang=e.target.value;langTexts()});spy();try{localStorage.setItem(KEY+'lang',root.lang)}catch(x){}};
 $('sTheme').value=root.dataset.theme||'auto';
 $('sTheme').onchange=e=>{const m=e.target.value;if(m==='auto'){delete root.dataset.theme;root.style.colorScheme=''}else{root.dataset.theme=m;root.style.colorScheme=m}
- try{localStorage.setItem('theme',m)}catch(x){}};   // Schaltbilder nutzen CSS-Variablen und färben sich selbst um
+ try{localStorage.setItem(KEY+'theme',m)}catch(x){}};   // Schaltbilder nutzen CSS-Variablen und färben sich selbst um
 
 // Suche: springt zum Chip und klappt seinen Abschnitt auf
 // Suche: Nummer (auch mit Präfix 74HC…, SN…, CD…) oder Funktion („NAND“, „Zähler“, „shift register“)

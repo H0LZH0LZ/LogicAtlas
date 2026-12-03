@@ -181,6 +181,10 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg.live .pin.an{fill:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
 .anpanel{margin:4px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);font-size:13px}
 .anpanel .anh{margin:0 0 6px;color:var(--mute);font-size:12px}
+.chip details.anpanel{margin:4px 0 10px}
+.anpanel>summary{margin:0 0 4px}
+.anpanel:not([open])>summary{margin:0}
+.anpanel:not([open]){padding:4px 8px}
 /* Funktionseinheiten (Versorgung, Verstärker 1, …): breit nebeneinander, schmal untereinander über die ganze Breite */
 .ancols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 24px}
 .ancol{min-width:0}
@@ -191,7 +195,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
 .anr .anv{text-align:right;font-variant-numeric:tabular-nums}
 /* Balken: Füllstand --p in --hi; Eingangsbalken sind Schieberegler im gleichen Aussehen */
-.anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--hi) var(--p,0%),var(--line) var(--p,0%));-webkit-appearance:none;appearance:none}
+.anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--line) var(--a,0%),var(--hi) var(--a,0%),var(--hi) var(--b,0%),var(--line) var(--b,0%));-webkit-appearance:none;appearance:none}
 .anr input.anbar{cursor:ew-resize;outline-offset:2px}
 .anr input.anbar::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:20px;border-radius:2px;background:var(--fg)}
 .anr input.anbar::-moz-range-thumb{width:4px;height:20px;border:0;border-radius:2px;background:var(--fg)}

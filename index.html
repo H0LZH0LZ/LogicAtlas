@@ -181,6 +181,10 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg.live .pin.an{fill:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
 .anpanel{margin:4px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);font-size:13px}
 .anpanel .anh{margin:0 0 6px;color:var(--mute);font-size:12px}
+.chip details.anpanel{margin:4px 0 10px}
+.anpanel>summary{margin:0 0 4px}
+.anpanel:not([open])>summary{margin:0}
+.anpanel:not([open]){padding:4px 8px}
 /* Funktionseinheiten (Versorgung, Verstärker 1, …): breit nebeneinander, schmal untereinander über die ganze Breite */
 .ancols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px 24px}
 .ancol{min-width:0}
@@ -191,7 +195,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
 .anr .anv{text-align:right;font-variant-numeric:tabular-nums}
 /* Balken: Füllstand --p in --hi; Eingangsbalken sind Schieberegler im gleichen Aussehen */
-.anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--hi) var(--p,0%),var(--line) var(--p,0%));-webkit-appearance:none;appearance:none}
+.anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--line) var(--a,0%),var(--hi) var(--a,0%),var(--hi) var(--b,0%),var(--line) var(--b,0%));-webkit-appearance:none;appearance:none}
 .anr input.anbar{cursor:ew-resize;outline-offset:2px}
 .anr input.anbar::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:20px;border-radius:2px;background:var(--fg)}
 .anr input.anbar::-moz-range-thumb{width:4px;height:20px;border:0;border-radius:2px;background:var(--fg)}
@@ -1552,7 +1556,7 @@ const CHIPS = [
  t:["2 Präzisions-Monoflops","Dual precision monostable"],
  d:["Zwei nachtriggerbare Monoflops mit getrennten Eingängen für steigende und fallende Flanke.","Two retriggerable monostables with separate inputs for rising and falling edges."],
  u:["Impulsdehnung, Zeitverzögerung, Fehlimpulserkennung.","Pulse stretching, time delays, missing-pulse detection."]},
-{id:"4047",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4047B (SCHS044C)",q:"https://www.ti.com/lit/gpn/cd4047b",d:"2026-12-03"},s:"cmos",c:"mono",p:"C|R|RC COMMON|~ASTABLE|ASTABLE|−TRIGGER|VSS|+TRIGGER|EXT RESET|Q|~Q|RETRIGGER|OSC OUT|VDD",
+{id:"4047",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4047B (SCHS044C)",q:"https://www.ti.com/lit/gpn/cd4047b",d:"2026-12-03"},s:"cmos",c:"mono",an:{Rt:[1e4,1e6,1e5,"Ω",1,"R§R"],Ct:[1e-10,1e-5,1e-8,"F",1,"C§C"]},ao:{fQ:[1e-3,1e6,"Hz",1,"f Q, Q̄§f Q, Q̄"],fO:[1e-3,1e6,"Hz",1,"f OSC OUT§f OSC OUT"],tM:[1e-7,1e3,"s",1,"t mono§t mono"]},p:"C|R|RC COMMON|~ASTABLE|ASTABLE|−TRIGGER|VSS|+TRIGGER|EXT RESET|Q|~Q|RETRIGGER|OSC OUT|VDD",
  e:[["OSZILLATOR§OSCILLATOR",["C","R","RC COMMON","~ASTABLE","ASTABLE"],["OSC OUT"]],["MONOFLOP / TEILER§MONOSTABLE / DIVIDER",["+TRIGGER","−TRIGGER","RETRIGGER","EXT RESET"],["Q","~Q"]]],
  f:{9:"Externes Rücksetzen (high-aktiv)§External reset (active high)",12:"Nachtriggern (steigende Flanke)§Retrigger (rising edge)",
   1:"Zeitkondensator (zwischen Pin 1 und 3)§Timing capacitor (between pins 1 and 3)",2:"Zeitwiderstand (zwischen Pin 2 und 3)§Timing resistor (between pins 2 and 3)"},
@@ -1580,7 +1584,7 @@ const CHIPS = [
  t:["12-stufiger Binärzähler","12-stage binary counter"],
  d:["Asynchroner Binärzähler mit 12 Stufen, alle Ausgänge herausgeführt.","12-stage ripple counter with all outputs brought out."],
  u:["Adresszähler für EPROMs, Teiler.","Address counters for EPROMs, dividers."]},
-{id:"4060",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4060B (SCHS049C)",q:"https://www.ti.com/lit/gpn/cd4060b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|φO|~φO|φI|RST|Q9|Q8|Q10|VDD",
+{id:"4060",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4060B (SCHS049C)",q:"https://www.ti.com/lit/gpn/cd4060b",d:"2026-12-03"},s:"cmos",c:"cnt",an:{Rx:[5e3,2e7,1e5,"Ω",1],Cx:[1e-10,5e-5,1e-8,"F",1]},ao:{fosc:[1e-4,1e6,"Hz",1,"f osc ≈§f osc ≈"],f14:[1e-8,1e2,"Hz",1,"f Q14§f Q14"]},p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|φO|~φO|φI|RST|Q9|Q8|Q10|VDD",
  e:[["OSZILLATOR§OSCILLATOR",["φI"],["φO","~φO","T"]],["CTR 14",[">!T","RST"],[...R(4,10,i=>"Q"+i),"Q12","Q13","Q14"]]],
  t:["14-stufiger Zähler mit Oszillator","14-stage counter with oscillator"],
  d:["Binärzähler mit eingebautem Oszillator für Quarz oder RC-Glied. Q1–Q3 und Q11 sind nicht herausgeführt.","Binary counter with built-in oscillator for a crystal or RC network. Q1–Q3 and Q11 are not brought out."],
@@ -1642,7 +1646,8 @@ const CHIPS = [
  u:["Frequenzvervielfacher, FM-Demodulation, Tondecoder.","Frequency multipliers, FM demodulation, tone decoders."]},
 
 // ═════════ Analog ═════════
-{id:"555",b:{d:"2026-12-03",s:"draw"},v:{n:"Texas Instruments NE555 (SLFS022K)",q:"https://www.ti.com/lit/gpn/ne555",d:"2026-12-03"},s:"analog",c:"misc",an:{VCC:[4.5,16,5],TRIG:[0,"VCC",2.5],THR:[0,"VCC",2.5]},ao:{OUT:[0,"VCC"],DIS:[0,"VCC"],CTRL:[0,"VCC"]},p:"GND|TRIG|OUT|~RESET|CTRL|THR|DIS|VCC",
+{id:"555",b:{d:"2026-12-03",s:"draw"},v:{n:"Texas Instruments NE555 (SLFS022K)",q:"https://www.ti.com/lit/gpn/ne555",d:"2026-12-03"},s:"analog",c:"misc",an:{VCC:[4.5,16,5],TRIG:[0,"VCC",2.5],THR:[0,"VCC",2.5],RA:[1e3,1e6,1e4,"Ω",1],RB:[1e3,1e6,1e4,"Ω",1],C:[1e-9,1e-4,1e-8,"F",1]},
+ ao:{OUT:[0,"VCC"],DIS:[0,"VCC"],CTRL:[0,"VCC"],f:[1e-3,1e6,"Hz",1,"f astabil§f astable"],D:[50,100,"%",0,"Tastgrad§Duty"],tH:[1e-7,1e4,"s",1,"t high§t high"],tL:[1e-7,1e4,"s",1,"t low§t low"],tw:[1e-7,1e4,"s",1,"t mono§t mono"]},p:"GND|TRIG|OUT|~RESET|CTRL|THR|DIS|VCC",
  e:[["KOMP > ⅔§COMP > ⅔",["THR","CTRL"],["R"]],["KOMP < ⅓§COMP < ⅓",["TRIG"],["S"]],["RS-FF",["S","R","~RESET"],["Q"]],["AUSGANG§OUTPUT",["Q"],["OUT"]],["ENTLADUNG§DISCHARGE",["~Q"],["DIS"]]],
  t:["Timer","Timer"],
  d:["Der wohl meistverkaufte Chip der Geschichte: zwei Komparatoren, ein Flipflop und ein Entladetransistor. Hans Camenzind entwarf ihn 1971 für Signetics.","Probably the best-selling chip in history: two comparators, a flip-flop and a discharge transistor. Hans Camenzind designed it for Signetics in 1971."],
@@ -1699,7 +1704,8 @@ const CHIPS = [
  u:["Synthesizer, aktive Filter.","Synthesizers, active filters."]},
 
 // ═════════ Treiber ═════════
-{id:"NE567",s:"analog",c:"misc",p:"OUT FILTER|LOOP FILTER|INPUT|V+|TIMING R|TIMING C|GND|OUTPUT",
+{id:"NE567",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments LM567C (SNOSBQ4F), pinkompatibel",q:"https://www.ti.com/lit/gpn/lm567c",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[3.5,8.5,5],R1:[1e3,1e5,1e4,"Ω",1],C1:[2e-9,1e-5,1e-7,"F",1],C2:[1e-7,1e-5,1e-6,"F",1],FIN:[50,150,100,"%",0,"fin/f0§fin/f0"],VI:[0,300,100,"mV",0,"Vin eff.§Vin rms"]},
+ ao:{f0:[1e-2,5e5,"Hz",1,"f0§f0"],FI:[1e-2,1e6,"Hz",1,"fin§fin"],BW:[0,20,"%",0,"Bandbreite§Bandwidth"]},p:"OUT FILTER|LOOP FILTER|INPUT|V+|TIMING R|TIMING C|GND|OUTPUT",
  e:[["PLL",["INPUT","LOOP FILTER","TIMING R","TIMING C"],["F"]],["DETEKTOR§DETECTOR",["F","OUT FILTER"],["OUTPUT"]]],
  t:["Tondecoder","Tone decoder"],
  d:["Ein Phasenregelkreis, der den Ausgang nach Masse schaltet, sobald am Eingang eine bestimmte Frequenz anliegt. R und C an Pin 5 und 6 legen sie fest.","A phase-locked loop that pulls its output low as soon as a set frequency appears at the input. R and C on pins 5 and 6 define it."],
@@ -2553,7 +2559,8 @@ function ripple(bitsN,clk,outs){return {i:[clk,"RST"],f:(I,S,Re,F)=>{S.c=S.c||0;
   const o={};outs.forEach(k=>o["Q"+k]=(S.c>>(k-1))&1);if(clk==="φI"){o["φO"]=I["φI"];o["~φO"]=I["φI"]?0:1}return o}}}
 SIM["4020"]=ripple(14,"CLK",[1,4,5,6,7,8,9,10,11,12,13,14]);
 SIM["4040"]=ripple(12,"CLK",[1,2,3,4,5,6,7,8,9,10,11,12]);
-SIM["4060"]=ripple(14,"φI",[4,5,6,7,8,9,10,12,13,14]);
+// 4060 (TI CD4060B Fig. 12): RC-Oszillator T ≈ 2,2·Rx·Cx (Rs = 2…10·Rx), Q14 = fosc/2^14
+{const r=ripple(14,"φI",[4,5,6,7,8,9,10,12,13,14]);SIM["4060"]={i:[...r.i,"Rx","Cx"],f:(I,S,Re,F)=>{const f=1/(2.2*I.Rx*I.Cx);return {...r.f(I,S,Re,F),fosc:f,f14:f/16384}}}}
 def("4518",{i:L("1CLK,1EN,1RST,2CLK,2EN,2RST"),f:(I,S,Re,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
     if(I[u+"RST"])S[u]=0;else if((Re(u+"CLK")&&I[u+"EN"])||(F(u+"EN")&&!I[u+"CLK"]))S[u]=(S[u]+1)%10;
@@ -2729,7 +2736,18 @@ def("LM311",{i:["V+","V−","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"
 // OUT high ≈ VCC − 1,7 V (VOH typ. bei −100 mA), low 0,1 V; DIS leitet (0,15 V) bei OUT low
 const t555=(I,S,u)=>{const c=2/3*I.VCC,o={};if(!I[`~${u}RESET`])S[u]=0;else if(I[u+"TRIG"]<c/2)S[u]=1;else if(I[u+"THR"]>c)S[u]=0;
   o[u+"OUT"]=S[u]?I.VCC-1.7:0.1;o[u+"DIS"]=S[u]?"z":0.15;o[u+"CTRL"]=c;return o};
-def("555",{i:["VCC","TRIG","THR","~RESET"],f:(I,S)=>t555(I,S,"")});
+// 555-Beschaltung (TI SLFS022K S. 11–12): astabil f ≈ 1,44/((RA + 2RB)·C), tH ≈ 0,693(RA + RB)C, tL ≈ 0,693·RB·C,
+// Tastgrad (RA + RB)/(RA + 2RB); monostabil tw ≈ 1,1·RA·C
+def("555",{i:["VCC","TRIG","THR","~RESET","RA","RB","C"],f:(I,S)=>({...t555(I,S,""),f:1.44/((I.RA+2*I.RB)*I.C),D:(I.RA+I.RB)/(I.RA+2*I.RB)*100,
+  tH:0.693*(I.RA+I.RB)*I.C,tL:0.693*I.RB*I.C,tw:1.1*I.RA*I.C})});
+// 4047 (TI CD4047B SCHS044C): astabil Q/Q̄ f = 1/(4,40·R·C), OSC OUT doppelte Frequenz; monostabil tM = 2,48·R·C
+def("4047",{i:["Rt","Ct"],f:I=>({fQ:1/(4.4*I.Rt*I.Ct),fO:2/(4.4*I.Rt*I.Ct),tM:2.48*I.Rt*I.Ct})});
+// NE567/LM567 (TI SNOSBQ4F): f0 ≈ 1/(1,1·R1·C1); Bandbreite bis 200 mV eff. 1070·√(Vi/(f0·C2)) % (C2 in µF), max. 14 %,
+// darüber Tabelle 9-2 nach f0·C2; Ausgang low (eingerastet), wenn fin im Fenster und Vi ≥ 25 mV eff.
+const BW567=[[62,2],[16,4],[7.3,6],[4.1,8],[2.6,10],[1.8,12],[1.3,14]];
+def("NE567",{i:["V+","R1","C1","C2","FIN","VI"],f:I=>{const f0=1/(1.1*I.R1*I.C1),c2=I.C2*1e6,vi=I.VI/1000;
+  const bw=vi<=0.2?Math.min(14,1070*Math.sqrt(vi/(f0*c2))):(BW567.find(([x])=>f0*c2/1000>=x)||[0,14])[1];
+  const lock=I.VI>=25&&Math.abs(I.FIN-100)<=bw/2;return {f0,FI:f0*I.FIN/100,BW:bw,OUTPUT:lock?0:1}}});
 def("556",{i:["VCC","1TRIG","1THR","~1RESET","2TRIG","2THR","~2RESET"],f:(I,S)=>({...t555(I,S,"1"),...t555(I,S,"2")})});
 // LM3914 (TI SNVS761B): 10 × 1 kΩ zwischen RHI und RLO, Stufe k aktiv bei SIG > RLO + k·(RHI − RLO)/10;
 // MODE high (an V+) = Balken, sonst Punkt (nur höchste aktive Stufe); LED-Ausgang zieht Strom = low; REF OUT 1,25 V über REF ADJ (an Masse)
@@ -2755,11 +2773,18 @@ CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x
 // ── Analogpins: chip.an = {Pinname: [min, max, Start]} (Eingänge/Versorgung, Regler), chip.ao = {Pinname: [min, max]} (Ausgänge);
 // Grenzen als Zahl oder relativ zu einem anderen Analogpin („V+-1.5“ = V+ − 1,5 V, „V−+4“ = V− + 4 V). Werte in Volt, Leitungsfarbe nach Spannung.
 const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)([+-]\d+(?:\.\d+)?)?$/.exec(x);return (val[m[1]]??0)+(+m[2]||0)};
-const anFmt=(v,l,u="V")=>(u==="%"?v.toFixed(0):Math.abs(v)<10?v.toFixed(2):v.toFixed(1)).replace(".",l==="de"?",":".")+(u==="%"?" %":" "+u);
+// Anzeige: V/mA mit 2 Nachkommastellen, % und mV ganzzahlig (unter 10 mit einer Stelle), Hz/Ω/F/s mit SI-Vorsatz und 3 gültigen Stellen
+const SI={"-12":"p","-9":"n","-6":"µ","-3":"m","0":"","3":"k","6":"M"};
+const anFmt=(v,l,u="V")=>{const d=x=>x.replace(".",l==="de"?",":".");
+  if(/^(Hz|Ω|F|s)$/.test(u)){if(!v)return "0 "+u;const e=Math.max(-12,Math.min(6,Math.floor(Math.log10(Math.abs(v))/3)*3));return d(String(+(v/10**e).toPrecision(3)))+" "+SI[e]+u}
+  if(u==="%"||u==="mV")return d(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+" "+u;
+  return d(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+" "+u};
+// Spezifikation: an[k] = [min, max, Start, Einheit, log, "Name de§en"], ao[k] = [min, max, Einheit, log, "Name de§en"]
+const anSpec=(A,AO,k)=>k in A?{u:A[k][3]||"V",log:!!A[k][4],lab:A[k][5]}:{u:AO[k][2]||"V",log:!!AO[k][3],lab:AO[k][4]};
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
-  const A=chip.an||{},AO=chip.ao||{},val={},rng=k=>[anRes((A[k]||AO[k])[0],val),anRes((A[k]||AO[k])[1],val)];
+  const A=chip.an||{},AO=chip.ao||{},val={},outv={},rng=k=>[anRes((A[k]||AO[k])[0],val),anRes((A[k]||AO[k])[1],val)];
   for(const k in A)val[k]=A[k][2];
   d.i.forEach(k=>lv[pin[k]]=k.startsWith("~")?1:0);
   let prev={},ui=null;
@@ -2767,45 +2792,52 @@ function makeSim(svg,chip,n,d){
     const I={};d.i.forEach(k=>I[k]=k in A?val[k]:lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
     const o=d.f(I,S,Re,Fe,chip.id)||{};
-    for(const k in o)if(pin[k])lv[pin[k]]=o[k];else if(k[0]==="@")net[k]=o[k];
+    for(const k in o)if(pin[k])lv[pin[k]]=o[k];else if(k[0]==="@")net[k]=o[k];else if(k in AO)outv[k]=o[k];
     prev=I;
     svg.querySelectorAll("[data-n]").forEach(e=>{const d=e.dataset.n,nm=d[0]==="@"?null:names[+d-1],an=nm&&(nm in A||nm in AO);
       let v=d[0]==="@"?net[d]:nm in A?val[nm]:lv[+d];
-      if(an&&typeof v==="number"){const [lo,hi]=rng(nm);e.style.setProperty("--lv",Math.max(0,Math.min(1,(v-lo)/((hi-lo)||1))).toFixed(3));e.classList.add("an");e.classList.remove("hi","z");return}
+      // Farbe nach Betrag der Spannung bezogen auf den größten Betrag des Bereichs (negative Spannungen wie positive)
+      if(an&&typeof v==="number"){const [lo,hi]=rng(nm);e.style.setProperty("--lv",Math.min(1,Math.abs(v)/(Math.max(Math.abs(lo),Math.abs(hi))||1)).toFixed(3));e.classList.add("an");e.classList.remove("hi","z");return}
       e.classList.remove("an");e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")});
     if(ui)ui()};
   prev=Object.fromEntries(d.i.map(k=>[k,k in A?val[k]:lv[pin[k]]]));
   svg.classList.add("live");
   // Regler unter dem Schaltbild (app.js hängt svg._panel an): je Analogeingang ein Schieberegler, Analogausgänge als Anzeige
-  if(Object.keys(A).length){const P=document.createElement("div");P.className="anpanel";const rows={};
+  if(Object.keys(A).length){const P=document.createElement("details");P.className="anpanel";P.open=true;const rows={};   // einklappbar, beim Laden offen
     // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt),
     // nach Funktionseinheiten gruppiert: Versorgung, dann je Einheit (Präfix 1, 2 … bzw. a/b/c beim 4053) erst Eingänge, dann Ausgänge;
     // Gruppen breit nebeneinander, schmal untereinander über die ganze Breite (CSS .ancols)
-    P.innerHTML=`<p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
+    P.innerHTML=`<summary><span data-l="de">Simulation: Spannungen und Werte</span><span data-l="en">Simulation: voltages and values</span></summary><p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
-    P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>k.length))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
-    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE)$/,unit=k=>{if(SUP.test(k))return "~";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
+    const labOf=k=>{const l=anSpec(A,AO,k).lab;return l?l.split("§"):[k,k]};
+    P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
+    // Gruppe: "~" Versorgung, "#" Beschaltung/Kennwerte (keine Pins), sonst Einheit nach Präfix
+    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
       :chip.c==="sw"?["Schalter","Switch"]:["Einheit","Unit"];
-    const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a<b?-1:a>b?1:0));
+    const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));
     const grp={};for(const u of us){const g=document.createElement("div");g.className="ancol"+(u==="~"?" sup":"");
-      const [de,en]=u==="~"?["Versorgung","Supply"]:u===""?(us.filter(x=>x!=="~").length>1?["Gemeinsam","Common"]:["Signale","Signals"]):[`${word[0]} ${u}`,`${word[1]} ${u}`];
+      const [de,en]=u==="~"?["Versorgung","Supply"]:u==="#"?["Beschaltung und Kennwerte","Components and parameters"]:u===""?(us.filter(x=>x!=="~"&&x!=="#").length>1?["Gemeinsam","Common"]:["Signale","Signals"]):[`${word[0]} ${u}`,`${word[1]} ${u}`];
       g.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(g);grp[u]=g}
     for(const k in A){const r=document.createElement("label");r.className="anr";
       r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      r.querySelector(".ann").textContent=k;const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
-      inp.addEventListener("input",()=>{val[k]=+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
+      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);
+      const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
+      // logarithmische Balken (Bauteilwerte, Frequenzen): Regler läuft über log10
+      inp.addEventListener("input",()=>{val[k]=anSpec(A,AO,k).log?+(10**+inp.value).toPrecision(3):+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
     for(const k in AO){const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      r.querySelector(".ann").textContent=k;grp[unit(k)].append(r);rows[k]=r}
-    ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:lv[pin[k]];
-      if(inp){inp.min=lo;inp.max=hi;inp.value=v}
-      const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),pc=t==null?0:Math.max(0,Math.min(100,(t-lo)/((hi-lo)||1)*100));
-      const un=k in A?A[k][3]:AO[k][2];s[0].textContent=t==null?"offen":anFmt(t,"de",un);s[1].textContent=t==null?"open":anFmt(t,"en",un);
-      r.style.setProperty("--p",pc.toFixed(1)+"%");r.classList.toggle("off",t==null)}};
+      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);grp[unit(k)].append(r);rows[k]=r}
+    ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:pin[k]?lv[pin[k]]:outv[k],sp=anSpec(A,AO,k),L=x=>Math.log10(x);
+      if(inp){if(sp.log){inp.step=0.01;inp.min=L(lo);inp.max=L(hi);inp.value=L(v)}else{inp.min=lo;inp.max=hi;inp.value=v}}
+      const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),f=x=>Math.max(0,Math.min(100,sp.log?(L(Math.max(x,1e-30))-L(lo))/((L(hi)-L(lo))||1)*100:(x-lo)/((hi-lo)||1)*100));
+      // Füllung ab 0 V: positive Werte nach rechts, negative nach links (Bereiche nur unter 0 füllen von rechts)
+      const z=sp.log?0:f(0),pc=t==null?0:f(t);
+      s[0].textContent=t==null?"offen":anFmt(t,"de",sp.u);s[1].textContent=t==null?"open":anFmt(t,"en",sp.u);
+      r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
-    if(nm in A){const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
+    if(nm in A){if(svg._panel)svg._panel.open=true;const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
       if(inp){inp.focus();inp.closest(".anr").classList.add("flash");setTimeout(()=>inp.closest(".anr").classList.remove("flash"),700)}return}
     lv[p]=lv[p]?0:1;run()});
   // für den globalen Takt: Takteingänge (Präfix ">" im Block oder typische Taktnamen) von außen setzen

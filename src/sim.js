@@ -245,7 +245,8 @@ function ripple(bitsN,clk,outs){return {i:[clk,"RST"],f:(I,S,Re,F)=>{S.c=S.c||0;
   const o={};outs.forEach(k=>o["Q"+k]=(S.c>>(k-1))&1);if(clk==="φI"){o["φO"]=I["φI"];o["~φO"]=I["φI"]?0:1}return o}}}
 SIM["4020"]=ripple(14,"CLK",[1,4,5,6,7,8,9,10,11,12,13,14]);
 SIM["4040"]=ripple(12,"CLK",[1,2,3,4,5,6,7,8,9,10,11,12]);
-SIM["4060"]=ripple(14,"φI",[4,5,6,7,8,9,10,12,13,14]);
+// 4060 (TI CD4060B Fig. 12): RC-Oszillator T ≈ 2,2·Rx·Cx (Rs = 2…10·Rx), Q14 = fosc/2^14
+{const r=ripple(14,"φI",[4,5,6,7,8,9,10,12,13,14]);SIM["4060"]={i:[...r.i,"Rx","Cx"],f:(I,S,Re,F)=>{const f=1/(2.2*I.Rx*I.Cx);return {...r.f(I,S,Re,F),fosc:f,f14:f/16384}}}}
 def("4518",{i:L("1CLK,1EN,1RST,2CLK,2EN,2RST"),f:(I,S,Re,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
     if(I[u+"RST"])S[u]=0;else if((Re(u+"CLK")&&I[u+"EN"])||(F(u+"EN")&&!I[u+"CLK"]))S[u]=(S[u]+1)%10;
@@ -421,7 +422,18 @@ def("LM311",{i:["V+","V−","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"
 // OUT high ≈ VCC − 1,7 V (VOH typ. bei −100 mA), low 0,1 V; DIS leitet (0,15 V) bei OUT low
 const t555=(I,S,u)=>{const c=2/3*I.VCC,o={};if(!I[`~${u}RESET`])S[u]=0;else if(I[u+"TRIG"]<c/2)S[u]=1;else if(I[u+"THR"]>c)S[u]=0;
   o[u+"OUT"]=S[u]?I.VCC-1.7:0.1;o[u+"DIS"]=S[u]?"z":0.15;o[u+"CTRL"]=c;return o};
-def("555",{i:["VCC","TRIG","THR","~RESET"],f:(I,S)=>t555(I,S,"")});
+// 555-Beschaltung (TI SLFS022K S. 11–12): astabil f ≈ 1,44/((RA + 2RB)·C), tH ≈ 0,693(RA + RB)C, tL ≈ 0,693·RB·C,
+// Tastgrad (RA + RB)/(RA + 2RB); monostabil tw ≈ 1,1·RA·C
+def("555",{i:["VCC","TRIG","THR","~RESET","RA","RB","C"],f:(I,S)=>({...t555(I,S,""),f:1.44/((I.RA+2*I.RB)*I.C),D:(I.RA+I.RB)/(I.RA+2*I.RB)*100,
+  tH:0.693*(I.RA+I.RB)*I.C,tL:0.693*I.RB*I.C,tw:1.1*I.RA*I.C})});
+// 4047 (TI CD4047B SCHS044C): astabil Q/Q̄ f = 1/(4,40·R·C), OSC OUT doppelte Frequenz; monostabil tM = 2,48·R·C
+def("4047",{i:["Rt","Ct"],f:I=>({fQ:1/(4.4*I.Rt*I.Ct),fO:2/(4.4*I.Rt*I.Ct),tM:2.48*I.Rt*I.Ct})});
+// NE567/LM567 (TI SNOSBQ4F): f0 ≈ 1/(1,1·R1·C1); Bandbreite bis 200 mV eff. 1070·√(Vi/(f0·C2)) % (C2 in µF), max. 14 %,
+// darüber Tabelle 9-2 nach f0·C2; Ausgang low (eingerastet), wenn fin im Fenster und Vi ≥ 25 mV eff.
+const BW567=[[62,2],[16,4],[7.3,6],[4.1,8],[2.6,10],[1.8,12],[1.3,14]];
+def("NE567",{i:["V+","R1","C1","C2","FIN","VI"],f:I=>{const f0=1/(1.1*I.R1*I.C1),c2=I.C2*1e6,vi=I.VI/1000;
+  const bw=vi<=0.2?Math.min(14,1070*Math.sqrt(vi/(f0*c2))):(BW567.find(([x])=>f0*c2/1000>=x)||[0,14])[1];
+  const lock=I.VI>=25&&Math.abs(I.FIN-100)<=bw/2;return {f0,FI:f0*I.FIN/100,BW:bw,OUTPUT:lock?0:1}}});
 def("556",{i:["VCC","1TRIG","1THR","~1RESET","2TRIG","2THR","~2RESET"],f:(I,S)=>({...t555(I,S,"1"),...t555(I,S,"2")})});
 // LM3914 (TI SNVS761B): 10 × 1 kΩ zwischen RHI und RLO, Stufe k aktiv bei SIG > RLO + k·(RHI − RLO)/10;
 // MODE high (an V+) = Balken, sonst Punkt (nur höchste aktive Stufe); LED-Ausgang zieht Strom = low; REF OUT 1,25 V über REF ADJ (an Masse)
@@ -447,11 +459,18 @@ CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x
 // ── Analogpins: chip.an = {Pinname: [min, max, Start]} (Eingänge/Versorgung, Regler), chip.ao = {Pinname: [min, max]} (Ausgänge);
 // Grenzen als Zahl oder relativ zu einem anderen Analogpin („V+-1.5“ = V+ − 1,5 V, „V−+4“ = V− + 4 V). Werte in Volt, Leitungsfarbe nach Spannung.
 const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)([+-]\d+(?:\.\d+)?)?$/.exec(x);return (val[m[1]]??0)+(+m[2]||0)};
-const anFmt=(v,l,u="V")=>(u==="%"?v.toFixed(0):Math.abs(v)<10?v.toFixed(2):v.toFixed(1)).replace(".",l==="de"?",":".")+(u==="%"?" %":" "+u);
+// Anzeige: V/mA mit 2 Nachkommastellen, % und mV ganzzahlig (unter 10 mit einer Stelle), Hz/Ω/F/s mit SI-Vorsatz und 3 gültigen Stellen
+const SI={"-12":"p","-9":"n","-6":"µ","-3":"m","0":"","3":"k","6":"M"};
+const anFmt=(v,l,u="V")=>{const d=x=>x.replace(".",l==="de"?",":".");
+  if(/^(Hz|Ω|F|s)$/.test(u)){if(!v)return "0 "+u;const e=Math.max(-12,Math.min(6,Math.floor(Math.log10(Math.abs(v))/3)*3));return d(String(+(v/10**e).toPrecision(3)))+" "+SI[e]+u}
+  if(u==="%"||u==="mV")return d(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+" "+u;
+  return d(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+" "+u};
+// Spezifikation: an[k] = [min, max, Start, Einheit, log, "Name de§en"], ao[k] = [min, max, Einheit, log, "Name de§en"]
+const anSpec=(A,AO,k)=>k in A?{u:A[k][3]||"V",log:!!A[k][4],lab:A[k][5]}:{u:AO[k][2]||"V",log:!!AO[k][3],lab:AO[k][4]};
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
-  const A=chip.an||{},AO=chip.ao||{},val={},rng=k=>[anRes((A[k]||AO[k])[0],val),anRes((A[k]||AO[k])[1],val)];
+  const A=chip.an||{},AO=chip.ao||{},val={},outv={},rng=k=>[anRes((A[k]||AO[k])[0],val),anRes((A[k]||AO[k])[1],val)];
   for(const k in A)val[k]=A[k][2];
   d.i.forEach(k=>lv[pin[k]]=k.startsWith("~")?1:0);
   let prev={},ui=null;
@@ -459,45 +478,52 @@ function makeSim(svg,chip,n,d){
     const I={};d.i.forEach(k=>I[k]=k in A?val[k]:lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
     const o=d.f(I,S,Re,Fe,chip.id)||{};
-    for(const k in o)if(pin[k])lv[pin[k]]=o[k];else if(k[0]==="@")net[k]=o[k];
+    for(const k in o)if(pin[k])lv[pin[k]]=o[k];else if(k[0]==="@")net[k]=o[k];else if(k in AO)outv[k]=o[k];
     prev=I;
     svg.querySelectorAll("[data-n]").forEach(e=>{const d=e.dataset.n,nm=d[0]==="@"?null:names[+d-1],an=nm&&(nm in A||nm in AO);
       let v=d[0]==="@"?net[d]:nm in A?val[nm]:lv[+d];
-      if(an&&typeof v==="number"){const [lo,hi]=rng(nm);e.style.setProperty("--lv",Math.max(0,Math.min(1,(v-lo)/((hi-lo)||1))).toFixed(3));e.classList.add("an");e.classList.remove("hi","z");return}
+      // Farbe nach Betrag der Spannung bezogen auf den größten Betrag des Bereichs (negative Spannungen wie positive)
+      if(an&&typeof v==="number"){const [lo,hi]=rng(nm);e.style.setProperty("--lv",Math.min(1,Math.abs(v)/(Math.max(Math.abs(lo),Math.abs(hi))||1)).toFixed(3));e.classList.add("an");e.classList.remove("hi","z");return}
       e.classList.remove("an");e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")});
     if(ui)ui()};
   prev=Object.fromEntries(d.i.map(k=>[k,k in A?val[k]:lv[pin[k]]]));
   svg.classList.add("live");
   // Regler unter dem Schaltbild (app.js hängt svg._panel an): je Analogeingang ein Schieberegler, Analogausgänge als Anzeige
-  if(Object.keys(A).length){const P=document.createElement("div");P.className="anpanel";const rows={};
+  if(Object.keys(A).length){const P=document.createElement("details");P.className="anpanel";P.open=true;const rows={};   // einklappbar, beim Laden offen
     // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt),
     // nach Funktionseinheiten gruppiert: Versorgung, dann je Einheit (Präfix 1, 2 … bzw. a/b/c beim 4053) erst Eingänge, dann Ausgänge;
     // Gruppen breit nebeneinander, schmal untereinander über die ganze Breite (CSS .ancols)
-    P.innerHTML=`<p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
+    P.innerHTML=`<summary><span data-l="de">Simulation: Spannungen und Werte</span><span data-l="en">Simulation: voltages and values</span></summary><p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
-    P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>k.length))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
-    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE)$/,unit=k=>{if(SUP.test(k))return "~";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
+    const labOf=k=>{const l=anSpec(A,AO,k).lab;return l?l.split("§"):[k,k]};
+    P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
+    // Gruppe: "~" Versorgung, "#" Beschaltung/Kennwerte (keine Pins), sonst Einheit nach Präfix
+    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
       :chip.c==="sw"?["Schalter","Switch"]:["Einheit","Unit"];
-    const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a<b?-1:a>b?1:0));
+    const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));
     const grp={};for(const u of us){const g=document.createElement("div");g.className="ancol"+(u==="~"?" sup":"");
-      const [de,en]=u==="~"?["Versorgung","Supply"]:u===""?(us.filter(x=>x!=="~").length>1?["Gemeinsam","Common"]:["Signale","Signals"]):[`${word[0]} ${u}`,`${word[1]} ${u}`];
+      const [de,en]=u==="~"?["Versorgung","Supply"]:u==="#"?["Beschaltung und Kennwerte","Components and parameters"]:u===""?(us.filter(x=>x!=="~"&&x!=="#").length>1?["Gemeinsam","Common"]:["Signale","Signals"]):[`${word[0]} ${u}`,`${word[1]} ${u}`];
       g.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(g);grp[u]=g}
     for(const k in A){const r=document.createElement("label");r.className="anr";
       r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      r.querySelector(".ann").textContent=k;const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
-      inp.addEventListener("input",()=>{val[k]=+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
+      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);
+      const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
+      // logarithmische Balken (Bauteilwerte, Frequenzen): Regler läuft über log10
+      inp.addEventListener("input",()=>{val[k]=anSpec(A,AO,k).log?+(10**+inp.value).toPrecision(3):+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
     for(const k in AO){const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      r.querySelector(".ann").textContent=k;grp[unit(k)].append(r);rows[k]=r}
-    ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:lv[pin[k]];
-      if(inp){inp.min=lo;inp.max=hi;inp.value=v}
-      const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),pc=t==null?0:Math.max(0,Math.min(100,(t-lo)/((hi-lo)||1)*100));
-      const un=k in A?A[k][3]:AO[k][2];s[0].textContent=t==null?"offen":anFmt(t,"de",un);s[1].textContent=t==null?"open":anFmt(t,"en",un);
-      r.style.setProperty("--p",pc.toFixed(1)+"%");r.classList.toggle("off",t==null)}};
+      const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);grp[unit(k)].append(r);rows[k]=r}
+    ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:pin[k]?lv[pin[k]]:outv[k],sp=anSpec(A,AO,k),L=x=>Math.log10(x);
+      if(inp){if(sp.log){inp.step=0.01;inp.min=L(lo);inp.max=L(hi);inp.value=L(v)}else{inp.min=lo;inp.max=hi;inp.value=v}}
+      const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),f=x=>Math.max(0,Math.min(100,sp.log?(L(Math.max(x,1e-30))-L(lo))/((L(hi)-L(lo))||1)*100:(x-lo)/((hi-lo)||1)*100));
+      // Füllung ab 0 V: positive Werte nach rechts, negative nach links (Bereiche nur unter 0 füllen von rechts)
+      const z=sp.log?0:f(0),pc=t==null?0:f(t);
+      s[0].textContent=t==null?"offen":anFmt(t,"de",sp.u);s[1].textContent=t==null?"open":anFmt(t,"en",sp.u);
+      r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
-    if(nm in A){const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
+    if(nm in A){if(svg._panel)svg._panel.open=true;const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);
       if(inp){inp.focus();inp.closest(".anr").classList.add("flash");setTimeout(()=>inp.closest(".anr").classList.remove("flash"),700)}return}
     lv[p]=lv[p]?0:1;run()});
   // für den globalen Takt: Takteingänge (Präfix ">" im Block oder typische Taktnamen) von außen setzen

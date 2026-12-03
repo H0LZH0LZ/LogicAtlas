@@ -1245,7 +1245,7 @@ const CHIPS = [
  t:["2 Präzisions-Monoflops","Dual precision monostable"],
  d:["Zwei nachtriggerbare Monoflops mit getrennten Eingängen für steigende und fallende Flanke.","Two retriggerable monostables with separate inputs for rising and falling edges."],
  u:["Impulsdehnung, Zeitverzögerung, Fehlimpulserkennung.","Pulse stretching, time delays, missing-pulse detection."]},
-{id:"4047",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4047B (SCHS044C)",q:"https://www.ti.com/lit/gpn/cd4047b",d:"2026-12-03"},s:"cmos",c:"mono",p:"C|R|RC COMMON|~ASTABLE|ASTABLE|−TRIGGER|VSS|+TRIGGER|EXT RESET|Q|~Q|RETRIGGER|OSC OUT|VDD",
+{id:"4047",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4047B (SCHS044C)",q:"https://www.ti.com/lit/gpn/cd4047b",d:"2026-12-03"},s:"cmos",c:"mono",an:{Rt:[1e4,1e6,1e5,"Ω",1,"R§R"],Ct:[1e-10,1e-5,1e-8,"F",1,"C§C"]},ao:{fQ:[1e-3,1e6,"Hz",1,"f Q, Q̄§f Q, Q̄"],fO:[1e-3,1e6,"Hz",1,"f OSC OUT§f OSC OUT"],tM:[1e-7,1e3,"s",1,"t mono§t mono"]},p:"C|R|RC COMMON|~ASTABLE|ASTABLE|−TRIGGER|VSS|+TRIGGER|EXT RESET|Q|~Q|RETRIGGER|OSC OUT|VDD",
  e:[["OSZILLATOR§OSCILLATOR",["C","R","RC COMMON","~ASTABLE","ASTABLE"],["OSC OUT"]],["MONOFLOP / TEILER§MONOSTABLE / DIVIDER",["+TRIGGER","−TRIGGER","RETRIGGER","EXT RESET"],["Q","~Q"]]],
  f:{9:"Externes Rücksetzen (high-aktiv)§External reset (active high)",12:"Nachtriggern (steigende Flanke)§Retrigger (rising edge)",
   1:"Zeitkondensator (zwischen Pin 1 und 3)§Timing capacitor (between pins 1 and 3)",2:"Zeitwiderstand (zwischen Pin 2 und 3)§Timing resistor (between pins 2 and 3)"},
@@ -1273,7 +1273,7 @@ const CHIPS = [
  t:["12-stufiger Binärzähler","12-stage binary counter"],
  d:["Asynchroner Binärzähler mit 12 Stufen, alle Ausgänge herausgeführt.","12-stage ripple counter with all outputs brought out."],
  u:["Adresszähler für EPROMs, Teiler.","Address counters for EPROMs, dividers."]},
-{id:"4060",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4060B (SCHS049C)",q:"https://www.ti.com/lit/gpn/cd4060b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|φO|~φO|φI|RST|Q9|Q8|Q10|VDD",
+{id:"4060",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4060B (SCHS049C)",q:"https://www.ti.com/lit/gpn/cd4060b",d:"2026-12-03"},s:"cmos",c:"cnt",an:{Rx:[5e3,2e7,1e5,"Ω",1],Cx:[1e-10,5e-5,1e-8,"F",1]},ao:{fosc:[1e-4,1e6,"Hz",1,"f osc ≈§f osc ≈"],f14:[1e-8,1e2,"Hz",1,"f Q14§f Q14"]},p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|φO|~φO|φI|RST|Q9|Q8|Q10|VDD",
  e:[["OSZILLATOR§OSCILLATOR",["φI"],["φO","~φO","T"]],["CTR 14",[">!T","RST"],[...R(4,10,i=>"Q"+i),"Q12","Q13","Q14"]]],
  t:["14-stufiger Zähler mit Oszillator","14-stage counter with oscillator"],
  d:["Binärzähler mit eingebautem Oszillator für Quarz oder RC-Glied. Q1–Q3 und Q11 sind nicht herausgeführt.","Binary counter with built-in oscillator for a crystal or RC network. Q1–Q3 and Q11 are not brought out."],
@@ -1335,7 +1335,8 @@ const CHIPS = [
  u:["Frequenzvervielfacher, FM-Demodulation, Tondecoder.","Frequency multipliers, FM demodulation, tone decoders."]},
 
 // ═════════ Analog ═════════
-{id:"555",b:{d:"2026-12-03",s:"draw"},v:{n:"Texas Instruments NE555 (SLFS022K)",q:"https://www.ti.com/lit/gpn/ne555",d:"2026-12-03"},s:"analog",c:"misc",an:{VCC:[4.5,16,5],TRIG:[0,"VCC",2.5],THR:[0,"VCC",2.5]},ao:{OUT:[0,"VCC"],DIS:[0,"VCC"],CTRL:[0,"VCC"]},p:"GND|TRIG|OUT|~RESET|CTRL|THR|DIS|VCC",
+{id:"555",b:{d:"2026-12-03",s:"draw"},v:{n:"Texas Instruments NE555 (SLFS022K)",q:"https://www.ti.com/lit/gpn/ne555",d:"2026-12-03"},s:"analog",c:"misc",an:{VCC:[4.5,16,5],TRIG:[0,"VCC",2.5],THR:[0,"VCC",2.5],RA:[1e3,1e6,1e4,"Ω",1],RB:[1e3,1e6,1e4,"Ω",1],C:[1e-9,1e-4,1e-8,"F",1]},
+ ao:{OUT:[0,"VCC"],DIS:[0,"VCC"],CTRL:[0,"VCC"],f:[1e-3,1e6,"Hz",1,"f astabil§f astable"],D:[50,100,"%",0,"Tastgrad§Duty"],tH:[1e-7,1e4,"s",1,"t high§t high"],tL:[1e-7,1e4,"s",1,"t low§t low"],tw:[1e-7,1e4,"s",1,"t mono§t mono"]},p:"GND|TRIG|OUT|~RESET|CTRL|THR|DIS|VCC",
  e:[["KOMP > ⅔§COMP > ⅔",["THR","CTRL"],["R"]],["KOMP < ⅓§COMP < ⅓",["TRIG"],["S"]],["RS-FF",["S","R","~RESET"],["Q"]],["AUSGANG§OUTPUT",["Q"],["OUT"]],["ENTLADUNG§DISCHARGE",["~Q"],["DIS"]]],
  t:["Timer","Timer"],
  d:["Der wohl meistverkaufte Chip der Geschichte: zwei Komparatoren, ein Flipflop und ein Entladetransistor. Hans Camenzind entwarf ihn 1971 für Signetics.","Probably the best-selling chip in history: two comparators, a flip-flop and a discharge transistor. Hans Camenzind designed it for Signetics in 1971."],
@@ -1392,7 +1393,8 @@ const CHIPS = [
  u:["Synthesizer, aktive Filter.","Synthesizers, active filters."]},
 
 // ═════════ Treiber ═════════
-{id:"NE567",s:"analog",c:"misc",p:"OUT FILTER|LOOP FILTER|INPUT|V+|TIMING R|TIMING C|GND|OUTPUT",
+{id:"NE567",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments LM567C (SNOSBQ4F), pinkompatibel",q:"https://www.ti.com/lit/gpn/lm567c",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[3.5,8.5,5],R1:[1e3,1e5,1e4,"Ω",1],C1:[2e-9,1e-5,1e-7,"F",1],C2:[1e-7,1e-5,1e-6,"F",1],FIN:[50,150,100,"%",0,"fin/f0§fin/f0"],VI:[0,300,100,"mV",0,"Vin eff.§Vin rms"]},
+ ao:{f0:[1e-2,5e5,"Hz",1,"f0§f0"],FI:[1e-2,1e6,"Hz",1,"fin§fin"],BW:[0,20,"%",0,"Bandbreite§Bandwidth"]},p:"OUT FILTER|LOOP FILTER|INPUT|V+|TIMING R|TIMING C|GND|OUTPUT",
  e:[["PLL",["INPUT","LOOP FILTER","TIMING R","TIMING C"],["F"]],["DETEKTOR§DETECTOR",["F","OUT FILTER"],["OUTPUT"]]],
  t:["Tondecoder","Tone decoder"],
  d:["Ein Phasenregelkreis, der den Ausgang nach Masse schaltet, sobald am Eingang eine bestimmte Frequenz anliegt. R und C an Pin 5 und 6 legen sie fest.","A phase-locked loop that pulls its output low as soon as a set frequency appears at the input. R and C on pins 5 and 6 define it."],

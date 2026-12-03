@@ -508,6 +508,29 @@ function drawPot(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
+// ── NTC, PTC (KTY81) und LDR wie die Transistoren: links das Bauteil mit zwei Beinchen, rechts das Schaltzeichen nach DIN EN 60617
+//    (Widerstand mit Kennlinien-Schrägstrich und −ϑ/+ϑ bzw. mit zwei Lichtpfeilen; EN Zickzack)
+function drawVar(chip,opt={}){
+  const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg),k=chip.sym;
+  const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an;
+  [98,122].forEach((x,i)=>{el("line",{x1:x,y1:100,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+    el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
+  if(k==="ntc"){el("ellipse",{cx:110,cy:76,rx:28,ry:34,class:"pkb"},g);el("text",{x:110,y:80,"text-anchor":"middle",class:"pkt",style:"font-size:9px"},g).textContent="10k"}
+  else if(k==="ptc"){el("path",{d:"M84,112 V58 Q84,48 94,48 H126 Q136,48 136,58 V112 Z",class:"pkb"},g);el("line",{x1:84,y1:56,x2:136,y2:56,class:"pke"},g);
+    el("text",{x:110,y:88,"text-anchor":"middle",class:"pkt",style:"font-size:8.5px"},g).textContent="KTY81"}
+  else{el("circle",{cx:110,cy:70,r:40,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
+    d="";for(let j=0;j<8;j++){const y=48+j*6;d+=(j?` L`:`M`)+`${j%2?136:84},${y} L${j%2?84:136},${y}`}el("path",{d,class:"ldrt"},g)}
+  const cx=330,cy=110,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  el("rect",{x:cx-9,y:cy-34,width:18,height:68,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${cy-34}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-34+68*(j+.5)/6}`;d+=` L${cx},${cy+34}`;el("path",{d,class:"w","data-l":"en"},g)}
+  W2([[cx,cy-34],[cx,cy-92]],1);W2([[cx,cy+34],[cx,cy+92]],2);
+  bi(g,"1 Anschluss A§1 Terminal A",{x:cx+8,y:cy-82,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+8,y:cy+90,"text-anchor":"start",class:"trn"});
+  if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-52,x2:cx-30+dx,y2:cy-22,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-17} l-11,-2 l6,-8 z`,class:"arr"},g)})}
+  else{el("path",{d:`M${cx-38},${cy+32} H${cx-26} L${cx+26},${cy-32}`,class:"w"},g);
+    el("text",{x:cx-40,y:cy+50,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
 // ── WS2812B (5050, Draufsicht nach Worldsemi-Datenblatt): weißes Gehäuse mit runder Linse, Pin 1 VDD oben links, 2 DOUT unten links,
 //    3 VSS unten rechts (abgeschrägte Ecke), 4 DIN oben rechts; rechts der Baustein mit DIN links, DOUT rechts, VDD oben, VSS unten
 function drawWs(chip,opt={}){
@@ -997,6 +1020,7 @@ function drawChip(chip,opt={}){
   if(chip.sym==="rgb")return drawRgb(chip,opt);
   if(chip.pk==="5050")return drawWs(chip,opt);
   if(chip.sym==="pot")return drawPot(chip,opt);
+  if(/^(ntc|ptc|ldr)$/.test(chip.sym||""))return drawVar(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);

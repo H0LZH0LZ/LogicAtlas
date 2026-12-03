@@ -306,7 +306,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .pn.pfp,.chipsvg .lgt.pfp{fill:var(--pf-pwr)}.chipsvg .pn.pfa,.chipsvg .lgt.pfa{fill:var(--pf-ana)}.chipsvg .pn.pfc,.chipsvg .lgt.pfc{fill:var(--pf-com)}.chipsvg .pn.pfr,.chipsvg .lgt.pfr{fill:var(--pf-ctl)}
 .chipsvg .lgt{font:400 8px var(--sans);fill:var(--fg)}
 .chipsvg .band{fill:var(--fg)}
-.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
+.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
 .chipsvg .pkt{font:600 11px var(--sans);fill:var(--card)}.chipsvg .pkd{fill:var(--card)}
 .chipsvg .leg{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .chipsvg.live .leg.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
@@ -520,7 +520,7 @@ const CATS = {
  reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
  bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"],
  timer:["Timer","Timers"], opamp:["Operationsverstärker","Operational amplifiers"], cmp:["Komparatoren","Comparators"],
- drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], xcvr:["Schnittstellen (RS-485, CAN, USB-Seriell)","Interfaces (RS-485, CAN, USB-serial)"], pot:["Potentiometer und Trimmer","Potentiometers and trimmers"], diode:["Dioden","Diodes"], led:["LEDs","LEDs"], seg:["7-Segment-Anzeigen","7-segment displays"], bjt:["Transistoren","Transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp8266:["ESP8266-Boards","ESP8266 boards"], esp32:["ESP32-Boards","ESP32 boards"], rpi:["Raspberry Pi","Raspberry Pi"], stm:["STM32-Boards","STM32 boards"],
+ drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], xcvr:["Schnittstellen (RS-485, CAN, USB-Seriell)","Interfaces (RS-485, CAN, USB-serial)"], pot:["Veränderbare Widerstände","Variable resistors"], diode:["Dioden","Diodes"], led:["LEDs","LEDs"], seg:["7-Segment-Anzeigen","7-segment displays"], bjt:["Transistoren","Transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp8266:["ESP8266-Boards","ESP8266 boards"], esp32:["ESP32-Boards","ESP32 boards"], rpi:["Raspberry Pi","Raspberry Pi"], stm:["STM32-Boards","STM32 boards"],
  memory:["Speicher","Memory"], per:["Busbausteine (I²C, SPI)","Bus peripherals (I²C, SPI)"],
  cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"],
 };
@@ -3222,6 +3222,36 @@ const CHIPS = [
  d:["Mehrgang-Trimmer für feinen Abgleich: Die Messingschraube bewegt den Schleifer über 25 Umdrehungen, 10 Ω bis 2 MΩ, ±10 %, 0,5 W bei 70 °C. Wert als Zahlencode auf dem Gehäuse (103 = 10 kΩ); an den Enden läuft der Schleifer ohne Anschlag leer.",
     "Multi-turn trimmer for fine adjustment: the brass screw moves the wiper over 25 turns, 10 Ω to 2 MΩ, ±10 %, 0.5 W at 70 °C. Value as a code on the housing (103 = 10 kΩ); at the ends the wiper idles without a hard stop."],
  u:["Feinabgleich von Spannungsreglern, Referenzen und Messverstärkern.","Fine trimming of regulators, references and measurement amplifiers."]},
+{id:"NTCLE100E3103",s:"mod",c:"pot",pk:"radial",sym:"ntc",
+ v:{n:"Vishay NTCLE100E3 (Dok. 29049)",q:"https://www.vishay.com/docs/29049/ntcle100.pdf",d:"2026-12-03"},
+ p:"A|B",
+ an:{U:[0,24,5,"V",0,"Spannung an A§Voltage at A"],X:[-40,125,25,"°C",0,"Temperatur§Temperature"],RV:[100,1e6,1e4,"Ω",1,"Festwiderstand B–Masse§Fixed resistor B–ground"]},
+ ao:{A:[0,"U","V",0,"",1],B:[0,"U","V",0,"",1],R:[10,1e6,"Ω",1,"Widerstand des Sensors§Sensor resistance"],UB:[0,"U","V",0,"Spannung an B (Teiler)§Voltage at B (divider)"],I:[0,25,"mA",0,"Strom§Current"]},
+ f:{1:"Anschluss (ungepolt)§Terminal (non-polarised)",2:"Anschluss (ungepolt)§Terminal (non-polarised)"},
+ t:["NTC-Thermistor 10 kΩ (Heißleiter)","10 kΩ NTC thermistor"],
+ d:["Heißleiter: Der Widerstand sinkt mit steigender Temperatur, R25 = 10 kΩ (±2/3/5 %), B25/85 = 3977 K, Einsatz von −40 bis +125 °C, höchstens 500 mW bei 55 °C, Zeitkonstante etwa 15 s. Mit einem Festwiderstand als Spannungsteiler an einen A/D-Wandler angeschlossen, wird daraus ein Thermometer: R(T) = R25 · e^(B · (1/T − 1/298,15 K)).",
+    "Thermistor whose resistance falls as temperature rises: R25 = 10 kΩ (±2/3/5 %), B25/85 = 3977 K, −40 to +125 °C, at most 500 mW at 55 °C, time constant about 15 s. As a divider with a fixed resistor into an A/D converter it becomes a thermometer: R(T) = R25 · e^(B · (1/T − 1/298.15 K))."],
+ u:["Temperaturmessung mit Mikrocontrollern, Akku- und Kühlkörperüberwachung, Einschaltstrombegrenzung (Leistungs-NTC).","Temperature measurement with microcontrollers, battery and heatsink monitoring, inrush current limiting (power NTCs)."]},
+{id:"KTY81-210",s:"mod",c:"pot",pk:"SOD70",sym:"ptc",
+ v:{n:"NXP KTY81 series (Product data sheet)",q:"https://www.nxp.com/docs/en/data-sheet/KTY81_SER.pdf",d:"2026-12-03"},
+ p:"A|B",
+ an:{U:[0,24,5,"V",0,"Spannung an A§Voltage at A"],X:[-55,150,25,"°C",0,"Temperatur§Temperature"],RV:[100,1e6,1e4,"Ω",1,"Festwiderstand B–Masse§Fixed resistor B–ground"]},
+ ao:{A:[0,"U","V",0,"",1],B:[0,"U","V",0,"",1],R:[10,1e6,"Ω",1,"Widerstand des Sensors§Sensor resistance"],UB:[0,"U","V",0,"Spannung an B (Teiler)§Voltage at B (divider)"],I:[0,25,"mA",0,"Strom§Current"]},
+ f:{1:"Anschluss§Terminal",2:"Anschluss§Terminal"},
+ t:["PTC-Temperatursensor (Silizium, 2 kΩ)","PTC silicon temperature sensor (2 kΩ)"],
+ d:["Kaltleiter aus Silizium: Der Widerstand steigt mit der Temperatur, R25 = 1980–2020 Ω, Temperaturkoeffizient 0,79 %/K bei 25 °C, Messbereich −55 bis +150 °C, Messstrom bis 10 mA (empfohlen 1 mA). Fast linear, daher leicht auszuwerten. Gehäuse SOD70 mit zwei Anschlüssen.",
+    "Silicon PTC sensor: resistance rises with temperature, R25 = 1980–2020 Ω, temperature coefficient 0.79 %/K at 25 °C, range −55 to +150 °C, sensor current up to 10 mA (1 mA recommended). Nearly linear and easy to evaluate. SOD70 two-lead package."],
+ u:["Temperaturmessung in Motoren, Heizungen und Geräten.","Temperature sensing in motors, heaters and appliances."]},
+{id:"PDV-P8001",s:"mod",c:"pot",pk:"5 mm",sym:"ldr",
+ v:{n:"Advanced Photonix PDV-P8001 (DS Rev. B)",q:"https://www.advancedphotonix.com/wp-content/uploads/2015/07/DS-PDV-P8001.pdf",d:"2026-12-03"},
+ p:"A|B",
+ an:{U:[0,24,5,"V",0,"Spannung an A§Voltage at A"],X:[0.1,1e4,100,"lx",1,"Beleuchtungsstärke§Illuminance"],RV:[100,1e6,1e4,"Ω",1,"Festwiderstand B–Masse§Fixed resistor B–ground"]},
+ ao:{A:[0,"U","V",0,"",1],B:[0,"U","V",0,"",1],R:[10,1e6,"Ω",1,"Widerstand des Sensors§Sensor resistance"],UB:[0,"U","V",0,"Spannung an B (Teiler)§Voltage at B (divider)"],I:[0,25,"mA",0,"Strom§Current"]},
+ f:{1:"Anschluss (ungepolt)§Terminal (non-polarised)",2:"Anschluss (ungepolt)§Terminal (non-polarised)"},
+ t:["Fotowiderstand (LDR, CdS)","Light-dependent resistor (LDR, CdS)"],
+ d:["Cadmiumsulfid-Fotowiderstand: Je heller, desto kleiner der Widerstand – 3 bis 11 kΩ bei 10 lx, im Dunkeln mindestens 0,2 MΩ; Steilheit 0,6 (Widerstand fällt pro Zehnfachem an Licht um den Faktor 10^0,6 ≈ 4). Empfindlich von 400 bis 700 nm ähnlich dem Auge, träge (50 ms an, 20 ms ab), höchstens 150 V und 90 mW. Die Simulation rechnet mit 6 kΩ bei 10 lx.",
+    "Cadmium sulphide photocell: the brighter, the lower the resistance – 3 to 11 kΩ at 10 lx, at least 0.2 MΩ in the dark; slope 0.6 (resistance falls by 10^0.6 ≈ 4 for each tenfold increase in light). Sensitive from 400 to 700 nm like the eye, slow (50 ms rise, 20 ms fall), at most 150 V and 90 mW. The simulation assumes 6 kΩ at 10 lx."],
+ u:["Dämmerungsschalter, Nachtlichter, einfache Lichtmesser.","Twilight switches, night lights, simple light meters."]},
 {id:"1N4148",s:"mod",c:"diode",pk:"DO-35",sym:"diode",
  v:{n:"Vishay 1N4148 (Dok. 81857, Rev. 1.6)",q:"https://www.vishay.com/docs/81857/1n4148.pdf",d:"2026-12-03"},
  p:"A|K",
@@ -4693,6 +4723,29 @@ function drawPot(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
+// ── NTC, PTC (KTY81) und LDR wie die Transistoren: links das Bauteil mit zwei Beinchen, rechts das Schaltzeichen nach DIN EN 60617
+//    (Widerstand mit Kennlinien-Schrägstrich und −ϑ/+ϑ bzw. mit zwei Lichtpfeilen; EN Zickzack)
+function drawVar(chip,opt={}){
+  const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg),k=chip.sym;
+  const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an;
+  [98,122].forEach((x,i)=>{el("line",{x1:x,y1:100,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+    el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
+  if(k==="ntc"){el("ellipse",{cx:110,cy:76,rx:28,ry:34,class:"pkb"},g);el("text",{x:110,y:80,"text-anchor":"middle",class:"pkt",style:"font-size:9px"},g).textContent="10k"}
+  else if(k==="ptc"){el("path",{d:"M84,112 V58 Q84,48 94,48 H126 Q136,48 136,58 V112 Z",class:"pkb"},g);el("line",{x1:84,y1:56,x2:136,y2:56,class:"pke"},g);
+    el("text",{x:110,y:88,"text-anchor":"middle",class:"pkt",style:"font-size:8.5px"},g).textContent="KTY81"}
+  else{el("circle",{cx:110,cy:70,r:40,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
+    d="";for(let j=0;j<8;j++){const y=48+j*6;d+=(j?` L`:`M`)+`${j%2?136:84},${y} L${j%2?84:136},${y}`}el("path",{d,class:"ldrt"},g)}
+  const cx=330,cy=110,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  el("rect",{x:cx-9,y:cy-34,width:18,height:68,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${cy-34}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-34+68*(j+.5)/6}`;d+=` L${cx},${cy+34}`;el("path",{d,class:"w","data-l":"en"},g)}
+  W2([[cx,cy-34],[cx,cy-92]],1);W2([[cx,cy+34],[cx,cy+92]],2);
+  bi(g,"1 Anschluss A§1 Terminal A",{x:cx+8,y:cy-82,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+8,y:cy+90,"text-anchor":"start",class:"trn"});
+  if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-52,x2:cx-30+dx,y2:cy-22,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-17} l-11,-2 l6,-8 z`,class:"arr"},g)})}
+  else{el("path",{d:`M${cx-38},${cy+32} H${cx-26} L${cx+26},${cy-32}`,class:"w"},g);
+    el("text",{x:cx-40,y:cy+50,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
 // ── WS2812B (5050, Draufsicht nach Worldsemi-Datenblatt): weißes Gehäuse mit runder Linse, Pin 1 VDD oben links, 2 DOUT unten links,
 //    3 VSS unten rechts (abgeschrägte Ecke), 4 DIN oben rechts; rechts der Baustein mit DIN links, DOUT rechts, VDD oben, VSS unten
 function drawWs(chip,opt={}){
@@ -5182,6 +5235,7 @@ function drawChip(chip,opt={}){
   if(chip.sym==="rgb")return drawRgb(chip,opt);
   if(chip.pk==="5050")return drawWs(chip,opt);
   if(chip.sym==="pot")return drawPot(chip,opt);
+  if(/^(ntc|ptc|ldr)$/.test(chip.sym||""))return drawVar(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);
@@ -6286,6 +6340,7 @@ const SI={"-12":"p","-9":"n","-6":"µ","-3":"m","0":"","3":"k","6":"M"};
 const anFmt=(v,l,u="V")=>{const d=x=>x.replace(".",l==="de"?",":".");
   if(/^(Hz|Ω|F|s)$/.test(u)){if(!v)return "0 "+u;const e=Math.max(-12,Math.min(6,Math.floor(Math.log10(Math.abs(v))/3)*3));return d(String(+(v/10**e).toPrecision(3)))+" "+SI[e]+u}
   if(u==="#")return String(Math.round(v));   // Zahl ohne Einheit (Ziffer, 0/1)
+  if(u==="lx")return d(String(+v.toPrecision(v<10?2:3)))+" lx";if(u==="°C")return d(v.toFixed(0))+" °C";
   if(u==="%"||u==="mV")return d(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+" "+u;
   return d(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+" "+u};
 // Spezifikation: an[k] = [min, max, Start, Einheit, log, "Name de§en"], ao[k] = [min, max, Einheit, log, "Name de§en"]
@@ -6399,6 +6454,13 @@ def("WS2812B",{i:["G8","R8","B8"],f:()=>({}),
 def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,rb=(1-a)*I.RT,rp=ra>0?ra*I.RL/(ra+I.RL):0,u2=I.U*rp/(rb+rp||1e-9),i=I.U/(rb+rp||1e-9);
   return {CCW:0,CW:I.U,UW:u2,"@w":u2,P:Math.min(I.U*i*1000,1e4)}},
   paint:(svg,val)=>{const a=svg.querySelector(".potw");if(a)a.setAttribute("transform",`translate(0 ${(-(val.W-50)/100*a.dataset.span).toFixed(1)})`)}});
+
+// Temperatur- und Lichtabhängige Widerstände im Spannungsteiler: U – Sensor (A–B) – B – Festwiderstand RV – Masse, U_B = U · RV/(R + RV)
+// NTC (Vishay NTCLE100E3103): R = R25 · exp(B · (1/T − 1/298,15 K)), B25/85 = 3977 K
+// KTY81/210 (NXP): R = R25 · (1 + 7,88·10⁻³ · ΔT + 1,937·10⁻⁵ · ΔT²), ΔT = T − 25 °C (Näherung, stimmt mit der Datenblatt-Tabelle von −40 bis 100 °C auf etwa 1 % überein)
+// LDR (Advanced Photonix PDV-P8001): R = R10 · (E/10 lx)^−0,6 mit R10 ≈ 6 kΩ (Datenblatt 3–11 kΩ), Dunkelwiderstand ≥ 0,2 MΩ
+{const RS={"NTCLE100E3103":t=>1e4*Math.exp(3977*(1/(t+273.15)-1/298.15)),"KTY81-210":t=>2000*(1+7.88e-3*(t-25)+1.937e-5*(t-25)**2),"PDV-P8001":e=>6e3*Math.pow(e/10,-0.6)};
+ def("NTCLE100E3103 KTY81-210 PDV-P8001",{i:["U","X","RV"],f:(I,S,R,F,id)=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}}})}
 // ───────────── Pinfunktionen für die Tabelle „Pinbelegung“ ─────────────
 // Reihenfolge: 1. c.f {Pinnummer: "de§en"} in data.js, 2. PF_CHIP[id][Pinname] (Sonderfälle),
 // 3. Versorgung, 4. Gatter aus g, 5. Regeln je Funktionsgruppe, 6. Wörterbuch der Signalnamen.
@@ -6672,8 +6734,8 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
-  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="pot"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc","@lcalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
-  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
+  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc"]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${s.n} ${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${s.n} ${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
@@ -6681,7 +6743,7 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${s.n}.${i+1} ${esc(en)}</h3><div class="subb">`}
-   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":"led","@rcalc":"pot"}[k];if(xk)for(const c of list.filter(c=>c.c===xk))body+=chipHTML(c)}   /* Potis und Trimmer unter „Widerstände“ */else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
+   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   // Kapitel 7 und 8 beim Laden zugeklappt (öffnen per Klick, Menü, Suche oder Sprungmarke)
   secH+=`<div class="grp${s.sep?" sep":""}${s.n>=7?" closed":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="${s.n<7}"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}

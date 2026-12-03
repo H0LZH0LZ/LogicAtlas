@@ -890,6 +890,7 @@ const SI={"-12":"p","-9":"n","-6":"µ","-3":"m","0":"","3":"k","6":"M"};
 const anFmt=(v,l,u="V")=>{const d=x=>x.replace(".",l==="de"?",":".");
   if(/^(Hz|Ω|F|s)$/.test(u)){if(!v)return "0 "+u;const e=Math.max(-12,Math.min(6,Math.floor(Math.log10(Math.abs(v))/3)*3));return d(String(+(v/10**e).toPrecision(3)))+" "+SI[e]+u}
   if(u==="#")return String(Math.round(v));   // Zahl ohne Einheit (Ziffer, 0/1)
+  if(u==="lx")return d(String(+v.toPrecision(v<10?2:3)))+" lx";if(u==="°C")return d(v.toFixed(0))+" °C";
   if(u==="%"||u==="mV")return d(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+" "+u;
   return d(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+" "+u};
 // Spezifikation: an[k] = [min, max, Start, Einheit, log, "Name de§en"], ao[k] = [min, max, Einheit, log, "Name de§en"]
@@ -1003,3 +1004,10 @@ def("WS2812B",{i:["G8","R8","B8"],f:()=>({}),
 def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,rb=(1-a)*I.RT,rp=ra>0?ra*I.RL/(ra+I.RL):0,u2=I.U*rp/(rb+rp||1e-9),i=I.U/(rb+rp||1e-9);
   return {CCW:0,CW:I.U,UW:u2,"@w":u2,P:Math.min(I.U*i*1000,1e4)}},
   paint:(svg,val)=>{const a=svg.querySelector(".potw");if(a)a.setAttribute("transform",`translate(0 ${(-(val.W-50)/100*a.dataset.span).toFixed(1)})`)}});
+
+// Temperatur- und Lichtabhängige Widerstände im Spannungsteiler: U – Sensor (A–B) – B – Festwiderstand RV – Masse, U_B = U · RV/(R + RV)
+// NTC (Vishay NTCLE100E3103): R = R25 · exp(B · (1/T − 1/298,15 K)), B25/85 = 3977 K
+// KTY81/210 (NXP): R = R25 · (1 + 7,88·10⁻³ · ΔT + 1,937·10⁻⁵ · ΔT²), ΔT = T − 25 °C (Näherung, stimmt mit der Datenblatt-Tabelle von −40 bis 100 °C auf etwa 1 % überein)
+// LDR (Advanced Photonix PDV-P8001): R = R10 · (E/10 lx)^−0,6 mit R10 ≈ 6 kΩ (Datenblatt 3–11 kΩ), Dunkelwiderstand ≥ 0,2 MΩ
+{const RS={"NTCLE100E3103":t=>1e4*Math.exp(3977*(1/(t+273.15)-1/298.15)),"KTY81-210":t=>2000*(1+7.88e-3*(t-25)+1.937e-5*(t-25)**2),"PDV-P8001":e=>6e3*Math.pow(e/10,-0.6)};
+ def("NTCLE100E3103 KTY81-210 PDV-P8001",{i:["U","X","RV"],f:(I,S,R,F,id)=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}}})}

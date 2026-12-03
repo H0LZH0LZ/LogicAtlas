@@ -21,8 +21,8 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
-  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="pot"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc","@lcalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
-  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
+  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc"]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${s.n} ${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${s.n} ${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
@@ -30,7 +30,7 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${s.n}.${i+1} ${esc(en)}</h3><div class="subb">`}
-   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":"led","@rcalc":"pot"}[k];if(xk)for(const c of list.filter(c=>c.c===xk))body+=chipHTML(c)}   /* Potis und Trimmer unter „Widerstände“ */else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
+   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   // Kapitel 7 und 8 beim Laden zugeklappt (öffnen per Klick, Menü, Suche oder Sprungmarke)
   secH+=`<div class="grp${s.sep?" sep":""}${s.n>=7?" closed":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="${s.n<7}"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}

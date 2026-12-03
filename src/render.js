@@ -505,8 +505,12 @@ function drawChip(chip,opt={}){
     P=Math.max(24,Math.min(rows<=4?66:44,(H+P*.5)/rows));
     // ein Block, alle Anschlüsse an einzelnen Pins: Pinabstand so, dass jeder Anschluss auf Pinhöhe liegen kann (drawBlocks)
     if(B.length===1&&B[0].ports.every(p=>p.pin&&!p.bus)){P=Math.max(P,36);T=8}   // T: etwas mehr Platz oben für den Blocktitel unter der Kerbe
+    // nur Gatter als Blöcke (Eingänge über beide Seiten): Platz für die englische Kennform-Zeichnung (gateSpan)
+    if(B.every(b=>b.gate))P=Math.max(P,44);
+    const gbW=B.every(b=>b.gate)&&chip.g.length>1;
     const bhh=rows*P+P*.5;s=Math.min(1,(bhh-16)/(H-16));
-    center=Math.max(...B.map(b=>b.w))*s+cL+cR+10}
+    center=Math.max(...B.map(b=>b.w))*s+cL+cR+10;
+    if(gbW)center=Math.max(center,200)}   // mehrere Gatter-Blöcke: Platz in der Mitte für die englische Kennform-Zeichnung
   const bw=Math.max(rows<=2?130:150,Math.round(lw+rw+center+22));
   const bh=rows*P+P*.5+extra+T, M=PIN_LEN+20;
   const W=bw+2*M, Hh=bh+16;
@@ -526,7 +530,10 @@ function drawChip(chip,opt={}){
   const used=new Set();
   if(B){B.forEach(b=>b.ports.forEach(p=>{if(p.bus)p.bus.forEach(q=>used.add(q));else if(p.pin)used.add(p.pin)}));
     // Blockspalte mittig zwischen den Kanälen
-    drawBlocks(g,B,x0,x1,lw+(bw-lw-rw-22-center)/2,rw,yRow,y0,bh,cL,cR,s,n)}
+    // Gatter-Blöcke: DE als Rechteck-Block, EN in Kennform (einseitige Gatter verdrahtet, übergreifende Gatter mit Eingangsbalken)
+    const gb=B.every(b=>b.gate),gd=gb?el("g",{"data-l":"de"},g):g;
+    drawBlocks(gd,B,x0,x1,lw+(bw-lw-rw-22-center)/2,rw,yRow,y0,bh,cL,cR,s,n);
+    if(gb){const ge=el("g",{"data-l":"en"},g);chip.g.forEach(gt=>{if(wired({g:[gt]},n))drawGates(ge,{g:[gt]},n,x0,x1,yRow,lw,rw);else gateSpan(ge,gt,n,x0,x1,yRow)})}}
   if(isW&&!cust)drawGates(g,chip,n,x0,x1,yRow,lw,rw);
   if(cust){cust(g,x0,x1,yRow,y0+bh);for(let i=1;i<=n;i++)used.add(i)}
   // Pinnamen: über der Leitung, sonst mittig zur Pinreihe
@@ -599,6 +606,39 @@ function drawGates(g,chip,n,x0,x1,yRow,lw,rw){
       if(type==="opamp"||type==="cmp")signs(g,ins,n,dirR,gxa,GW,yRow);
     }});
 }
+// Gatter mit Eingängen auf beiden Gehäuseseiten (ANSI-Kennform, nur EN): Symbol zeigt nach unten zur Ausgangszeile,
+// waagrechter Eingangsbalken unter der untersten Eingangszeile; jeder Eingang läuft waagrecht herein und senkrecht in den Balken
+// (obere Pins weiter innen, damit sich nichts kreuzt), Ausgang über Negationskreis senkrecht hinunter und waagrecht zum Pin
+function gateSpan(g,[type,ins,out],n,x0,x1,yRow){
+  const W=(pts,net)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":net},g);
+  const L=ins.filter(p=>pinPos(p,n).side==="L").sort((a,b)=>pinPos(b,n).row-pinPos(a,n).row);   // unterste zuerst (ganz links)
+  const Rr=ins.filter(p=>pinPos(p,n).side==="R").sort((a,b)=>pinPos(a,n).row-pinPos(b,n).row);   // oberste zuerst (innen)
+  const yLast=Math.max(...ins.map(p=>yRow(pinPos(p,n).row))),yO=yRow(pinPos(out,n).row),neg=NEG[type];
+  if(yLast>=yO)return gateSpanH(g,type,ins,out,n,x0,x1,yRow,W);
+  const sp=9,k=ins.length,bwid=(k-1)*sp+16,cx=(x0+x1)/2,xb0=cx-bwid/2,yb=yLast+10,tip=yO-(neg?13:8),hb=tip-yb;
+  const xs=[...L,...Rr].map((p,i)=>[p,xb0+8+i*sp]);
+  xs.forEach(([p,x])=>{const y=yRow(pinPos(p,n).row),e=pinPos(p,n).side==="L"?x0:x1;W([[e,y],[x,y],[x,yb]],p)});
+  // Symbol: gateBox um 90° gedreht (Signalfluss nach unten); Breite = Flussrichtung, Höhe = Balkenlänge
+  const r=el("g",{transform:`rotate(90 ${cx} ${yb}) translate(0 ${-bwid/2})`},g);
+  r.setAttribute("transform",`translate(${cx+bwid/2} ${yb}) rotate(90)`);
+  gateBox(r,type,0,0,hb,bwid,{},true);
+  if(neg)el("circle",{cx,cy:tip+2.5,r:2.5,class:"bub"},g);
+  const sO=pinPos(out,n).side==="L"?x0:x1;W([[cx,tip+(neg?5:0)],[cx,yO],[sO,yO]],out)}
+// Variante waagrecht (Ausgang zwischen den Eingangszeilen, z. B. 4023 Gatter 1): Symbol zeigt zur Ausgangsseite, senkrechter
+// Eingangsbalken; Eingänge der Balkenseite laufen gerade hinein, die der Ausgangsseite unter (bzw. über) dem Symbol herum
+function gateSpanH(g,type,ins,out,n,x0,x1,yRow,W){
+  const oS=pinPos(out,n).side,dirR=oS==="R",sg=dirR?1:-1,row=p=>yRow(pinPos(p,n).row),yO=row(out),neg=NEG[type];
+  const near=ins.filter(p=>pinPos(p,n).side!==oS),far=ins.filter(p=>pinPos(p,n).side===oS).sort((a,b)=>row(a)-row(b));
+  const nr=near.map(row),nMin=Math.min(...nr),nMax=Math.max(...nr),below=far.every(p=>row(p)>nMax);
+  const GW=30,cx=(x0+x1)/2,xb=cx-sg*GW/2,eIn=dirR?x0:x1,eOut=dirR?x1:x0;
+  // Einträge der umgeleiteten Eingänge: äußere Bahn (weiter vom Symbol) tritt näher an den geraden Eingängen ein
+  const ord=below?[...far].reverse():far,ent=ord.map((p,k)=>[p,below?nMax+12+9*k:nMin-12-9*k,xb-sg*(12+8*k)]);
+  near.forEach(p=>W([[eIn,row(p)],[xb,row(p)]],p));
+  ent.forEach(([p,e,xl])=>W([[eOut,row(p)],[xl,row(p)],[xl,e],[xb,e]],p));
+  const ys=[...nr,...ent.map(q=>q[1])],top=Math.min(...ys)-6,bot=Math.max(...ys)+6,yc=(top+bot)/2;
+  gateBox(g,type,dirR?xb:xb-GW,top,GW,bot-top,{},dirR);
+  const xt=xb+sg*GW;if(neg)el("circle",{cx:xt+sg*2.5,cy:yc,r:2.5,class:"bub"},g);
+  const xs=xt+sg*(neg?5:0),xj=xs+sg*10;W([[xs,yc],[xj,yc],[xj,yO],[eOut,yO]],out)}
 function signs(g,ins,n,dirR,gxa,GW,yRow){const xt=dirR?gxa+5:gxa+GW-5;
   [["−",ins[0]],["+",ins[1]]].forEach(([t,p])=>el("text",{x:xt,y:yRow(pinPos(p,n).row)+3.5,"text-anchor":dirR?"start":"end",class:"gsign"},g).textContent=t)}
 // Gattersymbol: Deutsch nach DIN EN 60617 (Rechteck), Englisch nach ANSI/IEEE Std 91 (Kennform)

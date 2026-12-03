@@ -5,11 +5,11 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 JS = r"""()=>{const out={jogs:[],over:[]};
 document.querySelectorAll('.fig[data-chip] svg').forEach(svg=>{const id=svg.closest('.fig').dataset.chip;
- svg.querySelectorAll('polyline').forEach(pl=>{const pts=pl.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number));
+ svg.querySelectorAll('polyline').forEach(pl=>{if(!pl.getClientRects().length)return;const pts=pl.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number));
   for(let i=1;i<pts.length;i++){const dx=Math.abs(pts[i][0]-pts[i-1][0]),dy=Math.abs(pts[i][1]-pts[i-1][1]);
    if((dx<0.01&&dy>0.3&&dy<6)||(dy<0.01&&dx>0.3&&dx<3&&i>1&&i<pts.length-1))out.jogs.push(`${id} Pin ${pl.dataset.n}: Knick ${(dx+dy).toFixed(1)} px`)}});
  // Leitungen verschiedener Netze, die übereinander liegen (gleiche Höhe bzw. gleiche x-Lage und überlappend)
- const seg=[];svg.querySelectorAll('polyline.w,line.w').forEach((e,k)=>{const n=e.dataset.n||('bus'+k),ns=e.dataset.pins?e.dataset.pins.split(','):[n];
+ const seg=[];svg.querySelectorAll('polyline.w,line.w').forEach((e,k)=>{if(!e.getClientRects().length)return;const n=e.dataset.n||('bus'+k),ns=e.dataset.pins?e.dataset.pins.split(','):[n];
   const pts=e.tagName==='line'?[[+e.getAttribute('x1'),+e.getAttribute('y1')],[+e.getAttribute('x2'),+e.getAttribute('y2')]]:e.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number));
   for(let i=1;i<pts.length;i++)seg.push({n,ns,a:pts[i-1],b:pts[i]})});
  for(let i=0;i<seg.length;i++)for(let j=i+1;j<seg.length;j++){const s1=seg[i],s2=seg[j];if(s1.ns.some(x=>s2.ns.includes(x)))continue;

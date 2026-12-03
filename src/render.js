@@ -628,32 +628,45 @@ function tagLegend(g,names,W,y0){const used=TAGS.filter(([c])=>names.some(nm=>to
     el("rect",{x:x+6,y,width:14,height:10,rx:2,class:"tg tg-"+c},g);bi(g,lab.join("§"),{x:x+24,y:y+8.5,class:"lgt"})});
   return rows*17+10}
 
-// ── USB-Buchsen/-Stecker und Hohlbuchse in Schrägansicht: Blech von oben, davor die Steckseite mit Öffnung und Zunge.
-//    Lokaler Rahmen: Steckseite zeigt nach oben (−y), Mitte der Vorderkante im Ursprung; w Breite, d Tiefe, f Höhe der Steckseite, o Überstand
-const USBT={micro:{w:26,d:20,f:9,o:5},mini:{w:28,d:26,f:12,o:5},C:{w:30,d:24,f:11,o:5},B:{w:42,d:50,f:24,o:12},A:{w:40,d:42,f:15,o:34},DC:{w:34,d:50,f:22,o:6}};
-function usbConn(g,t,tr){const {w,d,f}=USBT[t],hw=w/2,gg=el("g",{transform:tr},g);
-  if(t==="DC"){el("rect",{x:-hw,y:0,width:w,height:d,rx:2,class:"dcb"},gg);el("line",{x1:-hw+3,y1:d*.3,x2:hw-3,y2:d*.3,class:"usbl"},gg);
-    el("rect",{x:-hw,y:-f,width:w,height:f,rx:2,class:"dcf"},gg);el("circle",{cx:0,cy:-f/2,r:f*.32,class:"usbo"},gg);el("circle",{cx:0,cy:-f/2,r:2,class:"usbs"},gg);return}
-  if(t!=="A")[-1,1].forEach(s=>el("rect",{x:s*hw-(s>0?1:3),y:d*.55,width:4,height:6,class:"usbs"},gg));   // Lötfahnen
-  el("rect",{x:-hw,y:0,width:w,height:d,rx:t==="C"?4:1.5,class:"usbs"},gg);el("line",{x1:-hw+2,y1:3,x2:hw-2,y2:3,class:"usbl"},gg);
-  if(t==="B")[.4,.6,.8].forEach(q=>el("line",{x1:-hw+5,y1:d*q,x2:hw-5,y2:d*q,class:"usbl"},gg));
-  else if(t==="A")[-1,1].forEach(s=>el("rect",{x:s*w*.22-3,y:d*.18,width:6,height:6,class:"usbo"},gg));
-  else [-1,1].forEach(s=>el("rect",{x:s*hw*.55-2,y:d*.35,width:4,height:5,rx:1,class:"usbo"},gg));
-  el("rect",{x:-hw,y:-f,width:w,height:f,rx:t==="C"?f/2:1.5,class:"usbf"},gg);
-  if(t==="C"){el("rect",{x:-hw+2.5,y:-f+2.5,width:w-5,height:f-5,rx:(f-5)/2,class:"usbo"},gg);el("rect",{x:-hw+7,y:-f/2-1.2,width:w-14,height:2.4,rx:1.2,class:"usbt"},gg)}
-  else if(t==="B"){const a=w-12,b=f-6,x0=-a/2,y0=-f+3,c=6;el("path",{d:`M${x0+c},${y0}H${x0+a-c}L${x0+a},${y0+c}V${y0+b}H${x0}V${y0+c}Z`,class:"usbo"},gg);
-    el("rect",{x:-a*.3,y:y0+b*.32,width:a*.6,height:b*.4,rx:1,class:"usbt"},gg)}
-  else if(t==="A"){el("rect",{x:-hw+2.5,y:-f+2.5,width:w-5,height:f-5,class:"usbo"},gg);el("rect",{x:-hw+2.5,y:-f/2+.5,width:w-5,height:f/2-3,class:"usbk"},gg);
-    for(let i=0;i<4;i++)el("rect",{x:-hw+6+i*(w-12)/4+1,y:-f/2+.5,width:(w-12)/4-3,height:2,class:"usbg"},gg)}
-  else{const a=w-5,b=f-4,y0=-f+2;el("path",{d:`M${-a/2},${y0}H${a/2}V${y0+b*.45}L${a/2-3},${y0+b}H${-a/2+3}L${-a/2},${y0+b*.45}Z`,class:"usbo"},gg);
-    el("rect",{x:-a/2+5,y:y0+1.3,width:a-10,height:1.8,class:"usbt"},gg)}}
-// Taster (Draufsicht) mit Bestückungsdruck
-function btnSym(g,x,y,name,lp){el("rect",{x:x-7,y:y-7,width:14,height:14,rx:2,class:"btnb"},g);el("circle",{cx:x,cy:y,r:4.2,class:"btnc"},g);
-  el("text",{x:lp[0],y:lp[1],"text-anchor":lp[2],class:"silk"},g).textContent=name}
+// ── USB-Buchsen/-Stecker und Hohlbuchse in Draufsicht wie in gängigen Board-Pinouts. Lokaler Rahmen: Steckseite nach oben (−y),
+//    Mitte der Vorderkante im Ursprung; w Breite, d Tiefe, o Überstand über die Platinenkante
+const USBT={micro:{w:26,d:20,o:4},mini:{w:28,d:30,o:4},C:{w:30,d:26,o:4},B:{w:44,d:58,o:16},A:{w:40,d:46,o:32},DC:{w:34,d:52,o:8}};
+function usbTop(g,t,tr){const {w,d}=USBT[t],hw=w/2,gg=el("g",{transform:tr},g),r=(x,y,ww,hh,c,rx=0)=>el("rect",{x,y,width:ww,height:hh,rx,class:c},gg),
+    ln=(x1,y1,x2,y2)=>el("line",{x1,y1,x2,y2,class:"usbl"},gg);
+  if(t==="DC"){r(-hw,0,w,d,"dcb",2);r(-hw+4,3,w-8,d*.42,"dcf",1.5);for(const q of [.6,.7,.8])ln(-hw+5,d*q,hw-5,d*q);return}
+  if(t==="B"){r(-hw-3,d*.4,3,12,"usbs");r(hw,d*.4,3,12,"usbs");r(-hw,0,w,d,"usbs",1.5);for(let y=5;y<d-3;y+=3.6)ln(-hw+3,y,hw-3,y);return}   // Blech mit Rippen
+  if(t==="A"){r(-hw,0,w,d,"usbs",1);ln(-hw+2,3,hw-2,3);[-1,1].forEach(q=>r(q*w*.22-4,7,8,6,"usbo",.5));r(-hw+1,d-12,w-2,12,"usbk",1);return}
+  // Micro-, Mini-USB und USB-C: Blech mit aufgebogener Lasche an der Steckseite, Lötfahnen seitlich, Naht in der Mitte
+  [-1,1].forEach(q=>r(q>0?hw-.5:-hw-3.5,d*.45,4,6,"usbs"));
+  r(-hw,0,w,d,"usbs",t==="C"?5:1.5);r(-hw-1.5,0,w+3,3.5,"usbs",t==="C"?1.6:.8);ln(-hw+3,d*.55,hw-3,d*.55);
+  [-1,1].forEach(q=>r(q*w*.26-1.5,d*.68,3,4,"usbo",.8))}
 
-// ── Boards und Module: vereinfachte Draufsicht (Platine, Stiftleisten, Hauptchip bzw. Modul mit Abschirmblech, USB, Taster, Antenne bzw. Display),
-//    jede Stiftleiste mit Kästchenreihen nach außen; breite Boards im Hochformat (90° gedreht). Doppelleisten: beide Reihen nach außen beschriftet,
-//    Kästchen der inneren Reihe um eine halbe Teilung versetzt
+// ── Bestückung der Boards (Draufsicht nach den Pinouts der Hersteller): je Board eine Liste [Teil, u, v, …] mit u/v als Anteil von
+//    Breite/Höhe der gezeichneten Platine (nach einer Drehung ins Hochformat). Teile: dip, qfp, qfn, soic, reg (SOT-223), sot (SOT-23),
+//    cap (Elko), xtal (Quarz), led, r/c (SMD-Widerstand/-Kondensator), icsp (2×3-Leiste), btn, hole, silk, mod (Funkmodul), lcd, cer (Keramikantenne), mea (Leiterbahnantenne)
+const SMD_R=[["r",.3,.46],["r",.3,.5],["c",.3,.54],["c",.66,.46],["r",.7,.5],["r",.7,.58],["c",.32,.76],["c",.66,.7]];
+const ART={
+  "Arduino Uno":[["reg",.36,.09],["btn",.88,.06,"RESET",1],["cap",.24,.21,12],["cap",.24,.3,12],["xtal",.45,.22,0,26,10],["qfn",.62,.26,15],["icsp",.79,.25,0,1],
+    ["led",.4,.34,3,"TX"],["led",.47,.34,3,"RX"],["led",.6,.34,3,"L"],["led",.66,.8,5,"ON"],["dip",.47,.63,28,"ATmega328P"],["icsp",.62,.93,0],
+    ["r",.3,.44],["r",.3,.48],["c",.3,.52],["c",.66,.48],["r",.68,.55],["r",.68,.6],["c",.3,.78],["r",.35,.12],["c",.56,.13],
+    ["silk",.13,.34,"POWER",-90],["silk",.13,.73,"ANALOG IN",-90],["silk",.88,.29,"DIGITAL (PWM ~)",-90],["hole",.08,.94],["hole",.31,.94]],
+  "Arduino Nano":[["led",.3,.12,3,"TX"],["led",.3,.17,3,"RX"],["led",.7,.12,5,"PWR"],["led",.7,.17,3,"L"],["btn",.5,.26,"RST"],["qfp",.5,.5,34,"ATmega328P",45],
+    ["r",.32,.34],["r",.68,.34],["c",.32,.66],["c",.68,.66],["xtal",.5,.71,0,18,7],["reg",.5,.81],["r",.3,.81],["c",.7,.81],["icsp",.5,.93,0,1]],
+  "Arduino Pro Mini":[["btn",.5,.12,"RST"],["led",.3,.2,1,"L"],["qfp",.5,.44,32,"ATmega328P",45],["r",.3,.3],["c",.7,.3],["c",.3,.58],["r",.7,.58],
+    ["xtal",.5,.66,0,16,7],["sot",.36,.78],["led",.66,.78,5,"PWR"],["c",.5,.86]],
+  "ESP-01":[["qfn",.4,.45,30,"ESP8266EX"],["soic",.6,.45,32],["xtal",.4,.84,0,16,7],["led",.26,.14,1,"PWR"],["led",.26,.86,6,"TX"],["r",.55,.12],["c",.62,.86],["c",.26,.5],
+    ["mea",.74,.06,.97,.94]],
+  "D1 mini":[["btn",.24,.1,"RST"],["r",.74,.1],["c",.74,.17],["mod",.2,.3,.8,1.02,"ESP-12F"]],
+  "NodeMCU":[["btn",.22,.07,"RST"],["btn",.78,.07,"FLASH"],["qfn",.38,.25,16],["reg",.64,.25,90],["led",.7,.38,6,"LED"],["r",.32,.38],["c",.4,.38],["c",.56,.38],["r",.32,.14],["c",.68,.14],
+    ["mod",.19,.48,.81,1.0,"ESP-12E"]],
+  "ESP32-DevKitC":[["btn",.2,.06,"EN"],["btn",.8,.06,"BOOT"],["qfn",.38,.22,18],["reg",.64,.22,90],["led",.7,.36,1,"PWR"],["r",.32,.35],["c",.4,.35],["c",.56,.35],["r",.3,.13],["c",.7,.13],
+    ["r",.36,.44],["c",.64,.44],["mod",.17,.52,.83,1.0,"ESP32-WROOM-32E"]],
+  "ESP32-C6-LCD-1.47":[["btn",.28,.12,"BOOT"],["btn",.72,.12,"RST"],["lcd",.22,.24,.78,.8],["cer",.4,.9],["led",.68,.9,7,"RGB"]],
+  "ESP32-S3-LCD-1.47":[["btn",.28,.1,"BOOT"],["btn",.72,.1,"RST"],["lcd",.22,.22,.78,.8],["cer",.4,.9],["led",.68,.9,7,"RGB"]]};
+
+// ── Boards und Module: Draufsicht (Platine mit Bestückung nach ART, Stiftleisten, USB), jede Stiftleiste mit Kästchenreihen nach außen;
+//    breite Boards im Hochformat (90° gedreht), Seitenverhältnis wie im Original (chip.mm = [Breite, Höhe] in mm in Zeichenlage).
+//    Doppelleisten: beide Reihen nach außen beschriftet, Kästchen der inneren Reihe um eine halbe Teilung versetzt
 function drawBoard(chip){
   const names=pinNames(chip),P=19,P2=32,G=16,pad=16;
   let k=0,H=chip.hd.map(([sd,cnt])=>{const ix=R(k,k+cnt-1,i=>i);k+=cnt;return {sd,ix}});
@@ -665,68 +678,70 @@ function drawBoard(chip){
   const pp=sd=>S[sd[0]+"2"]?P2:P;   // Teilung: Doppelleisten weiter, damit beide Reihen außen Platz haben
   const len=sd=>(S[sd]||[]).reduce((a,h)=>a+h.ix.length*pp(sd),0)+Math.max(0,(S[sd]||[]).length-1)*G;
   const need={L:0,R:0,T:0,B:0};for(const sd in S)S[sd].forEach(h=>h.ix.forEach(i=>{need[sd[0]]=Math.max(need[sd[0]],rowLen(tokens(names[i]))+12)}));
-  const inn=sd=>(S[sd]?P:0)+(S[sd+"2"]?P:0);
-  const ut=usb?USBT[chip.usbt||"micro"]:null,dc=usb&&chip.dc?USBT.DC:null,uIn=Math.max(ut?ut.d-ut.o:0,dc?dc.d-dc.o:0),btn=chip.btn||[];
-  const strip=usb?Math.max(uIn+6,btn.length?34:0):0,core=(ant&&!chip.can?100:84)+strip;
-  const bw=Math.max(Math.max(len("T"),len("B"))+inn("L")+inn("R")+2*pad,inn("L")+inn("R")+core+2*pad+20,150);
-  const bh=Math.max(Math.max(len("L"),len("R"))+inn("T")+inn("B")+2*pad,inn("T")+inn("B")+core+2*pad,120);
-  const out=sd=>usb===sd?Math.max(ut.o+ut.f,dc?dc.o+dc.f:0)+4:0,mL=Math.max(need.L,8)+out("L"),mR=Math.max(need.R,8)+out("R"),mT=Math.max(need.T,8)+out("T")+2,mB=Math.max(need.B,8)+out("B")+2;
+  const inn=sd=>(S[sd]?P:0)+(S[sd+"2"]?P:0),art=ART[chip.id];
+  const ut=usb?USBT[chip.usbt||"micro"]:null,dc=usb&&chip.dc?USBT.DC:null;
+  const core=art?90:(ant?100:84)+(usb?40:0);
+  let bw=Math.max(Math.max(len("T"),len("B"))+inn("L")+inn("R")+2*pad,inn("L")+inn("R")+core+2*pad+20,art?100:150);
+  let bh=Math.max(Math.max(len("L"),len("R"))+inn("T")+inn("B")+2*pad,inn("T")+inn("B")+core+2*pad,art?100:120);
+  // Seitenverhältnis wie im Original: Maßstab aus der Richtung der Stiftleisten, die andere Seite folgt
+  if(chip.mm){const [mw,mh]=chip.mm,alongY=len("L")+len("R")>=len("T")+len("B"),sc=alongY?bh/mh:bw/mw;
+    if(alongY)bw=Math.max(Math.round(mw*sc),inn("L")+inn("R")+70);else bh=Math.max(Math.round(mh*sc),inn("T")+inn("B")+70)}
+  const out=sd=>usb===sd?Math.max(ut.o,dc?dc.o:0)+4:0,mL=Math.max(need.L,8)+out("L"),mR=Math.max(need.R,8)+out("R"),mT=Math.max(need.T,8)+out("T")+2,mB=Math.max(need.B,8)+out("B")+2;
   const W=bw+mL+mR,lgH=tagLegend(null,names,W,0),Hh=bh+mT+mB+lgH,bx=mL,by=mT;
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg board",role:"img"}),g=el("g",{},svg);
-  el("rect",{x:bx,y:by,width:bw,height:bh,rx:chip.pk==="Modul"?4:8,class:"pcb"+(chip.pcb==="k"?" pcbk":"")},g);
-  [[bx+8,by+8],[bx+bw-8,by+8],[bx+8,by+bh-8],[bx+bw-8,by+bh-8]].forEach(([x,y])=>{el("circle",{cx:x,cy:y,r:4.6,class:"pcbr"},g);el("circle",{cx:x,cy:y,r:2.8,class:"pcbh"},g)});
-  let fx0=bx+inn("L")+pad,fx1=bx+bw-inn("R")-pad,fy0=by+inn("T")+pad,fy1=by+bh-inn("B")-pad;
-  // USB (und Hohlbuchse) an der Kante, Taster im Streifen daneben
-  if(usb){const hz=usb==="T"||usb==="B",lo=hz?fx0:fy0,hi=hz?fx1:fy1,ang={T:0,B:180,L:-90,R:90}[usb];
-    const at=(q,u)=>{const m=lo+(hi-lo)*q;return usb==="T"?[m,by-u.o]:usb==="B"?[m,by+bh+u.o]:usb==="L"?[bx-u.o,m]:[bx+bw+u.o,m]};
-    const qU=dc?.74:.5,[ux,uy]=at(qU,ut);usbConn(g,chip.usbt||"micro",`translate(${ux} ${uy}) rotate(${ang})`);
-    if(dc){const [dx,dy]=at(.26,dc);usbConn(g,"DC",`translate(${dx} ${dy}) rotate(${ang})`)}
-    const um=lo+(hi-lo)*qU;
-    btn.forEach((nm,j)=>{let a=um+ut.w/2+18+j*30;if(a+8>hi)a=um-ut.w/2-18-j*30;
-      const inw=11,p=usb==="T"?[a,fy0+inw]:usb==="B"?[a,fy1-inw]:usb==="L"?[fx0+inw,a]:[fx1-inw,a];
-      const lp=hz?[p[0],p[1]+(usb==="T"?17:-11),"middle"]:[p[0]+(usb==="L"?11:-11),p[1]+3,usb==="L"?"start":"end"];
-      btnSym(g,p[0],p[1],nm,lp)});
-    if(usb==="T")fy0+=strip;else if(usb==="B")fy1-=strip;else if(usb==="L")fx0+=strip;else fx1-=strip}
-  let ax0=fx0,ax1=fx1,ay0=fy0,ay1=fy1;
+  const pcls="pcb"+(chip.pcb==="k"?" pcbk":"");
+  if(chip.id==="Arduino Uno"){const c=22,r=8;   // Umriss des Uno: rechte untere Ecke abgeschrägt
+    el("path",{d:`M${bx+r},${by} H${bx+bw-r} Q${bx+bw},${by} ${bx+bw},${by+r} V${by+bh-c} L${bx+bw-c},${by+bh} H${bx+r} Q${bx},${by+bh} ${bx},${by+bh-r} V${by+r} Q${bx},${by} ${bx+r},${by} Z`,class:pcls},g)}
+  else el("rect",{x:bx,y:by,width:bw,height:bh,rx:chip.pk==="Modul"?4:7,class:pcls},g);
+  const U=u=>bx+u*bw,V=v=>by+v*bh;
+  // USB und Hohlbuchse an der Kante (Draufsicht)
+  if(usb){const hz=usb==="T"||usb==="B",ang={T:0,B:180,L:-90,R:90}[usb];
+    const at=(q,u)=>usb==="T"?[U(q),by-u.o]:usb==="B"?[U(q),by+bh+u.o]:usb==="L"?[bx-u.o,V(q)]:[bx+bw+u.o,V(q)];
+    const [ux,uy]=at(chip.usbq??.5,ut);usbTop(g,chip.usbt||"micro",`translate(${ux} ${uy}) rotate(${ang})`);
+    if(dc){const [dx,dy]=at(chip.dcq??.2,dc);usbTop(g,"DC",`translate(${dx} ${dy}) rotate(${ang})`)}}
   const meander=(x,y,w,h,hz,cls)=>{let dd="";const N=hz?Math.max(3,Math.floor(w/12)):Math.max(3,Math.floor(h/12));
     for(let i=0;i<=N;i++){if(hz){const xx=x+4+i*(w-8)/N;dd+=(i?`L${xx},${i%2?y+4:y+h-4}`:`M${xx},${y+h-4}`)+`L${xx},${i%2?y+h-4:y+4}`}
       else{const yy=y+4+i*(h-8)/N;dd+=(i?`L${i%2?x+4:x+w-4},${yy}`:`M${x+w-4},${yy}`)+`L${i%2?x+w-4:x+4},${yy}`}}
     el("path",{d:dd,class:cls},g)};
-  // Kleinteile zwischen USB-Streifen und Hauptbaustein: USB-Seriell-Chip (QFN) und Spannungsregler (SOT-223) als Andeutung
-  const extras=(x0,y0,x1,y1)=>{const hz=x1-x0>=y1-y0,Lg=hz?x1-x0:y1-y0,Sh=hz?y1-y0:x1-x0;if(Lg<64||Sh<24)return;
-    const at=q=>hz?[x0+Lg*q,(y0+y1)/2]:[(x0+x1)/2,y0+Lg*q];const [qx,qy]=at(.32),[rx,ry]=at(.7);
-    let legs="";for(let j=0;j<4;j++){const o=-4.5+j*3;legs+=`M${qx+o},${qy-9}v2M${qx+o},${qy+7}v2M${qx-9},${qy+o}h2M${qx+7},${qy+o}h2`}
-    el("path",{d:legs,class:"icl"},g);el("rect",{x:qx-7,y:qy-7,width:14,height:14,rx:1,class:"ic"},g);
-    el("rect",{x:rx-5,y:ry-9,width:10,height:4,class:"usbs"},g);el("rect",{x:rx-8,y:ry-5,width:16,height:9,rx:1,class:"ic"},g);
-    [-5,0,5].forEach(o=>el("rect",{x:rx+o-1.2,y:ry+4,width:2.4,height:4,class:"usbs"},g))};
-  const near=(m0,m1)=>{if(!usb)return;// Bereich vom Streifen bis zum Baustein (m0/m1: Anfang/Ende des Bausteins quer zur USB-Kante)
-    if(usb==="T")extras(fx0,fy0,fx1,m0-6);else if(usb==="B")extras(fx0,m1+6,fx1,fy1);else if(usb==="L")extras(fx0,fy0,m0-6,fy1);else extras(m1+6,fy0,fx1,fy1)};
-  if(chip.can){// Funkmodul (ESP-12, WROOM) mit Abschirmblech und Leiterplattenantenne am Modulende
-    const hz=ant==="T"||ant==="B",cx=(fx0+fx1)/2,cy=(fy0+fy1)/2,cr=Math.min(hz?fx1-fx0:fy1-fy0,86),al=Math.min(hz?fy1-fy0:fx1-fx0,150);
-    const mx0=hz?cx-cr/2:ant==="R"?fx1-al:fx0,my0=hz?(ant==="B"?fy1-al:fy0):cy-cr/2,mw=hz?cr:al,mh=hz?al:cr;
-    el("rect",{x:mx0,y:my0,width:mw,height:mh,rx:2,class:"modp"},g);
-    const A=26;let sx=mx0+3,sy=my0+3,sw=mw-6,sh=mh-6;
-    if(ant==="R"){meander(mx0+mw-A,my0+3,A-3,mh-6,false,"ant");sw-=A}else if(ant==="L"){meander(mx0+3,my0+3,A-3,mh-6,false,"ant");sx+=A;sw-=A}
-    else if(ant==="T"){meander(mx0+3,my0+3,mw-6,A-3,true,"ant");sy+=A;sh-=A}else if(ant==="B"){meander(mx0+3,my0+mh-A,mw-6,A-3,true,"ant");sh-=A}
-    el("rect",{x:sx,y:sy,width:sw,height:sh,rx:2,class:"can"},g);near(usb==="T"||usb==="B"?my0:mx0,usb==="T"||usb==="B"?my0+mh:mx0+mw);
-    const parts=chip.mcu.length*5.6>sw-8?chip.mcu.split(/(?<=-)/):[chip.mcu],tx=sx+sw/2,ty=sy+sh/2;
-    parts.forEach((t,i)=>el("text",{x:tx,y:ty+3+(i-(parts.length-1)/2)*10,"text-anchor":"middle",class:"cant"},g).textContent=t);
-    ax0=ax1=ay0=ay1=null}
-  else if(ant){const sd=ant,d=30;let x,y,w,h;
-    if(sd==="R"){x=fx1-d;y=fy0;w=d;h=fy1-fy0;ax1=x-8}else if(sd==="L"){x=fx0;y=fy0;w=d;h=fy1-fy0;ax0=x+d+8}
-    else if(sd==="T"){x=fx0;y=fy0;w=fx1-fx0;h=d;ay0=y+d+8}else{x=fx0;y=fy1-d;w=fx1-fx0;h=d;ay1=y-8}
-    meander(x,y,w,h,sd==="T"||sd==="B","ant")}
-  if(ax0==null){}
-  else if(chip.lcd){const w=Math.min(ax1-ax0-10,110),h=Math.min(ay1-ay0-10,w*320/172),cx=(ax0+ax1)/2,cy=(ay0+ay1)/2;
-    el("rect",{x:cx-w/2-4,y:cy-h/2-4,width:w+8,height:h+8,rx:4,class:"lcdf"},g);el("rect",{x:cx-w/2,y:cy-h/2,width:w,height:h,rx:2,class:"lcd"},g);
-    bi(g,"Display§Display",{x:cx,y:cy-6,"text-anchor":"middle",class:"brdl"});
-    el("text",{x:cx,y:cy+8,"text-anchor":"middle",class:"brdl"},g).textContent=chip.lcd;
-    if(chip.mcu)el("text",{x:cx,y:cy+h/2-8,"text-anchor":"middle",class:"brdl"},g).textContent=chip.mcu}
-  else if(chip.mcu){const sz=Math.max(40,Math.min(64,ax1-ax0-14,ay1-ay0-14)),cx=(ax0+ax1)/2,cy=(ay0+ay1)/2,nl=Math.floor(sz/7);
-    let legs="";for(let j=0;j<nl;j++){const o=-sz/2+4+j*(sz-8)/(nl-1);legs+=`M${cx+o},${cy-sz/2-4}v4M${cx+o},${cy+sz/2}v4M${cx-sz/2-4},${cy+o}h4M${cx+sz/2},${cy+o}h4`}
-    el("path",{d:legs,class:"icl"},g);el("rect",{x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,rx:2,class:"ic"},g);el("circle",{cx:cx-sz/2+6,cy:cy-sz/2+6,r:2,class:"icd"},g);near(usb==="T"||usb==="B"?cy-sz/2-4:cx-sz/2-4,usb==="T"||usb==="B"?cy+sz/2+4:cx+sz/2+4);
-    const parts=chip.mcu.length*5.2>sz-6?chip.mcu.split(/(?<=-)/):[chip.mcu];
-    parts.forEach((t,i)=>el("text",{x:cx,y:cy+3+(i-(parts.length-1)/2)*10,"text-anchor":"middle",class:"brdl"},g).textContent=t)}
+  const rc=(x,y,w,h,c,rx=0,par=g)=>el("rect",{x,y,width:w,height:h,rx,class:c},par),tx=(x,y,t,c,an="middle",rt=0,par=g)=>{const e=el("text",{x,y,"text-anchor":an,class:c,...(rt?{transform:`rotate(${rt} ${x} ${y})`}:{})},par);e.textContent=t;return e};
+  if(art){const P_={
+    dip:(x,y,n,lab)=>{const L=Math.min(bh*.5,n/2*12),w=26;let p="";for(let j=0;j<n/2;j++){const yy=y-L/2+6+j*(L-12)/(n/2-1);p+=`M${x-w/2-4},${yy}h4M${x+w/2},${yy}h4`}
+      el("path",{d:p,class:"icl"},g);rc(x-w/2,y-L/2,w,L,"ic",1.5);el("path",{d:`M${x-5},${y-L/2} a5,5 0 0 0 10,0`,class:"icd"},g);tx(x+3,y,lab,"brdl","middle",-90)},
+    qfp:(x,y,s,lab,rt=0)=>{const gg=el("g",{transform:`rotate(${rt} ${x} ${y})`},g),nl=Math.max(5,Math.floor(s/4));let p="";
+      for(let j=0;j<nl;j++){const o=-s/2+3+j*(s-6)/(nl-1);p+=`M${x+o},${y-s/2-3}v3M${x+o},${y+s/2}v3M${x-s/2-3},${y+o}h3M${x+s/2},${y+o}h3`}
+      el("path",{d:p,class:"icl"},gg);rc(x-s/2,y-s/2,s,s,"ic",1,gg);el("circle",{cx:x-s/2+4,cy:y-s/2+4,r:1.5,class:"icd"},gg);
+      if(lab){const t=tx(x,y+2,lab,"brdl");t.style.fontSize=Math.min(8,s*1.3/lab.length*1.6)+"px"}},
+    qfn:(x,y,s,lab)=>{let p="";const nl=Math.max(3,Math.floor(s/4));for(let j=0;j<nl;j++){const o=-s/2+2.5+j*(s-5)/(nl-1);p+=`M${x+o},${y-s/2-1.5}v1.5M${x+o},${y+s/2}v1.5M${x-s/2-1.5},${y+o}h1.5M${x+s/2},${y+o}h1.5`}
+      el("path",{d:p,class:"icl"},g);rc(x-s/2,y-s/2,s,s,"ic",1);el("circle",{cx:x-s/2+3,cy:y-s/2+3,r:1.1,class:"icd"},g);
+      if(lab){const t=tx(x,y+2,lab,"brdl");t.style.fontSize=Math.min(7,s/lab.length*1.5)+"px"}},
+    soic:(x,y,L)=>{let p="";for(let j=0;j<4;j++){const yy=y-L/2+5+j*(L-10)/3;p+=`M${x-11},${yy}h3M${x+8},${yy}h3`}el("path",{d:p,class:"icl"},g);rc(x-8,y-L/2,16,L,"ic",1);el("circle",{cx:x-4,cy:y-L/2+4,r:1.1,class:"icd"},g)},
+    reg:(x,y,rt=0)=>{const gg=el("g",{transform:`rotate(${rt} ${x} ${y})`},g);rc(x-6,y-11,12,5,"usbs",0,gg);rc(x-9,y-6,18,11,"ic",1,gg);[-6,0,6].forEach(o=>rc(x+o-1.3,y+5,2.6,4,"usbs",0,gg))},
+    sot:(x,y)=>{rc(x-5,y-3.5,10,7,"ic",.8);[-3,3].forEach(o=>rc(x+o-1,y+3.5,2,2.5,"usbs"));rc(x-1,y-6,2,2.5,"usbs")},
+    cap:(x,y,r)=>{el("circle",{cx:x,cy:y,r,class:"capb"},g);el("path",{d:`M${x},${y} L${x+r*Math.cos(-2.2)},${y+r*Math.sin(-2.2)} A${r},${r} 0 0 1 ${x+r*Math.cos(-.9)},${y+r*Math.sin(-.9)} Z`,class:"capm"},g);
+      el("path",{d:`M${x-r*.45},${y}h${r*.9}M${x},${y-r*.45}v${r*.9}`,class:"capx"},g)},
+    xtal:(x,y,rt,l,w)=>{const gg=el("g",{transform:`rotate(${rt} ${x} ${y})`},g);rc(x-l/2,y-w/2,l,w,"xt",w/2,gg);rc(x-l/2+2,y-w/2+2,l-4,w-4,"xti",(w-4)/2,gg)},
+    led:(x,y,ci,lab)=>{rc(x-4,y-2.5,8,5,"ledb",.6);rc(x-2,y-2.5,4,5,"ledc",.4).setAttribute("style",`fill:var(--ld${ci})`);if(lab)tx(x,y+9,lab,"silk")},
+    r:(x,y)=>{rc(x-3.5,y-1.8,7,3.6,"smdr",.4);rc(x-3.5,y-1.8,1.6,3.6,"smde");rc(x+1.9,y-1.8,1.6,3.6,"smde")},
+    c:(x,y)=>{rc(x-3.5,y-1.8,7,3.6,"smdc",.4);rc(x-3.5,y-1.8,1.6,3.6,"smde");rc(x+1.9,y-1.8,1.6,3.6,"smde")},
+    icsp:(x,y,rt,pins)=>{const gg=el("g",{transform:`rotate(${rt} ${x} ${y})`},g);if(pins)rc(x-9,y-14,18,28,"hdr",1.5,gg);
+      for(let i=0;i<2;i++)for(let j=0;j<3;j++){el("circle",{cx:x-4.5+i*9,cy:y-9+j*9,r:3,class:"ph"},gg);el("circle",{cx:x-4.5+i*9,cy:y-9+j*9,r:1.2,class:"phh"},gg)}},
+    btn:(x,y,lab,red)=>{rc(x-7,y-7,14,14,"btnb",2);el("circle",{cx:x,cy:y,r:4.4,class:red?"btnr":"btnc"},g);[[-5.5,-5.5],[5.5,-5.5],[-5.5,5.5],[5.5,5.5]].forEach(([a,b])=>el("circle",{cx:x+a,cy:y+b,r:.9,class:"usbo"},g));if(lab)tx(x,y+15,lab,"silk")},
+    hole:(x,y)=>{el("circle",{cx:x,cy:y,r:5,class:"pcbr"},g);el("circle",{cx:x,cy:y,r:3.2,class:"pcbh"},g)},
+    silk:(x,y,t,rt)=>tx(x,y,t,"silk","middle",rt||0),
+    mea:(u0,v0,u1,v1)=>meander(U(u0),V(v0),U(u1)-U(u0),V(v1)-V(v0),false,"ant"),
+    cer:(x,y)=>{rc(x-9,y-3.5,18,7,"cer",1);rc(x-9,y-3.5,3,7,"smde");rc(x+6,y-3.5,3,7,"smde")},
+    lcd:(u0,v0,u1,v1)=>{const x0=U(u0),y0=V(v0),w=U(u1)-x0,h=V(v1)-y0;rc(x0,y0,w,h,"lcdf",4);rc(x0+4,y0+5,w-8,h-14,"lcd",2);rc(x0+w/2-8,y0+h-7,16,4,"usbs",1);
+      bi(g,"Display§Display",{x:x0+w/2,y:y0+h/2-4,"text-anchor":"middle",class:"brdl"});tx(x0+w/2,y0+h/2+8,chip.lcd||"","brdl");if(chip.mcu)tx(x0+w/2,y0+h-16,chip.mcu,"brdl")},
+    mod:(u0,v0,u1,v1,lab)=>{const x0=U(u0),y0=V(v0),w=U(u1)-x0,h=V(v1)-y0,A=Math.min(30,h*.26);rc(x0,y0,w,h,"modp",2);
+      meander(x0+4,y0+h-A,w-8,A-4,true,"ant");rc(x0+4,y0+4,w-8,h-A-8,"can",2);
+      for(let j=0;j<Math.floor((h-A)/9);j++){el("circle",{cx:x0+1.6,cy:y0+6+j*9,r:1.3,class:"pcbr"},g);el("circle",{cx:x0+w-1.6,cy:y0+6+j*9,r:1.3,class:"pcbr"},g)}
+      const parts=lab.length*5.6>w-12?lab.split(/(?<=-)/):[lab];parts.forEach((t,i)=>tx(x0+w/2,y0+(h-A)/2+3+(i-(parts.length-1)/2)*10,t,"cant"))}};
+    for(const [t,...a] of art){if(t==="mea"||t==="lcd"||t==="mod")P_[t](...a);else P_[t](U(a[0]),V(a[1]),...a.slice(2))}}
+  else{// ohne eigene Bestückung: Hauptchip in der Mitte, Antenne an der Kante
+    let ax0=bx+inn("L")+pad,ax1=bx+bw-inn("R")-pad,ay0=by+inn("T")+pad,ay1=by+bh-inn("B")-pad;
+    if(ant){const d=30;if(ant==="R"){meander(ax1-d,ay0,d,ay1-ay0,false,"ant");ax1-=d+8}else if(ant==="L"){meander(ax0,ay0,d,ay1-ay0,false,"ant");ax0+=d+8}
+      else if(ant==="T"){meander(ax0,ay0,ax1-ax0,d,true,"ant");ay0+=d+8}else{meander(ax0,ay1-d,ax1-ax0,d,true,"ant");ay1-=d+8}}
+    if(chip.mcu){const sz=Math.max(40,Math.min(64,ax1-ax0-14,ay1-ay0-14)),cx=(ax0+ax1)/2,cy=(ay0+ay1)/2;rc(cx-sz/2,cy-sz/2,sz,sz,"ic",2);tx(cx,cy+3,chip.mcu,"brdl")}}
   // Stiftleisten mit Kästchenreihen
   for(const sd in S){const e=sd[0],hz=e==="T"||e==="B",L0=len(sd),inner=sd.length>1,Q=pp(sd);
     let pos=hz?bx+inn("L")+(bw-inn("L")-inn("R")-L0)/2:by+inn("T")+(bh-inn("T")-inn("B")-L0)/2;
@@ -737,7 +752,7 @@ function drawBoard(chip){
         const dist={L:x-bx,R:bx+bw-x,T:y-by,B:by+bh-y}[e]+8,d=e==="L"||e==="B"?-1:1,
           gp=el("g",{transform:`translate(${x} ${y})`+(hz?" rotate(-90)":"")},g);
         tagRow(gp,tokens(names[i]),d,dist,i+1,inner?Q/2:0);
-        el("circle",{cx:x,cy:y,r:4.2,class:"ph","data-n":i+1},g);el("circle",{cx:x,cy:y,r:1.7,class:"phh"},g)}
+        el("rect",{x:x-4.2,y:y-4.2,width:8.4,height:8.4,rx:1,class:"ph","data-n":i+1},g);el("circle",{cx:x,cy:y,r:2,class:"phh"},g)}
       pos+=cnt*Q+G})}
   tagLegend(g,names,W,bh+mT+mB);
   return svg}

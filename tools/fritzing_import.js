@@ -18,9 +18,9 @@ const B={
   // cid: Pin (Index in p) → Connector-Id (connectorN), wenn Namen mehrdeutig sind; pt: Rastermaß im viewBox (Grafiken mit 1000 Einheiten je Zoll: 100);
   // side: Kante der Kästchen (eine für alle Pins oder je Pin als Zeichenkette), in Zeichenlage nach der Drehung
   // 40-polige Leiste: Pin 1 innen links (ungerade Pins innere Reihe), Pin 2 außen; rot 90 → Leiste rechts, Pin 1 oben
-  "Raspberry Pi 3 B":{fzp:"core/Raspberry Pi 3.fzp",svg:"raspberry_pi_3_rev-1.2.svg",rot:90,side:"R",cid:i=>i%2?40-(i+1)/2:i/2,
+  "Raspberry Pi 3 B":{num:"pair",fzp:"core/Raspberry Pi 3.fzp",svg:"raspberry_pi_3_rev-1.2.svg",rot:90,side:"R",cid:i=>i%2?40-(i+1)/2:i/2,
     cut:[[57,17,77,39]]},
-  "Raspberry Pi Zero":{fzp:"core/Raspberry_Pi_Zero_1.fzp",svg:"raspberrypi_zero_1_breadboard.svg",rot:90,pt:100,side:"R",cid:i=>i,cut:[[1690,280,1930,570]]},
+  "Raspberry Pi Zero":{num:"pair",fzp:"core/Raspberry_Pi_Zero_1.fzp",svg:"raspberrypi_zero_1_breadboard.svg",rot:90,pt:100,side:"R",cid:i=>i,cut:[[1690,280,1930,570]]},
   "STM32 Blue Pill":{fzp:"core/STM32F103C8T6 blue mini board.fzp",svg:"STM32F103C8T6_blue_mini_2.svg",rot:90,pt:100,
     cid:i=>i<20?i:i<40?59-i:i,side:"L".repeat(20)+"R".repeat(20)+"BBBB"},
   "SA56-11":{fzp:"core/7-segment_display.fzp",svg:"7-segment display.svg",rot:0,cid:i=>i}};
@@ -64,7 +64,7 @@ const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(
     let inner=optimize(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${res.vb[0]} ${res.vb[1]}">${res.svg}</svg>`,{multipass:true,
       plugins:[{name:"preset-default",params:{overrides:{cleanupIds:{minify:true}}}}]}).data.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
     const P="fz"+(k++)+"-";inner=inner.replace(/id="([^"]+)"/g,`id="${P}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${P}$1)`).replace(/href="#([^"]+)"/g,`href="#${P}$1"`);
-    out[id]={vb:res.vb.map(v=>+v.toFixed(3)),rot:c.rot,pins,svg:inner};if(c.pt)out[id].pt=c.pt;if(c.side)out[id].side=c.side;
+    out[id]={vb:res.vb.map(v=>+v.toFixed(3)),rot:c.rot,pins,svg:inner};if(c.pt)out[id].pt=c.pt;if(c.side)out[id].side=c.side;if(c.num)out[id].num=c.num;
     console.log(id,names.length,"Pins,",inner.length,"Zeichen")}
   await b.close();
   fs.writeFileSync(path.join(__dirname,"../src/fz.js"),"// Erzeugt von tools/fritzing_import.js – nicht von Hand bearbeiten.\n// Board-Grafiken aus der Fritzing-Bibliothek (fritzing-parts, CC BY-SA 3.0), Logos entfernt.\nconst FZ="+JSON.stringify(out)+";\n");

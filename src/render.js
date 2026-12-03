@@ -20,8 +20,10 @@ function label(g,name,x,y,anchor,fs,cls="pn",extra={}){
       el("line",{x1:x0+o*cw,x2:x0+(o+len)*cw,y1:y-fs*.8,y2:y-fs*.8,class:"ovl",...extra},g);o+=len;i=j}
     else{o++;i++}}
   return w}
+// Grafiken: Zahl und Einheit ohne Leerzeichen (5V, 1,5A, 150kHz, 100nF, 25°C, ±5%)
+const tightU=t=>t.replace(/(\d) (?=(?:[pnµmkM]?(?:V|A|Ω|Hz|W|F|s)|°C|%|ppm|nm|mm)(?![A-Za-z]))/g,"$1");
 // zweisprachiger Text ("de§en")
-function bi(g,t,attrs){const [de,en]=t.includes("§")?t.split("§"):[t,EN_SYM[t]||t];
+function bi(g,t,attrs){let [de,en]=t.includes("§")?t.split("§"):[t,EN_SYM[t]||t];de=tightU(de);en=tightU(en);
   if(de===en){el("text",attrs,g).textContent=de;return Math.max(de.length,0)}
   el("text",{...attrs,"data-l":"de"},g).textContent=de;el("text",{...attrs,"data-l":"en"},g).textContent=en;
   return Math.max(de.length,en.length)}
@@ -652,7 +654,7 @@ function drawReg(chip,opt={}){
     const IN=names.find(k=>/^(INPUT|VIN)$/.test(k)),OUT=names.find(k=>/^(OUTPUT|VOUT)$/.test(k)),bot=names.find(k=>/^(GND|ADJUST)$/.test(k)),big=n>3,bw=big?84:100,bh=big?96:66,by=cy-bh/2;
     const y1=big?cy+2:cy+8,y2=cy+22,xl=cx-136,xr=W-4;
     el("rect",{x:cx-bw/2,y:by,width:bw,height:bh,class:"eb"},g);
-    bi(g,chip.id,{x:cx,y:by+14,"text-anchor":"middle",class:"et"});const sp=(chip.e?.[0]?.[3]||[]);sp.forEach((t,j)=>bi(g,t,{x:cx,y:by+26+j*10,"text-anchor":"middle",class:"ep","font-size":7.5}));
+    bi(g,chip.id,{x:cx,y:by+14,"text-anchor":"middle",class:"et"});const sp=(chip.e?.[0]?.[3]||[]).map(t=>t.replace(/(\d) (?=(V|A|mA|kHz|MHz|Hz)\b)/g,"$1"));sp.forEach((t,j)=>bi(g,t,{x:cx,y:by+26+j*10,"text-anchor":"middle",class:"ep","font-size":7.5}));
     const inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
     W2([[cx-bw/2,y1],[xl,y1]],pin(IN));inl("IN",cx-bw/2+5,y1+3,"start");txt(IN,xl,y1-7,"start");
     W2([[cx+bw/2,y1],[xr,y1]],pin(OUT));inl("OUT",cx+bw/2-5,y1+3,"end");txt(OUT,xr,y1-7,"end");
@@ -805,6 +807,10 @@ function drawFz(chip){
   pos.forEach(([x,y],i)=>{const e=sd[i],hz=e==="T"||e==="B",px=bx+x,py=by+y,dist={L:x,R:bw-x,T:y,B:bh-y}[e]+10+(inner[i]?outMax[e]+8:0),d=e==="L"||e==="B"?-1:1;
     const gp=el("g",{transform:`translate(${px} ${py})`+(hz?" rotate(-90)":"")+(ts!==1?` scale(${ts})`:"")},g);tagRow(gp,tokens(names[i]),d,dist/ts,i+1,inner[i]?Q/2/ts:0);
     el("circle",{cx:px,cy:py,r:2.4,class:"fzp","data-n":i+1},g)});
+  // Bestückungsdruck mit Pinnummern auf 2×20-Leisten (Raspberry Pi): je Reihe „ungerade·gerade“ innen neben der Leiste
+  if(z.num==="pair")for(let i=0;i+1<pos.length;i+=2){const [x,y]=pos[i],e=sd[i],q=Math.hypot(pos[1][0]-pos[0][0],pos[1][1]-pos[0][1]);
+    const o={R:[-q*0.85,0],L:[q*0.85,0],T:[0,q*0.85],B:[0,-q*0.85]}[e],an=e==="R"?"end":e==="L"?"start":"middle";
+    el("text",{x:bx+x+o[0],y:by+y+o[1]+2.6,"text-anchor":an,class:"fzn"},g).textContent=`${i+1}·${i+2}`}
   svg._legend=tagLegendItems(names);
   return svg}
 

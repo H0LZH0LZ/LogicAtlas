@@ -333,8 +333,6 @@ def("74241",{i:L("~1OE,1A1,1A2,1A3,1A4,2OE,2A1,2A2,2A3,2A4"),f:I=>{const o={};
 // 74240/74244 (TI SN74LS240/244 SDLS144D): je Gruppe 4 Treiber, ~1G/~2G low = aktiv, sonst hochohmig (74240 invertierend)
 def("74240 74244",{i:L("~1G,~2G,1A1,1A2,1A3,1A4,2A1,2A2,2A3,2A4"),f:(I,S,R,F,id)=>{const o={};
   for(const g of [1,2])for(let k=1;k<=4;k++){const a=I[g+"A"+k];o[g+"Y"+k]=I["~"+g+"G"]?"z":(id==="74240"?+!a:a)}return o}});
-// MAX232 (TI SLLS047N): Sender und Empfänger invertierend (Logikpegel; RS-232-Spannungen nicht nachgebildet)
-def("MAX232",{i:L("T1IN,T2IN,R1IN,R2IN"),f:I=>({T1OUT:+!I.T1IN,T2OUT:+!I.T2IN,R1OUT:+!I.R1IN,R2OUT:+!I.R2IN})});
 // 74540/74541: 8 Treiber, aktiv nur bei OE1 = OE2 = 0 (74540 invertierend)
 def("74540 74541",{i:L("~OE1,~OE2,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S,R,F,id)=>{const o={},en=!I["~OE1"]&&!I["~OE2"];
   for(let k=1;k<=8;k++)o["Y"+k]=en?(id==="74540"?+!I["A"+k]:I["A"+k]):"z";return o}});
@@ -769,15 +767,27 @@ def("TSM102",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4I
   for(const u of ["2","3"])o[u+"OUT"]=clamp(1e5*(I[u+"IN+"]-I[u+"IN−"]),0.1,I["V+"]-2);return o}});
 
 // ── Pegelwandler und Spannungsregler (Abschnitt 7)
-// TXS0108E (TI SCES642L) / TXB0108 (TI SCES643L): richtungsunabhängig, nur Richtung A → B simuliert; OE = 0: alle Anschlüsse hochohmig
-def("TXS0108E TXB0108",{i:L("OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
-  for(let k=1;k<=8;k++)o["B"+k]=I.OE?I["A"+k]:"z";return o}});
-// PCA9306 (TI SCPS113O): EN = 1 → SCL1/SDA1 mit SCL2/SDA2 verbunden (Pull-ups auf beiden Seiten angenommen), EN = 0 → getrennt; nur Richtung 1 → 2
-def("PCA9306",{i:L("EN,SCL1,SDA1"),f:I=>({SCL2:I.EN?I.SCL1:"z",SDA2:I.EN?I.SDA1:"z"})});
-// 74LVC245A (TI SCAS218X): Funktion wie 74245, nur Richtung A → B simuliert
-def("74LVC245A",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:(...a)=>SIM["74245"].f(...a)});
-// MAX3232 (TI SLLS410O): Sender und Empfänger invertierend (Logikpegel; RS-232-Spannungen nicht nachgebildet)
-def("MAX3232",{i:L("DIN1,DIN2,RIN1,RIN2"),f:I=>({DOUT1:+!I.DIN1,DOUT2:+!I.DIN2,ROUT1:+!I.RIN1,ROUT2:+!I.RIN2})});
+// Pegelwandler mit Spannungen: Eingänge als Logikpegel, Ausgänge in Volt bezogen auf die Versorgung der Ausgangsseite
+// TXS0108E (TI SCES642L, VCCA 1,4–3,6 V, VCCB 1,65–5,5 V, VCCA ≤ VCCB) / TXB0108 (TI SCES643L, VCCA 1,2–3,6 V):
+// richtungsunabhängig, nur Richtung A → B simuliert: B = A · VCCB; OE = 0: alle Anschlüsse hochohmig
+def("TXS0108E TXB0108",{i:L("VCCA,VCCB,OE,A1,A2,A3,A4,A5,A6,A7,A8"),init:{OE:1},f:I=>{const o={};
+  for(let k=1;k<=8;k++)o["B"+k]=I.OE?(I["A"+k]?I.VCCB:0):"z";return o}});
+// PCA9306 (TI SCPS113O): VREF1 1,2 V bis VREF2 − 0,6 V; VREF2 stellt sich auf VREF1 + Vth (≈ 0,6 V) ein (über 200 kΩ an der
+// Pull-up-Spannung der Seite 2); EN = 1: Low wird durchgereicht, High liefert der Pull-up der Seite 2; EN = 0: getrennt (Pull-up → High);
+// nur Richtung 1 → 2 simuliert
+def("PCA9306",{i:L("VREF1,VPU2,EN,SCL1,SDA1"),init:{EN:1,SCL1:1,SDA1:1},f:I=>({VREF2:Math.min(I.VPU2,I.VREF1+0.6),SCL2:I.EN&&!I.SCL1?0:I.VPU2,SDA2:I.EN&&!I.SDA1?0:I.VPU2})});
+// 74LVC245A (TI SCAS218X): VCC 1,65–3,6 V, Eingänge bis 5,5 V (VA = High-Pegel der Quelle); nur Richtung A → B: B = A · VCC;
+// ~OE = 1 oder DIR = 0 (B → A): B hochohmig bzw. Eingang
+def("74LVC245A",{i:L("VCC,VA,DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),init:{DIR:1,"~OE":0},f:I=>{const o={};
+  for(let k=1;k<=8;k++)o["B"+k]=!I["~OE"]&&I.DIR?(I["A"+k]?I.VCC:0):"z";return o}});
+// RS-232-Treiber: Sender invertierend, Ausgang typ. ±7 V (MAX232, TI SLLS047, RL = 3 kΩ) bzw. ±5,4 V (MAX3232, TI SLLS410, RL = 3 kΩ);
+// Empfänger invertierend mit Hysterese: Eingang über VIT+ → Ausgang low, unter VIT− → high (MAX232 typ. 1,7/1,2 V bei 5 V;
+// MAX3232 typ. 1,5/1,2 V bei 3,3 V und 1,8/1,5 V bei 5 V), High = VCC
+const rs232=(I,S,tin,tout,rin,rout,vo,up,dn)=>{const o={};
+  tin.forEach((k,j)=>o[tout[j]]=I[k]?-vo:vo);
+  rin.forEach((k,j)=>{const v=I[k];if(v>up)S[k]=0;else if(v<dn)S[k]=1;else if(S[k]==null)S[k]=1;o[rout[j]]=S[k]?I.VCC:0});return o};
+def("MAX232",{i:["VCC","R1IN","R2IN","T1IN","T2IN"],f:(I,S)=>rs232(I,S,["T1IN","T2IN"],["T1OUT","T2OUT"],["R1IN","R2IN"],["R1OUT","R2OUT"],7,1.7,1.2)});
+def("MAX3232",{i:["VCC","RIN1","RIN2","DIN1","DIN2"],f:(I,S)=>{const h=I.VCC>4.2;return rs232(I,S,["DIN1","DIN2"],["DOUT1","DOUT2"],["RIN1","RIN2"],["ROUT1","ROUT2"],5.4,h?1.8:1.5,h?1.5:1.2)}});
 // LM7805 (TI SNOSBT0L, 6.6): VO 5 V typ.; Dropout 2 V typ. (TJ = 25 °C, IO = 1 A) → unter VIN = 7 V folgt VOUT ≈ VIN − 2 V
 def("7805",{i:["INPUT"],f:I=>({OUTPUT:I.INPUT>=7?5:Math.max(0,I.INPUT-2)})});
 // LM317 (TI SLVS044Z, Gl. 2): VOUT = 1,25 V·(1 + R2/R1) + IADJ·R2, IADJ typ. 50 µA; Dropout ≈ 2 V (Bild 6-18, IO = 1 A, 25 °C);
@@ -889,6 +899,7 @@ function makeSim(svg,chip,n,d){
   const A=chip.an||{},AO=chip.ao||{},val={},outv={},rng=k=>[anRes((A[k]||AO[k])[0],val),anRes((A[k]||AO[k])[1],val)];
   for(const k in A)val[k]=A[k][2];
   d.i.forEach(k=>lv[pin[k]]=k.startsWith("~")?1:0);
+  if(d.init)for(const k in d.init)lv[pin[k]]=d.init[k];   // Startwerte digitaler Eingänge (z. B. DIR = 1)
   let prev={},ui=null;
   const run=()=>{for(const k in A){const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,val[k]))}
     const I={};d.i.forEach(k=>I[k]=k in A?val[k]:lv[pin[k]]);
@@ -913,9 +924,11 @@ function makeSim(svg,chip,n,d){
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
     const labOf=k=>{const l=anSpec(A,AO,k).lab;return l?l.split("§"):[k,k]};
     const nwc=Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))));
-    P.style.setProperty("--nw",(Math.min(12,nwc)*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen, höchstens 12 Zeichen breit (längere umbrechen)   // Namensspalte nach längstem Namen
+    // Namensspalte nach längstem Namen, höchstens 12 Zeichen breit (längere umbrechen), mindestens so breit wie das längste Wort (bis 16 Zeichen)
+    const nww=Math.max(...[...Object.keys(A),...Object.keys(AO)].flatMap(k=>labOf(k).flatMap(x=>x.split(/\s+/).map(w=>w.length))));
+    P.style.setProperty("--nw",(Math.max(Math.min(12,nwc),Math.min(16,nww))*0.62+0.6).toFixed(1)+"em");
     // Gruppe: "~" Versorgung, "#" Beschaltung/Kennwerte (keine Pins), sonst Einheit nach Präfix
-    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
+    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE|VCCA|VCCB|VREF1|VPU\d|VA)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
       :chip.c==="sw"?["Schalter","Switch"]:["Einheit","Unit"];
     const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));

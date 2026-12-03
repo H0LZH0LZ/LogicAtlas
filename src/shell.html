@@ -241,6 +241,8 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .pins tr:last-child td{border-bottom:0}
 .pins .n{color:var(--mute);width:2.5em;text-align:right}
 .pins td.pnm{white-space:nowrap}
+.pins td.pnm.tgd{white-space:normal}   /* viele Kästchen umbrechen, statt die Funktionsspalte abzuschneiden */
+.pins td.pnm.tgd .tg{margin-right:0}
 .pins td.fn{font:13px/1.4 var(--sans)}
 .ol{text-decoration:overline}
 
@@ -281,7 +283,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .modp{fill:var(--icb)}.chipsvg .can{fill:var(--usbc);stroke:var(--usbd);stroke-width:1}.chipsvg .cant{font:700 8px var(--sans);fill:var(--icb)}
 .chipsvg.board .ant{stroke:var(--gold);stroke-width:2}
 .chipsvg .lcdf{fill:var(--icb)}.chipsvg.board .lcd{fill:var(--mute)}
-.chipsvg .ldr{stroke:var(--mute);stroke-width:1;fill:none}.chipsvg.fz .ldr{stroke:var(--fg);stroke-width:1.1}.chipsvg .fzp{fill:var(--fg)}
+.chipsvg .ldr{stroke:var(--mute);stroke-width:1;fill:none}.chipsvg.fz .ldr{stroke:var(--fg);stroke-width:1.1}.chipsvg .fzp{fill:var(--fg)}.chipsvg .fzn{font:600 7px var(--mono);fill:var(--silk);paint-order:stroke;stroke:var(--pcbk);stroke-width:1.6px}
 .chipsvg .tg-pwr{fill:var(--tg-pwr)}.chipsvg .tg-gnd{fill:var(--tg-gnd)}.chipsvg .tg-ctl{fill:var(--tg-ctl)}.chipsvg .tg-gpio{fill:var(--tg-gpio)}
 .chipsvg .tg-adc{fill:var(--tg-adc)}.chipsvg .tg-uart{fill:var(--tg-uart)}.chipsvg .tg-i2c{fill:var(--tg-i2c)}.chipsvg .tg-spi{fill:var(--tg-spi)}
 .chipsvg .tg-int{fill:var(--tg-int)}.chipsvg .tg-nc{fill:var(--tg-nc)}.chipsvg .tg-oth{fill:var(--tg-oth)}.tg-seg{fill:var(--tg-seg)}
@@ -341,7 +343,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .ancol .anh{margin:0 0 4px;font-weight:600;color:var(--fg)}
 .anr{display:grid;grid-template-columns:var(--nw,3.8em) 1fr 4.6em;align-items:center;gap:10px;padding:3px 4px;border-radius:var(--rad)}
 .anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.anr .ann.wrap{white-space:normal;line-height:1.2}
+.anr .ann.wrap{white-space:normal;line-height:1.2;overflow-wrap:anywhere;text-overflow:clip}
 .anr .anv{text-align:right;font-variant-numeric:tabular-nums}
 /* Balken: Füllstand --p in --hi; Eingangsbalken sind Schieberegler im gleichen Aussehen */
 .anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--line) var(--a,0%),var(--hi) var(--a,0%),var(--hi) var(--b,0%),var(--line) var(--b,0%));-webkit-appearance:none;appearance:none}

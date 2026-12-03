@@ -94,8 +94,8 @@ def meander(s, x, y, w, h, n):
     d += f"V{f(y+h)}"; s.path(d, stroke="#9A916C", sw=1.1, extra=' stroke-linejoin="miter"')
 def ceramic(s, x, y, w=10.0, h=3.2, col="#E8B0A6"):
     s.rect(x-w/2, y-h/2, w, h, col, 0.4); s.rect(x-w/2, y-h/2, 1.4, h, "#CCCCCC"); s.rect(x+w/2-1.4, y-h/2, 1.4, h, "#CCCCCC")
-def display(s, x, y, w, h, lines):   # LCD in schwarzem Rahmen mit runden Ecken, Glanz und Flexkabel
-    s.rect(x, y, w, h, "#1A1A1A", 5.0); s.rect(x+1.6, y+2.0, w-3.2, h-6.4, "#2E3440", 3.6)
+def display(s, x, y, w, h, lines, r=5.0):   # LCD in schwarzem Rahmen (r = Eckenradius, 0 = eckig), Glanz und Flexkabel
+    s.rect(x, y, w, h, "#1A1A1A", r); s.rect(x+1.6, y+2.0, w-3.2, h-6.4, "#2E3440", r*0.72)
     s.path(f"M{f(x+2)},{f(y+h*0.45)}L{f(x+w*0.55)},{f(y+2.4)}H{f(x+w*0.75)}L{f(x+2)},{f(y+h*0.62)}z", "#FFFFFF", extra=' fill-opacity="0.06"')
     for i, t in enumerate(lines): s.text(x+w/2, y+h/2+(i-(len(lines)-1)/2)*4.2, t, 2.8, "#8C8C8C")
     s.rect(x+w/2-5, y+h-3.6, 10, 2.4, "#C9A04A", 0.4)
@@ -188,7 +188,7 @@ def lcdboard(id, top, chip):
 w, h = 71.4, 144.8+8
 s = S(); s.rect(0, 0, w, 144.8, "#1E1E1E", 2.0)
 s.rect(17.7, 2.2, 35.3, 11.8, "#F2F2F2", 0.6); s.text(w/2, 10.6, "T-Display", 5.2, "#333333")
-display(s, 11.0, 21.0, 49.4, 88.0, ["1.14\u2033 IPS", "ST7789V", "ESP32"])
+display(s, 11.0, 21.0, 49.4, 88.0, ["1.14\u2033 IPS", "ST7789V", "ESP32"], r=0)
 ys = [20.7+7.2*i for i in range(12)]; xl, xr = 2.6, 67.8
 pins = [(xl, y) for y in ys]+[(xr, y) for y in ys]
 for x, y in pins: hole(s, x, y, 1.3)
@@ -225,6 +225,8 @@ for (a_, b_, r_, c_) in [(30.0, o+30.0, 90, 1), (24.0, o+44.0, 0, 1), (35.0, o+4
     (cap if c_ else res)(s, a_, b_, r_)
 for x in (w/2-2.54*MM, w/2, w/2+2.54*MM): hole(s, x, h-1.9*MM, 1.1)
 s.text(w/2, h-11.0, "DEBUG", 1.8)
+for i, (x, y) in enumerate(pins):   # Bestückungsdruck: Pinnummern innen neben den Pads
+    s.text(x+(3.0 if x < w/2 else -3.0), y+0.8, str(i+1), 2.2, anchor="start" if x < w/2 else "end")
 put("Raspberry Pi Pico", s, w, h, pins)
 
 # ── Waveshare ESP32-C5-WIFI6-KIT (61,4 × 25,4 mm): Modul ESP32-C5-WROOM-1 oben (Antenne am Rand), zwei USB-C unten (USB, UART),

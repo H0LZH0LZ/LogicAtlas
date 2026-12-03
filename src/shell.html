@@ -179,10 +179,12 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 /* Analogpins: Farbe zwischen Grundfarbe (0) und --hi (Maximum) nach Spannung */
 .chipsvg.live .w.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--fg));stroke-width:calc(1.1px + var(--lv)*1.4px)}
 .chipsvg.live .pin.an{fill:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
-.anpanel{margin:4px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);font-size:13px;max-width:560px}
+.anpanel{margin:4px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);font-size:13px}
 .anpanel .anh{margin:0 0 6px;color:var(--mute);font-size:12px}
-.anpanel .anh+.anr~.anh,.anpanel .anr+.anh{margin-top:10px}
-.anr{display:grid;grid-template-columns:5.5em 1fr 4.8em;align-items:center;gap:10px;padding:3px 4px;border-radius:var(--rad)}
+/* Eingänge und Ausgänge: schmal untereinander über die ganze Breite, ab 600 px nebeneinander */
+.ancols{display:grid;grid-template-columns:1fr;gap:10px 24px}
+@media (min-width:600px){.ancols{grid-template-columns:1fr 1fr}.ancol:only-child{grid-column:1/-1}}
+.anr{display:grid;grid-template-columns:3.8em 1fr 4.6em;align-items:center;gap:10px;padding:3px 4px;border-radius:var(--rad)}
 .anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
 .anr .anv{text-align:right;font-variant-numeric:tabular-nums}
 /* Balken: Füllstand --p in --hi; Eingangsbalken sind Schieberegler im gleichen Aussehen */

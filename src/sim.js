@@ -438,16 +438,18 @@ function makeSim(svg,chip,n,d){
   // Regler unter dem Schaltbild (app.js hängt svg._panel an): je Analogeingang ein Schieberegler, Analogausgänge als Anzeige
   if(Object.keys(A).length){const P=document.createElement("div");P.className="anpanel";const rows={};
     // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt)
-    const head=(de,en)=>{const h=document.createElement("p");h.className="anh";h.innerHTML=`<span data-l="de">${de}</span><span data-l="en">${en}</span>`;P.append(h)};
-    head("Eingänge – Balken ziehen, Bereich nach Datenblatt","Inputs – drag the bars, range per datasheet");
+    // zwei Spalten (Eingänge | Ausgänge) ab 600 px Breite, darunter untereinander über die ganze Breite (CSS .ancols)
+    const col=(de,en)=>{const c=document.createElement("div");c.className="ancol";c.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(c);return c};
+    const cols=document.createElement("div");cols.className="ancols";P.append(cols);
+    const ci=col("Eingänge – Balken ziehen, Bereich nach Datenblatt","Inputs – drag the bars, range per datasheet");
     for(const k in A){const r=document.createElement("label");r.className="anr";
       r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
       r.querySelector(".ann").textContent=k;const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
-      inp.addEventListener("input",()=>{val[k]=+inp.value;run()});P.append(r);rows[k]=r}
-    if(Object.keys(AO).length)head("Ausgänge","Outputs");
+      inp.addEventListener("input",()=>{val[k]=+inp.value;run()});ci.append(r);rows[k]=r}
+    const co=Object.keys(AO).length?col("Ausgänge","Outputs"):null;
     for(const k in AO){const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      r.querySelector(".ann").textContent=k;P.append(r);rows[k]=r}
+      r.querySelector(".ann").textContent=k;co.append(r);rows[k]=r}
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:lv[pin[k]];
       if(inp){inp.min=lo;inp.max=hi;inp.value=v}
       const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),pc=t==null?0:Math.max(0,Math.min(100,(t-lo)/((hi-lo)||1)*100));

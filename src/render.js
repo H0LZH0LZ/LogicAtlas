@@ -383,6 +383,125 @@ DRAW["7451"]=Object.assign((g,x0,x1,yRow)=>{
 
 
 
+// ── Diskrete Halbleiter: Schaltzeichen Transistor (npn/pnp/nmos/pmos) und Diode
+// Transistor in lokalen Koordinaten: Steueranschluss (B/G) bei (−16,0), oberer Anschluss (12,−22), unterer (12,22);
+// npn oben C, unten E · pnp oben E, unten C · nmos oben D, unten S · pmos oben S, unten D
+const TR_ROLE={npn:{ctl:"B",top:"C",bot:"E"},pnp:{ctl:"B",top:"E",bot:"C"},nmos:{ctl:"G",top:"D",bot:"S"},pmos:{ctl:"G",top:"S",bot:"D"}};
+const role=s=>plain(s).replace(/\d+$/,"");
+function arrow(g,x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,b=6,w=3;
+  el("path",{d:`M${x2},${y2} L${x2-ux*b-uy*w},${y2-uy*b+ux*w} L${x2-ux*b+uy*w},${y2-uy*b-ux*w} Z`,class:"dot"},g)}
+// zeichnet das Symbol mit Transformation; nets = Netze je Rolle (data-n); gibt Weltkoordinaten der Anschlüsse je Rolle zurück
+function trSym(g,kind,cx,cy,{mx=1,my=1,rot=0}={},nets={}){
+  const R=TR_ROLE[kind],t=el("g",{transform:`translate(${cx} ${cy}) rotate(${rot}) scale(${mx} ${my})`},g);
+  const W=(pts,r)=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:"w",...(nets[r]!=null?{"data-n":nets[r]}:{})},t);
+  if(kind==="npn"||kind==="pnp"){W([[-16,0],[0,0]],R.ctl);el("line",{x1:0,y1:-11,x2:0,y2:11,class:"w","stroke-width":2.4},t);
+    W([[0,-5],[12,-13],[12,-22]],R.top);W([[0,5],[12,13],[12,22]],R.bot);
+    if(kind==="npn")arrow(t,0,5,10,11.7);else arrow(t,12,-13,2,-6.3)}
+  else{W([[-16,0],[-6,0]],R.ctl);el("line",{x1:-6,y1:-10,x2:-6,y2:10,class:"w"},t);
+    [[-12,-6],[-2.5,2.5],[6,12]].forEach(([a,b])=>el("line",{x1:0,y1:a,x2:0,y2:b,class:"w","stroke-width":2.2},t));
+    W([[0,-9],[12,-9],[12,-22]],R.top);W([[0,9],[12,9],[12,22]],R.bot);
+    const sy=kind==="nmos"?9:-9;el("polyline",{points:`0,0 12,0 12,${sy}`,class:"w",...(nets[kind==="nmos"?R.bot:R.top]!=null?{"data-n":nets[kind==="nmos"?R.bot:R.top]}:{})},t);
+    if(kind==="nmos")arrow(t,10,0,1.5,0);else arrow(t,2,0,10.5,0)}
+  const tf=([x,y])=>{x*=mx;y*=my;if(rot===-90)[x,y]=[y,-x];else if(rot===90)[x,y]=[-y,x];return [cx+x,cy+y]};
+  return {[R.ctl]:tf([-16,0]),[R.top]:tf([12,-22]),[R.bot]:tf([12,22])}}
+// Diode zwischen (x1,y1) und (x2,y2) (waagrecht oder senkrecht), Anode bei 1; Art: diode, zener, schottky
+function diodeSym(g,x1,y1,x2,y2,kind,na,nk){const hz=y1===y2,mx=(x1+x2)/2,my=(y1+y2)/2,s=hz?Math.sign(x2-x1):Math.sign(y2-y1),h=7,L=12;
+  const P=(a,b)=>hz?[mx+s*a,my+b]:[mx+b,my+s*a],pl=(pts,n,c="w")=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:c,...(n!=null?{"data-n":n}:{})},g);
+  pl([[x1,y1],P(-L/2,0)],na);pl([P(L/2,0),[x2,y2]],nk);
+  el("path",{d:`M${P(-L/2,-h).join(",")} L${P(L/2,0).join(",")} L${P(-L/2,h).join(",")} Z`,class:"gate"},g);
+  const bar=[P(L/2,-h),P(L/2,h)];
+  // Kathodenstrich als Pfad (Haken bei Z- und Schottky-Diode)
+  const pts=kind==="zener"?[P(L/2-3,-h-2),bar[0],bar[1],P(L/2+3,h+2)]:kind==="schottky"?[P(L/2-4,-h+3),P(L/2-4,-h),bar[0],bar[1],P(L/2+4,h),P(L/2+4,h-3)]:bar;
+  el("path",{d:"M"+pts.map(p=>p.join(",")).join(" L"),class:"w"},g)}
+
+// Einreihige Gehäuse mit Transistor (sym): Schaltzeichen statt Block, Leitungen senkrecht zu den Beinchen
+function rowTransistor(g,chip,names,xs,top,yb){
+  const k=chip.sym,R=TR_ROLE[k],rl=names.map(role),ci=rl.indexOf(R.ctl),nets=Object.fromEntries(rl.map((r,i)=>[r,i+1]));
+  const W=(pts,n)=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:"w","data-n":n},g);
+  if(rl.length!==3||ci<0)return false;
+  if(ci===1){const my=rl[0]===R.top?1:-1,cx=xs(1),cy=yb-44,T=trSym(g,k,cx,cy,{rot:-90,my},nets);
+    W([T[rl[1]],[xs(1),yb]],2);W([T[rl[0]],[xs(0),T[rl[0]][1]],[xs(0),yb]],1);W([T[rl[2]],[xs(2),T[rl[2]][1]],[xs(2),yb]],3)}
+  else{const mx=ci===0?1:-1,o=2-ci,my=rl[1]===R.bot?1:-1,cx=xs(1)-mx*12,cy=yb-48,T=trSym(g,k,cx,cy,{mx,my},nets);
+    W([T[rl[1]],[xs(1),yb]],2);W([T[rl[ci]],[xs(ci),T[rl[ci]][1]],[xs(ci),yb]],ci+1);
+    const t=T[rl[o]],yt=t[1]-10;W([t,[t[0],yt],[xs(o),yt],[xs(o),yb]],o+1)}
+  names.forEach((s,i)=>label(g,s,xs(i)+4,yb-5,"start",7.5,"ep"));return true}
+
+// SOT-23 (3 Pins) und SOT-23-5/6: Draufsicht, Pin 1 unten links, unten nach rechts, dann oben von rechts nach links
+function drawSot(chip,opt={}){
+  const names=pinNames(chip),n=names.length,nb=Math.ceil(n/2),nt=n-nb,pitch=n===3?80:46,M=30,bw=Math.max(170,(nb-1)*pitch+70),bh=n===3?120:110,plen=18,top=M;
+  const W=bw+2*M,Hh=bh+2*M+8,x0=M,xc=x0+bw/2,yb=top+bh,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const io=simInputs(chip),bx=i=>xc+(i-(nb-1)/2)*pitch,tx=j=>nt===1?xc:xc+((nt-1)/2-j)*pitch;   // j: 0 = rechts oben
+  const pos=i=>i<nb?{x:bx(i),y:yb,up:false}:{x:tx(i-nb),y:top,up:true};
+  el("rect",{x:x0,y:top,width:bw,height:bh,rx:4,class:"body"},g);
+  el("circle",{cx:x0+10,cy:yb-10,r:2.6,class:"dot"},g);
+  for(let i=0;i<n;i++){const p=pos(i);el("rect",{x:p.x-4,y:p.up?top-plen:yb,width:8,height:plen,class:"pin"+supCls(names[i]),"data-n":i+1},g);
+    el("text",{x:p.x,y:p.up?top-plen-5:yb+plen+12,"text-anchor":"middle",class:"pnum"},g).textContent=i+1}
+  const Wl=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn},g);
+  const rl=names.map(role);
+  if(chip.sym&&TR_ROLE[chip.sym]&&n===3){const k=chip.sym,R=TR_ROLE[k],my=rl[2]===R.top?1:-1,cx=xc-12,cy=top+bh/2,nets=Object.fromEntries(rl.map((r,i)=>[r,i+1]));
+    const T=trSym(g,k,cx,cy,{my},nets),a=T[rl[0]],b=T[rl[1]],c=T[rl[2]];
+    Wl([c,[c[0],top]],3);Wl([a,[bx(0),a[1]],[bx(0),yb]],1);Wl([b,[b[0],b[1]+10],[bx(1),b[1]+10],[bx(1),yb]],2);
+    names.forEach((s,i)=>{const p=pos(i);label(g,s,p.x+5,p.up?top+11:yb-5,"start",7.5,"ep")})}
+  else if(chip.sym==="diode"||chip.sym==="schottky"||chip.sym==="zener"){const nd=top+28,kd=chip.sym;
+    // Pin 3 oben ist der Knoten; links Diode Pin 1 → Pin 3 (Anode unten), rechts ggf. Pin 3 → Pin 2
+    Wl([[xc,top],[xc,nd]],3);
+    if(/^A/.test(rl[0])){Wl([[bx(0),yb],[bx(0),yb-24]],1);diodeSym(g,bx(0),yb-24,bx(0),nd+6,kd,1,3);Wl([[bx(0),nd+6],[bx(0),nd],[xc,nd]],3)}
+    if(/^K/.test(rl[1])&&/A/.test(names[2])){Wl([[xc,nd],[bx(1),nd],[bx(1),nd+6]],3);diodeSym(g,bx(1),nd+6,bx(1),yb-24,kd,3,2);Wl([[bx(1),yb-24],[bx(1),yb]],2)}
+    sch.dot(g,xc,nd);names.forEach((s,i)=>{const p=pos(i);label(g,s,p.x+5,p.up?top+11:yb-5,"start",7.5,"ep")})}
+  else{// Block mit Anschlussnamen an den Pins
+    const by=top+26,bb=yb-26,e=(chip.e||[])[0]||[chip.id];el("rect",{x:x0+14,y:by,width:bw-28,height:bb-by,class:"eb"},g);
+    bi(g,e[0],{x:xc,y:(by+bb)/2+3,class:"et","text-anchor":"middle"});
+    for(let i=0;i<n;i++){const p=pos(i);Wl([[p.x,p.up?top:yb],[p.x,p.up?by:bb]],i+1);label(g,names[i],p.x,p.up?by+10:bb-4,"middle",7.5,"ep")}}
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
+// Axiale Dioden (DO-35, DO-41, DO-201AD) und SMA: Gehäuse mit Kathodenring rechts, Schaltzeichen darüber
+function drawAxial(chip,opt={}){
+  const names=pinNames(chip),n=2,pk=chip.pk,smd=pk==="SMA",L=smd?70:pk==="DO-35"?60:pk==="DO-201AD"?96:80,H=smd?40:pk==="DO-35"?20:pk==="DO-201AD"?36:28;
+  const W=330,M=20,cx=W/2,yb=96,ys=40,Hh=yb+H/2+40,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const xa=M+22,xk=W-M-22;
+  el("rect",{x:xa-14,y:yb-3.5,width:14,height:7,class:"pin","data-n":1},g);el("rect",{x:xk,y:yb-3.5,width:14,height:7,class:"pin","data-n":2},g);
+  el("line",{x1:xa,y1:yb,x2:cx-L/2,y2:yb,class:"w","data-n":1},g);el("line",{x1:cx+L/2,y1:yb,x2:xk,y2:yb,class:"w","data-n":2},g);
+  el("rect",{x:cx-L/2,y:yb-H/2,width:L,height:H,rx:smd?3:H/2.6,class:pk==="DO-35"?"body glass":"body"},g);
+  el("rect",{x:cx+L/2-(smd?12:14),y:yb-H/2,width:smd?7:8,height:H,class:"band"},g);
+  // Schaltzeichen über dem Gehäuse, mit den Anschlüssen verbunden
+  el("polyline",{points:`${xa+8},${yb} ${xa+8},${ys} ${cx-30},${ys}`,class:"w","data-n":1},g);
+  el("polyline",{points:`${cx+30},${ys} ${xk-8},${ys} ${xk-8},${yb}`,class:"w","data-n":2},g);
+  sch.dot(g,xa+8,yb);sch.dot(g,xk-8,yb);diodeSym(g,cx-30,ys,cx+30,ys,chip.sym,1,2);
+  label(g,names[0],xa-7,yb-8,"middle",8,"pn");label(g,names[1],xk+7,yb-8,"middle",8,"pn");
+  el("text",{x:xa-7,y:yb+16,"text-anchor":"middle",class:"pnum"},g).textContent=1;el("text",{x:xk+7,y:yb+16,"text-anchor":"middle",class:"pnum"},g).textContent=2;
+  bi(g,"Ring = Kathode§Band = cathode",{x:cx+L/2-8,y:yb+H/2+14,class:"tabt","text-anchor":"middle"});
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
+// TO-3 (Ansicht von unten): Flansch mit zwei Befestigungslöchern, Basis und Emitter als Stifte, Gehäuse = Kollektor
+function drawTO3(chip,opt={}){
+  const names=pinNames(chip),W=360,Hh=240,cx=W/2,cy=100,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  el("path",{d:`M${cx-150},${cy} C${cx-150},${cy-40} ${cx-90},${cy-62} ${cx},${cy-80} C${cx+90},${cy-62} ${cx+150},${cy-40} ${cx+150},${cy} C${cx+150},${cy+40} ${cx+90},${cy+62} ${cx},${cy+80} C${cx-90},${cy+62} ${cx-150},${cy+40} ${cx-150},${cy} Z`,class:"tab","data-n":"case"},g);
+  el("circle",{cx:cx-118,cy,r:9,class:"hole"},g);el("circle",{cx:cx+118,cy,r:9,class:"hole"},g);
+  el("circle",{cx,cy,r:62,class:"body"},g);
+  const pB=[cx-22,cy+34],pE=[cx+22,cy+34],k=chip.sym,R=TR_ROLE[k],nets={[R.ctl]:1,E:2,C:"case"};
+  const T=trSym(g,k,cx-6,cy-8,{my:R.top==="C"?1:-1},nets);
+  const W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn},g);
+  W2([T.B,[pB[0],T.B[1]],pB],1);W2([T.E,[pE[0],T.E[1]],pE],2);W2([T.C,[T.C[0],cy-62]],"case");sch.dot(g,T.C[0],cy-62);
+  [pB,pE].forEach((p,i)=>{el("circle",{cx:p[0],cy:p[1],r:5,class:"pin","data-n":i+1},g);
+    el("text",{x:p[0],y:p[1]+19,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],p[0]+(i?9:-9),p[1]+4,i?"start":"end",8,"pn")});
+  bi(g,"Gehäuse = Kollektor (C)§Case = collector (C)",{x:cx,y:Hh-22,class:"tabt","text-anchor":"middle"});
+  bi(g,"Ansicht von unten§Bottom view",{x:cx,y:Hh-6,class:"tabt","text-anchor":"middle"});
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,2,SIM[chip.id]);
+  return svg}
+
+// SOIC-8-MOSFET (S S S G | D D D D): Source-Sammelleitung links, Drain-Sammelleitung rechts, Gate unten links
+const mosSO8=chip=>Object.assign((g,x0,x1,yRow)=>{const k=chip.sym,R=TR_ROLE[k],nm=pinNames(chip),rl=nm.map(role);
+  const cx=(x0+x1)/2,cy=(yRow(1)+yRow(2))/2,my=R.top==="S"?1:-1,T=trSym(g,k,cx,cy,{my},{S:1,G:4,D:5});
+  const W=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn},g);
+  const S=[0,1,2,3].filter(i=>rl[i]==="S"),G=rl.indexOf("G"),xs=x0+44,xd=x1-44,D=[4,5,6,7].filter(i=>rl[i]==="D");
+  S.forEach(i=>W([[x0,yRow(i)],[xs,yRow(i)]],i+1));sch.bus(g,xs,S.map(yRow),1);
+  W([[xs,yRow(S[0])],[T.S[0],yRow(S[0])],T.S],1);
+  W([[x0,yRow(G)],[T.G[0]-14,yRow(G)],[T.G[0]-14,T.G[1]],T.G],G+1);
+  D.forEach(i=>W([[x1,yRow(8-1-i)],[xd,yRow(8-1-i)]],i+1));sch.bus(g,xd,D.map(i=>yRow(7-i)),5);
+  W([T.D,[T.D[0],yRow(3)],[xd,yRow(3)]],5)},{P:56,extra:0,bw:330});
+
 // ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
 //    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
 const ROWPK=/^(TO-220|TO-92|SOT-223)/;
@@ -401,6 +520,11 @@ function drawRow(chip,opt={}){
   // Gehäuse
   if(pk==="TO-92")el("path",{d:`M${x0},${yb} V${top+34} A${bodyW/2},${30} 0 0 1 ${x0+bodyW},${top+34} V${yb} Z`,class:"body"},g);
   else el("rect",{x:x0,y:top,width:bodyW,height:bh,class:"body"},g);
+  // Transistor: Schaltzeichen statt Block
+  if(chip.sym&&rowTransistor(g,chip,names,xs,top,yb)){for(let i=0;i<n;i++){const x=xs(i);
+      el("rect",{x:x-3.5,y:yb,width:7,height:plen,class:"pin","data-n":i+1},g);
+      el("text",{x,y:yb+plen+13,"text-anchor":"middle",class:"pnum"},g).textContent=i+1}
+    if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);return svg}
   // Block mit Titel und Anschlussnamen unten
   const bx=x0+16,bw=bodyW-32,by=top+(pk==="TO-92"?40:16),bb=yb-26;
   el("rect",{x:bx,y:by,width:bw,height:bb-by,class:"eb"},g);
@@ -417,6 +541,19 @@ function drawRow(chip,opt={}){
 
 // ── Boards und Module: Draufsicht mit Stiftleisten (chip.hd = [[Kante, Anzahl, Name], …], Kanten L/R von oben, T/B von links,
 //    L2/R2/T2/B2 = innere Reihe einer Doppelleiste). Beschriftung außen, innere Reihe innen; Hauptchip (mcu), USB-Buchse (usb), Antenne (ant)
+// Pinfunktion auf Boards (Farbe von Beschriftung und Lötpunkt): Versorgung, Masse, Steuerung (Reset/Enable/Boot), Schnittstelle, Analog, digital
+const PF_CLS=[["pfg",/^GND$/,["Masse","Ground"]],["pfp",/^(5V|3V3|3\.3V|VIN|VCC|AVCC|VBUS|RAW|IOREF|AREF|VDD)\b/,["Versorgung","Power"]],
+  ["pfr",/(^|\s)~?(RST|RESET|EN|BOOT|FLASH|DTR|WAKE)\b/,["Reset/Steuerung","Reset/control"]],
+  ["pfa",/^(A\d+|ADC\d*|AIN\d*|VP|VN)\b/,["Analog","Analogue"]],
+  ["pfc",/(^|\s)(TXD?\d?|RXD?\d?|RXI|TXO|SDA|SCL|MOSI|MISO|SCK|SS|CS|CLK|CMD|SD\d|USB_D[+-]|D[+-])\b/,["Schnittstelle","Interface"]],
+  ["pfa",/(^|\s)(A\d+|ADC\d*|DAC\d*)\b/,["Analog","Analogue"]],
+  ["pfd",/./,["Digital (GPIO)","Digital (GPIO)"]]];
+const pfOf=nm=>{const t=plain(nm);return PF_CLS.find(([,re])=>re.test(t))};
+// Legende der Pinfunktionen (nur vorkommende Arten), in Zeilen umgebrochen; gibt die Höhe zurück
+function pfLegend(g,names,W,y0){const used=[...new Set(names.map(nm=>pfOf(nm)))].filter((c,i,a)=>a.findIndex(x=>x[0]===c[0])===i).sort((a,b)=>PF_CLS.indexOf(a)-PF_CLS.indexOf(b));
+  const lgW=c=>Math.max(...c[2].map(t=>t.length))*5.2+24;let x=0,r=0;
+  used.forEach(c=>{const w=lgW(c);if(x&&x+w>W-8){x=0;r++}if(g){const y=y0+6+r*16;el("rect",{x:x+6,y,width:8,height:8,class:"pad "+c[0]},g);bi(g,c[2].join("§"),{x:x+18,y:y+7.5,class:"lgt "+c[0]})}x+=w});
+  return used.length?(r+1)*16+10:0}
 function drawBoard(chip){
   const names=pinNames(chip),n=names.length,fs=8,cw=fs*MONO,P=19,G=16,pad=14;
   // Leisten als Listen von Pinindizes; breite Boards (Leisten oben/unten) im Hochformat: 90° im Uhrzeigersinn gedreht,
@@ -437,7 +574,8 @@ function drawBoard(chip){
   const bh=Math.max(Math.max(len("L"),len("R"),len("L2"),len("R2"))+inn("T")+inn("B")+2*pad,inn("T")+inn("B")+core+2*pad,110);
   const usbOut=(sd,o)=>usb===sd&&!S[sd]?o:0;
   const mL=out("L")+usbOut("L",10),mR=out("R")+usbOut("R",10),mT=out("T")+usbOut("T",10)+2,mB=out("B")+usbOut("B",10)+2;
-  const W=bw+mL+mR,Hh=bh+mT+mB,bx=mL,by=mT;
+  // Legende der Pinfunktionen unter dem Board (nur vorkommende), in Zeilen umgebrochen
+  const W=bw+mL+mR,lgH=pfLegend(null,names,W,0),Hh=bh+mT+mB+lgH,bx=mL,by=mT;
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   el("rect",{x:bx,y:by,width:bw,height:bh,rx:9,class:"pcb"},g);
   // freie Innenfläche
@@ -474,18 +612,23 @@ function drawBoard(chip){
       const cnt=h.ix.length,fr=hz?{x:pos+1,y:c0-P/2+1,width:cnt*P-2,height:P-2}:{x:c0-P/2+1,y:pos+1,width:P-2,height:cnt*P-2};
       el("rect",{...fr,rx:2,class:"hdr"},g);
       for(let j=0;j<cnt;j++){const i=h.ix[j],q=pos+P/2+j*P,x=hz?q:c0,y=hz?c0:q;
-        el("rect",{x:x-3.5,y:y-3.5,width:7,height:7,class:"pad","data-n":i+1},g);
+        el("rect",{x:x-3.5,y:y-3.5,width:7,height:7,class:"pad "+pfOf(names[i])[0],"data-n":i+1},g);
         const nm=names[i];
         if(hz){const yy=inner(sd)?(e==="T"?c0+P/2+4:c0-P/2-4):(e==="T"?by-5:by+bh+5),anc=(e==="T")!==inner(sd)?"start":"end";
-          const r=el("g",{transform:`rotate(-90 ${x} ${yy})`},g);label(r,nm,x,yy+3,anc,fs,"pn")}
+          const r=el("g",{transform:`rotate(-90 ${x} ${yy})`},g);label(r,nm,x,yy+3,anc,fs,"pn "+pfOf(nm)[0])}
         else{const xx=inner(sd)?(e==="L"?c0+P/2+4:c0-P/2-4):(e==="L"?bx-5:bx+bw+5),anc=(e==="L")===inner(sd)?"start":"end";
-          label(g,nm,xx,y+3,anc,fs,"pn")}}
+          label(g,nm,xx,y+3,anc,fs,"pn "+pfOf(nm)[0])}}
       pos+=cnt*P+G})}
+  pfLegend(g,names,W,bh+mT+mB);
   return svg}
 
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
   if(chip.hd)return drawBoard(chip);
+  if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
+  if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
+  if(chip.pk==="TO-3")return drawTO3(chip,opt);
+  if(chip.sym&&TR_ROLE[chip.sym]&&/^SOIC/.test(chip.pk||"")&&!DRAW[chip.id])DRAW[chip.id]=mosSO8(chip);
   if(ROWPK.test(chip.pk||""))return drawRow(chip,opt);
   const names=pinNames(chip),n=names.length,rows=n/2;
   const isW=wired(chip,n);
@@ -513,14 +656,14 @@ function drawChip(chip,opt={}){
     if(gbW)center=Math.max(center,200)}   // mehrere Gatter-Blöcke: Platz in der Mitte für die englische Kennform-Zeichnung
   const bw=Math.max(rows<=2?130:150,Math.round(lw+rw+center+22));
   const bh=rows*P+P*.5+extra+T, M=PIN_LEN+20;
-  const W=bw+2*M, Hh=bh+16;
+  const mcu=chip.c==="mcu",W=bw+2*M,lgH=mcu?pfLegend(null,names,bw+2*M,0):0,Hh=bh+16+lgH;   // Mikrocontroller: Pins nach Funktion gefärbt, Legende darunter
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"});
   const g=el("g",{},svg);
   const x0=M,x1=M+bw,y0=8,yRow=r=>y0+T+P*.75+r*P;
   const ana=!!chip.an,io=isW&&!ana?ioPins(chip):simInputs(chip);   // Chips mit Analogpins (an) laufen über SIM
   // Pins und Nummern
   for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),y=yRow(row),px=side==="L"?x0-PIN_LEN:x1,inp=io.has(i+1);
-    el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":"")+supCls(names[i]),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
+    el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":"")+supCls(names[i])+(mcu?" pf "+pfOf(names[i])[0]:""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
     el("text",{x:side==="L"?px-4:px+PIN_LEN+4,y:y+3,"text-anchor":side==="L"?"end":"start",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1}
   // Gehäuse mit Kerbe und Pin-1-Punkt
   const nr=9,cx=(x0+x1)/2;
@@ -539,7 +682,8 @@ function drawChip(chip,opt={}){
   // Pinnamen: über der Leitung, sonst mittig zur Pinreihe
   for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),inp=io.has(i+1),onWire=isW||used.has(i+1);
     const y=yRow(row)+(onWire?-3:fs*.35);
-    label(g,names[i],side==="L"?x0+5:x1-5,y,side==="L"?"start":"end",fs,"pn"+(inp?" inp":""),inp?{"data-p":i+1}:{})}
+    label(g,names[i],side==="L"?x0+5:x1-5,y,side==="L"?"start":"end",fs,"pn"+(inp?" inp":"")+(mcu?" "+pfOf(names[i])[0]:""),inp?{"data-p":i+1}:{})}
+  if(mcu)pfLegend(g,names,W,bh+16);
   // große Trefferflächen für antippbare Eingänge
   io.forEach(p=>{const {side,row}=pinPos(p,n),y=yRow(row),wl=plain(names[p-1]).length*fs*MONO;
     el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit","data-p":p},g)});

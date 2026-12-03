@@ -21,10 +21,10 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
-:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--rad:4px;
+:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06}}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d}
 *{box-sizing:border-box}
 b,strong{font-weight:600}
 html{background:var(--card)}
@@ -95,6 +95,23 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .grp.closed>.tiles,.grp.closed>.stats{display:none}
 .grp>.stats{margin:0 0 12px}
 .grp>.tiles+.doc{margin-top:12px}
+/* Widerstandsrechner */
+.rc-top{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:4px 0 12px}
+.rc-seg{display:inline-flex;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden}
+.rc-seg button{font:inherit;font-size:13px;padding:7px 11px;border:0;background:var(--card);color:var(--fg);cursor:pointer}
+.rc-seg button[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
+.rc-val{flex:1 1 180px;min-width:0;font:inherit;font-size:15px;padding:7px 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}
+.rc-svg{display:block;width:100%;max-width:460px;margin:6px auto 10px}
+.rc-svg .rb{fill:var(--rbody);stroke:var(--fg);stroke-width:1.2}.rc-svg .rl{stroke:var(--mute);stroke-width:3}
+.rc-rings{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;max-width:560px;margin:0 auto}
+.rc-ring{display:flex;flex-direction:column;align-items:center;gap:3px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:ns-resize}
+.rc-ring .rn{font-size:11px;color:var(--mute);text-align:center;min-height:2.6em;line-height:1.25}
+.rc-ring button{font:inherit;width:100%;padding:3px 0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg);cursor:pointer}
+.rc-ring .sw{width:100%;height:14px;border-radius:3px;opacity:.45;border:1px solid var(--line)}
+.rc-ring .sw.cur{height:34px;opacity:1;border:2px solid var(--fg)}
+.rc-ring .cn{font-size:12px;font-weight:600;text-align:center}.rc-ring .cv{font-size:12px;font-family:var(--mono);text-align:center}
+.rc-res{text-align:center;margin:14px 0 4px}.rc-res b{font-size:22px;font-weight:700;display:block}.rc-res span{color:var(--mute);font-size:13px}
+
 /* abgesetzter Bereich: Bausteine in anderen Bauformen */
 .grp.sep{margin-top:40px;padding-top:22px;border-top:2px dashed var(--line)}
 #nav a.navsep{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
@@ -184,6 +201,12 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .pcb{fill:var(--card2);stroke:var(--fg);stroke-width:1.6}
 .chipsvg .hdr{fill:var(--card);stroke:var(--mute);stroke-width:1}
 .chipsvg .pad{fill:var(--mute)}
+.chipsvg .pin.pf{opacity:1}.chipsvg .pin.pfp{fill:var(--pf-pwr)}.chipsvg .pin.pfg{fill:var(--fg)}.chipsvg .pin.pfa{fill:var(--pf-ana)}.chipsvg .pin.pfc{fill:var(--pf-com)}.chipsvg .pin.pfr{fill:var(--pf-ctl)}
+.chipsvg .pad.pfp{fill:var(--pf-pwr)}.chipsvg .pad.pfg{fill:var(--fg)}.chipsvg .pad.pfa{fill:var(--pf-ana)}.chipsvg .pad.pfc{fill:var(--pf-com)}.chipsvg .pad.pfr{fill:var(--pf-ctl)}
+.chipsvg .pn.pfp,.chipsvg .lgt.pfp{fill:var(--pf-pwr)}.chipsvg .pn.pfa,.chipsvg .lgt.pfa{fill:var(--pf-ana)}.chipsvg .pn.pfc,.chipsvg .lgt.pfc{fill:var(--pf-com)}.chipsvg .pn.pfr,.chipsvg .lgt.pfr{fill:var(--pf-ctl)}
+.chipsvg .lgt{font:400 8px var(--sans);fill:var(--fg)}
+.chipsvg .band{fill:var(--fg)}
+.chipsvg .body.glass{fill:var(--card2)}
 .chipsvg .lcd{fill:var(--card);stroke:var(--fg);stroke-width:1.4}
 .chipsvg .usb{fill:var(--card);stroke:var(--fg);stroke-width:1.2}
 .chipsvg .ant{fill:none;stroke:var(--mute);stroke-width:1.4}
@@ -278,6 +301,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <h3><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></h3>
  <a href="#projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span></a>
  <a href="#links-h"><span data-l="de">Allgemeine Informationen</span><span data-l="en">General information</span></a>
+ <a href="#rechner-h"><span data-l="de">Widerstandsrechner</span><span data-l="en">Resistor calculator</span></a>
  </nav>
 <div id="shade"></div>
 
@@ -315,8 +339,8 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <p data-l="de">Chips mit zwei Pinreihen (DIP, SOIC, TSSOP …) sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Bauform steht neben der Typnummer. Regler im TO-220-, TO-92- oder SOT-223-Gehäuse sind von vorn gezeichnet, Beinchen unten, Pin 1 links; die Kühlfahne ist mit ihrem Anschluss beschriftet. Boards und Module erscheinen in der Draufsicht mit ihren Stiftleisten – die Beschriftung steht außen an der Leiste, bei Doppelleisten die innere Reihe innen.</p>
  <p data-l="en">Chips with two rows of pins (DIP, SOIC, TSSOP …) are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. The package is shown next to the part number. Regulators in TO-220, TO-92 or SOT-223 packages are drawn from the front, leads down, pin 1 on the left; the tab is labelled with its connection. Boards and modules appear in top view with their pin headers – labels sit outside the header, on double headers the inner row is labelled inside.</p>
  <h3 data-l="de">Symbole</h3><h3 data-l="en">Symbols</h3>
- <p data-l="de">Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617), größere Funktionen erscheinen als beschriftete Blöcke. Dicke Linien sind Busse, Punkte markieren Abzweige. Wo Blöcke die Schaltung nicht treffen (z. B. 555, Monoflops, Optokoppler), ist die <b>Innenschaltung wie im Datenblatt</b> gezeichnet – mit Gattern, Transistoren, Dioden und Widerständen.</p>
- <p data-l="en">Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets (the German version shows the rectangular IEC 60617 symbols); larger functions appear as labelled blocks. Thick lines are buses, dots mark junctions. Where blocks do not capture the circuit (e.g. 555, monostables, optocouplers), the <b>internal circuit is drawn as in the datasheet</b> – with gates, transistors, diodes and resistors.</p>
+ <p data-l="de">Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617), größere Funktionen erscheinen als beschriftete Blöcke. Dicke Linien sind Busse, Punkte markieren Abzweige. Wo Blöcke die Schaltung nicht treffen (z. B. 555, Monoflops, Optokoppler), ist die <b>Innenschaltung wie im Datenblatt</b> gezeichnet – mit Gattern, Transistoren, Dioden und Widerständen. Die Tabelle zeigt beide Normen nebeneinander: links DIN EN 60617, rechts die amerikanische Kennform nach ANSI/IEEE Std 91. Auf Boards und bei Mikrocontrollern sind die Pins nach Funktion gefärbt (Versorgung, Masse, Steuerung, Schnittstelle, Analog, digital).</p>
+ <p data-l="en">Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets (the German version shows the rectangular IEC 60617 symbols); larger functions appear as labelled blocks. Thick lines are buses, dots mark junctions. Where blocks do not capture the circuit (e.g. 555, monostables, optocouplers), the <b>internal circuit is drawn as in the datasheet</b> – with gates, transistors, diodes and resistors. The table shows both standards side by side: IEC/DIN EN 60617 on the left, the American distinctive shapes of ANSI/IEEE Std 91 on the right. On boards and microcontrollers the pins are coloured by function (power, ground, control, interface, analogue, digital).</p>
  <div class="tw"><table class="leg" id="legend"></table></div>
  <h3 data-l="de">Digitale Simulation</h3><h3 data-l="en">Digital simulation</h3>
  <p data-l="de">Steht unter einem Schaltbild „Eingänge antippen“, läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, Leitungen mit Pegel 1 werden farbig, hochohmige Ausgänge gestrichelt. Low-aktive Eingänge (Überstrich) starten auf 1. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. „Takt“ in der Kopfleiste treibt alle Takteingänge gemeinsam (0,5 bis 10 Hz); Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161). VCC (grün) antippen schaltet die Versorgung ab – alle Pegel werden grau –, erneut antippen wieder ein; beim Laden ist sie immer eingeschaltet. GND ist schwarz.</p>
@@ -334,6 +358,9 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <p class="small" data-l="de">Schrift: Raleway (SIL Open Font License) über Google Fonts.</p>
  <p class="small" data-l="en">Typeface: Raleway (SIL Open Font License) via Google Fonts.</p>
 </section></div>
+
+<div class="grp"><h2 id="rechner-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Widerstandsrechner</span><span data-l="en">Resistor calculator</span></h2>
+<section class="doc" id="rcalc"></section></div>
 
 
 
@@ -376,7 +403,7 @@ const CATS = {
  reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
  bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"],
  timer:["Timer","Timers"], opamp:["Operationsverstärker","Operational amplifiers"], cmp:["Komparatoren","Comparators"],
- drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], vreg:["Spannungsregler und Referenzen","Voltage regulators and references"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp:["ESP-Module und -Boards","ESP modules and boards"],
+ drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], diode:["Dioden","Diodes"], bjt:["Bipolartransistoren","Bipolar transistors"], fet:["MOSFETs","MOSFETs"], vreg:["Spannungsregler und Referenzen","Voltage regulators and references"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp:["ESP-Module und -Boards","ESP modules and boards"],
  memory:["Speicher","Memory"], per:["Busbausteine (I²C, SPI)","Bus peripherals (I²C, SPI)"],
  cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"],
 };
@@ -2407,6 +2434,95 @@ const CHIPS = [
  t:["LED-Balkenanzeige-Treiber","LED bar/dot display driver"],
  d:["Zehn Komparatoren an einem Spannungsteiler steuern zehn LEDs direkt an – wahlweise als Balken oder als wandernder Punkt.","Ten comparators on a voltage divider drive ten LEDs directly – as a bar or as a moving dot."],
  u:["Aussteuerungsanzeigen, Batterie- und Füllstandsanzeigen.","VU meters, battery and level indicators."]},
+{id:"TL071",b:{d:"2026-12-03",s:"block"},v:{n:"STMicroelectronics TL071 (Doc 2296 Rev 3)",q:"https://www.st.com/resource/en/datasheet/tl071.pdf",d:"2026-12-03"},s:"analog",c:"opamp",an:{"V+":[3,18,15],"V−":[-18,-3,-15],"IN+":["V−+3","V+",1],"IN−":["V−+3","V+",0]},ao:{OUT:["V−","V+"]},p:"OFFSET N1|IN−|IN+|V−|OFFSET N2|OUT|V+|NC",g:[["opamp",[2,3],6]],
+ f:{1:"Offset-Abgleich: 100-kΩ-Poti zwischen Pin 1 und 5, Schleifer an V−§Offset null: 100 kΩ pot between pins 1 and 5, wiper to V−",5:"Offset-Abgleich (siehe Pin 1)§Offset null (see pin 1)"},
+ t:["JFET-Operationsverstärker","JFET-input op-amp"],
+ d:["Einfach-Version des TL072 mit JFET-Eingängen und Offset-Abgleich an Pin 1 und 5 (Belegung wie 741): Eingangsstrom typ. 20 pA, Anstiegsrate 16 V/µs, Versorgung 6–36 V (±3 bis ±18 V). Achtung: Im aktuellen TI-Datenblatt (SLOS080W) haben nur noch die SO-8-Version TL071C-PS Offset-Pins, PDIP und SOIC von TI dort NC.",
+    "Single version of the TL072 with JFET inputs and offset null on pins 1 and 5 (741 pinout): input bias typ. 20 pA, slew rate 16 V/µs, supply 6–36 V (±3 to ±18 V). Note: in TI's current datasheet (SLOS080W) only the SO-8 TL071C-PS keeps the offset pins; TI's PDIP and SOIC show NC there."],
+ u:["Hochohmige Messverstärker, Integratoren, Audio-Vorstufen.","High-impedance measuring amplifiers, integrators, audio preamps."]},
+{id:"LMV358",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments LMV358A (SBOS923I)",q:"https://www.ti.com/lit/gpn/lmv358a",d:"2026-12-03"},s:"analog",c:"opamp",pk:"SOIC-8",an:{"V+":[2.5,5.5,5],"1IN+":[-0.1,"V+-1",2],"1IN−":[-0.1,"V+-1",1.5],"2IN+":[-0.1,"V+-1",1],"2IN−":[-0.1,"V+-1",2.5]},ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"]},p:DOP,g:DOPG("opamp"),
+ f:{4:"Negative Versorgung oder Masse (einfache Versorgung)§Negative supply or ground (single supply)"},
+ t:["2 Operationsverstärker, Rail-to-Rail-Ausgang","Dual op-amp, rail-to-rail output"],
+ d:["Niedervolt-Gegenstück zum LM358 mit gleicher Pinbelegung: 2,5–5,5 V, Ausgang bis 20 mV an die Versorgungsschienen, Eingangsbereich von 0,1 V unter V− bis 1 V unter V+, 1 MHz, 70 µA je Verstärker. Nur als SMD (SOIC, VSSOP, TSSOP, SOT-23-8).",
+    "Low-voltage counterpart of the LM358 with the same pinout: 2.5–5.5 V, output to within 20 mV of the rails, input range from 0.1 V below V− to 1 V below V+, 1 MHz, 70 µA per amplifier. SMD only (SOIC, VSSOP, TSSOP, SOT-23-8)."],
+ u:["Sensorsignale an 3,3-V- und 5-V-Mikrocontrollern, Batteriegeräte, Strommessung low-side.","Sensor signals for 3.3 V and 5 V microcontrollers, battery devices, low-side current sensing."]},
+{id:"RC4558",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments RC4558 (SLOS073H)",q:"https://www.ti.com/lit/gpn/rc4558",d:"2026-12-03"},s:"analog",c:"opamp",an:{"V+":[5,15,15],"V−":[-15,-5,-15],"1IN+":["V−+3","V+-3",1],"1IN−":["V−+3","V+-3",0],"2IN+":["V−+3","V+-3",1],"2IN−":["V−+3","V+-3",0]},ao:{"1OUT":["V−","V+"],"2OUT":["V−","V+"]},p:DOP,g:DOPG("opamp"),
+ t:["2 Operationsverstärker","Dual operational amplifier"],
+ d:["Doppel-Operationsverstärker für allgemeine Zwecke mit der Pinbelegung des LM358, intern kompensiert: 4 MHz Verstärkungs-Bandbreite, 6,5 nV/√Hz, Versorgung ±5 bis ±15 V. Als JRC4558 bekannt aus Gitarren-Effektgeräten.",
+    "General-purpose dual op-amp with the LM358 pinout, internally compensated: 4 MHz gain-bandwidth, 6.5 nV/√Hz, supply ±5 to ±15 V. Known as JRC4558 from guitar effects pedals."],
+ u:["Audio-Vorstufen, aktive Filter, Overdrive-Pedale.","Audio preamps, active filters, overdrive pedals."]},
+{id:"OP07",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments OP07C/OP07D (SLOS099H)",q:"https://www.ti.com/lit/gpn/op07",d:"2026-12-03"},s:"analog",c:"opamp",an:{"V+":[3,18,15],"V−":[-18,-3,-15],"IN+":["V−+2","V+-2",0.001],"IN−":["V−+2","V+-2",0]},ao:{OUT:["V−","V+"]},p:"OFFSET N1|IN−|IN+|V−|NC|OUT|V+|OFFSET N2",g:[["opamp",[2,3],6]],
+ f:{1:"Offset-Abgleich: 20-kΩ-Poti zwischen Pin 1 und 8, Schleifer an V+§Offset null: 20 kΩ pot between pins 1 and 8, wiper to V+",8:"Offset-Abgleich (siehe Pin 1)§Offset null (see pin 1)"},
+ t:["Präzisions-Operationsverstärker","Precision operational amplifier"],
+ d:["Bipolarer Präzisions-Klassiker mit sehr kleiner Offsetspannung (OP07C typ. 60 µV, Drift 0,5 µV/°C) und Leerlaufverstärkung 400 V/mV; Versorgung ±3 bis ±18 V. Achtung: Die Offset-Pins liegen an 1 und 8, nicht an 1 und 5 wie beim 741.",
+    "Bipolar precision classic with very low offset voltage (OP07C typ. 60 µV, drift 0.5 µV/°C) and open-loop gain of 400 V/mV; supply ±3 to ±18 V. Note: the offset pins are 1 and 8, not 1 and 5 as on the 741."],
+ u:["Messverstärker für Thermoelemente und Brückenschaltungen, Präzisions-Integratoren.","Measuring amplifiers for thermocouples and bridges, precision integrators."]},
+{id:"LM2903",v:{n:"Texas Instruments LM2903 (SLCS005AH)",q:"https://www.ti.com/lit/gpn/lm2903",d:"2026-12-03"},s:"analog",c:"cmp",p:"1OUT|1IN−|1IN+|GND|2IN+|2IN−|2OUT|V+",g:DOPG("cmp"),
+ an:{"V+":[2,30,5],"1IN+":[0,"V+-2",2],"1IN−":[0,"V+-2",1.5],"2IN+":[0,"V+-2",1],"2IN−":[0,"V+-2",2.5]},ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"]},
+ t:["2 Komparatoren, −40 bis 125 °C","Dual comparator, −40 to 125 °C"],
+ d:["LM393 für den erweiterten Temperaturbereich −40 bis 125 °C (Automotive): zwei Komparatoren mit Open-Collector-Ausgang, 2 bis 30 V (V-Version 32 V, B-Version 36 V), Eingangsbereich bis Masse, gleiche Pinbelegung wie LM393 und LM358.",
+    "LM393 for the extended temperature range −40 to 125 °C (automotive): two open-collector comparators, 2 to 30 V (V version 32 V, B version 36 V), input range down to ground, same pinout as the LM393 and LM358."],
+ u:["Schwellwertschalter im Auto und in der Industrie, Spannungsüberwachung.","Threshold switches in cars and industry, voltage monitoring."]},
+{id:"LM2901",v:{n:"Texas Instruments LM2901 (SLCS006Z)",q:"https://www.ti.com/lit/gpn/lm2901",d:"2026-12-03"},s:"analog",c:"cmp",an:{"V+":[2,30,5],"1IN+":[0,"V+-2",2],"1IN−":[0,"V+-2",1.5],"2IN+":[0,"V+-2",2],"2IN−":[0,"V+-2",1.5],"3IN+":[0,"V+-2",2],"3IN−":[0,"V+-2",1.5],"4IN+":[0,"V+-2",2],"4IN−":[0,"V+-2",1.5]},ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"],"3OUT":[0,"V+"],"4OUT":[0,"V+"]},p:"1OUT|2OUT|V+|2IN−|2IN+|1IN−|1IN+|3IN−|3IN+|4IN−|4IN+|GND|4OUT|3OUT",
+ e:R(1,4,i=>["▷",[`${i}IN+`,`${i}IN−`],[`${i}OUT`]]),
+ t:["4 Komparatoren, −40 bis 125 °C","Quad comparator, −40 to 125 °C"],
+ d:["LM339 für den erweiterten Temperaturbereich −40 bis 125 °C (Automotive): vier Komparatoren mit Open-Collector-Ausgang, 2 bis 30 V (V-Version 32 V, B-Version 36 V). Gleiche Pinbelegung wie LM339; TI nummeriert die Kanäle 1 und 2 umgekehrt (Pin 1 = 1OUT zu Pin 6/7), elektrisch identisch.",
+    "LM339 for the extended temperature range −40 to 125 °C (automotive): four open-collector comparators, 2 to 30 V (V version 32 V, B version 36 V). Same pinout as the LM339; TI swaps the names of channels 1 and 2 (pin 1 = 1OUT belongs to pins 6/7), electrically identical."],
+ u:["Fensterkomparatoren, Überwachung mehrerer Spannungen im Fahrzeug.","Window comparators, monitoring several voltages in vehicles."]},
+{id:"LMV331",v:{n:"Texas Instruments LMV331 (SLCS136V)",q:"https://www.ti.com/lit/gpn/lmv331",d:"2026-12-03"},s:"analog",c:"cmp",pk:"SOT-23-5",p:"IN+|GND|IN−|OUT|V+",
+ e:[["▷",["IN+","IN−"],["OUT"]]],
+ an:{"V+":[2.7,5.5,5],"IN+":[0,"V+-0.8",2],"IN−":[0,"V+-0.8",1.5]},ao:{OUT:[0,"V+"]},
+ f:{1:"Nichtinvertierender Eingang§Non-inverting input",3:"Invertierender Eingang§Inverting input",4:"Ausgang (Open Collector)§Output (open collector)",5:"Versorgung 2,7–5,5 V§Supply 2.7–5.5 V"},
+ t:["Komparator, 2,7–5,5 V, SOT-23-5","Comparator, 2.7–5.5 V, SOT-23-5"],
+ d:["Einzelkomparator für 2,7 bis 5,5 V mit Open-Collector-Ausgang im SOT-23-5 (auch SC70-5): Niederspannungs-Version der LM393/LM339-Familie, Eingangsbereich bis Masse, nur 26 µA Ruhestrom.",
+    "Single comparator for 2.7 to 5.5 V with open-collector output in SOT-23-5 (also SC70-5): low-voltage member of the LM393/LM339 family, input range down to ground, only 26 µA quiescent current."],
+ u:["Batteriegeräte, Schwellwertschalter neben 3,3-V-Mikrocontrollern.","Battery devices, threshold switches next to 3.3 V microcontrollers."]},
+{id:"LMV393",v:{n:"Texas Instruments LMV393 (SLCS136V)",q:"https://www.ti.com/lit/gpn/lmv393",d:"2026-12-03"},s:"analog",c:"cmp",pk:"SOIC-8",p:"1OUT|1IN−|1IN+|GND|2IN+|2IN−|2OUT|V+",g:DOPG("cmp"),
+ an:{"V+":[2.7,5.5,5],"1IN+":[0,"V+-0.8",2],"1IN−":[0,"V+-0.8",1.5],"2IN+":[0,"V+-0.8",1],"2IN−":[0,"V+-0.8",2.5]},ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"]},
+ f:{8:"Versorgung 2,7–5,5 V§Supply 2.7–5.5 V"},
+ t:["2 Komparatoren, 2,7–5,5 V","Dual comparator, 2.7–5.5 V"],
+ d:["Niederspannungs-Version des LM393 für 2,7 bis 5,5 V: zwei Komparatoren mit Open-Collector-Ausgang, gleiche Pinbelegung, nur 50 µA Ruhestrom. Gehäuse SOIC-8, VSSOP-8, TSSOP-8.",
+    "Low-voltage version of the LM393 for 2.7 to 5.5 V: two open-collector comparators, same pinout, only 50 µA quiescent current. Packages SOIC-8, VSSOP-8, TSSOP-8."],
+ u:["3,3-V-Schaltungen, Batterie- und Lichtsensoren.","3.3 V circuits, battery and light sensors."]},
+{id:"LMV339",v:{n:"Texas Instruments LMV339 (SLCS136V)",q:"https://www.ti.com/lit/gpn/lmv339",d:"2026-12-03"},s:"analog",c:"cmp",pk:"SOIC-14",an:{"V+":[2.7,5.5,5],"1IN+":[0,"V+-0.8",2],"1IN−":[0,"V+-0.8",1.5],"2IN+":[0,"V+-0.8",2],"2IN−":[0,"V+-0.8",1.5],"3IN+":[0,"V+-0.8",2],"3IN−":[0,"V+-0.8",1.5],"4IN+":[0,"V+-0.8",2],"4IN−":[0,"V+-0.8",1.5]},ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"],"3OUT":[0,"V+"],"4OUT":[0,"V+"]},p:"2OUT|1OUT|V+|1IN−|1IN+|2IN−|2IN+|3IN−|3IN+|4IN−|4IN+|GND|4OUT|3OUT",
+ e:R(1,4,i=>["▷",[`${i}IN+`,`${i}IN−`],[`${i}OUT`]]),
+ f:{3:"Versorgung 2,7–5,5 V§Supply 2.7–5.5 V"},
+ t:["4 Komparatoren, 2,7–5,5 V","Quad comparator, 2.7–5.5 V"],
+ d:["Niederspannungs-Version des LM339 für 2,7 bis 5,5 V: vier Komparatoren mit Open-Collector-Ausgang, gleiche Pinbelegung, nur 100 µA Ruhestrom. Gehäuse SOIC-14, TSSOP-14.",
+    "Low-voltage version of the LM339 for 2.7 to 5.5 V: four open-collector comparators, same pinout, only 100 µA quiescent current. Packages SOIC-14, TSSOP-14."],
+ u:["Fensterkomparatoren und Mehrfachüberwachung bei 3,3 V.","Window comparators and multi-channel monitoring at 3.3 V."]},
+{id:"TS391",v:{n:"STMicroelectronics TS391 (DS1551 Rev 11)",q:"https://www.st.com/resource/en/datasheet/ts391.pdf",d:"2026-12-03"},s:"analog",c:"cmp",pk:"SOT-23-5",p:"OUT|V−|IN−|IN+|V+",
+ e:[["▷",["IN+","IN−"],["OUT"]]],
+ an:{"V+":[2,36,5],"IN+":[0,"V+-1.5",2],"IN−":[0,"V+-1.5",1.5]},ao:{OUT:[0,"V+"]},
+ f:{1:"Ausgang (Open Collector)§Output (open collector)",2:"Negative Versorgung oder Masse§Negative supply or ground",3:"Invertierender Eingang§Inverting input",4:"Nichtinvertierender Eingang§Non-inverting input",5:"Positive Versorgung (2–36 V)§Positive supply (2–36 V)"},
+ t:["Komparator, 2–36 V, SOT-23-5","Comparator, 2–36 V, SOT-23-5"],
+ d:["Einzelkomparator der LM393-Art im SOT-23-5: Open-Collector-Ausgang, 2 bis 36 V (oder ±1 bis ±18 V), 0,2 mA Ruhestrom, Eingangsbereich bis Masse, −40 bis 125 °C. Achtung: Beim TS391R ist die Pinfolge anders (IN−, V−, IN+, OUT, V+).",
+    "LM393-style single comparator in SOT-23-5: open-collector output, 2 to 36 V (or ±1 to ±18 V), 0.2 mA quiescent current, input range down to ground, −40 to 125 °C. Note: the TS391R has a different pin order (IN−, V−, IN+, OUT, V+)."],
+ u:["Schwellwertschalter, Netzteilüberwachung auf kleinem Raum.","Threshold switches, power-supply monitoring in tight spaces."]},
+{id:"TS3021",v:{n:"STMicroelectronics TS3021 (DS4807 Rev 11)",q:"https://www.st.com/resource/en/datasheet/ts3021.pdf",d:"2026-12-03"},s:"analog",c:"cmp",pk:"SOT-23-5",p:"OUT|V−|IN+|IN−|V+",
+ e:[["▷",["IN+","IN−"],["OUT"]]],
+ an:{"V+":[1.8,5,5],"IN+":[-0.2,"V++0.2",2],"IN−":[-0.2,"V++0.2",1.5]},ao:{OUT:[0,"V+"]},
+ f:{1:"Ausgang (Gegentakt, Rail-to-Rail)§Output (push-pull, rail-to-rail)",2:"Negative Versorgung oder Masse§Negative supply or ground",3:"Nichtinvertierender Eingang§Non-inverting input",4:"Invertierender Eingang§Inverting input",5:"Positive Versorgung (1,8–5 V)§Positive supply (1.8–5 V)"},
+ t:["Schneller Rail-to-Rail-Komparator, Gegentaktausgang","High-speed rail-to-rail comparator, push-pull output"],
+ d:["Einzelkomparator für 1,8 bis 5 V mit Rail-to-Rail-Eingängen und Gegentaktausgang (kein Pull-up nötig): 38 ns Laufzeit bei nur 73 µA, −40 bis 125 °C, SOT-23-5 und SC70-5. Pinfolge anders als beim TS391 (IN+ an Pin 3).",
+    "Single comparator for 1.8 to 5 V with rail-to-rail inputs and push-pull output (no pull-up needed): 38 ns propagation delay at only 73 µA, −40 to 125 °C, SOT-23-5 and SC70-5. Pin order differs from the TS391 (IN+ on pin 3)."],
+ u:["Schnelle Pegelerkennung, Abtastsysteme, Nulldurchgangserkennung bei 3,3 V.","Fast level detection, sampling systems, zero-crossing detection at 3.3 V."]},
+{id:"TSM102",v:{n:"STMicroelectronics TSM102/A (Januar 2004)",q:"https://www.st.com/resource/en/datasheet/tsm102.pdf",d:"2026-12-03"},s:"analog",c:"cmp",pk:"SOIC-16",p:"1OUT|1IN−|1IN+|V+|2IN+|2IN−|2OUT|VREF|CATHODE|3OUT|3IN−|3IN+|V−|4IN+|4IN−|4OUT",
+ e:[["KOMPARATOR 1§COMPARATOR 1",["1IN+","1IN−"],["1OUT"]],["OPV 2§OP AMP 2",["2IN+","2IN−"],["2OUT"]],
+    ["REFERENZ 2,5 V§2.5 V REFERENCE",["VREF"],["CATHODE"]],
+    ["OPV 3§OP AMP 3",["3IN+","3IN−"],["3OUT"]],["KOMPARATOR 4§COMPARATOR 4",["4IN+","4IN−"],["4OUT"]]],
+ an:{"V+":[3,36,5],"1IN+":[0,"V+-1.5",2],"1IN−":[0,"V+-1.5",1.5],"2IN+":[0,"V+-1.8",2],"2IN−":[0,"V+-1.8",1.5],"3IN+":[0,"V+-1.8",2],"3IN−":[0,"V+-1.8",1.5],"4IN+":[0,"V+-1.5",2],"4IN−":[0,"V+-1.5",1.5]},
+ ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"],"3OUT":[0,"V+"],"4OUT":[0,"V+"]},
+ f:{1:"Ausgang Komparator 1 (Open Collector)§Comparator 1 output (open collector)",2:"Invertierender Eingang Komparator 1§Comparator 1 inverting input",3:"Nichtinvertierender Eingang Komparator 1§Comparator 1 non-inverting input",
+    5:"Nichtinvertierender Eingang OPV 2§Op amp 2 non-inverting input",6:"Invertierender Eingang OPV 2§Op amp 2 inverting input",7:"Ausgang OPV 2§Op amp 2 output",
+    8:"Referenzeingang: regelt auf 2,5 V gegenüber V− (wie TL431 REF)§Reference input: regulates to 2.5 V with respect to V− (like TL431 REF)",
+    9:"Kathode der Referenz: Querregler 2,5–36 V, 1–100 mA (Anode intern an V−)§Reference cathode: shunt regulator 2.5–36 V, 1–100 mA (anode internally to V−)",
+    10:"Ausgang OPV 3§Op amp 3 output",11:"Invertierender Eingang OPV 3§Op amp 3 inverting input",12:"Nichtinvertierender Eingang OPV 3§Op amp 3 non-inverting input",13:"Negative Versorgung oder Masse, Anode der Referenz§Negative supply or ground, reference anode",
+    14:"Nichtinvertierender Eingang Komparator 4§Comparator 4 non-inverting input",15:"Invertierender Eingang Komparator 4§Comparator 4 inverting input",16:"Ausgang Komparator 4 (Open Collector)§Comparator 4 output (open collector)"},
+ t:["Spannungs- und Stromregler-Baustein: 2 OPV, 2 Komparatoren, Referenz","Voltage and current controller: 2 op amps, 2 comparators, reference"],
+ d:["Alles für die Regelschleife eines Ladegeräts oder Netzteils in einem SO-16: zwei Operationsverstärker (2,1 MHz, Eingangsbereich bis Masse), zwei Komparatoren mit Open-Collector-Ausgang und eine einstellbare 2,5-V-Querreferenz wie der TL431 (1 % bzw. 0,4 % beim TSM102A). Versorgung bis 36 V.",
+    "Everything for the control loop of a charger or power supply in one SO-16: two op amps (2.1 MHz, input range down to ground), two open-collector comparators and an adjustable 2.5 V shunt reference like the TL431 (1 %, or 0.4 % for the TSM102A). Supply up to 36 V."],
+ u:["Spannungs- und Stromregelung in Ladegeräten und Schaltnetzteilen (Optokoppler-Rückführung), Messwerterfassung.","Voltage and current regulation in chargers and switch-mode supplies (optocoupler feedback), data acquisition."]},
 {id:"ULN2003",b:{d:"2026-12-03",s:"block"},v:{n:"STMicroelectronics ULN2001–2004 (DocID5279 Rev 14)",q:"https://www.st.com/resource/en/datasheet/uln2001.pdf",d:"2026-12-03"},s:"iface",c:"drv",p:"IN1|IN2|IN3|IN4|IN5|IN6|IN7|GND|COM|OUT7|OUT6|OUT5|OUT4|OUT3|OUT2|OUT1",
  g:[1,2,3,4,5,6,7].map(n=>["darl",[n],17-n]),
  t:["7 Darlington-Treiber","7-channel Darlington driver"],
@@ -2422,6 +2538,309 @@ const CHIPS = [
  t:["4-fach-Halbbrücke für Motoren","Quad half-H motor driver"],
  d:["Vier Halbbrücken mit Freilaufdioden, je 600 mA. Paarweise ergeben sie zwei H-Brücken. Die Masse-Pins in der Mitte dienen als Kühlfläche.","Four half bridges with flyback diodes, 600 mA each. In pairs they form two H bridges. The centre ground pins act as a heat sink."],
  u:["Gleichstrom- und Schrittmotoren, Roboterbausätze.","DC and stepper motors, robot kits."]},
+{id:"2N3904",v:{n:"onsemi 2N3903, 2N3904 (2N3903/D Rev. 9)",q:"https://www.onsemi.com/download/data-sheet/pdf/2n3903-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"npn",
+ p:"E|B|C",
+ tr:{hfe:150,vbe:0.7,vsat:0.1,ic:0.2,vce:40,pd:0.625},
+ t:["NPN-Kleinsignaltransistor","NPN general-purpose transistor"],
+ d:["Universeller NPN-Transistor im TO-92: VCEO 40 V, IC 200 mA, 625 mW, hFE 100–300 bei 10 mA, fT ≥ 300 MHz. Pinfolge E-B-C (flache Seite vorn, Beine unten). Gegenstück pnp: 2N3906; SMD-Version MMBT3904 (SOT-23, Aufdruck „1AM“).",
+    "General-purpose NPN transistor in TO-92: VCEO 40 V, IC 200 mA, 625 mW, hFE 100–300 at 10 mA, fT ≥ 300 MHz. Pinout E-B-C (flat side facing you, leads down). PNP complement: 2N3906; SMD version MMBT3904 (SOT-23, marking “1AM”)."],
+ u:["Schalten kleiner Lasten (LED, Relais mit Freilaufdiode), Pegelwandler, Verstärkerstufen, Stromspiegel",
+    "Switching small loads (LEDs, relays with flyback diode), level shifting, amplifier stages, current mirrors"],
+ f:{1:"Emitter§Emitter",2:"Basis§Base",3:"Kollektor§Collector"}},
+{id:"2N3906",v:{n:"onsemi 2N3906 (2N3906/D Rev. 4)",q:"https://www.onsemi.com/download/data-sheet/pdf/2n3906-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"pnp",
+ p:"E|B|C",
+ tr:{hfe:150,vbe:0.7,vsat:0.1,ic:0.2,vce:40,pd:0.625},
+ t:["PNP-Kleinsignaltransistor","PNP general-purpose transistor"],
+ d:["Universeller PNP-Transistor im TO-92, Gegenstück zum 2N3904: VCEO −40 V, IC −200 mA, 625 mW, hFE 100–300 bei 10 mA, fT ≥ 250 MHz. Pinfolge E-B-C (flache Seite vorn, Beine unten). SMD-Version MMBT3906 (SOT-23, Aufdruck „2A“).",
+    "General-purpose PNP transistor in TO-92, complement of the 2N3904: VCEO −40 V, IC −200 mA, 625 mW, hFE 100–300 at 10 mA, fT ≥ 250 MHz. Pinout E-B-C (flat side facing you, leads down). SMD version MMBT3906 (SOT-23, marking “2A”)."],
+ u:["High-Side-Schalter, Gegentaktstufen mit 2N3904, Stromquellen und Stromspiegel",
+    "High-side switches, push-pull stages with the 2N3904, current sources and mirrors"],
+ f:{1:"Emitter§Emitter",2:"Basis§Base",3:"Kollektor§Collector"}},
+{id:"2N2222",v:{n:"onsemi (Fairchild) PN2222A (PN2222A Rev. 1.1.0, 07/2014)",q:"https://www.onsemi.com/download/data-sheet/pdf/pn2222a-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"npn",
+ p:"E|B|C",
+ tr:{hfe:150,vbe:0.7,vsat:0.1,ic:1.0,vce:40,pd:0.625},
+ t:["NPN-Schalttransistor (PN2222A)","NPN switching transistor (PN2222A)"],
+ d:["Klassischer NPN-Transistor für mittlere Ströme, hier als Plastikversion PN2222A im TO-92: VCEO 40 V, VCBO 75 V, IC bis 500 mA im Betrieb (Grenzwert 1 A), 625 mW, hFE 100–300 bei 150 mA, fT ≥ 300 MHz. Pinfolge E-B-C. Achtung: Das Original 2N2222A im Metallgehäuse TO-18 hat die Anschlüsse im Dreieck (von unten: E an der Nase, dann B, C), das Gehäuse liegt am Kollektor; der onsemi P2N2222A im TO-92 ist dagegen C-B-E belegt. SMD-Version MMBT2222A (SOT-23, Aufdruck „1P“).",
+    "Classic medium-current NPN transistor, shown here as the plastic PN2222A in TO-92: VCEO 40 V, VCBO 75 V, IC up to 500 mA in operation (1 A absolute maximum), 625 mW, hFE 100–300 at 150 mA, fT ≥ 300 MHz. Pinout E-B-C. Note: the original 2N2222A in the TO-18 metal can has its leads in a triangle (from below: E next to the tab, then B, C) and the case is tied to the collector; onsemi's P2N2222A in TO-92 is pinned C-B-E instead. SMD version MMBT2222A (SOT-23, marking “1P”)."],
+ u:["Relais, Motoren und Lampen bis einige hundert mA schalten, Treiberstufen, Hobby-Grundausstattung",
+    "Switching relays, motors and lamps up to a few hundred mA, driver stages, hobby staple"],
+ f:{1:"Emitter§Emitter",2:"Basis§Base",3:"Kollektor§Collector"}},
+{id:"BC547",v:{n:"onsemi BC546B, BC547A/B/C, BC548B/C (BC546/D Rev. 8)",q:"https://www.onsemi.com/download/data-sheet/pdf/bc546-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"npn",
+ p:"C|B|E",
+ tr:{hfe:290,vbe:0.7,vsat:0.09,ic:0.1,vce:45,pd:0.625},
+ t:["NPN-Kleinsignaltransistor","NPN small-signal transistor"],
+ d:["Europäischer Standard-Kleinsignaltransistor im TO-92: VCEO 45 V, IC 100 mA, 625 mW, rauscharm. Verstärkungsgruppen A/B/C: hFE typ. 180 / 290 / 520 bei 2 mA. Pinfolge C-B-E – anders als 2N3904 (E-B-C). Gegenstück pnp: BC557; SMD-Version BC847.",
+    "European standard small-signal transistor in TO-92: VCEO 45 V, IC 100 mA, 625 mW, low noise. Gain groups A/B/C: hFE typ. 180 / 290 / 520 at 2 mA. Pinout C-B-E – unlike the 2N3904 (E-B-C). PNP complement: BC557; SMD version BC847."],
+ u:["NF-Vorverstärker, Schalten von LEDs und kleinen Relais, Sensor- und Logikschnittstellen",
+    "Audio preamplifiers, switching LEDs and small relays, sensor and logic interfaces"],
+ f:{1:"Kollektor§Collector",2:"Basis§Base",3:"Emitter§Emitter"}},
+{id:"SS8050",v:{n:"onsemi SS8050 (SS8050/D Rev. 2)",q:"https://www.onsemi.com/download/data-sheet/pdf/ss8050-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"npn",
+ p:"E|B|C",
+ tr:{hfe:180,vbe:0.65,vsat:0.3,ic:1.5,vce:25,pd:1},
+ t:["NPN-Transistor 1,5 A","NPN transistor 1.5 A"],
+ d:["NPN-Transistor für höhere Ströme im TO-92: VCEO 25 V, IC 1,5 A, 1 W, hFE 85–300 bei 100 mA (Gruppen B/C/D), VCE(sat) ≤ 0,5 V bei 800 mA. Pinfolge E-B-C. Gegenstück pnp: SS8550; ursprünglich für 2-W-Gegentakt-Endstufen in Kofferradios.",
+    "Higher-current NPN transistor in TO-92: VCEO 25 V, IC 1.5 A, 1 W, hFE 85–300 at 100 mA (groups B/C/D), VCE(sat) ≤ 0.5 V at 800 mA. Pinout E-B-C. PNP complement: SS8550; originally for 2 W class-B push-pull output stages in portable radios."],
+ u:["Motoren, Relais, Summer und LED-Streifen an Mikrocontrollern schalten, Gegentakt-Endstufen",
+    "Switching motors, relays, buzzers and LED strips from microcontrollers, push-pull output stages"],
+ f:{1:"Emitter§Emitter",2:"Basis§Base",3:"Kollektor§Collector"}},
+{id:"SS8550",v:{n:"onsemi SS8550 (SS8550/D Rev. 3)",q:"https://www.onsemi.com/download/data-sheet/pdf/ss8550-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"pnp",
+ p:"E|B|C",
+ tr:{hfe:160,vbe:0.66,vsat:0.28,ic:1.5,vce:25,pd:1},
+ t:["PNP-Transistor 1,5 A","PNP transistor 1.5 A"],
+ d:["PNP-Gegenstück zum SS8050 im TO-92: VCEO −25 V, IC −1,5 A, 1 W, hFE typ. 160 bei 100 mA (Gruppen C/D: 120–300), VCE(sat) typ. 0,28 V bei 800 mA. Pinfolge E-B-C.",
+    "PNP complement of the SS8050 in TO-92: VCEO −25 V, IC −1.5 A, 1 W, hFE typ. 160 at 100 mA (groups C/D: 120–300), VCE(sat) typ. 0.28 V at 800 mA. Pinout E-B-C."],
+ u:["High-Side-Schalter für Lasten bis ca. 1 A, Gegentakt-Endstufen mit SS8050",
+    "High-side switches for loads up to about 1 A, push-pull output stages with the SS8050"],
+ f:{1:"Emitter§Emitter",2:"Basis§Base",3:"Kollektor§Collector"}},
+{id:"2N3055",v:{n:"onsemi 2N3055/MJ2955 (2N3055/D Rev. 7)",q:"https://www.onsemi.com/pdf/datasheet/2n3055-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-3",sym:"npn",
+ p:"B|E",tab:"C",
+ tr:{hfe:50,vbe:1.0,vsat:0.25,ic:15,vce:60,pd:115},
+ t:["NPN-Leistungstransistor 60 V, 15 A","NPN power transistor 60 V, 15 A"],
+ d:["Klassischer Silizium-Leistungstransistor im Metallgehäuse TO-3 (TO-204AA): VCEO 60 V, IC 15 A, 115 W bei 25 °C Gehäusetemperatur, hFE 20–70 bei 4 A, VCE(sat) max. 1,1 V bei 4 A, fT ≥ 2,5 MHz. Es gibt nur zwei Drahtanschlüsse (Basis, Emitter) – das Metallgehäuse selbst ist der Kollektor; bei Montage auf einem geerdeten Kühlkörper ist deshalb eine Glimmerscheibe mit Isolierbuchsen nötig. Komplementär: MJ2955.",
+    "Classic silicon power transistor in the TO-3 metal can (TO-204AA): VCEO 60 V, IC 15 A, 115 W at 25 °C case temperature, hFE 20–70 at 4 A, VCE(sat) max. 1.1 V at 4 A, fT ≥ 2.5 MHz. There are only two wire leads (base, emitter) – the metal case itself is the collector, so mounting on a grounded heatsink needs a mica washer and insulating bushings. Complement: MJ2955."],
+ u:["Längstransistor in Netzteilen, NF-Endstufen (mit MJ2955 als Gegentakt-Paar), Motor- und Lastschalter.","Series pass transistor in power supplies, audio output stages (push-pull with the MJ2955), motor and load switches."],
+ f:{1:"Basis§Base",2:"Emitter§Emitter"}},
+{id:"MJ2955",v:{n:"onsemi 2N3055/MJ2955 (2N3055/D Rev. 7)",q:"https://www.onsemi.com/pdf/datasheet/2n3055-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-3",sym:"pnp",
+ p:"B|E",tab:"C",
+ tr:{hfe:50,vbe:1.0,vsat:0.4,ic:15,vce:60,pd:115},
+ t:["PNP-Leistungstransistor 60 V, 15 A","PNP power transistor 60 V, 15 A"],
+ d:["PNP-Gegenstück zum 2N3055 im Metallgehäuse TO-3 (TO-204AA): VCEO 60 V, IC 15 A, 115 W bei 25 °C Gehäusetemperatur, hFE 20–70 bei 4 A. Nur Basis und Emitter sind Drähte – das Metallgehäuse ist der Kollektor und muss gegen einen geerdeten Kühlkörper isoliert werden. Die ältere Bezeichnung 2N2955 wird von den großen Herstellern nicht mehr gefertigt; onsemi und ST liefern MJ2955.",
+    "PNP complement of the 2N3055 in the TO-3 metal can (TO-204AA): VCEO 60 V, IC 15 A, 115 W at 25 °C case temperature, hFE 20–70 at 4 A. Only base and emitter are wires – the metal case is the collector and must be insulated from a grounded heatsink. The older name 2N2955 is no longer made by the major manufacturers; onsemi and ST supply the MJ2955."],
+ u:["Gegentakt-Endstufen mit dem 2N3055, Längstransistor für negative Spannungen, Stromverstärkung von Reglern (z. B. 78xx mit externem PNP).","Push-pull output stages with the 2N3055, pass transistor for negative rails, current boost for regulators (e.g. 78xx with an external PNP)."],
+ f:{1:"Basis§Base",2:"Emitter§Emitter"}},
+{id:"FMMT617",v:{n:"Diodes Inc. FMMT617 (DS36156 Rev. 4-2)",q:"https://www.diodes.com/assets/Datasheets/FMMT617.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"SOT-23",sym:"npn",
+ p:"B|E|C",
+ tr:{hfe:450,vbe:0.84,vsat:0.15,ic:3,vce:15,pd:0.625},
+ t:["NPN-Transistor 15 V, 3 A, kleine Sättigungsspannung","NPN transistor 15 V, 3 A, low saturation"],
+ d:["Zetex-Transistor (heute Diodes Inc.) im winzigen SOT-23 mit erstaunlich viel Strom: VCEO 15 V, IC 3 A dauernd, 12 A Impuls, hFE typ. 450 bei 200 mA und noch 320 bei 3 A, VCE(sat) typ. 150 mV bei 3 A (RCE(sat) ≈ 50 mΩ), 625 mW. Aufdruck „617“. Komplementär: FMMT717.",
+    "Zetex transistor (now Diodes Inc.) in the tiny SOT-23 with surprisingly high current: VCEO 15 V, IC 3 A continuous, 12 A pulsed, hFE typ. 450 at 200 mA and still 320 at 3 A, VCE(sat) typ. 150 mV at 3 A (RCE(sat) ≈ 50 mΩ), 625 mW. Marking “617”. Complement: FMMT717."],
+ u:["Lastschalter, LED-Treiber, DC/DC-Wandler und Relais-/Motortreiber an Mikrocontrollern bei niedriger Spannung.","Load switches, LED drivers, DC/DC converters and relay/motor drivers from microcontrollers at low voltage."],
+ f:{1:"Basis§Base",2:"Emitter§Emitter",3:"Kollektor§Collector"}},
+{id:"FMMT717",v:{n:"Diodes Inc. FMMT717 (DS33116 Rev. 6-2)",q:"https://www.diodes.com/assets/Datasheets/FMMT717.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"SOT-23",sym:"pnp",
+ p:"B|E|C",
+ tr:{hfe:450,vbe:0.8,vsat:0.18,ic:2.5,vce:12,pd:0.625},
+ t:["PNP-Transistor 12 V, 2,5 A, kleine Sättigungsspannung","PNP transistor 12 V, 2.5 A, low saturation"],
+ d:["PNP-Gegenstück zum FMMT617 im SOT-23: VCEO 12 V, IC 2,5 A dauernd, 10 A Impuls, hFE typ. 450 bei 100 mA und 275 bei 2,5 A, VCE(sat) typ. 180 mV bei 2,5 A (RCE(sat) ≈ 72 mΩ), 625 mW. Aufdruck „717“.",
+    "PNP complement of the FMMT617 in SOT-23: VCEO 12 V, IC 2.5 A continuous, 10 A pulsed, hFE typ. 450 at 100 mA and 275 at 2.5 A, VCE(sat) typ. 180 mV at 2.5 A (RCE(sat) ≈ 72 mΩ), 625 mW. Marking “717”."],
+ u:["High-Side-Lastschalter, Akkuladung, Gate-Treiber für MOSFETs und IGBTs (Gegentakt mit FMMT617), DC/DC-Wandler.","High-side load switches, battery charging, gate drivers for MOSFETs and IGBTs (push-pull with the FMMT617), DC/DC converters."],
+ f:{1:"Basis§Base",2:"Emitter§Emitter",3:"Kollektor§Collector"}},
+{id:"FZT458",v:{n:"Diodes Inc. FZT458 (DS33133 Rev. 7-2)",q:"https://www.diodes.com/assets/Datasheets/FZT458.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"SOT-223",sym:"npn",
+ p:"B|C|E",tab:"C",
+ tr:{hfe:150,vbe:0.7,vsat:0.1,ic:0.3,vce:400,pd:2},
+ t:["NPN-Hochspannungstransistor 400 V, 0,3 A","NPN high-voltage transistor 400 V, 0.3 A"],
+ d:["Hochspannungstransistor im SOT-223: VCEO 400 V, IC 300 mA dauernd (1 A Impuls), hFE 100–300 bei 50 mA (typ. etwa 150), VCE(sat) max. 0,2 V bei 20 mA, 2 W auf Leiterplatte. Die Kühlfahne ist mit dem Kollektor (Pin 2) verbunden. Aufdruck „FZT 458“. Komplementär: FZT558.",
+    "High-voltage transistor in SOT-223: VCEO 400 V, IC 300 mA continuous (1 A pulsed), hFE 100–300 at 50 mA (typ. about 150), VCE(sat) max. 0.2 V at 20 mA, 2 W on a PCB. The tab is connected to the collector (pin 2). Marking “FZT 458”. Complement: FZT558."],
+ u:["Netzspannungsnahe Schaltungen: Anlaufschaltungen von Schaltnetzteilen, Telefon-/Leitungsschnittstellen, Ansteuerung von Nixie- und Glimmlampen, Pegelumsetzer für hohe Spannungen.","Mains-side circuits: start-up circuits of switch-mode supplies, telecom line interfaces, driving Nixie tubes and neon lamps, high-voltage level shifters."],
+ f:{1:"Basis§Base",2:"Kollektor (auch Kühlfahne)§Collector (also the tab)",3:"Emitter§Emitter"}},
+{id:"FZT558",v:{n:"Diodes Inc. FZT558 (DS33139 Rev. 6-2)",q:"https://www.diodes.com/assets/Datasheets/FZT558.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"SOT-223",sym:"pnp",
+ p:"B|C|E",tab:"C",
+ tr:{hfe:200,vbe:0.7,vsat:0.15,ic:0.2,vce:400,pd:2},
+ t:["PNP-Hochspannungstransistor 400 V, 0,2 A","PNP high-voltage transistor 400 V, 0.2 A"],
+ d:["PNP-Gegenstück zum FZT458 im SOT-223: VCEO 400 V, IC 200 mA dauernd, hFE 100–300 bei 50 mA, VCE(sat) max. 0,2 V bei 20 mA, 2 W auf Leiterplatte. Die Kühlfahne ist mit dem Kollektor (Pin 2) verbunden. Aufdruck „FZT558“.",
+    "PNP complement of the FZT458 in SOT-223: VCEO 400 V, IC 200 mA continuous, hFE 100–300 at 50 mA, VCE(sat) max. 0.2 V at 20 mA, 2 W on a PCB. The tab is connected to the collector (pin 2). Marking “FZT558”."],
+ u:["High-Side-Schalter und Stromquellen an hoher Spannung, Nixie-Anodentreiber, Telefon-/Leitungsschnittstellen, Gegentakt mit FZT458.","High-side switches and current sources at high voltage, Nixie anode drivers, telecom line interfaces, push-pull with the FZT458."],
+ f:{1:"Basis§Base",2:"Kollektor (auch Kühlfahne)§Collector (also the tab)",3:"Emitter§Emitter"}},
+{id:"2N7002",v:{n:"onsemi 2N7002L, 2V7002L (2N7002L/D Rev. 11)",q:"https://www.onsemi.com/download/data-sheet/pdf/2n7002l-d.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOT-23",sym:"nmos",
+ p:"G|S|D",
+ tr:{vth:1.8,rds:3.2,vgs:5,id:0.115,vds:60,pd:0.225},
+ t:["N-Kanal-MOSFET 60 V, 115 mA","N-channel MOSFET 60 V, 115 mA"],
+ d:["Kleinsignal-N-Kanal-Anreicherungs-MOSFET im SOT-23: VDS 60 V, ID 115 mA (onsemi; Diodes: 210 mA), VGS ±20 V, VGS(th) 1,0–2,5 V, RDS(on) max. 7,5 Ω bei 5 V und 10 V (typ. 3,2 Ω bei 5 V laut Diodes), Ptot 225 mW. Aufdruck „702“ (onsemi) bzw. „K72“ (Diodes). SMD-Gegenstück zum 2N7000.",
+    "Small-signal N-channel enhancement MOSFET in SOT-23: VDS 60 V, ID 115 mA (onsemi; Diodes: 210 mA), VGS ±20 V, VGS(th) 1.0–2.5 V, RDS(on) max 7.5 Ω at 5 V and 10 V (typ 3.2 Ω at 5 V per Diodes), Ptot 225 mW. Marking “702” (onsemi) or “K72” (Diodes). SMD counterpart of the 2N7000."],
+ u:["Pegelwandler (z. B. I²C 3,3 V ↔ 5 V), LED- und Relaistreiber an Logikausgängen, Low-Side-Schalter für kleine Lasten",
+    "Level shifters (e.g. I²C 3.3 V ↔ 5 V), LED and relay drivers from logic outputs, low-side switch for small loads"],
+ f:{1:"Gate§Gate",2:"Source§Source",3:"Drain§Drain"}},
+{id:"BSS84",v:{n:"onsemi BSS84 (BSS84/D Rev. 5)",q:"https://www.onsemi.com/download/data-sheet/pdf/bss84-d.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOT-23",sym:"pmos",
+ p:"G|S|D",
+ tr:{vth:-1.7,rds:1.2,vgs:-5,id:-0.13,vds:-50,pd:0.36},
+ t:["P-Kanal-MOSFET −50 V, 130 mA","P-channel MOSFET −50 V, 130 mA"],
+ d:["Kleinsignal-P-Kanal-Anreicherungs-MOSFET im SOT-23: VDS −50 V, ID −0,13 A (gepulst −0,52 A), VGS ±20 V, VGS(th) −0,8 bis −2 V (typ. −1,7 V), RDS(on) typ. 1,2 Ω / max. 10 Ω bei VGS −5 V, Ptot 360 mW. Aufdruck „SP“. P-Kanal-Gegenstück zum BSS138/2N7002.",
+    "Small-signal P-channel enhancement MOSFET in SOT-23: VDS −50 V, ID −0.13 A (pulsed −0.52 A), VGS ±20 V, VGS(th) −0.8 to −2 V (typ −1.7 V), RDS(on) typ 1.2 Ω / max 10 Ω at VGS −5 V, Ptot 360 mW. Marking “SP”. P-channel counterpart of the BSS138/2N7002."],
+ u:["High-Side-Schalter für kleine Ströme, Verpolschutz kleiner Lasten, Pegelwandler, Abschalten von Sensorversorgungen",
+    "Low-current high-side switch, reverse-polarity protection for small loads, level shifting, switching sensor supplies"],
+ f:{1:"Gate§Gate",2:"Source§Source",3:"Drain§Drain"}},
+{id:"AO3400A",v:{n:"Alpha & Omega AO3400A (Rev 3.1, July 2023)",q:"https://www.aosmd.com/res/datasheets/AO3400A.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOT-23",sym:"nmos",
+ p:"G|S|D",
+ tr:{vth:1.05,rds:0.018,vgs:10,id:5.7,vds:30,pd:1.4},
+ t:["N-Kanal-MOSFET 30 V, 5,7 A","N-channel MOSFET 30 V, 5.7 A"],
+ d:["N-Kanal-Trench-MOSFET im SOT-23 mit sehr kleinem Einschaltwiderstand: VDS 30 V, ID 5,7 A, VGS ±12 V, VGS(th) 0,65–1,45 V (typ. 1,05 V), RDS(on) typ. 18 mΩ bei 10 V, 19 mΩ bei 4,5 V, max. 48 mΩ bei 2,5 V – voll durchsteuerbar mit 3,3-V-Logik. Ptot 1,4 W. Nachfolger des abgekündigten AO3400.",
+    "N-channel trench MOSFET in SOT-23 with very low on-resistance: VDS 30 V, ID 5.7 A, VGS ±12 V, VGS(th) 0.65–1.45 V (typ 1.05 V), RDS(on) typ 18 mΩ at 10 V, 19 mΩ at 4.5 V, max 48 mΩ at 2.5 V – fully driven by 3.3 V logic. Ptot 1.4 W. Successor of the obsolete AO3400."],
+ u:["Low-Side-Lastschalter und PWM an Mikrocontrollern (LED-Streifen, kleine Motoren, Magnetventile), Akku-Geräte",
+    "Low-side load switch and PWM from microcontrollers (LED strips, small motors, solenoids), battery devices"],
+ f:{1:"Gate§Gate",2:"Source§Source",3:"Drain§Drain"}},
+{id:"AO3401",v:{n:"Alpha & Omega AO3401 (Rev 6.1, February 2024)",q:"https://www.aosmd.com/res/datasheets/AO3401.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOT-23",sym:"pmos",
+ p:"G|S|D",
+ tr:{vth:-0.9,rds:0.041,vgs:-10,id:-4,vds:-30,pd:1.4},
+ t:["P-Kanal-MOSFET −30 V, 4 A","P-channel MOSFET −30 V, 4 A"],
+ d:["P-Kanal-Trench-MOSFET im SOT-23: VDS −30 V, ID −4 A, VGS ±12 V, VGS(th) −0,5 bis −1,3 V (typ. −0,9 V), RDS(on) typ. 41 mΩ bei −10 V, 47 mΩ bei −4,5 V, max. 85 mΩ bei −2,5 V, Ptot 1,4 W. Typischer P-Kanal-Partner des AO3400A; auch als AO3401A erhältlich.",
+    "P-channel trench MOSFET in SOT-23: VDS −30 V, ID −4 A, VGS ±12 V, VGS(th) −0.5 to −1.3 V (typ −0.9 V), RDS(on) typ 41 mΩ at −10 V, 47 mΩ at −4.5 V, max 85 mΩ at −2.5 V, Ptot 1.4 W. Typical P-channel partner of the AO3400A; also available as AO3401A."],
+ u:["High-Side-Lastschalter, Verpolschutz, Umschalten zwischen USB- und Akkuversorgung, Abschalten von Baugruppen",
+    "High-side load switch, reverse-polarity protection, switching between USB and battery supply, power-gating subcircuits"],
+ f:{1:"Gate§Gate",2:"Source§Source",3:"Drain§Drain"}},
+{id:"IRLML2502",v:{n:"International Rectifier/Infineon IRLML2502PbF-1 (2014-10-28)",q:"https://docs.rs-online.com/0e13/0900766b81603b9f.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOT-23",sym:"nmos",
+ p:"G|S|D",
+ tr:{vth:0.9,rds:0.035,vgs:4.5,id:4.2,vds:20,pd:1.25},
+ t:["N-Kanal-MOSFET 20 V, 4,2 A (Logikpegel)","N-channel MOSFET 20 V, 4.2 A (logic level)"],
+ d:["HEXFET-N-Kanal-MOSFET im SOT-23 (Micro3) für Logikpegel: VDS 20 V, ID 4,2 A, VGS ±12 V, VGS(th) 0,6–1,2 V, RDS(on) typ. 35 mΩ / max. 45 mΩ bei 4,5 V, typ. 50 mΩ bei 2,5 V, Ptot 1,25 W.",
+    "HEXFET N-channel logic-level MOSFET in SOT-23 (Micro3): VDS 20 V, ID 4.2 A, VGS ±12 V, VGS(th) 0.6–1.2 V, RDS(on) typ 35 mΩ / max 45 mΩ at 4.5 V, typ 50 mΩ at 2.5 V, Ptot 1.25 W."],
+ u:["Low-Side-Schalter direkt an 3,3-V- und 5-V-Mikrocontrollern (LEDs, Motoren, Relais), Akkugeräte",
+    "Low-side switch driven directly by 3.3 V and 5 V microcontrollers (LEDs, motors, relays), battery devices"],
+ f:{1:"Gate§Gate",2:"Source§Source",3:"Drain§Drain"}},
+{id:"IRLML6401",v:{n:"International Rectifier IRLML6401 (PD-93756B)",q:"https://static.datasheets.com/doc/29718265-international-rectifier-irlml6401tr-ds.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOT-23",sym:"pmos",
+ p:"G|S|D",
+ tr:{vth:-0.55,rds:0.05,vgs:-4.5,id:-4.3,vds:-12,pd:1.3},
+ t:["P-Kanal-MOSFET −12 V, 4,3 A","P-channel MOSFET −12 V, 4.3 A"],
+ d:["HEXFET-P-Kanal-MOSFET im SOT-23 (Micro3), schon ab 1,8 V Gatespannung spezifiziert: VDS −12 V, ID −4,3 A, VGS ±8 V, VGS(th) −0,40 bis −0,95 V (typ. −0,55 V), RDS(on) max. 50 mΩ bei −4,5 V, 85 mΩ bei −2,5 V, 125 mΩ bei −1,8 V, Ptot 1,3 W.",
+    "HEXFET P-channel MOSFET in SOT-23 (Micro3), rated from 1.8 V gate drive: VDS −12 V, ID −4.3 A, VGS ±8 V, VGS(th) −0.40 to −0.95 V (typ −0.55 V), RDS(on) max 50 mΩ at −4.5 V, 85 mΩ at −2.5 V, 125 mΩ at −1.8 V, Ptot 1.3 W."],
+ u:["High-Side-Lastschalter in 3,3-V- und Akkuschaltungen (1 Li-Ion-Zelle), Verpolschutz, Lastmanagement in Kleingeräten",
+    "High-side load switch in 3.3 V and battery circuits (single Li-ion cell), reverse-polarity protection, load management in portable devices"],
+ f:{1:"Gate§Gate",2:"Source§Source",3:"Drain§Drain"}},
+{id:"AO4410",v:{n:"Alpha & Omega Semiconductor AO4410 (Rev 1, Jan 2004)",q:"https://xdevs.com/doc/_Datasheets/ALPHA_OMEGA/ao4410.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOIC-8",sym:"nmos",
+ p:"S|S|S|G|D|D|D|D",
+ tr:{vth:1.1,rds:0.0052,vgs:4.5,id:18,vds:30,pd:3},   // VGS(th) 0,8/1,1/1,5 V; RDS(on) typ 5,2 mΩ @4,5 V (4,7 mΩ @10 V); ID 18 A @TA=25 °C; PD 3 W
+ t:["N-Kanal-MOSFET 30 V, 18 A (SOIC-8)","N-channel MOSFET 30 V, 18 A (SOIC-8)"],
+ d:["Trench-MOSFET im SOIC-8 mit sehr kleinem Einschaltwiderstand: typ. 4,7 mΩ bei VGS = 10 V, 5,2 mΩ bei 4,5 V. Schaltschwelle VGS(th) 0,8–1,5 V, damit direkt an 3,3-/5-V-Logik nutzbar; VGS höchstens ±12 V. Die Pins 1–3 (Source) und 5–8 (Drain) sind jeweils intern verbunden und dienen auch der Wärmeabfuhr.",
+    "Trench MOSFET in SOIC-8 with very low on-resistance: typ. 4.7 mΩ at VGS = 10 V, 5.2 mΩ at 4.5 V. Threshold VGS(th) 0.8–1.5 V, so it can be driven directly from 3.3/5 V logic; VGS at most ±12 V. Pins 1–3 (source) and 5–8 (drain) are each connected internally and also carry heat away."],
+ u:["Low-Side-Schalter in Schaltreglern (CPU-Kernspannung im Notebook), Lasten, Motoren und LED-Streifen an Mikrocontrollern.","Low-side switch in switching regulators (notebook CPU core supply), loads, motors and LED strips driven by microcontrollers."],
+ f:{1:"Source§Source",2:"Source§Source",3:"Source§Source",4:"Gate§Gate",5:"Drain§Drain",6:"Drain§Drain",7:"Drain§Drain",8:"Drain§Drain"}},
+{id:"AO4407A",v:{n:"Alpha & Omega Semiconductor AO4407A (Rev. 11.1, March 2024)",q:"https://www.aosmd.com/res/datasheets/AO4407A.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOIC-8",sym:"pmos",
+ p:"S|S|S|G|D|D|D|D",
+ tr:{vth:2.3,rds:0.010,vgs:10,id:12,vds:30,pd:3.1},   // P-Kanal, Beträge: VGS(th) −1,7/−2,3/−3 V; RDS(on) typ 10 mΩ @−10 V (8,5 mΩ @−20 V); ID −12 A; PD 3,1 W
+ t:["P-Kanal-MOSFET −30 V, −12 A (SOIC-8)","P-channel MOSFET −30 V, −12 A (SOIC-8)"],
+ d:["P-Kanal-Trench-MOSFET im SOIC-8: RDS(on) typ. 10 mΩ bei VGS = −10 V (höchstens 17 mΩ bei −6 V), VGS(th) −1,7 bis −3 V, Gate bis ±25 V belastbar. Source an die positive Versorgung, eingeschaltet wird mit Gate unter Source. Nachfolger des AO4407 mit gleicher Pinbelegung.",
+    "P-channel trench MOSFET in SOIC-8: RDS(on) typ. 10 mΩ at VGS = −10 V (max. 17 mΩ at −6 V), VGS(th) −1.7 to −3 V, gate rated ±25 V. Source goes to the positive supply; it turns on when the gate is pulled below the source. Successor of the AO4407 with the same pinout."],
+ u:["High-Side-Lastschalter, Verpolschutz und Akku-Abschaltung, PWM-Stufen.","High-side load switch, reverse-polarity and battery protection, PWM stages."],
+ f:{1:"Source (an +V)§Source (to +V)",2:"Source (an +V)§Source (to +V)",3:"Source (an +V)§Source (to +V)",4:"Gate§Gate",5:"Drain§Drain",6:"Drain§Drain",7:"Drain§Drain",8:"Drain§Drain"}},
+{id:"IRLZ44N",v:{n:"Infineon/IR IRLZ44NPbF (PD-94831)",q:"https://www.infineon.com/dgdl/irlz44npbf.pdf?fileId=5546d462533600a40153567217c32725",d:"2026-12-03"},s:"mod",c:"fet",pk:"TO-220",sym:"nmos",
+ p:"G|D|S",tab:"D",
+ tr:{vth:1.5,rds:0.025,vgs:5,id:47,vds:55,pd:110},   // VGS(th) 1,0–2,0 V (kein typ.); RDS(on) max 22 mΩ @10 V, 25 mΩ @5 V, 35 mΩ @4 V; ID 47 A @TC=25 °C; PD 110 W
+ t:["N-Kanal-Logic-Level-MOSFET 55 V, 47 A","N-channel logic-level MOSFET 55 V, 47 A"],
+ d:["HEXFET-Leistungs-MOSFET für Logikpegel: schon mit VGS = 5 V höchstens 25 mΩ (22 mΩ bei 10 V), VGS(th) 1–2 V, VGS höchstens ±16 V. Gate-Ladung bis 48 nC. Kühlfahne = Drain.",
+    "HEXFET power MOSFET for logic-level drive: max. 25 mΩ already at VGS = 5 V (22 mΩ at 10 V), VGS(th) 1–2 V, VGS at most ±16 V. Gate charge up to 48 nC. Tab = drain."],
+ u:["Motoren, Magnetventile, LED-Streifen und Heizungen direkt am 5-V-Mikrocontroller (Arduino) schalten.","Switching motors, solenoids, LED strips and heaters directly from a 5 V microcontroller (Arduino)."],
+ f:{1:"Gate§Gate",2:"Drain (auch Kühlfahne)§Drain (also tab)",3:"Source§Source"}},
+{id:"IRF510",v:{n:"Vishay IRF510 (Dok. 91015, Rev. D, 02-Aug-2021)",q:"https://www.vishay.com/docs/91015/irf510.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"TO-220",sym:"nmos",
+ p:"G|D|S",tab:"D",
+ tr:{vth:3,rds:0.54,vgs:10,id:5.6,vds:100,pd:43},   // VGS(th) 2,0–4,0 V (kein typ.); RDS(on) max 0,54 Ω @10 V; ID 5,6 A @TC=25 °C; PD 43 W
+ t:["N-Kanal-MOSFET 100 V, 5,6 A","N-channel MOSFET 100 V, 5.6 A"],
+ d:["Klassischer Leistungs-MOSFET der dritten Generation: 100 V, 5,6 A, RDS(on) höchstens 0,54 Ω bei VGS = 10 V, VGS(th) 2–4 V (braucht etwa 10 V am Gate, kein Logikpegel-Typ), Gate-Ladung höchstens 8,3 nC. Kühlfahne = Drain.",
+    "Classic third-generation power MOSFET: 100 V, 5.6 A, RDS(on) max. 0.54 Ω at VGS = 10 V, VGS(th) 2–4 V (needs about 10 V on the gate, not a logic-level part), gate charge max. 8.3 nC. Tab = drain."],
+ u:["Schaltstufen und Netzteile, beliebt als HF-Endstufe in Amateurfunk-Bausätzen (z. B. QRP-Sender).","Switching stages and power supplies, popular as RF power amplifier in ham radio kits (e.g. QRP transmitters)."],
+ f:{1:"Gate§Gate",2:"Drain (auch Kühlfahne)§Drain (also tab)",3:"Source§Source"}},
+{id:"IRF4905",v:{n:"Infineon IRF4905PbF (Rev. 2.1, 2026-04-08)",q:"https://www.infineon.com/dgdl/irf4905pbf.pdf?fileId=5546d462533600a4015355e32165197c",d:"2026-12-03"},s:"mod",c:"fet",pk:"TO-220",sym:"pmos",
+ p:"G|D|S",tab:"D",
+ tr:{vth:3,rds:0.02,vgs:10,id:74,vds:55,pd:200},   // P-Kanal, Beträge: VGS(th) −2,0 bis −4,0 V (kein typ.); RDS(on) max 20 mΩ @−10 V; ID −74 A @TC=25 °C; PD 200 W
+ t:["P-Kanal-MOSFET −55 V, −74 A","P-channel MOSFET −55 V, −74 A"],
+ d:["Leistungsstarker P-Kanal-HEXFET: RDS(on) höchstens 20 mΩ bei VGS = −10 V, VGS(th) −2 bis −4 V, VGS höchstens ±20 V, Verlustleistung bis 200 W (mit Kühlkörper). Source an die positive Versorgung. Kühlfahne = Drain.",
+    "Rugged P-channel HEXFET: RDS(on) max. 20 mΩ at VGS = −10 V, VGS(th) −2 to −4 V, VGS at most ±20 V, dissipation up to 200 W (with heatsink). Source goes to the positive supply. Tab = drain."],
+ u:["High-Side-Schalter, Verpolschutz, Akku-Trennschalter, H-Brücken (oben) bis etwa 50 V.","High-side switch, reverse-polarity protection, battery disconnect, H-bridges (upper side) up to about 50 V."],
+ f:{1:"Gate§Gate",2:"Drain (auch Kühlfahne)§Drain (also tab)",3:"Source (an +V)§Source (to +V)"}},
+{id:"REF01",s:"mod",c:"vreg",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Analog Devices REF01/REF02/REF03 (Rev. L)",q:"https://www.analog.com/en/products/ref01.html",d:"2026-12-03"},
+ p:"NC|VIN|TEMP|GND|TRIM|VOUT|NC|NC",
+ e:[["REFERENZ 10 V§REFERENCE 10 V",["VIN","TRIM"],["VOUT","TEMP"]]],
+ an:{VIN:[0,36,15,"V",0,"VIN§VIN"],T:[-40,85,25,"°C",0,"Temperatur§Temperature"]},
+ ao:{VOUT:[0,10.5,"V",0,"VOUT§VOUT"],TEMP:[0,1,"V",0,"TEMP§TEMP"]},
+ f:{1:"Nicht angeschlossen (offen lassen oder an Masse)§No connection (leave open or tie to ground)",
+    2:"Versorgungseingang 12–36 V§Supply input 12–36 V",
+    3:"Temperaturausgang: ≈ 580 mV bei 25 °C, +1,96 mV/°C§Temperature output: ≈ 580 mV at 25 °C, +1.96 mV/°C",
+    4:"Masse§Ground",
+    5:"Feinabgleich: Schleifer eines 10-kΩ-Potis zwischen VOUT und GND, ±3 %§Trim: wiper of a 10 kΩ pot between VOUT and GND, ±3 %",
+    6:"Referenzausgang 10,000 V (bis 10 mA)§Reference output 10.000 V (up to 10 mA)",
+    7:"Nicht angeschlossen (offen lassen oder an Masse)§No connection (leave open or tie to ground)",
+    8:"Nicht angeschlossen (offen lassen oder an Masse)§No connection (leave open or tie to ground)"},
+ t:["10-V-Präzisionsreferenz","10 V precision reference"],
+ d:["Serien-Spannungsreferenz mit 10,000 V am Ausgang (A-Grad ±0,3 %, Temperaturkoeffizient bis 8,5 ppm/°C), Eingang 12–36 V, Ausgangsstrom bis 10 mA, Ruhestrom 1 mA. TRIM gleicht um ±3 % ab, TEMP liefert eine temperaturabhängige Spannung. Geschwister: REF02 (5 V) und REF03 (2,5 V).",
+    "Series voltage reference with 10.000 V output (A grade ±0.3 %, temperature coefficient down to 8.5 ppm/°C), input 12–36 V, output current up to 10 mA, quiescent current 1 mA. TRIM adjusts by ±3 %, TEMP gives a temperature-dependent voltage. Siblings: REF02 (5 V) and REF03 (2.5 V)."],
+ u:["Referenz für A/D- und D/A-Wandler, Kalibrierquellen, Messgeräte.","Reference for A/D and D/A converters, calibration sources, instruments."]},
+{id:"LM4040",s:"mod",c:"vreg",pk:"TO-92",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Texas Instruments LM4040-N (SNOS633N)",q:"https://www.ti.com/lit/gpn/lm4040-n",d:"2026-12-03"},
+ p:"NC|CATHODE|ANODE",
+ e:[["SPANNUNGSREFERENZ§SHUNT REFERENCE",["ANODE"],["CATHODE"],["VR 2,500 V§VR 2.500 V"]]],
+ an:{"V+":[0,30,12,"V",0,"V+ (über RS)§V+ (via RS)"],RS:[220,1e5,4700,"Ω",1,"RS (Vorwiderstand)§RS (series resistor)"]},
+ ao:{CATHODE:[0,30,"V",0,"VR§VR"],IR:[0,20,"mA",0,"Kathodenstrom§Cathode current"]},
+ f:{1:"Offen lassen oder an ANODE (nicht belegt)§Leave open or tie to ANODE (not used)",
+    2:"Kathode: Referenzspannung 2,5 V, über Vorwiderstand speisen (60 µA–15 mA)§Cathode: 2.5 V reference voltage, feed via series resistor (60 µA–15 mA)",
+    3:"Anode, meist Masse§Anode, usually ground"},
+ t:["Spannungsreferenz 2,5 V (Querregler)","2.5 V shunt voltage reference"],
+ d:["Präzise „Z-Diode“ mit fester Spannung: 2,500 V (auch 2,048/3/4,096/5/8,192/10 V), Toleranz A-Grad ±0,1 %, höchstens 100 ppm/°C. Strom 60 µA bis 15 mA über einen Vorwiderstand RS; kein Ausgangskondensator nötig. Hier die TO-92-Bauform (Pin 1 unbelegt), meist im SOT-23.",
+    "Precision fixed-voltage \"zener\": 2.500 V (also 2.048/3/4.096/5/8.192/10 V), A grade ±0.1 %, at most 100 ppm/°C. Current 60 µA to 15 mA through a series resistor RS; no output capacitor needed. Shown in TO-92 (pin 1 unused), usually used in SOT-23."],
+ u:["Referenz für A/D-Wandler und Mikrocontroller, Spannungsüberwachung.","Reference for A/D converters and microcontrollers, voltage monitoring."]},
+{id:"LM4041",s:"mod",c:"vreg",pk:"SOT-23",b:{d:"2026-12-03",s:"block"},
+ v:{n:"Texas Instruments LM4041-N (SNOS641I)",q:"https://www.ti.com/lit/gpn/lm4041-n",d:"2026-12-03"},
+ p:"FB|CATHODE|ANODE",
+ e:[["SPANNUNGSREFERENZ§SHUNT REFERENCE",["FB","ANODE"],["CATHODE"],["VREF 1,233 V§VREF 1.233 V"]]],
+ an:{"V+":[1.5,15,12,"V",0,"V+ (über Vorwiderstand)§V+ (via series resistor)"],R1:[1e3,1e6,3.3e4,"Ω",1,"R1 (CATHODE–FB)§R1 (CATHODE–FB)"],R2:[1e3,1e6,1e4,"Ω",1,"R2 (FB–ANODE)§R2 (FB–ANODE)"]},
+ ao:{CATHODE:[0,15,"V",0,"VKA§VKA"],FB:[0,1.5,"V",0,"VFB§VFB"]},
+ f:{1:"Rückführung: Teiler von der Kathode, regelt auf 1,233 V gegenüber ANODE§Feedback: divider from the cathode, regulates to 1.233 V with respect to ANODE",
+    2:"Kathode: Querregler-Ausgang 1,24–10 V, über Vorwiderstand speisen (60 µA–12 mA)§Cathode: shunt output 1.24–10 V, feed via series resistor (60 µA–12 mA)",
+    3:"Anode, meist Masse§Anode, usually ground"},
+ t:["Einstellbare Spannungsreferenz (Querregler)","Adjustable shunt voltage reference"],
+ d:["Kleiner Bruder des TL431 für niedrige Spannungen: Mit einem Teiler R1/R2 an FB einstellbar von 1,24 bis 10 V, VKA ≈ 1,233 V · (1 + R1/R2); Strom 60 µA bis 12 mA über einen Vorwiderstand. Die ADJ-Version gibt es im SOT-23 und SC70; als feste 1,225-V-Version LM4041-1.2 auch im TO-92.",
+    "Little brother of the TL431 for low voltages: adjustable from 1.24 to 10 V with an R1/R2 divider at FB, VKA ≈ 1.233 V · (1 + R1/R2); current 60 µA to 12 mA through a series resistor. The ADJ version comes in SOT-23 and SC70; the fixed 1.225 V LM4041-1.2 also in TO-92."],
+ u:["Referenz für 3,3-V-Systeme, einstellbare Schwellen, Akku-Überwachung.","Reference for 3.3 V systems, adjustable thresholds, battery monitoring."]},
+{id:"1N4148",s:"mod",c:"diode",pk:"DO-35",sym:"diode",
+ v:{n:"Vishay 1N4148 (Dok. 81857, Rev. 1.6)",q:"https://www.vishay.com/docs/81857/1n4148.pdf",d:"2026-12-03"},
+ p:"A|K",
+ tr:{vf:0.75,if:0.01,ifmax:0.3,vr:100,trr:4e-9},
+ f:{1:"Anode§Anode",2:"Kathode (Ring)§Cathode (band)"},
+ t:["Schnelle Kleinsignaldiode","Fast small-signal diode"],
+ d:["Die Standard-Kleinsignaldiode aus Silizium im Glasgehäuse DO-35: 100 V Sperrspannung (75 V dauernd), 300 mA Durchlassstrom, Durchlassspannung etwa 0,75 V bei 10 mA (max. 1 V), Sperrverzögerung max. 4 ns, Kapazität max. 4 pF. Elektrisch gleichwertig mit der älteren 1N914. Der schwarze Ring markiert die Kathode.",
+    "The standard silicon small-signal diode in a DO-35 glass package: 100 V reverse voltage (75 V continuous), 300 mA forward current, forward voltage about 0.75 V at 10 mA (max. 1 V), reverse recovery max. 4 ns, capacitance max. 4 pF. Electrically equivalent to the older 1N914. The black band marks the cathode."],
+ u:["Schutzdiode an Relais und Eingängen, Logik mit Dioden, Signalgleichrichtung, Temperaturfühler, Pegelbegrenzung.","Flyback diode for relays, input protection, diode logic, signal rectification, temperature sensing, clamping."]},
+{id:"BAT54",s:"mod",c:"diode",pk:"SOT-23",sym:"schottky",
+ v:{n:"onsemi BAT54L (BAT54LT1/D Rev. 18); Varianten: Diodes Inc. BAT54/A/C/S (DS11005 Rev. 35-2)",q:"https://www.onsemi.com/download/data-sheet/pdf/bat54lt1-d.pdf",d:"2026-12-03"},
+ p:"A|NC|K",
+ tr:{vf:0.35,if:0.01,ifmax:0.2,vr:30,trr:5e-9},
+ f:{1:"Anode§Anode",2:"Nicht angeschlossen§Not connected",3:"Kathode§Cathode"},
+ t:["Schottky-Kleinsignaldiode SOT-23","Small-signal Schottky diode, SOT-23"],
+ d:["Schottkydiode für 30 V und 200 mA im SOT-23: Durchlassspannung typ. 0,35 V bei 10 mA (0,24 V max. bei 0,1 mA), Sperrverzögerung max. 5 ns, Kapazität max. 10 pF. Die Grundversion hat eine Diode (Anode Pin 1, Kathode Pin 3, Pin 2 frei). Varianten im selben Gehäuse: BAT54A zwei Dioden mit gemeinsamer Anode an Pin 3, BAT54C gemeinsame Kathode an Pin 3, BAT54S zwei Dioden in Reihe (Pin 1 Anode, Pin 3 Mitte, Pin 2 Kathode, wie BAV99). Aufdruck z. B. „JV3“ (onsemi) bzw. KL1/KL2/KL3/KL4 für BAT54/A/C/S (Diodes Inc.).",
+    "30 V, 200 mA Schottky diode in SOT-23: forward voltage typ. 0.35 V at 10 mA (0.24 V max. at 0.1 mA), reverse recovery max. 5 ns, capacitance max. 10 pF. The basic version holds one diode (anode pin 1, cathode pin 3, pin 2 unused). Variants in the same package: BAT54A two diodes with a common anode on pin 3, BAT54C common cathode on pin 3, BAT54S two diodes in series (pin 1 anode, pin 3 centre, pin 2 cathode, like the BAV99). Marking e.g. “JV3” (onsemi) or KL1/KL2/KL3/KL4 for BAT54/A/C/S (Diodes Inc.)."],
+ u:["Verpolschutz und Klemmung an 3,3-V-Eingängen, ODER-Verknüpfung von Versorgungen, schnelle Gleichrichtung kleiner Signale.","Reverse-polarity protection and clamping on 3.3 V inputs, OR-ing supplies, fast rectification of small signals."]},
+{id:"BAV99",s:"mod",c:"diode",pk:"SOT-23",sym:"diode",
+ v:{n:"onsemi BAV99L (BAV99LT1/D Rev. 14)",q:"https://www.onsemi.com/download/data-sheet/pdf/bav99lt1-d.pdf",d:"2026-12-03"},
+ p:"A1|K2|K1A2",
+ tr:{vf:0.7,if:0.01,ifmax:0.215,vr:100,trr:6e-9},
+ f:{1:"Anode der Diode 1§Anode of diode 1",2:"Kathode der Diode 2§Cathode of diode 2",3:"Mittelanschluss: Kathode der Diode 1 und Anode der Diode 2§Centre tap: cathode of diode 1 and anode of diode 2"},
+ t:["Doppel-Schaltdiode in Reihe","Dual series switching diode"],
+ d:["Zwei 1N4148-ähnliche Siliziumdioden in Reihe im SOT-23, je 100 V und 215 mA: Durchlassspannung typ. etwa 0,7 V bei 10 mA (max. 0,855 V), Sperrverzögerung max. 6 ns, Kapazität max. 1,5 pF. Der Mittelanschluss (Pin 3) ist Kathode der einen und Anode der anderen Diode. Aufdruck „A7“.",
+    "Two 1N4148-like silicon diodes in series in SOT-23, each 100 V and 215 mA: forward voltage about 0.7 V typ. at 10 mA (max. 0.855 V), reverse recovery max. 6 ns, capacitance max. 1.5 pF. The centre pin (pin 3) is the cathode of one and the anode of the other diode. Marking “A7”."],
+ u:["Schutz eines Eingangs gegen beide Versorgungen (Pin 1 an GND, Pin 2 an VCC, Pin 3 am Signal), Spannungsverdoppler, Begrenzer.","Protecting an input against both rails (pin 1 to GND, pin 2 to VCC, pin 3 to the signal), voltage doublers, limiters."]},
+{id:"1N4007",s:"mod",c:"diode",pk:"DO-41",sym:"diode",
+ v:{n:"Vishay 1N4001 thru 1N4007 (Dok. 88503, Rev. 29-Apr-2020)",q:"https://www.vishay.com/docs/88503/1n4001.pdf",d:"2026-12-03"},
+ p:"A|K",
+ tr:{vf:0.92,if:1,ifmax:1,vr:1000,trr:2e-6},   // trr: Richtwert, im Datenblatt nicht angegeben (Standard-Gleichrichter)
+ f:{1:"Anode§Anode",2:"Kathode (Ring)§Cathode (band)"},
+ t:["Gleichrichterdiode 1 A, 1000 V","1 A, 1000 V rectifier diode"],
+ d:["Der Standard-Gleichrichter im Gehäuse DO-41: 1 A Dauerstrom, 30 A Stoßstrom (8,3 ms), Durchlassspannung etwa 0,9 V typ. (max. 1,1 V) bei 1 A. Die Reihe 1N4001 bis 1N4007 unterscheidet sich nur in der Sperrspannung: 50, 100, 200, 400, 600, 800 und 1000 V; meist nimmt man gleich die 1N4007. Langsame Standarddiode, nicht für Schaltregler. Der Ring markiert die Kathode.",
+    "The standard rectifier in a DO-41 package: 1 A continuous, 30 A surge (8.3 ms), forward voltage about 0.9 V typ. (max. 1.1 V) at 1 A. The 1N4001 to 1N4007 series differs only in reverse voltage: 50, 100, 200, 400, 600, 800 and 1000 V; usually the 1N4007 is used for everything. Slow standard-recovery diode, not for switching regulators. The band marks the cathode."],
+ u:["Netzgleichrichter, Verpolschutz, Freilaufdiode an Relais und Motoren.","Mains rectifiers, reverse-polarity protection, flyback diode for relays and motors."]},
+{id:"1N5819",s:"mod",c:"diode",pk:"DO-41",sym:"schottky",
+ v:{n:"Vishay 1N5817, 1N5818, 1N5819 (Dok. 88525, Rev. 01-Jul-2020)",q:"https://www.vishay.com/docs/88525/1n5817.pdf",d:"2026-12-03"},
+ p:"A|K",
+ tr:{vf:0.5,if:1,ifmax:1,vr:40,trr:0},   // Schottky: keine Sperrverzögerung angegeben
+ f:{1:"Anode§Anode",2:"Kathode (Ring)§Cathode (band)"},
+ t:["Schottky-Gleichrichter 1 A, 40 V","1 A, 40 V Schottky rectifier"],
+ d:["Schottkydiode im Gehäuse DO-41: 1 A Dauerstrom, 25 A Stoßstrom, Durchlassspannung etwa 0,5 V typ. (max. 0,6 V) bei 1 A, ohne Sperrverzögerung. Die Reihe unterscheidet sich in Sperrspannung und Durchlassspannung: 1N5817 20 V/0,45 V, 1N5818 30 V/0,55 V, 1N5819 40 V/0,6 V (max. bei 1 A). Höherer Sperrstrom als eine Siliziumdiode (max. 1 mA bei 25 °C). Der Ring markiert die Kathode.",
+    "Schottky diode in a DO-41 package: 1 A continuous, 25 A surge, forward voltage about 0.5 V typ. (max. 0.6 V) at 1 A, no reverse recovery. The series differs in reverse and forward voltage: 1N5817 20 V/0.45 V, 1N5818 30 V/0.55 V, 1N5819 40 V/0.6 V (max. at 1 A). Higher leakage than a silicon diode (max. 1 mA at 25 °C). The band marks the cathode."],
+ u:["Freilaufdiode in Schaltreglern (z. B. MC34063), Verpolschutz mit wenig Spannungsverlust, ODER-Verknüpfung von Versorgungen.","Catch diode in switching regulators (e.g. MC34063), low-loss reverse-polarity protection, OR-ing supplies."]},
+{id:"SS12",s:"mod",c:"diode",pk:"SMA",sym:"schottky",
+ v:{n:"Vishay SS12 thru SS16 (Dok. 88746, Rev. 23-Apr-2020)",q:"https://www.vishay.com/docs/88746/ss12.pdf",d:"2026-12-03"},
+ p:"A|K",
+ tr:{vf:0.45,if:1,ifmax:1,vr:20,trr:0},   // Schottky: keine Sperrverzögerung angegeben
+ f:{1:"Anode§Anode",2:"Kathode (Ring)§Cathode (band)"},
+ t:["SMD-Schottky-Gleichrichter 1 A","1 A SMD Schottky rectifier"],
+ d:["Schottkydiode im SMD-Gehäuse SMA (DO-214AC): 1 A Dauerstrom, 40 A Stoßstrom, Durchlassspannung etwa 0,45 V typ. (max. 0,5 V) bei 1 A. Die Reihe SS12 bis SS16 hat 20, 30, 40, 50 und 60 V Sperrspannung (SS15/SS16: max. 0,75 V); sehr verbreitet ist die SS14 mit 40 V als SMD-Gegenstück zur 1N5819. Aufdruck S2 bis S6, der Strich markiert die Kathode.",
+    "Schottky diode in the SMA (DO-214AC) SMD package: 1 A continuous, 40 A surge, forward voltage about 0.45 V typ. (max. 0.5 V) at 1 A. The SS12 to SS16 series covers 20, 30, 40, 50 and 60 V reverse voltage (SS15/SS16: max. 0.75 V); the 40 V SS14 is very common as the SMD counterpart of the 1N5819. Marking S2 to S6, the bar marks the cathode."],
+ u:["Verpolschutz und Versorgungs-ODER auf SMD-Platinen (z. B. USB-Boards), Freilaufdiode in kleinen Schaltreglern.","Reverse-polarity protection and supply OR-ing on SMD boards (e.g. USB boards), catch diode in small switching regulators."]},
+{id:"1N5408",s:"mod",c:"diode",pk:"DO-201AD",sym:"diode",
+ v:{n:"Vishay 1N5400 thru 1N5408 (Dok. 88516, Rev. 19-Dec-2025)",q:"https://www.vishay.com/docs/88516/1n5400.pdf",d:"2026-12-03"},
+ p:"A|K",
+ tr:{vf:0.95,if:3,ifmax:3,vr:1000,trr:2e-6},   // trr: Richtwert, im Datenblatt nicht angegeben (Standard-Gleichrichter)
+ f:{1:"Anode§Anode",2:"Kathode (Ring)§Cathode (band)"},
+ t:["Gleichrichterdiode 3 A, 1000 V","3 A, 1000 V rectifier diode"],
+ d:["Der große Bruder der 1N4007 im dickeren Gehäuse DO-201AD: 3 A Dauerstrom, 200 A Stoßstrom, Durchlassspannung etwa 0,95 V typ. (max. 1,2 V) bei 3 A. Die Reihe 1N5400 bis 1N5408 deckt 50 bis 1000 V ab (1N5400 50 V, 1N5401 100 V, 1N5402 200 V, … 1N5406 600 V, 1N5407 800 V, 1N5408 1000 V). Langsame Standarddiode; der Ring markiert die Kathode.",
+    "The big brother of the 1N4007 in the larger DO-201AD package: 3 A continuous, 200 A surge, forward voltage about 0.95 V typ. (max. 1.2 V) at 3 A. The 1N5400 to 1N5408 series covers 50 to 1000 V (1N5400 50 V, 1N5401 100 V, 1N5402 200 V, … 1N5406 600 V, 1N5407 800 V, 1N5408 1000 V). Slow standard-recovery diode; the band marks the cathode."],
+ u:["Netzteil-Gleichrichter für einige Ampere, Verpolschutz, Freilaufdiode an größeren Lasten.","Power-supply rectifiers for a few amps, reverse-polarity protection, flyback diode for larger loads."]},
 {id:"MAX232",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments MAX232 (SLLS047N)",q:"https://www.ti.com/lit/gpn/max232",d:"2026-12-03"},s:"mod",c:"lvl",p:"C1+|VS+|C1−|C2+|C2−|VS−|T2OUT|R2IN|R2OUT|T2IN|T1IN|R1OUT|R1IN|T1OUT|GND|VCC",
  e:[["LADUNGSPUMPE§CHARGE PUMP",["C1+","C1−","C2+","C2−"],["VS+","VS−"]],["SENDER§DRIVER",["T1IN"],["!T1OUT"]],["SENDER§DRIVER",["T2IN"],["!T2OUT"]],["EMPFÄNGER§RECEIVER",["R1IN"],["!R1OUT"]],["EMPFÄNGER§RECEIVER",["R2IN"],["!R2OUT"]]],
  f:{2:"Ausgang Ladungspumpe + (nur Speicherkondensator)§Positive charge-pump output (storage capacitor only)",6:"Ausgang Ladungspumpe − (nur Speicherkondensator)§Negative charge-pump output (storage capacitor only)"},
@@ -3250,6 +3669,125 @@ DRAW["7451"]=Object.assign((g,x0,x1,yRow)=>{
 
 
 
+// ── Diskrete Halbleiter: Schaltzeichen Transistor (npn/pnp/nmos/pmos) und Diode
+// Transistor in lokalen Koordinaten: Steueranschluss (B/G) bei (−16,0), oberer Anschluss (12,−22), unterer (12,22);
+// npn oben C, unten E · pnp oben E, unten C · nmos oben D, unten S · pmos oben S, unten D
+const TR_ROLE={npn:{ctl:"B",top:"C",bot:"E"},pnp:{ctl:"B",top:"E",bot:"C"},nmos:{ctl:"G",top:"D",bot:"S"},pmos:{ctl:"G",top:"S",bot:"D"}};
+const role=s=>plain(s).replace(/\d+$/,"");
+function arrow(g,x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,b=6,w=3;
+  el("path",{d:`M${x2},${y2} L${x2-ux*b-uy*w},${y2-uy*b+ux*w} L${x2-ux*b+uy*w},${y2-uy*b-ux*w} Z`,class:"dot"},g)}
+// zeichnet das Symbol mit Transformation; nets = Netze je Rolle (data-n); gibt Weltkoordinaten der Anschlüsse je Rolle zurück
+function trSym(g,kind,cx,cy,{mx=1,my=1,rot=0}={},nets={}){
+  const R=TR_ROLE[kind],t=el("g",{transform:`translate(${cx} ${cy}) rotate(${rot}) scale(${mx} ${my})`},g);
+  const W=(pts,r)=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:"w",...(nets[r]!=null?{"data-n":nets[r]}:{})},t);
+  if(kind==="npn"||kind==="pnp"){W([[-16,0],[0,0]],R.ctl);el("line",{x1:0,y1:-11,x2:0,y2:11,class:"w","stroke-width":2.4},t);
+    W([[0,-5],[12,-13],[12,-22]],R.top);W([[0,5],[12,13],[12,22]],R.bot);
+    if(kind==="npn")arrow(t,0,5,10,11.7);else arrow(t,12,-13,2,-6.3)}
+  else{W([[-16,0],[-6,0]],R.ctl);el("line",{x1:-6,y1:-10,x2:-6,y2:10,class:"w"},t);
+    [[-12,-6],[-2.5,2.5],[6,12]].forEach(([a,b])=>el("line",{x1:0,y1:a,x2:0,y2:b,class:"w","stroke-width":2.2},t));
+    W([[0,-9],[12,-9],[12,-22]],R.top);W([[0,9],[12,9],[12,22]],R.bot);
+    const sy=kind==="nmos"?9:-9;el("polyline",{points:`0,0 12,0 12,${sy}`,class:"w",...(nets[kind==="nmos"?R.bot:R.top]!=null?{"data-n":nets[kind==="nmos"?R.bot:R.top]}:{})},t);
+    if(kind==="nmos")arrow(t,10,0,1.5,0);else arrow(t,2,0,10.5,0)}
+  const tf=([x,y])=>{x*=mx;y*=my;if(rot===-90)[x,y]=[y,-x];else if(rot===90)[x,y]=[-y,x];return [cx+x,cy+y]};
+  return {[R.ctl]:tf([-16,0]),[R.top]:tf([12,-22]),[R.bot]:tf([12,22])}}
+// Diode zwischen (x1,y1) und (x2,y2) (waagrecht oder senkrecht), Anode bei 1; Art: diode, zener, schottky
+function diodeSym(g,x1,y1,x2,y2,kind,na,nk){const hz=y1===y2,mx=(x1+x2)/2,my=(y1+y2)/2,s=hz?Math.sign(x2-x1):Math.sign(y2-y1),h=7,L=12;
+  const P=(a,b)=>hz?[mx+s*a,my+b]:[mx+b,my+s*a],pl=(pts,n,c="w")=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:c,...(n!=null?{"data-n":n}:{})},g);
+  pl([[x1,y1],P(-L/2,0)],na);pl([P(L/2,0),[x2,y2]],nk);
+  el("path",{d:`M${P(-L/2,-h).join(",")} L${P(L/2,0).join(",")} L${P(-L/2,h).join(",")} Z`,class:"gate"},g);
+  const bar=[P(L/2,-h),P(L/2,h)];
+  // Kathodenstrich als Pfad (Haken bei Z- und Schottky-Diode)
+  const pts=kind==="zener"?[P(L/2-3,-h-2),bar[0],bar[1],P(L/2+3,h+2)]:kind==="schottky"?[P(L/2-4,-h+3),P(L/2-4,-h),bar[0],bar[1],P(L/2+4,h),P(L/2+4,h-3)]:bar;
+  el("path",{d:"M"+pts.map(p=>p.join(",")).join(" L"),class:"w"},g)}
+
+// Einreihige Gehäuse mit Transistor (sym): Schaltzeichen statt Block, Leitungen senkrecht zu den Beinchen
+function rowTransistor(g,chip,names,xs,top,yb){
+  const k=chip.sym,R=TR_ROLE[k],rl=names.map(role),ci=rl.indexOf(R.ctl),nets=Object.fromEntries(rl.map((r,i)=>[r,i+1]));
+  const W=(pts,n)=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:"w","data-n":n},g);
+  if(rl.length!==3||ci<0)return false;
+  if(ci===1){const my=rl[0]===R.top?1:-1,cx=xs(1),cy=yb-44,T=trSym(g,k,cx,cy,{rot:-90,my},nets);
+    W([T[rl[1]],[xs(1),yb]],2);W([T[rl[0]],[xs(0),T[rl[0]][1]],[xs(0),yb]],1);W([T[rl[2]],[xs(2),T[rl[2]][1]],[xs(2),yb]],3)}
+  else{const mx=ci===0?1:-1,o=2-ci,my=rl[1]===R.bot?1:-1,cx=xs(1)-mx*12,cy=yb-48,T=trSym(g,k,cx,cy,{mx,my},nets);
+    W([T[rl[1]],[xs(1),yb]],2);W([T[rl[ci]],[xs(ci),T[rl[ci]][1]],[xs(ci),yb]],ci+1);
+    const t=T[rl[o]],yt=t[1]-10;W([t,[t[0],yt],[xs(o),yt],[xs(o),yb]],o+1)}
+  names.forEach((s,i)=>label(g,s,xs(i)+4,yb-5,"start",7.5,"ep"));return true}
+
+// SOT-23 (3 Pins) und SOT-23-5/6: Draufsicht, Pin 1 unten links, unten nach rechts, dann oben von rechts nach links
+function drawSot(chip,opt={}){
+  const names=pinNames(chip),n=names.length,nb=Math.ceil(n/2),nt=n-nb,pitch=n===3?80:46,M=30,bw=Math.max(170,(nb-1)*pitch+70),bh=n===3?120:110,plen=18,top=M;
+  const W=bw+2*M,Hh=bh+2*M+8,x0=M,xc=x0+bw/2,yb=top+bh,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const io=simInputs(chip),bx=i=>xc+(i-(nb-1)/2)*pitch,tx=j=>nt===1?xc:xc+((nt-1)/2-j)*pitch;   // j: 0 = rechts oben
+  const pos=i=>i<nb?{x:bx(i),y:yb,up:false}:{x:tx(i-nb),y:top,up:true};
+  el("rect",{x:x0,y:top,width:bw,height:bh,rx:4,class:"body"},g);
+  el("circle",{cx:x0+10,cy:yb-10,r:2.6,class:"dot"},g);
+  for(let i=0;i<n;i++){const p=pos(i);el("rect",{x:p.x-4,y:p.up?top-plen:yb,width:8,height:plen,class:"pin"+supCls(names[i]),"data-n":i+1},g);
+    el("text",{x:p.x,y:p.up?top-plen-5:yb+plen+12,"text-anchor":"middle",class:"pnum"},g).textContent=i+1}
+  const Wl=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn},g);
+  const rl=names.map(role);
+  if(chip.sym&&TR_ROLE[chip.sym]&&n===3){const k=chip.sym,R=TR_ROLE[k],my=rl[2]===R.top?1:-1,cx=xc-12,cy=top+bh/2,nets=Object.fromEntries(rl.map((r,i)=>[r,i+1]));
+    const T=trSym(g,k,cx,cy,{my},nets),a=T[rl[0]],b=T[rl[1]],c=T[rl[2]];
+    Wl([c,[c[0],top]],3);Wl([a,[bx(0),a[1]],[bx(0),yb]],1);Wl([b,[b[0],b[1]+10],[bx(1),b[1]+10],[bx(1),yb]],2);
+    names.forEach((s,i)=>{const p=pos(i);label(g,s,p.x+5,p.up?top+11:yb-5,"start",7.5,"ep")})}
+  else if(chip.sym==="diode"||chip.sym==="schottky"||chip.sym==="zener"){const nd=top+28,kd=chip.sym;
+    // Pin 3 oben ist der Knoten; links Diode Pin 1 → Pin 3 (Anode unten), rechts ggf. Pin 3 → Pin 2
+    Wl([[xc,top],[xc,nd]],3);
+    if(/^A/.test(rl[0])){Wl([[bx(0),yb],[bx(0),yb-24]],1);diodeSym(g,bx(0),yb-24,bx(0),nd+6,kd,1,3);Wl([[bx(0),nd+6],[bx(0),nd],[xc,nd]],3)}
+    if(/^K/.test(rl[1])&&/A/.test(names[2])){Wl([[xc,nd],[bx(1),nd],[bx(1),nd+6]],3);diodeSym(g,bx(1),nd+6,bx(1),yb-24,kd,3,2);Wl([[bx(1),yb-24],[bx(1),yb]],2)}
+    sch.dot(g,xc,nd);names.forEach((s,i)=>{const p=pos(i);label(g,s,p.x+5,p.up?top+11:yb-5,"start",7.5,"ep")})}
+  else{// Block mit Anschlussnamen an den Pins
+    const by=top+26,bb=yb-26,e=(chip.e||[])[0]||[chip.id];el("rect",{x:x0+14,y:by,width:bw-28,height:bb-by,class:"eb"},g);
+    bi(g,e[0],{x:xc,y:(by+bb)/2+3,class:"et","text-anchor":"middle"});
+    for(let i=0;i<n;i++){const p=pos(i);Wl([[p.x,p.up?top:yb],[p.x,p.up?by:bb]],i+1);label(g,names[i],p.x,p.up?by+10:bb-4,"middle",7.5,"ep")}}
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
+// Axiale Dioden (DO-35, DO-41, DO-201AD) und SMA: Gehäuse mit Kathodenring rechts, Schaltzeichen darüber
+function drawAxial(chip,opt={}){
+  const names=pinNames(chip),n=2,pk=chip.pk,smd=pk==="SMA",L=smd?70:pk==="DO-35"?60:pk==="DO-201AD"?96:80,H=smd?40:pk==="DO-35"?20:pk==="DO-201AD"?36:28;
+  const W=330,M=20,cx=W/2,yb=96,ys=40,Hh=yb+H/2+40,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const xa=M+22,xk=W-M-22;
+  el("rect",{x:xa-14,y:yb-3.5,width:14,height:7,class:"pin","data-n":1},g);el("rect",{x:xk,y:yb-3.5,width:14,height:7,class:"pin","data-n":2},g);
+  el("line",{x1:xa,y1:yb,x2:cx-L/2,y2:yb,class:"w","data-n":1},g);el("line",{x1:cx+L/2,y1:yb,x2:xk,y2:yb,class:"w","data-n":2},g);
+  el("rect",{x:cx-L/2,y:yb-H/2,width:L,height:H,rx:smd?3:H/2.6,class:pk==="DO-35"?"body glass":"body"},g);
+  el("rect",{x:cx+L/2-(smd?12:14),y:yb-H/2,width:smd?7:8,height:H,class:"band"},g);
+  // Schaltzeichen über dem Gehäuse, mit den Anschlüssen verbunden
+  el("polyline",{points:`${xa+8},${yb} ${xa+8},${ys} ${cx-30},${ys}`,class:"w","data-n":1},g);
+  el("polyline",{points:`${cx+30},${ys} ${xk-8},${ys} ${xk-8},${yb}`,class:"w","data-n":2},g);
+  sch.dot(g,xa+8,yb);sch.dot(g,xk-8,yb);diodeSym(g,cx-30,ys,cx+30,ys,chip.sym,1,2);
+  label(g,names[0],xa-7,yb-8,"middle",8,"pn");label(g,names[1],xk+7,yb-8,"middle",8,"pn");
+  el("text",{x:xa-7,y:yb+16,"text-anchor":"middle",class:"pnum"},g).textContent=1;el("text",{x:xk+7,y:yb+16,"text-anchor":"middle",class:"pnum"},g).textContent=2;
+  bi(g,"Ring = Kathode§Band = cathode",{x:cx+L/2-8,y:yb+H/2+14,class:"tabt","text-anchor":"middle"});
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
+// TO-3 (Ansicht von unten): Flansch mit zwei Befestigungslöchern, Basis und Emitter als Stifte, Gehäuse = Kollektor
+function drawTO3(chip,opt={}){
+  const names=pinNames(chip),W=360,Hh=240,cx=W/2,cy=100,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  el("path",{d:`M${cx-150},${cy} C${cx-150},${cy-40} ${cx-90},${cy-62} ${cx},${cy-80} C${cx+90},${cy-62} ${cx+150},${cy-40} ${cx+150},${cy} C${cx+150},${cy+40} ${cx+90},${cy+62} ${cx},${cy+80} C${cx-90},${cy+62} ${cx-150},${cy+40} ${cx-150},${cy} Z`,class:"tab","data-n":"case"},g);
+  el("circle",{cx:cx-118,cy,r:9,class:"hole"},g);el("circle",{cx:cx+118,cy,r:9,class:"hole"},g);
+  el("circle",{cx,cy,r:62,class:"body"},g);
+  const pB=[cx-22,cy+34],pE=[cx+22,cy+34],k=chip.sym,R=TR_ROLE[k],nets={[R.ctl]:1,E:2,C:"case"};
+  const T=trSym(g,k,cx-6,cy-8,{my:R.top==="C"?1:-1},nets);
+  const W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn},g);
+  W2([T.B,[pB[0],T.B[1]],pB],1);W2([T.E,[pE[0],T.E[1]],pE],2);W2([T.C,[T.C[0],cy-62]],"case");sch.dot(g,T.C[0],cy-62);
+  [pB,pE].forEach((p,i)=>{el("circle",{cx:p[0],cy:p[1],r:5,class:"pin","data-n":i+1},g);
+    el("text",{x:p[0],y:p[1]+19,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],p[0]+(i?9:-9),p[1]+4,i?"start":"end",8,"pn")});
+  bi(g,"Gehäuse = Kollektor (C)§Case = collector (C)",{x:cx,y:Hh-22,class:"tabt","text-anchor":"middle"});
+  bi(g,"Ansicht von unten§Bottom view",{x:cx,y:Hh-6,class:"tabt","text-anchor":"middle"});
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,2,SIM[chip.id]);
+  return svg}
+
+// SOIC-8-MOSFET (S S S G | D D D D): Source-Sammelleitung links, Drain-Sammelleitung rechts, Gate unten links
+const mosSO8=chip=>Object.assign((g,x0,x1,yRow)=>{const k=chip.sym,R=TR_ROLE[k],nm=pinNames(chip),rl=nm.map(role);
+  const cx=(x0+x1)/2,cy=(yRow(1)+yRow(2))/2,my=R.top==="S"?1:-1,T=trSym(g,k,cx,cy,{my},{S:1,G:4,D:5});
+  const W=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn},g);
+  const S=[0,1,2,3].filter(i=>rl[i]==="S"),G=rl.indexOf("G"),xs=x0+44,xd=x1-44,D=[4,5,6,7].filter(i=>rl[i]==="D");
+  S.forEach(i=>W([[x0,yRow(i)],[xs,yRow(i)]],i+1));sch.bus(g,xs,S.map(yRow),1);
+  W([[xs,yRow(S[0])],[T.S[0],yRow(S[0])],T.S],1);
+  W([[x0,yRow(G)],[T.G[0]-14,yRow(G)],[T.G[0]-14,T.G[1]],T.G],G+1);
+  D.forEach(i=>W([[x1,yRow(8-1-i)],[xd,yRow(8-1-i)]],i+1));sch.bus(g,xd,D.map(i=>yRow(7-i)),5);
+  W([T.D,[T.D[0],yRow(3)],[xd,yRow(3)]],5)},{P:56,extra:0,bw:330});
+
 // ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
 //    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
 const ROWPK=/^(TO-220|TO-92|SOT-223)/;
@@ -3268,6 +3806,11 @@ function drawRow(chip,opt={}){
   // Gehäuse
   if(pk==="TO-92")el("path",{d:`M${x0},${yb} V${top+34} A${bodyW/2},${30} 0 0 1 ${x0+bodyW},${top+34} V${yb} Z`,class:"body"},g);
   else el("rect",{x:x0,y:top,width:bodyW,height:bh,class:"body"},g);
+  // Transistor: Schaltzeichen statt Block
+  if(chip.sym&&rowTransistor(g,chip,names,xs,top,yb)){for(let i=0;i<n;i++){const x=xs(i);
+      el("rect",{x:x-3.5,y:yb,width:7,height:plen,class:"pin","data-n":i+1},g);
+      el("text",{x,y:yb+plen+13,"text-anchor":"middle",class:"pnum"},g).textContent=i+1}
+    if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);return svg}
   // Block mit Titel und Anschlussnamen unten
   const bx=x0+16,bw=bodyW-32,by=top+(pk==="TO-92"?40:16),bb=yb-26;
   el("rect",{x:bx,y:by,width:bw,height:bb-by,class:"eb"},g);
@@ -3284,6 +3827,19 @@ function drawRow(chip,opt={}){
 
 // ── Boards und Module: Draufsicht mit Stiftleisten (chip.hd = [[Kante, Anzahl, Name], …], Kanten L/R von oben, T/B von links,
 //    L2/R2/T2/B2 = innere Reihe einer Doppelleiste). Beschriftung außen, innere Reihe innen; Hauptchip (mcu), USB-Buchse (usb), Antenne (ant)
+// Pinfunktion auf Boards (Farbe von Beschriftung und Lötpunkt): Versorgung, Masse, Steuerung (Reset/Enable/Boot), Schnittstelle, Analog, digital
+const PF_CLS=[["pfg",/^GND$/,["Masse","Ground"]],["pfp",/^(5V|3V3|3\.3V|VIN|VCC|AVCC|VBUS|RAW|IOREF|AREF|VDD)\b/,["Versorgung","Power"]],
+  ["pfr",/(^|\s)~?(RST|RESET|EN|BOOT|FLASH|DTR|WAKE)\b/,["Reset/Steuerung","Reset/control"]],
+  ["pfa",/^(A\d+|ADC\d*|AIN\d*|VP|VN)\b/,["Analog","Analogue"]],
+  ["pfc",/(^|\s)(TXD?\d?|RXD?\d?|RXI|TXO|SDA|SCL|MOSI|MISO|SCK|SS|CS|CLK|CMD|SD\d|USB_D[+-]|D[+-])\b/,["Schnittstelle","Interface"]],
+  ["pfa",/(^|\s)(A\d+|ADC\d*|DAC\d*)\b/,["Analog","Analogue"]],
+  ["pfd",/./,["Digital (GPIO)","Digital (GPIO)"]]];
+const pfOf=nm=>{const t=plain(nm);return PF_CLS.find(([,re])=>re.test(t))};
+// Legende der Pinfunktionen (nur vorkommende Arten), in Zeilen umgebrochen; gibt die Höhe zurück
+function pfLegend(g,names,W,y0){const used=[...new Set(names.map(nm=>pfOf(nm)))].filter((c,i,a)=>a.findIndex(x=>x[0]===c[0])===i).sort((a,b)=>PF_CLS.indexOf(a)-PF_CLS.indexOf(b));
+  const lgW=c=>Math.max(...c[2].map(t=>t.length))*5.2+24;let x=0,r=0;
+  used.forEach(c=>{const w=lgW(c);if(x&&x+w>W-8){x=0;r++}if(g){const y=y0+6+r*16;el("rect",{x:x+6,y,width:8,height:8,class:"pad "+c[0]},g);bi(g,c[2].join("§"),{x:x+18,y:y+7.5,class:"lgt "+c[0]})}x+=w});
+  return used.length?(r+1)*16+10:0}
 function drawBoard(chip){
   const names=pinNames(chip),n=names.length,fs=8,cw=fs*MONO,P=19,G=16,pad=14;
   // Leisten als Listen von Pinindizes; breite Boards (Leisten oben/unten) im Hochformat: 90° im Uhrzeigersinn gedreht,
@@ -3304,7 +3860,8 @@ function drawBoard(chip){
   const bh=Math.max(Math.max(len("L"),len("R"),len("L2"),len("R2"))+inn("T")+inn("B")+2*pad,inn("T")+inn("B")+core+2*pad,110);
   const usbOut=(sd,o)=>usb===sd&&!S[sd]?o:0;
   const mL=out("L")+usbOut("L",10),mR=out("R")+usbOut("R",10),mT=out("T")+usbOut("T",10)+2,mB=out("B")+usbOut("B",10)+2;
-  const W=bw+mL+mR,Hh=bh+mT+mB,bx=mL,by=mT;
+  // Legende der Pinfunktionen unter dem Board (nur vorkommende), in Zeilen umgebrochen
+  const W=bw+mL+mR,lgH=pfLegend(null,names,W,0),Hh=bh+mT+mB+lgH,bx=mL,by=mT;
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   el("rect",{x:bx,y:by,width:bw,height:bh,rx:9,class:"pcb"},g);
   // freie Innenfläche
@@ -3341,18 +3898,23 @@ function drawBoard(chip){
       const cnt=h.ix.length,fr=hz?{x:pos+1,y:c0-P/2+1,width:cnt*P-2,height:P-2}:{x:c0-P/2+1,y:pos+1,width:P-2,height:cnt*P-2};
       el("rect",{...fr,rx:2,class:"hdr"},g);
       for(let j=0;j<cnt;j++){const i=h.ix[j],q=pos+P/2+j*P,x=hz?q:c0,y=hz?c0:q;
-        el("rect",{x:x-3.5,y:y-3.5,width:7,height:7,class:"pad","data-n":i+1},g);
+        el("rect",{x:x-3.5,y:y-3.5,width:7,height:7,class:"pad "+pfOf(names[i])[0],"data-n":i+1},g);
         const nm=names[i];
         if(hz){const yy=inner(sd)?(e==="T"?c0+P/2+4:c0-P/2-4):(e==="T"?by-5:by+bh+5),anc=(e==="T")!==inner(sd)?"start":"end";
-          const r=el("g",{transform:`rotate(-90 ${x} ${yy})`},g);label(r,nm,x,yy+3,anc,fs,"pn")}
+          const r=el("g",{transform:`rotate(-90 ${x} ${yy})`},g);label(r,nm,x,yy+3,anc,fs,"pn "+pfOf(nm)[0])}
         else{const xx=inner(sd)?(e==="L"?c0+P/2+4:c0-P/2-4):(e==="L"?bx-5:bx+bw+5),anc=(e==="L")===inner(sd)?"start":"end";
-          label(g,nm,xx,y+3,anc,fs,"pn")}}
+          label(g,nm,xx,y+3,anc,fs,"pn "+pfOf(nm)[0])}}
       pos+=cnt*P+G})}
+  pfLegend(g,names,W,bh+mT+mB);
   return svg}
 
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
   if(chip.hd)return drawBoard(chip);
+  if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
+  if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
+  if(chip.pk==="TO-3")return drawTO3(chip,opt);
+  if(chip.sym&&TR_ROLE[chip.sym]&&/^SOIC/.test(chip.pk||"")&&!DRAW[chip.id])DRAW[chip.id]=mosSO8(chip);
   if(ROWPK.test(chip.pk||""))return drawRow(chip,opt);
   const names=pinNames(chip),n=names.length,rows=n/2;
   const isW=wired(chip,n);
@@ -3380,14 +3942,14 @@ function drawChip(chip,opt={}){
     if(gbW)center=Math.max(center,200)}   // mehrere Gatter-Blöcke: Platz in der Mitte für die englische Kennform-Zeichnung
   const bw=Math.max(rows<=2?130:150,Math.round(lw+rw+center+22));
   const bh=rows*P+P*.5+extra+T, M=PIN_LEN+20;
-  const W=bw+2*M, Hh=bh+16;
+  const mcu=chip.c==="mcu",W=bw+2*M,lgH=mcu?pfLegend(null,names,bw+2*M,0):0,Hh=bh+16+lgH;   // Mikrocontroller: Pins nach Funktion gefärbt, Legende darunter
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"});
   const g=el("g",{},svg);
   const x0=M,x1=M+bw,y0=8,yRow=r=>y0+T+P*.75+r*P;
   const ana=!!chip.an,io=isW&&!ana?ioPins(chip):simInputs(chip);   // Chips mit Analogpins (an) laufen über SIM
   // Pins und Nummern
   for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),y=yRow(row),px=side==="L"?x0-PIN_LEN:x1,inp=io.has(i+1);
-    el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":"")+supCls(names[i]),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
+    el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":"")+supCls(names[i])+(mcu?" pf "+pfOf(names[i])[0]:""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
     el("text",{x:side==="L"?px-4:px+PIN_LEN+4,y:y+3,"text-anchor":side==="L"?"end":"start",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1}
   // Gehäuse mit Kerbe und Pin-1-Punkt
   const nr=9,cx=(x0+x1)/2;
@@ -3406,7 +3968,8 @@ function drawChip(chip,opt={}){
   // Pinnamen: über der Leitung, sonst mittig zur Pinreihe
   for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),inp=io.has(i+1),onWire=isW||used.has(i+1);
     const y=yRow(row)+(onWire?-3:fs*.35);
-    label(g,names[i],side==="L"?x0+5:x1-5,y,side==="L"?"start":"end",fs,"pn"+(inp?" inp":""),inp?{"data-p":i+1}:{})}
+    label(g,names[i],side==="L"?x0+5:x1-5,y,side==="L"?"start":"end",fs,"pn"+(inp?" inp":"")+(mcu?" "+pfOf(names[i])[0]:""),inp?{"data-p":i+1}:{})}
+  if(mcu)pfLegend(g,names,W,bh+16);
   // große Trefferflächen für antippbare Eingänge
   io.forEach(p=>{const {side,row}=pinPos(p,n),y=yRow(row),wl=plain(names[p-1]).length*fs*MONO;
     el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit","data-p":p},g)});
@@ -4213,6 +4776,40 @@ def("74HC4514",{i:L("A0,A1,A2,A3,LE,~E"),f:(I,S)=>{if(I.LE)S.v=bin(I,L("A0,A1,A2
 // 74HC4543 (TI CD74HC4543 SCHS217B): wie 4543, Eingänge D0–D3
 def("74HC4543",{i:L("D0,D1,D2,D3,LD,BI,PH"),f:(I,S)=>SIM["4543"].f({A:I.D0,B:I.D1,C:I.D2,D:I.D3,LD:I.LD,BI:I.BI,PH:I.PH},S)});
 
+// ── Jellybean-Ergänzung: Operationsverstärker, Komparatoren, Referenzen
+SIM["TL071"]=opOL([""],2e5,m=>m+1.5,(m,p)=>p-1.5,true);          // ST TL071 (Doc 2296 Rev 3): ±13,5 V bei ±15 V, 10 kΩ; AVD 200 V/mV
+SIM["LMV358"]=opOL(["1","2"],5.6e5,()=>0.02,(m,p)=>p-0.02);       // TI SBOS923I: Ausgang 20 mV an die Schienen (10 kΩ); AOL 115 dB
+SIM["RC4558"]=opOL(["1","2"],8e5,m=>m+0.9,(m,p)=>p-0.9,true);     // TI SLOS073H: ±14,1 V bei ±15 V, 10 kΩ; AVD 118 dB ≈ 800 V/mV
+SIM["OP07"]=opOL([""],4e5,m=>m+2,(m,p)=>p-2,true);                // TI SLOS099H: ±13 V bei ±15 V, 10 kΩ; AOL 400 V/mV
+// REF01 (ADI Rev. L): VOUT 10,000 V ab VIN = 12 V, darunter VIN − 2 V (Dropout 2 V); TEMP ≈ 580 mV bei 25 °C, +1,96 mV/°C
+def("REF01",{i:["VIN","T"],f:I=>({VOUT:Math.max(0,Math.min(10,I.VIN-2)),TEMP:I.VIN>=4?0.58+0.00196*(I.T-25):0})});
+// LM4040-N 2,5 V (TI SNOS633N): über RS aus V+ gespeist; unter 2,5 V sperrt sie (VR = V+, IR ≈ 0), darüber VR = 2,5 V + IR · 0,3 Ω (ZR typ.)
+def("LM4040",{i:["V+","RS"],f:I=>{if(I["V+"]<=2.5)return {CATHODE:Math.max(0,I["V+"]),IR:0};
+  const ir=(I["V+"]-2.5)/(I.RS+0.3);return {CATHODE:2.5+ir*0.3,IR:ir*1000}}});
+// LM4041-N ADJ (TI SNOS641I): VO = VREF · (1 + R1/R2) + IFB · R1, VREF = 1,240 V − 1,55 mV/V · (VO − 1,240 V) (Gl. 3, 1,233 V bei 5 V), IFB 60 nA;
+// liegt V+ unter dem Sollwert, sperrt die Referenz (VKA ≈ V+)
+def("LM4041",{i:["V+","R1","R2"],f:I=>{const k=1+I.R1/I.R2,s=k*1.24*1.00155/(1+0.00155*k)+60e-9*I.R1,v=Math.min(s,I["V+"]);
+  return {CATHODE:v,FB:s>I["V+"]?v*I.R2/(I.R1+I.R2):1.24-0.00155*(s-1.24)}}});
+// LM2903 (TI SLCS005AH): wie LM393, Open Collector (Pull-up angenommen), VOL typ. 0,15 V bei 4 mA
+def("LM2903",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={};for(const u of ["1","2"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+// LM2901 (TI SLCS006Z): wie LM339, VOL typ. 0,15 V bei 4 mA
+def("LM2901",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4IN−"],f:I=>{const o={};
+  for(const u of ["1","2","3","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+// LMV331/LMV393/LMV339 (TI SLCS136V): Open Collector (Pull-up angenommen), VSAT typ. 0,15 V
+def("LMV331",{i:["V+","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"]:0.15})});
+def("LMV393",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={};for(const u of ["1","2"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+def("LMV339",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4IN−"],f:I=>{const o={};
+  for(const u of ["1","2","3","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+// TS391 (ST DS1551): Open Collector (Pull-up angenommen), VOL typ. 0,25 V bei 4 mA; V− an Masse
+def("TS391",{i:["V+","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"]:0.25})});
+// TS3021 (ST DS4807): Gegentaktausgang, bei 5 V/4 mA VOH typ. V+ − 0,16 V, VOL typ. 0,13 V; V− an Masse
+def("TS3021",{i:["V+","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"]-0.16:0.13})});
+// TSM102 (ST, 2004): Komparatoren 1/4 Open Collector (VOL typ. 0,25 V), OPV 2/3 ohne Gegenkopplung
+// (AVD 100 V/mV, VOL 0,1 V, VOH ≈ V+ − 2 V); Referenz nicht simuliert; V− an Masse
+def("TSM102",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4IN−"],f:I=>{const o={};
+  for(const u of ["1","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.25;
+  for(const u of ["2","3"])o[u+"OUT"]=clamp(1e5*(I[u+"IN+"]-I[u+"IN−"]),0.1,I["V+"]-2);return o}});
+
 // ── Pegelwandler und Spannungsregler (Abschnitt 7)
 // TXS0108E (TI SCES642L) / TXB0108 (TI SCES643L): richtungsunabhängig, nur Richtung A → B simuliert; OE = 0: alle Anschlüsse hochohmig
 def("TXS0108E TXB0108",{i:L("OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
@@ -4240,6 +4837,29 @@ def("LM2596",{i:["VIN","~ON/OFF","R1","R2"],f:I=>{if(I["~ON/OFF"]>1.3)return {VO
 // Speisung über Vorwiderstand aus V+: liegt V+ unter dem Sollwert, sperrt der TL431 (VKA ≈ V+, Teilerstrom vernachlässigt)
 def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=Math.min(s,I["V+"]);
   return {CATHODE:k,REF:s>I["V+"]?k*I.R2/(I.R1+I.R2):2.495}}});
+
+// ── Diskrete Halbleiter: Simulation aus den Datenblatt-Kennwerten tr (Beträge, auch bei pnp/pmos)
+// Transistor als Schalter: Versorgung über Lastwiderstand RL, Steuerspannung über RB (BJT) bzw. direkt ans Gate (MOSFET);
+// BJT: IB = (U − VBE)/RB, IC = min(hFE·IB, (V − VCE(sat))/RL, IC max) · MOSFET: unter VGS(th) aus, darüber
+// RDS = RDS(on) · (VGS_Datenblatt − VGS(th))/(UGS − VGS(th)) (Näherung), ID = V/(RL + RDS) · Diode: Strom über Vorwiderstand RS,
+// UF nach der Diodengleichung UF = VF(IF_Datenblatt) + n·UT·ln(I/IF_Datenblatt) mit n·UT = 50 mV (Näherung)
+CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,en)=>de+"§"+en;
+  if(c.sym==="npn"||c.sym==="pnp"){const vmax=A(t.vce),v0=Math.min(12,vmax);
+    c.an={VCC:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],U:[0,Math.max(5,v0),0,"V",0,lab("Steuerspannung","Drive voltage")],
+      RB:[100,1e6,1e4,"Ω",1,lab("RB (Basis)","RB (base)")],RL:[1,1e5,1e3,"Ω",1,lab("RL (Last)","RL (load)")]};
+    const imax=A(t.ic)*1000;c.ao={IB:[0,imax/Math.max(10,t.hfe)*5,"mA",0,lab("IB","IB")],IC:[0,imax,"mA",0,lab("IC","IC")],VCE:[0,vmax,"V",0,lab("UCE","VCE")]};
+    SIM[c.id]={i:["VCC","U","RB","RL"],f:I=>{const ib=Math.max(0,(I.U-A(t.vbe||0.7))/I.RB),ic=Math.max(0,Math.min(t.hfe*ib,(I.VCC-A(t.vsat||0.2))/I.RL,A(t.ic)));
+      return {IB:ib*1000,IC:ic*1000,VCE:I.VCC-ic*I.RL}}}}
+  else if(c.sym==="nmos"||c.sym==="pmos"){const vmax=A(t.vds),v0=Math.min(12,vmax),vg=Math.max(A(t.vgs||10),5);
+    c.an={VDD:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],UGS:[0,vg*1.5,0,"V",0,lab("UGS (Betrag)","VGS (magnitude)")],RL:[0.1,1e5,100,"Ω",1,lab("RL (Last)","RL (load)")]};
+    c.ao={ID:[0,A(t.id)*1000,"mA",0,lab("ID","ID")],VDS:[0,vmax,"V",0,lab("UDS","VDS")]};
+    SIM[c.id]={i:["VDD","UGS","RL"],f:I=>{const vth=A(t.vth);if(I.UGS<=vth)return {ID:0,VDS:I.VDD};
+      const r=A(t.rds)*Math.max(1,(vg-vth)/(I.UGS-vth)),id=Math.min(I.VDD/(I.RL+r),A(t.id));return {ID:id*1000,VDS:I.VDD-id*I.RL}}}}
+  else if(c.sym){const vr=Math.min(A(t.vr||50),50);
+    c.an={U:[0,Math.min(24,vr),5,"V",0,lab("Spannung über RS","Voltage across RS")],RS:[10,1e5,1e3,"Ω",1,lab("RS (Vorwiderstand)","RS (series)")]};
+    c.ao={IF:[0,A(t.ifmax||t.if||1)*1000,"mA",0,lab("IF","IF")],UF:[0,1.5,"V",0,lab("UF","VF")]};
+    SIM[c.id]={i:["U","RS"],f:I=>{const vf=i=>i>0?Math.max(0,t.vf+0.05*Math.log(i/(t.if||0.01))):0;let i=0;
+      for(let k=0;k<60;k++)i=Math.max(0,(I.U-vf(Math.max(i,1e-9)))/I.RS);i=Math.min(i,A(t.ifmax||1));return {IF:i*1000,UF:I.U>0?Math.min(I.U,vf(Math.max(i,1e-9))):0}}}}});
 
 // Live-Simulation an ein Schaltbild hängen
 // Gatterbausteine, die als Blöcke gezeichnet werden (Gatter über beide Gehäuseseiten, z. B. 7410, 7411, 7427):
@@ -4609,8 +5229,8 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
    for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
- $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
- $("links-h").parentNode.insertAdjacentHTML("afterend",secH)}
+ $("nav").querySelector('a[href="#rechner-h"]').insertAdjacentHTML("afterend",navH);
+ $("rechner-h").parentNode.insertAdjacentHTML("afterend",secH)}
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)
@@ -4647,10 +5267,11 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
   ["tri",["Tri-State","3-state"],["Ausgang kann hochohmig werden","output can go high-impedance"]],
   ["clk",["Takteingang","Clock input"],["reagiert auf die Flanke, mit Kreis auf die fallende","edge-triggered; with a circle on the falling edge"]],
   ["ovl",["Überstrich","Overline"],["Signal ist low-aktiv, z. B. CLR","signal is active low, e.g. CLR"]]];
- let h=`<tr><th>${two("DIN EN 60617","ANSI/IEEE 91")}</th><th>${two("Bedeutung","Meaning")}</th></tr>`;
- rows.forEach(([k,a,b])=>h+=`<tr><td data-s="${k}"></td><td><b>${two(a[0],a[1])}</b><br><span class="small">${two(b[0],b[1])}</span></td></tr>`);
+ // beide Normen nebeneinander: Spalte DIN EN 60617 (Rechteck) und ANSI/IEEE Std 91 (Kennform), unabhängig von der Sprache
+ let h=`<tr><th>DIN EN 60617</th><th>ANSI/IEEE 91</th><th>${two("Bedeutung","Meaning")}</th></tr>`;
+ rows.forEach(([k,a,b])=>h+=`<tr><td data-s="${k}" data-n="de"></td><td data-s="${k}" data-n="en"></td><td><b>${two(a[0],a[1])}</b><br><span class="small">${two(b[0],b[1])}</span></td></tr>`);
  $("legend").innerHTML=h;
- $("legend").querySelectorAll("td[data-s]").forEach(td=>{const k=td.dataset.s;
+ $("legend").querySelectorAll("td[data-s]").forEach(td=>{const k=td.dataset.s,nn=td.dataset.n;
   const s=el("svg",{viewBox:"0 0 64 34",class:"chipsvg"}),g=el("g",{},s);
   if(k==="ovl"){label(g,"~CLR",14,22,"start",11)}
   else if(k==="clk"){el("rect",{x:20,y:4,width:30,height:26,class:"gate"},g);el("path",{d:"M20,10 l6,4 l-6,4",class:"clk"},g);el("line",{x1:6,y1:14,x2:20,y2:14,class:"w"},g);
@@ -4658,6 +5279,7 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
   else{const t=k==="o"?"nand":k==="st"?"buf":k==="oc"?"buf":k==="tri"?"tri":k==="1"?"buf":k==="&"?"and":k==="≥1"?"or":"xor";
    const o={st:k==="st",oc:k==="oc"};el("line",{x1:4,y1:12,x2:20,y2:12,class:"w"},g);if(!["1","st","oc","tri"].includes(k))el("line",{x1:4,y1:24,x2:20,y2:24,class:"w"},g);
    gateBox(g,t,20,4,30,26,o,true);if(k==="o")el("circle",{cx:52.5,cy:17,r:2.5,class:"bub"},g);el("line",{x1:k==="o"?55:50,y1:17,x2:62,y2:17,class:"w"},g)}
+  s.querySelectorAll(`[data-l="${nn==="de"?"en":"de"}"]`).forEach(e=>e.remove());s.querySelectorAll("[data-l]").forEach(e=>e.removeAttribute("data-l"));
   td.append(s)})}
 
 // Kennzahlen und Suchliste
@@ -4765,6 +5387,62 @@ $('find').onsubmit=e=>{e.preventDefault();const q=$('q').value,list=findChips(q)
  r.innerHTML=list.map(c=>`<a href="#c-${esc(cid(c))}" data-id="${esc(c.id)}"><b>${esc(c.id)}</b>${two(c.t[0],c.t[1])}</a>`).join("")};
 $('findres').onclick=e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();goChip(CHIPS.find(c=>c.id===a.dataset.id))};
 $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
+
+// ───────────── Widerstandsrechner: Farbringe nach IEC 60062:2016 (3, 4, 5 oder 6 Ringe), Wert ↔ Ringe ─────────────
+{const C=[["schwarz","black",0,1,null,250],["braun","brown",1,10,1,100],["rot","red",2,100,2,50],["orange","orange",3,1e3,0.05,15],
+  ["gelb","yellow",4,1e4,0.02,25],["grün","green",5,1e5,0.5,20],["blau","blue",6,1e6,0.25,10],["violett","violet",7,1e7,0.1,5],
+  ["grau","grey",8,1e8,0.01,1],["weiß","white",9,1e9,null,null],["gold","gold",null,0.1,5,null],["silber","silver",null,0.01,10,null]];
+ const OPT={dig:[0,1,2,3,4,5,6,7,8,9],dig1:[1,2,3,4,5,6,7,8,9],mul:[0,1,2,3,4,5,6,7,8,9,10,11],tol:[1,2,3,4,5,6,7,8,10,11],tcr:[0,1,2,3,4,5,6,7,8]};
+ const NAME={dig1:["1. Ziffer","1st digit"],dig2:["2. Ziffer","2nd digit"],dig3:["3. Ziffer","3rd digit"],mul:["Multiplikator","Multiplier"],tol:["Toleranz","Tolerance"],tcr:["Temperatur­koeffizient","Temp. coefficient"]};
+ const LAY={3:["dig1","dig2","mul"],4:["dig1","dig2","mul","tol"],5:["dig1","dig2","dig3","mul","tol"],6:["dig1","dig2","dig3","mul","tol","tcr"]};
+ const opts=k=>k==="dig1"?OPT.dig1:k.startsWith("dig")?OPT.dig:OPT[k];
+ const fmtN=(v,l)=>(+v.toPrecision(4)).toString().replace(".",l==="de"?",":".");
+ const fmtR=(v,l)=>{const [d,u]=v>=1e9?[1e9,"GΩ"]:v>=1e6?[1e6,"MΩ"]:v>=1e3?[1e3,"kΩ"]:[1,"Ω"];return fmtN(v/d,l)+" "+u};
+ const meaning=(k,c,l)=>{const e=C[c];if(k.startsWith("dig"))return String(e[2]);if(k==="mul")return "×"+(e[3]>=1?fmtR(e[3],l).replace(" Ω","").replace(" ",""):fmtN(e[3],l));
+   if(k==="tol")return "±"+fmtN(e[4],l)+" %";return e[5]+" ppm/K"};
+ let n=4,st={dig1:4,dig2:7,dig3:0,mul:2,tol:10,tcr:1};
+ const R=$("rcalc");
+ R.innerHTML=`<p data-l="de">Ringe einzeln nach oben oder unten schieben (oder die Pfeile antippen) – oder oben einen Wert eingeben, z. B. „4k7“, „220“, „1,5M“. Farben, Ziffern, Multiplikatoren, Toleranzen und Temperaturkoeffizienten nach IEC 60062. Der Toleranzring sitzt mit etwas Abstand am Ende; bei drei Ringen gilt ±20 %.</p>
+  <p data-l="en">Slide each ring up or down (or tap the arrows) – or type a value above, e.g. “4k7”, “220”, “1.5M”. Colours, digits, multipliers, tolerances and temperature coefficients per IEC 60062. The tolerance ring sits slightly apart at the end; three rings mean ±20 %.</p>
+  <div class="rc-top"><span class="rc-seg">${[3,4,5,6].map(k=>`<button type="button" data-n="${k}">${k} ${two("Ringe","rings")}</button>`).join("")}</span>
+  <input class="rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"></div>
+  <svg class="rc-svg" viewBox="0 0 460 90" role="img" aria-label="Widerstand / resistor"></svg><div class="rc-rings"></div><div class="rc-res"></div>`;
+ const svg=R.querySelector("svg"),rings=R.querySelector(".rc-rings"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val");
+ const value=()=>{const L=LAY[n],d=L.filter(k=>k.startsWith("dig")).map(k=>C[st[k]][2]).join("");return +d*C[st.mul][3]};
+ const tol=()=>n===3?20:C[st.tol][4];
+ function draw(){const L=LAY[n];
+  // Zeichnung
+  let h=`<line class="rl" x1="10" y1="45" x2="450" y2="45"/><rect class="rb" x="110" y="22" width="240" height="46" rx="16"/>`;
+  const xs=L.map((k,i)=>k==="tol"||k==="tcr"?(k==="tol"?290+(n===6?0:10):318):130+i*26);
+  L.forEach((k,i)=>h+=`<rect x="${xs[i]}" y="22" width="14" height="46" style="fill:var(--rc${st[k]})"/>`);svg.innerHTML=h;
+  // Ringräder
+  rings.style.setProperty("--n",L.length);
+  rings.innerHTML=L.map(k=>{const o=opts(k),i=o.indexOf(st[k]),pv=o[(i-1+o.length)%o.length],nx=o[(i+1)%o.length],c=C[st[k]];
+   return `<div class="rc-ring" data-k="${k}"><span class="rn">${two(NAME[k][0],NAME[k][1])}</span><button type="button" data-d="-1" aria-label="▲">▲</button>
+    <span class="sw" style="background:var(--rc${pv})"></span><span class="sw cur" style="background:var(--rc${st[k]})"></span><span class="sw" style="background:var(--rc${nx})"></span>
+    <button type="button" data-d="1" aria-label="▼">▼</button><span class="cn">${two(c[0],c[1])}</span><span class="cv">${two(meaning(k,st[k],"de"),meaning(k,st[k],"en"))}</span></div>`}).join("");
+  // Ergebnis
+  const v=value(),t=tol(),tc=n===6?` · ${C[st.tcr][5]} ppm/K`:"";
+  res.innerHTML=`<b>${two(fmtR(v,"de")+" ± "+fmtN(t,"de")+" %",fmtR(v,"en")+" ± "+fmtN(t,"en")+" %")}</b><span>${two(fmtR(v*(1-t/100),"de")+" … "+fmtR(v*(1+t/100),"de")+tc,fmtR(v*(1-t/100),"en")+" … "+fmtR(v*(1+t/100),"en")+tc)}</span>`;
+  R.querySelectorAll(".rc-seg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===n)));
+  if(document.activeElement!==inp)inp.value=fmtR(v,root.lang).replace(" Ω","").replace(/ ([kMG])Ω/,"$1")}
+ const step=(k,d)=>{const o=opts(k),i=o.indexOf(st[k]);st[k]=o[(i+d+o.length)%o.length];draw()};
+ R.querySelector(".rc-seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=value();n=+b.dataset.n;setVal(v);draw()};
+ rings.addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b)step(b.closest(".rc-ring").dataset.k,+b.dataset.d)});
+ // Ziehen nach oben/unten und Mausrad
+ let drag=null;rings.addEventListener("pointerdown",e=>{const r=e.target.closest(".rc-ring");if(!r||e.target.closest("button"))return;drag={k:r.dataset.k,y:e.clientY};r.setPointerCapture(e.pointerId)});
+ rings.addEventListener("pointermove",e=>{if(!drag)return;const d=e.clientY-drag.y;if(Math.abs(d)>=22){step(drag.k,d<0?1:-1);drag.y=e.clientY}});
+ rings.addEventListener("pointerup",()=>drag=null);rings.addEventListener("pointercancel",()=>drag=null);
+ rings.addEventListener("wheel",e=>{const r=e.target.closest(".rc-ring");if(!r)return;e.preventDefault();step(r.dataset.k,e.deltaY>0?1:-1)},{passive:false});
+ // Werteingabe: 4k7, 4,7k, 470R, 1M5, 2.2 kΩ …
+ function parse(t){t=t.trim().replace(/Ω|ohm/gi,"").replace(/\s/g,"").replace(",",".");const m=/^(\d*\.?\d*)([RrkKmMgG]?)(\d*)$/.exec(t);if(!m||!(m[1]||m[3]))return null;
+  const mul={"":1,r:1,R:1,k:1e3,K:1e3,m:1e6,M:1e6,g:1e9,G:1e9}[m[2]];const num=m[3]?parseFloat((m[1]||"0")+"."+m[3]):parseFloat(m[1]);return num*mul}
+ function setVal(v){if(!(v>0))return;const nd=n>=5?3:2;let e=Math.floor(Math.log10(v))-(nd-1),mant=Math.round(v/10**e);
+  if(mant>=10**nd){mant=Math.round(mant/10);e++}e=Math.max(-2,Math.min(9,e));mant=Math.max(10**(nd-1),Math.min(10**nd-1,Math.round(v/10**e)));
+  const ds=String(mant).padStart(nd,"0").split("").map(Number);st.dig1=ds[0];st.dig2=ds[1];if(nd===3)st.dig3=ds[2];st.mul=e>=0?e:e===-1?10:11}
+ inp.addEventListener("input",()=>{const v=parse(inp.value);if(v){setVal(v);draw()}});
+ inp.addEventListener("change",()=>inp.value=fmtR(value(),root.lang).replace(" Ω","").replace(/ ([kMG])Ω/,"$1"));   // nur das Feld, Ringe bleiben (Klick läuft weiter)
+ draw()}
 </script>
 </body>
 </html>

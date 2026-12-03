@@ -653,6 +653,40 @@ def("74HC4514",{i:L("A0,A1,A2,A3,LE,~E"),f:(I,S)=>{if(I.LE)S.v=bin(I,L("A0,A1,A2
 // 74HC4543 (TI CD74HC4543 SCHS217B): wie 4543, Eingänge D0–D3
 def("74HC4543",{i:L("D0,D1,D2,D3,LD,BI,PH"),f:(I,S)=>SIM["4543"].f({A:I.D0,B:I.D1,C:I.D2,D:I.D3,LD:I.LD,BI:I.BI,PH:I.PH},S)});
 
+// ── Jellybean-Ergänzung: Operationsverstärker, Komparatoren, Referenzen
+SIM["TL071"]=opOL([""],2e5,m=>m+1.5,(m,p)=>p-1.5,true);          // ST TL071 (Doc 2296 Rev 3): ±13,5 V bei ±15 V, 10 kΩ; AVD 200 V/mV
+SIM["LMV358"]=opOL(["1","2"],5.6e5,()=>0.02,(m,p)=>p-0.02);       // TI SBOS923I: Ausgang 20 mV an die Schienen (10 kΩ); AOL 115 dB
+SIM["RC4558"]=opOL(["1","2"],8e5,m=>m+0.9,(m,p)=>p-0.9,true);     // TI SLOS073H: ±14,1 V bei ±15 V, 10 kΩ; AVD 118 dB ≈ 800 V/mV
+SIM["OP07"]=opOL([""],4e5,m=>m+2,(m,p)=>p-2,true);                // TI SLOS099H: ±13 V bei ±15 V, 10 kΩ; AOL 400 V/mV
+// REF01 (ADI Rev. L): VOUT 10,000 V ab VIN = 12 V, darunter VIN − 2 V (Dropout 2 V); TEMP ≈ 580 mV bei 25 °C, +1,96 mV/°C
+def("REF01",{i:["VIN","T"],f:I=>({VOUT:Math.max(0,Math.min(10,I.VIN-2)),TEMP:I.VIN>=4?0.58+0.00196*(I.T-25):0})});
+// LM4040-N 2,5 V (TI SNOS633N): über RS aus V+ gespeist; unter 2,5 V sperrt sie (VR = V+, IR ≈ 0), darüber VR = 2,5 V + IR · 0,3 Ω (ZR typ.)
+def("LM4040",{i:["V+","RS"],f:I=>{if(I["V+"]<=2.5)return {CATHODE:Math.max(0,I["V+"]),IR:0};
+  const ir=(I["V+"]-2.5)/(I.RS+0.3);return {CATHODE:2.5+ir*0.3,IR:ir*1000}}});
+// LM4041-N ADJ (TI SNOS641I): VO = VREF · (1 + R1/R2) + IFB · R1, VREF = 1,240 V − 1,55 mV/V · (VO − 1,240 V) (Gl. 3, 1,233 V bei 5 V), IFB 60 nA;
+// liegt V+ unter dem Sollwert, sperrt die Referenz (VKA ≈ V+)
+def("LM4041",{i:["V+","R1","R2"],f:I=>{const k=1+I.R1/I.R2,s=k*1.24*1.00155/(1+0.00155*k)+60e-9*I.R1,v=Math.min(s,I["V+"]);
+  return {CATHODE:v,FB:s>I["V+"]?v*I.R2/(I.R1+I.R2):1.24-0.00155*(s-1.24)}}});
+// LM2903 (TI SLCS005AH): wie LM393, Open Collector (Pull-up angenommen), VOL typ. 0,15 V bei 4 mA
+def("LM2903",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={};for(const u of ["1","2"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+// LM2901 (TI SLCS006Z): wie LM339, VOL typ. 0,15 V bei 4 mA
+def("LM2901",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4IN−"],f:I=>{const o={};
+  for(const u of ["1","2","3","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+// LMV331/LMV393/LMV339 (TI SLCS136V): Open Collector (Pull-up angenommen), VSAT typ. 0,15 V
+def("LMV331",{i:["V+","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"]:0.15})});
+def("LMV393",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={};for(const u of ["1","2"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+def("LMV339",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4IN−"],f:I=>{const o={};
+  for(const u of ["1","2","3","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+// TS391 (ST DS1551): Open Collector (Pull-up angenommen), VOL typ. 0,25 V bei 4 mA; V− an Masse
+def("TS391",{i:["V+","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"]:0.25})});
+// TS3021 (ST DS4807): Gegentaktausgang, bei 5 V/4 mA VOH typ. V+ − 0,16 V, VOL typ. 0,13 V; V− an Masse
+def("TS3021",{i:["V+","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"]-0.16:0.13})});
+// TSM102 (ST, 2004): Komparatoren 1/4 Open Collector (VOL typ. 0,25 V), OPV 2/3 ohne Gegenkopplung
+// (AVD 100 V/mV, VOL 0,1 V, VOH ≈ V+ − 2 V); Referenz nicht simuliert; V− an Masse
+def("TSM102",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4IN−"],f:I=>{const o={};
+  for(const u of ["1","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.25;
+  for(const u of ["2","3"])o[u+"OUT"]=clamp(1e5*(I[u+"IN+"]-I[u+"IN−"]),0.1,I["V+"]-2);return o}});
+
 // ── Pegelwandler und Spannungsregler (Abschnitt 7)
 // TXS0108E (TI SCES642L) / TXB0108 (TI SCES643L): richtungsunabhängig, nur Richtung A → B simuliert; OE = 0: alle Anschlüsse hochohmig
 def("TXS0108E TXB0108",{i:L("OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
@@ -680,6 +714,29 @@ def("LM2596",{i:["VIN","~ON/OFF","R1","R2"],f:I=>{if(I["~ON/OFF"]>1.3)return {VO
 // Speisung über Vorwiderstand aus V+: liegt V+ unter dem Sollwert, sperrt der TL431 (VKA ≈ V+, Teilerstrom vernachlässigt)
 def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=Math.min(s,I["V+"]);
   return {CATHODE:k,REF:s>I["V+"]?k*I.R2/(I.R1+I.R2):2.495}}});
+
+// ── Diskrete Halbleiter: Simulation aus den Datenblatt-Kennwerten tr (Beträge, auch bei pnp/pmos)
+// Transistor als Schalter: Versorgung über Lastwiderstand RL, Steuerspannung über RB (BJT) bzw. direkt ans Gate (MOSFET);
+// BJT: IB = (U − VBE)/RB, IC = min(hFE·IB, (V − VCE(sat))/RL, IC max) · MOSFET: unter VGS(th) aus, darüber
+// RDS = RDS(on) · (VGS_Datenblatt − VGS(th))/(UGS − VGS(th)) (Näherung), ID = V/(RL + RDS) · Diode: Strom über Vorwiderstand RS,
+// UF nach der Diodengleichung UF = VF(IF_Datenblatt) + n·UT·ln(I/IF_Datenblatt) mit n·UT = 50 mV (Näherung)
+CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,en)=>de+"§"+en;
+  if(c.sym==="npn"||c.sym==="pnp"){const vmax=A(t.vce),v0=Math.min(12,vmax);
+    c.an={VCC:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],U:[0,Math.max(5,v0),0,"V",0,lab("Steuerspannung","Drive voltage")],
+      RB:[100,1e6,1e4,"Ω",1,lab("RB (Basis)","RB (base)")],RL:[1,1e5,1e3,"Ω",1,lab("RL (Last)","RL (load)")]};
+    const imax=A(t.ic)*1000;c.ao={IB:[0,imax/Math.max(10,t.hfe)*5,"mA",0,lab("IB","IB")],IC:[0,imax,"mA",0,lab("IC","IC")],VCE:[0,vmax,"V",0,lab("UCE","VCE")]};
+    SIM[c.id]={i:["VCC","U","RB","RL"],f:I=>{const ib=Math.max(0,(I.U-A(t.vbe||0.7))/I.RB),ic=Math.max(0,Math.min(t.hfe*ib,(I.VCC-A(t.vsat||0.2))/I.RL,A(t.ic)));
+      return {IB:ib*1000,IC:ic*1000,VCE:I.VCC-ic*I.RL}}}}
+  else if(c.sym==="nmos"||c.sym==="pmos"){const vmax=A(t.vds),v0=Math.min(12,vmax),vg=Math.max(A(t.vgs||10),5);
+    c.an={VDD:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],UGS:[0,vg*1.5,0,"V",0,lab("UGS (Betrag)","VGS (magnitude)")],RL:[0.1,1e5,100,"Ω",1,lab("RL (Last)","RL (load)")]};
+    c.ao={ID:[0,A(t.id)*1000,"mA",0,lab("ID","ID")],VDS:[0,vmax,"V",0,lab("UDS","VDS")]};
+    SIM[c.id]={i:["VDD","UGS","RL"],f:I=>{const vth=A(t.vth);if(I.UGS<=vth)return {ID:0,VDS:I.VDD};
+      const r=A(t.rds)*Math.max(1,(vg-vth)/(I.UGS-vth)),id=Math.min(I.VDD/(I.RL+r),A(t.id));return {ID:id*1000,VDS:I.VDD-id*I.RL}}}}
+  else if(c.sym){const vr=Math.min(A(t.vr||50),50);
+    c.an={U:[0,Math.min(24,vr),5,"V",0,lab("Spannung über RS","Voltage across RS")],RS:[10,1e5,1e3,"Ω",1,lab("RS (Vorwiderstand)","RS (series)")]};
+    c.ao={IF:[0,A(t.ifmax||t.if||1)*1000,"mA",0,lab("IF","IF")],UF:[0,1.5,"V",0,lab("UF","VF")]};
+    SIM[c.id]={i:["U","RS"],f:I=>{const vf=i=>i>0?Math.max(0,t.vf+0.05*Math.log(i/(t.if||0.01))):0;let i=0;
+      for(let k=0;k<60;k++)i=Math.max(0,(I.U-vf(Math.max(i,1e-9)))/I.RS);i=Math.min(i,A(t.ifmax||1));return {IF:i*1000,UF:I.U>0?Math.min(I.U,vf(Math.max(i,1e-9))):0}}}}});
 
 // Live-Simulation an ein Schaltbild hängen
 // Gatterbausteine, die als Blöcke gezeichnet werden (Gatter über beide Gehäuseseiten, z. B. 7410, 7411, 7427):

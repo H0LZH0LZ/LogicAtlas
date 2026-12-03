@@ -27,8 +27,8 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
    for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
- $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
- $("links-h").parentNode.insertAdjacentHTML("afterend",secH)}
+ $("nav").querySelector('a[href="#rechner-h"]').insertAdjacentHTML("afterend",navH);
+ $("rechner-h").parentNode.insertAdjacentHTML("afterend",secH)}
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)
@@ -65,10 +65,11 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
   ["tri",["Tri-State","3-state"],["Ausgang kann hochohmig werden","output can go high-impedance"]],
   ["clk",["Takteingang","Clock input"],["reagiert auf die Flanke, mit Kreis auf die fallende","edge-triggered; with a circle on the falling edge"]],
   ["ovl",["Überstrich","Overline"],["Signal ist low-aktiv, z. B. CLR","signal is active low, e.g. CLR"]]];
- let h=`<tr><th>${two("DIN EN 60617","ANSI/IEEE 91")}</th><th>${two("Bedeutung","Meaning")}</th></tr>`;
- rows.forEach(([k,a,b])=>h+=`<tr><td data-s="${k}"></td><td><b>${two(a[0],a[1])}</b><br><span class="small">${two(b[0],b[1])}</span></td></tr>`);
+ // beide Normen nebeneinander: Spalte DIN EN 60617 (Rechteck) und ANSI/IEEE Std 91 (Kennform), unabhängig von der Sprache
+ let h=`<tr><th>DIN EN 60617</th><th>ANSI/IEEE 91</th><th>${two("Bedeutung","Meaning")}</th></tr>`;
+ rows.forEach(([k,a,b])=>h+=`<tr><td data-s="${k}" data-n="de"></td><td data-s="${k}" data-n="en"></td><td><b>${two(a[0],a[1])}</b><br><span class="small">${two(b[0],b[1])}</span></td></tr>`);
  $("legend").innerHTML=h;
- $("legend").querySelectorAll("td[data-s]").forEach(td=>{const k=td.dataset.s;
+ $("legend").querySelectorAll("td[data-s]").forEach(td=>{const k=td.dataset.s,nn=td.dataset.n;
   const s=el("svg",{viewBox:"0 0 64 34",class:"chipsvg"}),g=el("g",{},s);
   if(k==="ovl"){label(g,"~CLR",14,22,"start",11)}
   else if(k==="clk"){el("rect",{x:20,y:4,width:30,height:26,class:"gate"},g);el("path",{d:"M20,10 l6,4 l-6,4",class:"clk"},g);el("line",{x1:6,y1:14,x2:20,y2:14,class:"w"},g);
@@ -76,6 +77,7 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
   else{const t=k==="o"?"nand":k==="st"?"buf":k==="oc"?"buf":k==="tri"?"tri":k==="1"?"buf":k==="&"?"and":k==="≥1"?"or":"xor";
    const o={st:k==="st",oc:k==="oc"};el("line",{x1:4,y1:12,x2:20,y2:12,class:"w"},g);if(!["1","st","oc","tri"].includes(k))el("line",{x1:4,y1:24,x2:20,y2:24,class:"w"},g);
    gateBox(g,t,20,4,30,26,o,true);if(k==="o")el("circle",{cx:52.5,cy:17,r:2.5,class:"bub"},g);el("line",{x1:k==="o"?55:50,y1:17,x2:62,y2:17,class:"w"},g)}
+  s.querySelectorAll(`[data-l="${nn==="de"?"en":"de"}"]`).forEach(e=>e.remove());s.querySelectorAll("[data-l]").forEach(e=>e.removeAttribute("data-l"));
   td.append(s)})}
 
 // Kennzahlen und Suchliste
@@ -183,3 +185,59 @@ $('find').onsubmit=e=>{e.preventDefault();const q=$('q').value,list=findChips(q)
  r.innerHTML=list.map(c=>`<a href="#c-${esc(cid(c))}" data-id="${esc(c.id)}"><b>${esc(c.id)}</b>${two(c.t[0],c.t[1])}</a>`).join("")};
 $('findres').onclick=e=>{const a=e.target.closest('a[data-id]');if(!a)return;e.preventDefault();goChip(CHIPS.find(c=>c.id===a.dataset.id))};
 $('q').oninput=()=>{$('findmsg').textContent="";$('findres').innerHTML=""};
+
+// ───────────── Widerstandsrechner: Farbringe nach IEC 60062:2016 (3, 4, 5 oder 6 Ringe), Wert ↔ Ringe ─────────────
+{const C=[["schwarz","black",0,1,null,250],["braun","brown",1,10,1,100],["rot","red",2,100,2,50],["orange","orange",3,1e3,0.05,15],
+  ["gelb","yellow",4,1e4,0.02,25],["grün","green",5,1e5,0.5,20],["blau","blue",6,1e6,0.25,10],["violett","violet",7,1e7,0.1,5],
+  ["grau","grey",8,1e8,0.01,1],["weiß","white",9,1e9,null,null],["gold","gold",null,0.1,5,null],["silber","silver",null,0.01,10,null]];
+ const OPT={dig:[0,1,2,3,4,5,6,7,8,9],dig1:[1,2,3,4,5,6,7,8,9],mul:[0,1,2,3,4,5,6,7,8,9,10,11],tol:[1,2,3,4,5,6,7,8,10,11],tcr:[0,1,2,3,4,5,6,7,8]};
+ const NAME={dig1:["1. Ziffer","1st digit"],dig2:["2. Ziffer","2nd digit"],dig3:["3. Ziffer","3rd digit"],mul:["Multiplikator","Multiplier"],tol:["Toleranz","Tolerance"],tcr:["Temperatur­koeffizient","Temp. coefficient"]};
+ const LAY={3:["dig1","dig2","mul"],4:["dig1","dig2","mul","tol"],5:["dig1","dig2","dig3","mul","tol"],6:["dig1","dig2","dig3","mul","tol","tcr"]};
+ const opts=k=>k==="dig1"?OPT.dig1:k.startsWith("dig")?OPT.dig:OPT[k];
+ const fmtN=(v,l)=>(+v.toPrecision(4)).toString().replace(".",l==="de"?",":".");
+ const fmtR=(v,l)=>{const [d,u]=v>=1e9?[1e9,"GΩ"]:v>=1e6?[1e6,"MΩ"]:v>=1e3?[1e3,"kΩ"]:[1,"Ω"];return fmtN(v/d,l)+" "+u};
+ const meaning=(k,c,l)=>{const e=C[c];if(k.startsWith("dig"))return String(e[2]);if(k==="mul")return "×"+(e[3]>=1?fmtR(e[3],l).replace(" Ω","").replace(" ",""):fmtN(e[3],l));
+   if(k==="tol")return "±"+fmtN(e[4],l)+" %";return e[5]+" ppm/K"};
+ let n=4,st={dig1:4,dig2:7,dig3:0,mul:2,tol:10,tcr:1};
+ const R=$("rcalc");
+ R.innerHTML=`<p data-l="de">Ringe einzeln nach oben oder unten schieben (oder die Pfeile antippen) – oder oben einen Wert eingeben, z. B. „4k7“, „220“, „1,5M“. Farben, Ziffern, Multiplikatoren, Toleranzen und Temperaturkoeffizienten nach IEC 60062. Der Toleranzring sitzt mit etwas Abstand am Ende; bei drei Ringen gilt ±20 %.</p>
+  <p data-l="en">Slide each ring up or down (or tap the arrows) – or type a value above, e.g. “4k7”, “220”, “1.5M”. Colours, digits, multipliers, tolerances and temperature coefficients per IEC 60062. The tolerance ring sits slightly apart at the end; three rings mean ±20 %.</p>
+  <div class="rc-top"><span class="rc-seg">${[3,4,5,6].map(k=>`<button type="button" data-n="${k}">${k} ${two("Ringe","rings")}</button>`).join("")}</span>
+  <input class="rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"></div>
+  <svg class="rc-svg" viewBox="0 0 460 90" role="img" aria-label="Widerstand / resistor"></svg><div class="rc-rings"></div><div class="rc-res"></div>`;
+ const svg=R.querySelector("svg"),rings=R.querySelector(".rc-rings"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val");
+ const value=()=>{const L=LAY[n],d=L.filter(k=>k.startsWith("dig")).map(k=>C[st[k]][2]).join("");return +d*C[st.mul][3]};
+ const tol=()=>n===3?20:C[st.tol][4];
+ function draw(){const L=LAY[n];
+  // Zeichnung
+  let h=`<line class="rl" x1="10" y1="45" x2="450" y2="45"/><rect class="rb" x="110" y="22" width="240" height="46" rx="16"/>`;
+  const xs=L.map((k,i)=>k==="tol"||k==="tcr"?(k==="tol"?290+(n===6?0:10):318):130+i*26);
+  L.forEach((k,i)=>h+=`<rect x="${xs[i]}" y="22" width="14" height="46" style="fill:var(--rc${st[k]})"/>`);svg.innerHTML=h;
+  // Ringräder
+  rings.style.setProperty("--n",L.length);
+  rings.innerHTML=L.map(k=>{const o=opts(k),i=o.indexOf(st[k]),pv=o[(i-1+o.length)%o.length],nx=o[(i+1)%o.length],c=C[st[k]];
+   return `<div class="rc-ring" data-k="${k}"><span class="rn">${two(NAME[k][0],NAME[k][1])}</span><button type="button" data-d="-1" aria-label="▲">▲</button>
+    <span class="sw" style="background:var(--rc${pv})"></span><span class="sw cur" style="background:var(--rc${st[k]})"></span><span class="sw" style="background:var(--rc${nx})"></span>
+    <button type="button" data-d="1" aria-label="▼">▼</button><span class="cn">${two(c[0],c[1])}</span><span class="cv">${two(meaning(k,st[k],"de"),meaning(k,st[k],"en"))}</span></div>`}).join("");
+  // Ergebnis
+  const v=value(),t=tol(),tc=n===6?` · ${C[st.tcr][5]} ppm/K`:"";
+  res.innerHTML=`<b>${two(fmtR(v,"de")+" ± "+fmtN(t,"de")+" %",fmtR(v,"en")+" ± "+fmtN(t,"en")+" %")}</b><span>${two(fmtR(v*(1-t/100),"de")+" … "+fmtR(v*(1+t/100),"de")+tc,fmtR(v*(1-t/100),"en")+" … "+fmtR(v*(1+t/100),"en")+tc)}</span>`;
+  R.querySelectorAll(".rc-seg button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.n===n)));
+  if(document.activeElement!==inp)inp.value=fmtR(v,root.lang).replace(" Ω","").replace(/ ([kMG])Ω/,"$1")}
+ const step=(k,d)=>{const o=opts(k),i=o.indexOf(st[k]);st[k]=o[(i+d+o.length)%o.length];draw()};
+ R.querySelector(".rc-seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;const v=value();n=+b.dataset.n;setVal(v);draw()};
+ rings.addEventListener("click",e=>{const b=e.target.closest("button[data-d]");if(b)step(b.closest(".rc-ring").dataset.k,+b.dataset.d)});
+ // Ziehen nach oben/unten und Mausrad
+ let drag=null;rings.addEventListener("pointerdown",e=>{const r=e.target.closest(".rc-ring");if(!r||e.target.closest("button"))return;drag={k:r.dataset.k,y:e.clientY};r.setPointerCapture(e.pointerId)});
+ rings.addEventListener("pointermove",e=>{if(!drag)return;const d=e.clientY-drag.y;if(Math.abs(d)>=22){step(drag.k,d<0?1:-1);drag.y=e.clientY}});
+ rings.addEventListener("pointerup",()=>drag=null);rings.addEventListener("pointercancel",()=>drag=null);
+ rings.addEventListener("wheel",e=>{const r=e.target.closest(".rc-ring");if(!r)return;e.preventDefault();step(r.dataset.k,e.deltaY>0?1:-1)},{passive:false});
+ // Werteingabe: 4k7, 4,7k, 470R, 1M5, 2.2 kΩ …
+ function parse(t){t=t.trim().replace(/Ω|ohm/gi,"").replace(/\s/g,"").replace(",",".");const m=/^(\d*\.?\d*)([RrkKmMgG]?)(\d*)$/.exec(t);if(!m||!(m[1]||m[3]))return null;
+  const mul={"":1,r:1,R:1,k:1e3,K:1e3,m:1e6,M:1e6,g:1e9,G:1e9}[m[2]];const num=m[3]?parseFloat((m[1]||"0")+"."+m[3]):parseFloat(m[1]);return num*mul}
+ function setVal(v){if(!(v>0))return;const nd=n>=5?3:2;let e=Math.floor(Math.log10(v))-(nd-1),mant=Math.round(v/10**e);
+  if(mant>=10**nd){mant=Math.round(mant/10);e++}e=Math.max(-2,Math.min(9,e));mant=Math.max(10**(nd-1),Math.min(10**nd-1,Math.round(v/10**e)));
+  const ds=String(mant).padStart(nd,"0").split("").map(Number);st.dig1=ds[0];st.dig2=ds[1];if(nd===3)st.dig3=ds[2];st.mul=e>=0?e:e===-1?10:11}
+ inp.addEventListener("input",()=>{const v=parse(inp.value);if(v){setVal(v);draw()}});
+ inp.addEventListener("change",()=>inp.value=fmtR(value(),root.lang).replace(" Ω","").replace(/ ([kMG])Ω/,"$1"));   // nur das Feld, Ringe bleiben (Klick läuft weiter)
+ draw()}

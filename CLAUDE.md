@@ -7,7 +7,7 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | **Erzeugt** – nie direkt bearbeiten. Eine Datei, CSS und JS inline |
-| `src/shell.html` | Seitengerüst, CSS, statische Abschnitte (Projekt, „Allgemeine Informationen“ mit Kennzahlen, Links, Lesen und Ausprobieren, Legende, Herkunft) |
+| `src/shell.html` | Seitengerüst, CSS, statische Abschnitte (Projekt, „Allgemeine Informationen“ mit Kennzahlen, Links, Lesen und Ausprobieren, Legende beider Normen, Herkunft; Widerstandsrechner, Logik in `app.js`) |
 | `src/data.js` | `SERIES`, `CATS`, `CHIPS` – alle Chipdaten (Format steht oben in der Datei) |
 | `src/render.js` | SVG-Zeichner: verdrahtete Gatter (`g`), Funktionsblöcke (`e`) mit Leitungen zu den Pins, Busse; `DRAW[id]` = eigene Innenschaltung nach Datenblatt (z. B. 555 mit Spannungsteiler, Komparatoren, Flipflop, Entladetransistor; 74121 mit ODER, UND mit Schmitt-Trigger, Monoflop, Rint), wenn Blöcke die Schaltung nicht treffen. Hilfen: `sch.gate` (Gatter DE/EN an beliebiger Stelle), `sch.bus` (Sammelleitung mit Abzweigpunkten), `sch.res`, `sch.tri`, `hLines()` (freie Höhe für waagrechte Leitungen); Maße je Chip über `Object.assign(fn,{P, extra, bw})` |
 | `src/pins.js` | Spalte „Funktion“ der Pinbelegung: Gatter automatisch, sonst Regeln je Funktionsgruppe, Wörterbuch und Sonderfälle `PF_CHIP` |
@@ -25,6 +25,11 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   `SOT-223`: Vorderansicht, Pin 1 links (`drawRow`), `tab` = Anschluss der Kühlfahne. `Board`/`Modul`: Draufsicht mit
   Stiftleisten (`drawBoard`), `hd:[[Kante L|R|T|B (L2… innere Reihe), Anzahl, "Name de§en"], …]` verbraucht `p` der Reihe nach,
   `usb`/`ant` = Kante, `mcu` = Hauptchip. Bausteine in anderer Bauform gehören in die Baureihe `mod` (Abschnitt 7, optisch abgesetzt).
+- Diskrete Halbleiter (Baureihe `mod`, Gruppen `diode`, `bjt`, `fet`): `sym` = `npn|pnp|nmos|pmos|diode|zener|schottky`, Pinnamen sind
+  Rollen (E/B/C, G/D/S, A/K), `pk` `TO-92|TO-220|SOT-223|SOT-23|TO-3|SOIC-8|DO-35|DO-41|DO-201AD|SMA`; `tr` = Datenblatt-Kennwerte
+  (BJT: hfe, vbe, vsat, ic, vce · FET: vth, rds bei vgs, id, vds · Diode: vf bei if, ifmax, vr), daraus erzeugt `sim.js` Regler und Simulation.
+  Zeichner: `trSym`/`diodeSym`, `drawSot`, `drawAxial`, `drawTO3`, SOIC-8-MOSFET über `mosSO8`.
+- Pinfunktionen auf Boards und bei Mikrocontrollern (`c:"mcu"`) werden nach Namen gefärbt (`PF_CLS` in `render.js`, Farben `--pf-*`).
 - `g`: verdrahtete Gatter `[typ, [eingangspins], ausgangspin, {st, oc, tri, en, low}]` – nur wenn jedes Gatter
   seine Eingänge auf einer Gehäuseseite hat, sonst automatisch als Block gezeichnet.
 - `e`: Funktionsblöcke `[titel "de§en", [eingänge], [ausgänge], [textzeilen]]`. Anschlussnamen = Pinnamen,
@@ -48,7 +53,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   Takteingänge mit Präfix `>` im Block (oder Namen wie CLK, CP, CKA) treibt der globale Takt in der Kopfleiste mit.
 
 ## Gestaltung (verbindlich, wie ESP32 Mini CPU / Oscilloscope Clock, Vorlage Siemens iX)
-- Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --warn --warnbg --rad`; `--warn`/`--warnbg` nur für den orangen Hinweis „Keine Simulation“),
+- Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --warn --warnbg --rad`, dazu `--pf-*` für Pinfunktionen und `--rc0…--rc12`, `--rbody` für den Farbcode; `--warn`/`--warnbg` nur für den orangen Hinweis „Keine Simulation“),
   Akzent grau (#5f6368 / #a1a1aa), Darstellung standardmäßig automatisch (folgt dem System), Schrift Raleway (Google Fonts) 300/400/600/700.
 - Alle Abschnitte sind beim Laden aufgeklappt, nur die Pinbelegung und der Simulationsbereich je Chip sind zugeklappt.
 - Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).

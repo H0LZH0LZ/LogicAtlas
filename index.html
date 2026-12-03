@@ -322,7 +322,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .hole{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
 .chipsvg .tabt{font:600 8px var(--sans);fill:var(--mute)}
 .chipsvg .inp{cursor:pointer}
-.chipsvg.live .w.hi{stroke:var(--hi);stroke-width:2}
+.chipsvg.live .w.hi{stroke:var(--hi);stroke-width:2}.chipsvg.live .ldr.hi{stroke:var(--hi);stroke-width:2}.chipsvg.live .fzp.hi{fill:var(--hi)}
 .chipsvg.live .pin.hi{fill:var(--hi);opacity:1}
 .chipsvg.live .pin.pwr:not(.an){fill:var(--hi);opacity:1}
 .chipsvg.live .pin.gnd:not(.an){fill:var(--fg);opacity:1}
@@ -6477,7 +6477,9 @@ def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
   paint:(svg,val,out)=>{const z=Math.round(val.Z);if(svg._z!==z){svg._z=z;svg._tog={}}svg._pv=[val,out];
     if(!svg._segInit){svg._segInit=1;svg.querySelectorAll("[data-seg]").forEach(e=>{e.style.cursor="pointer";
       e.addEventListener("click",ev=>{ev.stopPropagation();const k=e.dataset.seg;svg._tog[k]=!svg._tog[k];SIM["SA56-11"].paint(svg,...svg._pv)})})}
-    svg.querySelectorAll("[data-seg]").forEach(e=>{const k=e.dataset.seg,lit=(out[k]===0)!==!!svg._tog[k];e.classList.toggle("segoff",!lit)})}})}
+    const lit={};svg.querySelectorAll("[data-seg]").forEach(e=>{const k=e.dataset.seg;lit[k]=(out[k]===0)!==!!svg._tog[k];e.classList.toggle("segoff",!lit[k])});
+    // Anschlüsse hervorheben, die angesteuert werden: leuchtende Segmente und die gemeinsame Anode
+    const P="E|D|CA|C|DP|B|A|CA|F|G".split("|");svg.querySelectorAll(".ldr[data-n],.fzp[data-n]").forEach(e=>{const k=P[+e.dataset.n-1];e.classList.remove("an");e.classList.toggle("hi",k==="CA"||!!lit[k])})}})}
 
 // Potentiometer/Trimmer: Bahn RT zwischen 1 (CCW, Masse) und 3 (CW, U), Schleifer bei Stellung W (0–100 %), Last RL am Schleifer gegen Masse:
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung

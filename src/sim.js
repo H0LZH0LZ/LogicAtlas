@@ -393,13 +393,46 @@ def("74180",{i:L("A,B,C,D,E,F,G,H,EVEN,ODD"),f:I=>{const od=L("A,B,C,D,E,F,G,H")
 
 // ── Analogschalter (als Digitalsignal betrachtet: Y → Z, wenn E = 1)
 // 4051–4053 (TI CD4051B/52B/53B, Table 7-1): INH high = alle Kanäle aus; nur Richtung Kanal → gemeinsamer Anschluss simuliert
-def("4051",{i:L("A,B,C,INH,0,1,2,3,4,5,6,7"),f:I=>({COM:I.INH?"z":I[String(I.A+2*I.B+4*I.C)]})});
-def("4052",{i:L("A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
-def("4053",{i:L("A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
+def("4051",{i:L("VDD,A,B,C,INH,0,1,2,3,4,5,6,7"),f:I=>({COM:I.INH?"z":I[String(I.A+2*I.B+4*I.C)]})});
+def("4052",{i:L("VDD,A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
+def("4053",{i:L("VDD,A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
 // LM393 (TI SLCS005AH): Komparator, Open-Collector-Ausgang mit Pull-up angenommen: high, wenn IN+ > IN−
 // Ausgang in Volt: high = V+ (über Pull-up), low = 0,11 V (VOL typ. bei 4 mA)
 def("LM393",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={};for(const u of ["1","2"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.11;return o}});
 // LM358 (TI SLOS068AB) ohne Gegenkopplung (Leerlauf): Ausgang = Verstärkung × (IN+ − IN−), begrenzt auf 0 … V+ − 1,4 V
+// Operationsverstärker ohne Gegenkopplung (Leerlauf): Ausgang = A · (IN+ − IN−), begrenzt auf die Aussteuerung lt. Datenblatt
+// u = Verstärker-Präfixe, lo/hi(V−, V+) = Aussteuergrenzen, dual = symmetrische Versorgung mit Regler für V−
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const opOL=(u,A,lo,hi,dual)=>({i:["V+",...(dual?["V−"]:[]),...u.flatMap(x=>[x+"IN+",x+"IN−"])],f:I=>{const o={},vp=I["V+"],vm=dual?I["V−"]:0;
+  for(const x of u)o[x+"OUT"]=clamp(A*(I[x+"IN+"]-I[x+"IN−"]),lo(vm,vp),hi(vm,vp));return o}});
+SIM["741"]=opOL([""],2e5,m=>m+1,(m,p)=>p-1,true);              // ST UA741: ±14 V bei ±15 V, 10 kΩ; AVD 200 V/mV
+SIM["LM324"]=opOL(["1","2","3","4"],1e5,()=>0.005,(m,p)=>p-1.5);  // TI SLOS066AE: VOL 5 mV, VOH ≥ VCC − 1,5 V; 100 V/mV
+SIM["TL072"]=opOL(["1","2"],2e5,m=>m+1.5,(m,p)=>p-1.5,true);   // TI SLOS080W: ±13,5 V bei ±15 V, 10 kΩ; 200 V/mV
+SIM["TL074"]=opOL(["1","2","3","4"],2e5,m=>m+1.5,(m,p)=>p-1.5,true);
+SIM["NE5532"]=opOL(["1","2"],1e5,m=>m+1.5,(m,p)=>p-1.5,true);  // onsemi NE5532/D: ±13,5 V bei ±15 V, 2 kΩ; TI 100 V/mV
+// LM386 (TI SNAS545D): Verstärkung 20 (GAIN offen), Ausgang ruht bei VS/2; Aussteuerung ≈ VS − 2 V Spitze-Spitze (Näherung aus Fig. 6-3)
+def("LM386",{i:["VS","IN+","IN−"],f:I=>{const h=I.VS/2,s=(I.VS-2)/2;return {VOUT:clamp(h+20*(I["IN+"]-I["IN−"]),h-s,h+s)}}});
+// LM339 (TI SLCS006Z): Open Collector (Pull-up angenommen): high = V+, low = VOL typ. 0,15 V
+def("LM339",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4IN−"],f:I=>{const o={};
+  for(const u of ["1","2","3","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+// LM311 (TI SLCS007K): Emitter (Pin 1) an Masse, Pull-up am Kollektor angenommen: high = V+, low = VOL typ. 0,23 V
+def("LM311",{i:["V+","V−","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"]:0.23})});
+// 555/556 (TI NE555 SLFS022K, Table 6-1): RESET vor TRIG vor THRES; Schwellen CTRL = ⅔ VCC (offen) und CTRL/2;
+// OUT high ≈ VCC − 1,7 V (VOH typ. bei −100 mA), low 0,1 V; DIS leitet (0,15 V) bei OUT low
+const t555=(I,S,u)=>{const c=2/3*I.VCC,o={};if(!I[`~${u}RESET`])S[u]=0;else if(I[u+"TRIG"]<c/2)S[u]=1;else if(I[u+"THR"]>c)S[u]=0;
+  o[u+"OUT"]=S[u]?I.VCC-1.7:0.1;o[u+"DIS"]=S[u]?"z":0.15;o[u+"CTRL"]=c;return o};
+def("555",{i:["VCC","TRIG","THR","~RESET"],f:(I,S)=>t555(I,S,"")});
+def("556",{i:["VCC","1TRIG","1THR","~1RESET","2TRIG","2THR","~2RESET"],f:(I,S)=>({...t555(I,S,"1"),...t555(I,S,"2")})});
+// LM3914 (TI SNVS761B): 10 × 1 kΩ zwischen RHI und RLO, Stufe k aktiv bei SIG > RLO + k·(RHI − RLO)/10;
+// MODE high (an V+) = Balken, sonst Punkt (nur höchste aktive Stufe); LED-Ausgang zieht Strom = low; REF OUT 1,25 V über REF ADJ (an Masse)
+def("LM3914",{i:["V+","SIG","RLO","RHI","MODE"],f:I=>{const o={"REF OUT":1.25};let top=0;
+  for(let k=1;k<=10;k++)if(I.SIG>I.RLO+k*(I.RHI-I.RLO)/10)top=k;
+  for(let k=1;k<=10;k++)o["LED"+k]=(I.MODE?k<=top:k===top)?0:1;return o}});
+// Optokoppler: Eingang = LED-Strom IF (mA); PC817 (Sharp OP18002EN) IC = CTR · IF (CTR 50–400 %), 4N35 (Vishay 81181) CTR min. 100 %; IC höchstens 50 mA
+def("PC817",{i:["A","CTR"],f:I=>({C:Math.min(50,I.CTR/100*I.A)})});
+def("4N35",{i:["A"],f:I=>({C:Math.min(50,I.A)})});
+// 6N137 (Vishay 84732): Ausgang low (0,2 V) bei IF ≥ ITH (typ. 2,4 mA) und VE ≥ 2 V; sonst high über Pull-up an VCC
+def("6N137",{i:["VCC","A","VE"],f:I=>({VO:I.A>=2.4&&I.VE>=2?0.2:I.VCC})});
 def("LM358",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={},top=I["V+"]-1.4;
   for(const u of ["1","2"])o[u+"OUT"]=Math.max(0,Math.min(top,1e5*(I[u+"IN+"]-I[u+"IN−"])));return o}});
 def("4016 4066",{i:L("VDD,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
@@ -412,9 +445,9 @@ CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x
   SIM[c.id]={gate:true,i:ins,f:I=>{const o={};c.g.forEach(([t,a,out,op={}])=>{let en=true;if(op.en)en=op.low?!I[nm[op.en-1]]:!!I[nm[op.en-1]];
     let r=evalGate(t,a.map(p=>I[nm[p-1]]),en);if(t==="inv"&&op.tri&&!op.en)r=+!I[nm[a[0]-1]];o[nm[out-1]]=r});return o}}});
 // ── Analogpins: chip.an = {Pinname: [min, max, Start]} (Eingänge/Versorgung, Regler), chip.ao = {Pinname: [min, max]} (Ausgänge);
-// Grenzen als Zahl oder relativ zu einem anderen Analogpin („V+-1.5“ = V+ − 1,5 V). Werte in Volt, Leitungsfarbe nach Spannung.
-const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)(-\d+(?:\.\d+)?)?$/.exec(x);return (val[m[1]]??0)+(+m[2]||0)};
-const anFmt=(v,l)=>(Math.abs(v)<10?v.toFixed(2):v.toFixed(1)).replace(".",l==="de"?",":".")+" V";
+// Grenzen als Zahl oder relativ zu einem anderen Analogpin („V+-1.5“ = V+ − 1,5 V, „V−+4“ = V− + 4 V). Werte in Volt, Leitungsfarbe nach Spannung.
+const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)([+-]\d+(?:\.\d+)?)?$/.exec(x);return (val[m[1]]??0)+(+m[2]||0)};
+const anFmt=(v,l,u="V")=>(u==="%"?v.toFixed(0):Math.abs(v)<10?v.toFixed(2):v.toFixed(1)).replace(".",l==="de"?",":".")+(u==="%"?" %":" "+u);
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
@@ -441,6 +474,7 @@ function makeSim(svg,chip,n,d){
     // zwei Spalten (Eingänge | Ausgänge) ab 600 px Breite, darunter untereinander über die ganze Breite (CSS .ancols)
     const col=(de,en)=>{const c=document.createElement("div");c.className="ancol";c.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(c);return c};
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
+    P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>k.length))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
     const ci=col("Eingänge – Balken ziehen, Bereich nach Datenblatt","Inputs – drag the bars, range per datasheet");
     for(const k in A){const r=document.createElement("label");r.className="anr";
       r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
@@ -453,7 +487,7 @@ function makeSim(svg,chip,n,d){
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:lv[pin[k]];
       if(inp){inp.min=lo;inp.max=hi;inp.value=v}
       const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),pc=t==null?0:Math.max(0,Math.min(100,(t-lo)/((hi-lo)||1)*100));
-      s[0].textContent=t==null?"offen":anFmt(t,"de");s[1].textContent=t==null?"open":anFmt(t,"en");
+      const un=k in A?A[k][3]:AO[k][2];s[0].textContent=t==null?"offen":anFmt(t,"de",un);s[1].textContent=t==null?"open":anFmt(t,"en",un);
       r.style.setProperty("--p",pc.toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];

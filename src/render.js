@@ -238,11 +238,11 @@ function hLines(){const H=[];return {H,
 
 DRAW["555"]=(g,x0,x1,yRow,yb)=>{
   // Wie „Simplified Schematic“ im TI-Datenblatt NE555 (SLFS022), gespiegelt, weil VCC/THRES/CONT im DIP-Gehäuse rechts liegen:
-  // Spannungsteiler, Komparatoren (invertierende Eingänge mit Kreis), Latch R1/R/S, Ausgang über invertierenden Treiber, Entladetransistor
+  // Spannungsteiler aus drei gleichen Widerständen (Werte nicht im TI-Bild, daher ohne Beschriftung), Komparatoren, Latch R1/R/S, Ausgang über invertierenden Treiber, Entladetransistor
   const [y1,y2,y3,y4]=[0,1,2,3].map(yRow),W=x1-x0,X=r=>x0+r,w=sch.w;
   const xd=X(W-62),xb=X(W-110),xa=X(W-158),B=5;          // Teiler, Komparator-Eingänge, -Ausgänge, Platz für Kreis
   const n1=y4,n2=y4+37;                                   // Abgriffe ⅔ VCC (= CONT) und ⅓ VCC
-  w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y4,"5k",8,5);sch.res(g,xd,n1,n2,"5k",5,"n2");sch.res(g,xd,n2,yb-16,"5k","n2","gnd");sch.gnd(g,xd,yb-16);
+  w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y4,"",8,5);sch.res(g,xd,n1,n2,"",5,"n2");sch.res(g,xd,n2,yb-16,"","n2","gnd");sch.gnd(g,xd,yb-16);
   sch.dot(g,xd,n1);sch.dot(g,xd,n2);sch.txt(g,xd-9,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-9,n2-5,"1/3 VCC","end",6.5);
   w(g,[[x1,y4],[xd,y4]],5);
   // Zwei gleich große Komparatoren (Operationsverstärker-Dreieck mit + und −), Eingänge 20 px auseinander

@@ -184,8 +184,8 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 /* Eingänge und Ausgänge: schmal untereinander über die ganze Breite, ab 600 px nebeneinander */
 .ancols{display:grid;grid-template-columns:1fr;gap:10px 24px}
 @media (min-width:600px){.ancols{grid-template-columns:1fr 1fr}.ancol:only-child{grid-column:1/-1}}
-.anr{display:grid;grid-template-columns:3.8em 1fr 4.6em;align-items:center;gap:10px;padding:3px 4px;border-radius:var(--rad)}
-.anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px}
+.anr{display:grid;grid-template-columns:var(--nw,3.8em) 1fr 4.6em;align-items:center;gap:10px;padding:3px 4px;border-radius:var(--rad)}
+.anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap}
 .anr .anv{text-align:right;font-variant-numeric:tabular-nums}
 /* Balken: Füllstand --p in --hi; Eingangsbalken sind Schieberegler im gleichen Aussehen */
 .anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--hi) var(--p,0%),var(--line) var(--p,0%));-webkit-appearance:none;appearance:none}
@@ -1617,17 +1617,17 @@ const CHIPS = [
  t:["4 Analogschalter","Quad bilateral switch"],
  d:["Vier elektronische Schalter, die analoge und digitale Signale in beide Richtungen durchlassen.","Four electronic switches passing analogue and digital signals in both directions."],
  u:["Audio-Umschalter, Signalumschaltung, Tasten simulieren.","Audio switching, signal routing, simulating key presses."]},
-{id:"4051",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4051B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4051b",d:"2026-12-03"},s:"cmos",c:"sw",p:"4|6|COM|7|5|INH|VEE|VSS|C|B|A|3|0|1|2|VDD",
+{id:"4051",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4051B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4051b",d:"2026-12-03"},s:"cmos",c:"sw",an:{VDD:[3,20,5],"0":[0,"VDD",0.5],"1":[0,"VDD",1.0],"2":[0,"VDD",1.5],"3":[0,"VDD",2.0],"4":[0,"VDD",2.5],"5":[0,"VDD",3.0],"6":[0,"VDD",3.5],"7":[0,"VDD",4.0]},ao:{COM:[0,"VDD"]},p:"4|6|COM|7|5|INH|VEE|VSS|C|B|A|3|0|1|2|VDD",
  e:[["DEKODER§DECODER",["A","B","C","INH"],["S"]],["8 SCHALTER§8 SWITCHES",["S",...R(0,7,String)],["COM"]]],
  t:["8-Kanal-Analogmultiplexer","8-channel analogue multiplexer"],
  d:["Analoger Umschalter: verbindet COM mit einem von acht Kanälen – in beide Richtungen. Auch als 74HC4051.","Analogue selector: connects COM to one of eight channels – in both directions. Also available as 74HC4051."],
  u:["Mehrere Sensoren an einem ADC, Audio-Umschaltung.","Several sensors on one ADC, audio switching."]},
-{id:"4052",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4052B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4052b",d:"2026-12-03"},s:"cmos",c:"sw",p:"Y0|Y2|Y|Y3|Y1|INH|VEE|VSS|B|A|X3|X0|X|X1|X2|VDD",
+{id:"4052",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4052B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4052b",d:"2026-12-03"},s:"cmos",c:"sw",an:{VDD:[3,20,5],"X0":[0,"VDD",1],"X1":[0,"VDD",2],"X2":[0,"VDD",3],"X3":[0,"VDD",4],"Y0":[0,"VDD",4],"Y1":[0,"VDD",3],"Y2":[0,"VDD",2],"Y3":[0,"VDD",1]},ao:{X:[0,"VDD"],Y:[0,"VDD"]},p:"Y0|Y2|Y|Y3|Y1|INH|VEE|VSS|B|A|X3|X0|X|X1|X2|VDD",
  e:[["DEKODER§DECODER",["A","B","INH"],["S"]],["4 SCHALTER§4 SWITCHES",["S","X0","X1","X2","X3"],["X"]],["4 SCHALTER§4 SWITCHES",["S","Y0","Y1","Y2","Y3"],["Y"]]],
  t:["2 × 4-Kanal-Analogmultiplexer","Dual 4-channel analogue multiplexer"],
  d:["Zwei 4-zu-1-Analogumschalter mit gemeinsamer Auswahl – praktisch für Stereosignale.","Two 4-to-1 analogue selectors with shared select – handy for stereo signals."],
  u:["Stereo-Quellenwahl, differenzielle Signale.","Stereo source selection, differential signals."]},
-{id:"4053",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4053B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4053b",d:"2026-12-03"},s:"cmos",c:"sw",p:"by|bx|cy|c|cx|INH|VEE|VSS|C|B|A|ax|ay|a|b|VDD",
+{id:"4053",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4053B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4053b",d:"2026-12-03"},s:"cmos",c:"sw",an:{VDD:[3,20,5],ax:[0,"VDD",1],ay:[0,"VDD",4],bx:[0,"VDD",2],by:[0,"VDD",3],cx:[0,"VDD",0.5],cy:[0,"VDD",4.5]},ao:{a:[0,"VDD"],b:[0,"VDD"],c:[0,"VDD"]},p:"by|bx|cy|c|cx|INH|VEE|VSS|C|B|A|ax|ay|a|b|VDD",
  e:[["SCHALTER§SWITCH",["A","ax","ay","INH"],["a"]],["SCHALTER§SWITCH",["B","bx","by","INH"],["b"]],["SCHALTER§SWITCH",["C","cx","cy","INH"],["c"]]],
  t:["3 × 2-Kanal-Analogumschalter","Triple 2-channel analogue switch"],
  d:["Drei Umschalter, jeder mit eigenem Steuereingang.","Three changeover switches, each with its own control input."],
@@ -1639,17 +1639,17 @@ const CHIPS = [
  u:["Frequenzvervielfacher, FM-Demodulation, Tondecoder.","Frequency multipliers, FM demodulation, tone decoders."]},
 
 // ═════════ Analog ═════════
-{id:"555",s:"analog",c:"misc",p:"GND|TRIG|OUT|~RESET|CTRL|THR|DIS|VCC",
+{id:"555",b:{d:"2026-12-03",s:"draw"},v:{n:"Texas Instruments NE555 (SLFS022K)",q:"https://www.ti.com/lit/gpn/ne555",d:"2026-12-03"},s:"analog",c:"misc",an:{VCC:[4.5,16,5],TRIG:[0,"VCC",2.5],THR:[0,"VCC",2.5]},ao:{OUT:[0,"VCC"],DIS:[0,"VCC"],CTRL:[0,"VCC"]},p:"GND|TRIG|OUT|~RESET|CTRL|THR|DIS|VCC",
  e:[["KOMP > ⅔§COMP > ⅔",["THR","CTRL"],["R"]],["KOMP < ⅓§COMP < ⅓",["TRIG"],["S"]],["RS-FF",["S","R","~RESET"],["Q"]],["AUSGANG§OUTPUT",["Q"],["OUT"]],["ENTLADUNG§DISCHARGE",["~Q"],["DIS"]]],
  t:["Timer","Timer"],
  d:["Der wohl meistverkaufte Chip der Geschichte: zwei Komparatoren, ein Flipflop und ein Entladetransistor. Hans Camenzind entwarf ihn 1971 für Signetics.","Probably the best-selling chip in history: two comparators, a flip-flop and a discharge transistor. Hans Camenzind designed it for Signetics in 1971."],
  u:["Blinker, Monoflop, PWM, Tongeneratoren.","Flashers, monostables, PWM, tone generators."]},
-{id:"556",s:"analog",c:"misc",p:"1DIS|1THR|1CTRL|~1RESET|1OUT|1TRIG|GND|2TRIG|2OUT|~2RESET|2CTRL|2THR|2DIS|VCC",
+{id:"556",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments NE556 (SLFS023I)",q:"https://www.ti.com/lit/gpn/ne556",d:"2026-12-03"},s:"analog",c:"misc",an:{VCC:[4.5,16,5],"1TRIG":[0,"VCC",2.5],"1THR":[0,"VCC",2.5],"2TRIG":[0,"VCC",2.5],"2THR":[0,"VCC",2.5]},ao:{"1OUT":[0,"VCC"],"1DIS":[0,"VCC"],"1CTRL":[0,"VCC"],"2OUT":[0,"VCC"],"2DIS":[0,"VCC"],"2CTRL":[0,"VCC"]},p:"1DIS|1THR|1CTRL|~1RESET|1OUT|1TRIG|GND|2TRIG|2OUT|~2RESET|2CTRL|2THR|2DIS|VCC",
  e:[["TIMER 1",["1TRIG","1THR","1CTRL","~1RESET"],["1OUT","1DIS"]],["TIMER 2",["2TRIG","2THR","2CTRL","~2RESET"],["2OUT","2DIS"]]],
  t:["Doppel-Timer","Dual timer"],
  d:["Zwei 555-Timer in einem 14-Pin-Gehäuse mit gemeinsamer Versorgung.","Two 555 timers in one 14-pin package with shared supply."],
  u:["Ton mit Unterbrechung, zwei Zeitstufen.","Interrupted tones, two timing stages."]},
-{id:"741",s:"analog",c:"misc",p:"OFFSET N1|IN−|IN+|V−|OFFSET N2|OUT|V+|NC",g:[["opamp",[2,3],6]],
+{id:"741",b:{d:"2026-12-03",s:"block"},v:{n:"STMicroelectronics UA741 (DocID5304 Rev 3)",q:"https://www.st.com/resource/en/datasheet/ua741.pdf",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[5,15,15],"V−":[-15,-5,-15],"IN+":["V−+3","V+-3",0.5],"IN−":["V−+3","V+-3",0]},ao:{OUT:["V−","V+"]},p:"OFFSET N1|IN−|IN+|V−|OFFSET N2|OUT|V+|NC",g:[["opamp",[2,3],6]],
  t:["Operationsverstärker","Operational amplifier"],
  d:["Der klassische Operationsverstärker von 1968, intern frequenzkompensiert und deshalb leicht zu benutzen – heute ein Lehrbuch-Standard.","The classic op-amp of 1968, internally compensated and therefore easy to use – today a textbook standard."],
  u:["Verstärker, Filter, Komparatoren im Unterricht.","Amplifiers, filters, comparators in teaching."]},
@@ -1658,20 +1658,22 @@ const CHIPS = [
  t:["2 Operationsverstärker","Dual operational amplifier"],
  d:["Zwei Operationsverstärker für eine einzige Versorgungsspannung; der Eingangsbereich reicht bis zur Masse.","Two op-amps for a single supply; the input range includes ground."],
  u:["Sensorverstärker, Batteriegeräte.","Sensor amplifiers, battery devices."]},
-{id:"LM324",s:"analog",c:"misc",p:QOP,g:QOPG("opamp"),
+{id:"LM324",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments LM324 (SLOS066AE)",q:"https://www.ti.com/lit/gpn/lm324",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[3,30,5],"1IN+":[0,"V+-1.5",2],"1IN−":[0,"V+-1.5",1.5],"2IN+":[0,"V+-1.5",2],"2IN−":[0,"V+-1.5",1.5],"3IN+":[0,"V+-1.5",2],"3IN−":[0,"V+-1.5",1.5],"4IN+":[0,"V+-1.5",2],"4IN−":[0,"V+-1.5",1.5]},ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"],"3OUT":[0,"V+"],"4OUT":[0,"V+"]},p:QOP,g:QOPG("opamp"),
+ f:{11:"Negative Versorgung oder Masse (einfache Versorgung)§Negative supply or ground (single supply)"},
  t:["4 Operationsverstärker","Quad operational amplifier"],
  d:["Vierfach-Version des LM358. Achtung: Hier liegt V+ an Pin 4 und Masse an Pin 11.","Quad version of the LM358. Note: V+ is on pin 4 and ground on pin 11."],
  u:["Aktive Filter, Fensterkomparatoren.","Active filters, window comparators."]},
-{id:"LM311",s:"analog",c:"misc",p:"GND|IN+|IN−|V−|BAL|BAL/STRB|OUT|V+",g:[["cmp",[3,2],7]],
+{id:"LM311",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments LM311 (SLCS007K)",q:"https://www.ti.com/lit/gpn/lm311",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[3.5,15,5],"V−":[-15,0,0],"IN+":["V−+0.5","V+-1.5",2],"IN−":["V−+0.5","V+-1.5",1.5]},ao:{OUT:["V−","V+"]},p:"EMIT|IN+|IN−|V−|BAL|BAL/STRB|OUT|V+",g:[["cmp",[3,2],7]],
  t:["Komparator","Comparator"],
- d:["Schneller Komparator mit Open-Collector-Ausgang und eigenem Masse-Anschluss für den Ausgang.","Fast comparator with open-collector output and a separate ground for the output stage."],
+ d:["Schneller Komparator mit Open-Collector-Ausgang und eigenem Emitteranschluss – der Ausgangspegel lässt sich auf Masse, V+ oder V− beziehen.","Fast comparator with open-collector output and a separate emitter pin – the output can be referenced to ground, V+ or V−."],
+ f:{1:"Emitter des Ausgangstransistors (meist an Masse)§Output transistor emitter (usually to ground)",6:"Offset-Abgleich / Strobe (Strom ziehen → Ausgang aus)§Balance / strobe (sinking current turns output off)"},
  u:["Schwellwertschalter, Nulldurchgangserkennung.","Threshold switches, zero-crossing detection."]},
-{id:"LM339",s:"analog",c:"misc",p:"2OUT|1OUT|V+|1IN−|1IN+|2IN−|2IN+|3IN−|3IN+|4IN−|4IN+|GND|4OUT|3OUT",
+{id:"LM339",b:{d:"2026-12-03",s:"block"},v:{n:"onsemi LM339 (LM339/D Rev. 29)",q:"https://www.onsemi.com/pdf/datasheet/lm339-d.pdf",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[2,30,5],"1IN+":[0,"V+-1.5",2],"1IN−":[0,"V+-1.5",1.5],"2IN+":[0,"V+-1.5",2],"2IN−":[0,"V+-1.5",1.5],"3IN+":[0,"V+-1.5",2],"3IN−":[0,"V+-1.5",1.5],"4IN+":[0,"V+-1.5",2],"4IN−":[0,"V+-1.5",1.5]},ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"],"3OUT":[0,"V+"],"4OUT":[0,"V+"]},p:"2OUT|1OUT|V+|1IN−|1IN+|2IN−|2IN+|3IN−|3IN+|4IN−|4IN+|GND|4OUT|3OUT",
  e:R(1,4,i=>["▷",[`${i}IN+`,`${i}IN−`],[`${i}OUT`]]),
  t:["4 Komparatoren","Quad comparator"],
  d:["Vier Komparatoren mit Open-Collector-Ausgängen. Die Pinbelegung weicht deutlich vom LM324 ab.","Four comparators with open-collector outputs. The pinout differs considerably from the LM324."],
  u:["Spannungsüberwachung, Fensterkomparator.","Voltage monitoring, window comparators."]},
-{id:"LM386",s:"analog",c:"misc",p:"GAIN|IN−|IN+|GND|VOUT|VS|BYPASS|GAIN",g:[["opamp",[2,3],5]],
+{id:"LM386",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments LM386 (SNAS545D)",q:"https://www.ti.com/lit/gpn/lm386",d:"2026-12-03"},s:"analog",c:"misc",an:{VS:[4,12,6],"IN+":[-0.4,0.4,0.05],"IN−":[-0.4,0.4,0]},ao:{VOUT:[0,"VS"]},p:"GAIN|IN−|IN+|GND|VOUT|VS|BYPASS|GAIN",g:[["opamp",[2,3],5]],
  t:["NF-Leistungsverstärker","Audio power amplifier"],
  d:["Kleiner Audioverstärker für Lautsprecher bis etwa 1 W. Verstärkung 20, mit Kondensator zwischen den GAIN-Pins bis 200.","Small audio amplifier for speakers up to about 1 W. Gain 20, up to 200 with a capacitor between the GAIN pins."],
  u:["Mini-Lautsprecher, Radios, Gitarren-Kleinverstärker.","Small speakers, radios, practice guitar amps."]},
@@ -1680,15 +1682,15 @@ const CHIPS = [
  t:["2 Komparatoren","Dual comparator"],
  d:["Zwei Komparatoren mit Open-Collector-Ausgang und der Pinbelegung des LM358.","Two open-collector comparators with the pinout of the LM358."],
  u:["Lichtschranken, Grenzwertschalter.","Light barriers, threshold switches."]},
-{id:"NE5532",s:"analog",c:"misc",p:DOP,g:DOPG("opamp"),
+{id:"NE5532",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments NE5532 (SLOS075K)",q:"https://www.ti.com/lit/gpn/ne5532",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[5,15,15],"V−":[-15,-5,-15],"1IN+":["V−+2","V+-2",1],"1IN−":["V−+2","V+-2",0],"2IN+":["V−+2","V+-2",1],"2IN−":["V−+2","V+-2",0]},ao:{"1OUT":["V−","V+"],"2OUT":["V−","V+"]},p:DOP,g:DOPG("opamp"),
  t:["2 rauscharme Operationsverstärker","Dual low-noise op-amp"],
  d:["Ein Audio-Klassiker mit sehr geringem Rauschen, verbaut in unzähligen Mischpulten.","An audio classic with very low noise, found in countless mixing desks."],
  u:["Mikrofonvorverstärker, Audio-Filter.","Microphone preamps, audio filters."]},
-{id:"TL072",s:"analog",c:"misc",p:DOP,g:DOPG("opamp"),
+{id:"TL072",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments TL072 (SLOS080W)",q:"https://www.ti.com/lit/gpn/tl072",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[2.25,20,15],"V−":[-20,-2.25,-15],"1IN+":["V−+4","V+",1],"1IN−":["V−+4","V+",0],"2IN+":["V−+4","V+",1],"2IN−":["V−+4","V+",0]},ao:{"1OUT":["V−","V+"],"2OUT":["V−","V+"]},p:DOP,g:DOPG("opamp"),
  t:["2 JFET-Operationsverstärker","Dual JFET op-amp"],
  d:["Operationsverstärker mit JFET-Eingängen: sehr hochohmig und mit hoher Anstiegsrate.","Op-amp with JFET inputs: very high input impedance and high slew rate."],
  u:["Audio, Effektgeräte, Integratoren.","Audio, effects pedals, integrators."]},
-{id:"TL074",s:"analog",c:"misc",p:QOP,g:QOPG("opamp"),
+{id:"TL074",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments TL074 (SLOS080W)",q:"https://www.ti.com/lit/gpn/tl074",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[2.25,20,15],"V−":[-20,-2.25,-15],"1IN+":["V−+4","V+",1],"1IN−":["V−+4","V+",0],"2IN+":["V−+4","V+",1],"2IN−":["V−+4","V+",0],"3IN+":["V−+4","V+",1],"3IN−":["V−+4","V+",0],"4IN+":["V−+4","V+",1],"4IN−":["V−+4","V+",0]},ao:{"1OUT":["V−","V+"],"2OUT":["V−","V+"],"3OUT":["V−","V+"],"4OUT":["V−","V+"]},p:QOP,g:QOPG("opamp"),
  t:["4 JFET-Operationsverstärker","Quad JFET op-amp"],
  d:["Vierfach-Version des TL072 mit der Pinbelegung des LM324.","Quad version of the TL072 with the pinout of the LM324."],
  u:["Synthesizer, aktive Filter.","Synthesizers, active filters."]},
@@ -1699,7 +1701,7 @@ const CHIPS = [
  t:["Tondecoder","Tone decoder"],
  d:["Ein Phasenregelkreis, der den Ausgang nach Masse schaltet, sobald am Eingang eine bestimmte Frequenz anliegt. R und C an Pin 5 und 6 legen sie fest.","A phase-locked loop that pulls its output low as soon as a set frequency appears at the input. R and C on pins 5 and 6 define it."],
  u:["Fernsteuerungen, Tonruf-Erkennung, Frequenzschalter.","Remote controls, tone detection, frequency switches."]},
-{id:"LM3914",s:"analog",c:"misc",p:"LED1|V−|V+|RLO|SIG|RHI|REF OUT|REF ADJ|MODE|LED10|LED9|LED8|LED7|LED6|LED5|LED4|LED3|LED2",
+{id:"LM3914",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments LM3914 (SNVS761B)",q:"https://www.ti.com/lit/gpn/lm3914",d:"2026-12-03"},s:"analog",c:"misc",an:{"V+":[3,20,5],SIG:[0,"V+-1.5",0.6],RLO:[0,"V+-1.5",0],RHI:[0,"V+-1.5",1.25]},ao:{"REF OUT":[0,"V+"]},p:"LED1|V−|V+|RLO|SIG|RHI|REF OUT|REF ADJ|MODE|LED10|LED9|LED8|LED7|LED6|LED5|LED4|LED3|LED2",
  e:[["REFERENZ§REFERENCE",["REF ADJ"],["REF OUT"]],["TEILER 10 STUFEN§10-STEP DIVIDER",["RLO","RHI"],["U"]],["10 KOMPARATOREN§10 COMPARATORS",["SIG","U","MODE"],["LED1–LED10"]]],
  t:["LED-Balkenanzeige-Treiber","LED bar/dot display driver"],
  d:["Zehn Komparatoren an einem Spannungsteiler steuern zehn LEDs direkt an – wahlweise als Balken oder als wandernder Punkt.","Ten comparators on a voltage divider drive ten LEDs directly – as a bar or as a moving dot."],
@@ -1724,23 +1726,23 @@ const CHIPS = [
  t:["RS-232-Pegelwandler","RS-232 line driver/receiver"],
  d:["Erzeugt aus 5 V mit vier Kondensatoren die ±10 V für RS-232 und enthält je zwei Sender und Empfänger.","Generates ±10 V for RS-232 from 5 V using four capacitors and contains two drivers and two receivers."],
  u:["Serielle Schnittstelle zwischen Mikrocontroller und PC.","Serial link between microcontroller and PC."]},
-{id:"PC817",s:"iface",c:"misc",p:"ANODE|KATHODE|EMITTER|KOLLEKTOR",
- e:[["LED",["ANODE"],["KATHODE"]],["FOTOTRANSISTOR§PHOTOTRANSISTOR",["KOLLEKTOR"],["EMITTER"]]],
+{id:"PC817",b:{d:"2026-12-03",s:"block"},v:{n:"Sharp PC817XxNSZ1B (OP18002EN)",q:"https://global.sharp/products/device/lineup/data/pdf/datasheet/PC817XxNSZ1B_e.pdf",d:"2026-12-03"},s:"iface",c:"misc",an:{A:[0,50,5,"mA"],CTR:[50,400,100,"%"]},ao:{C:[0,50,"mA"]},p:"A|K|E|C",
+ e:[["LED",["A"],["K"]],["FOTOTRANSISTOR§PHOTOTRANSISTOR",["C"],["E"]]],
  t:["Optokoppler","Optocoupler"],
  d:["LED und Fototransistor in einem 4-Pin-Gehäuse – damit werden Stromkreise galvanisch getrennt.","LED and phototransistor in a 4-pin package – for galvanic isolation between circuits."],
  u:["Netzteil-Regelung, potentialfreie Eingänge.","Power supply feedback, isolated inputs."]},
-{id:"4N35",s:"iface",c:"misc",p:"ANODE|KATHODE|NC|EMITTER|KOLLEKTOR|BASIS",
- e:[["LED",["ANODE"],["KATHODE"]],["FOTOTRANSISTOR§PHOTOTRANSISTOR",["KOLLEKTOR","BASIS"],["EMITTER"]]],
+{id:"4N35",b:{d:"2026-12-03",s:"block"},v:{n:"Vishay 4N35 (81181 Rev. 1.2)",q:"https://www.vishay.com/docs/81181/4n35.pdf",d:"2026-12-03"},s:"iface",c:"misc",an:{A:[0,50,10,"mA"]},ao:{C:[0,50,"mA"]},p:"A|K|NC|E|C|B",
+ e:[["LED",["A"],["K"]],["FOTOTRANSISTOR§PHOTOTRANSISTOR",["C","B"],["E"]]],
  t:["Optokoppler mit Basisanschluss","Optocoupler with base pin"],
  d:["Optokoppler im 6-Pin-Gehäuse, bei dem auch die Basis des Fototransistors zugänglich ist.","Optocoupler in a 6-pin package with access to the phototransistor's base."],
  u:["Galvanische Trennung, MIDI-Eingänge.","Galvanic isolation, MIDI inputs."]},
 
-// ═════════ Speicher ═════════
-{id:"6N137",s:"iface",c:"misc",p:"NC|ANODE|KATHODE|NC|GND|VO|VE|VCC",
- e:[["LED",["ANODE"],["KATHODE"]],["FOTODIODE + GATTER§PHOTODIODE + GATE",["VE"],["!VO"]]],
+{id:"6N137",b:{d:"2026-12-03",s:"block"},v:{n:"Vishay 6N137 (84732 Rev. 2.2)",q:"https://www.vishay.com/docs/84732/6n137.pdf",d:"2026-12-03"},s:"iface",c:"misc",an:{VCC:[4.5,5.5,5],A:[0,20,10,"mA"],VE:[0,"VCC",5]},ao:{VO:[0,"VCC"]},p:"NC|A|K|NC|GND|VO|VE|VCC",
+ e:[["LED",["A"],["K"]],["FOTODIODE + GATTER§PHOTODIODE + GATE",["VE"],["!VO"]]],
  t:["Schneller Optokoppler mit Logikausgang","High-speed logic-output optocoupler"],
  d:["Optokoppler bis etwa 10 MBit/s mit Fotodiode und Logikgatter am Ausgang. VE schaltet den Ausgang frei.","Optocoupler for about 10 Mbit/s with a photodiode and a logic gate at the output. VE enables the output."],
  u:["Galvanisch getrennte serielle Schnittstellen, Feldbusse, MIDI.","Isolated serial links, field buses, MIDI."]},
+// ═════════ Speicher ═════════
 {id:"MAX7219",s:"iface",c:"misc",p:"DIN|DIG0|DIG4|GND|DIG6|DIG2|DIG3|DIG7|GND|DIG5|DIG1|LOAD|CLK|SEG A|SEG F|SEG B|SEG G|ISET|V+|SEG C|SEG E|SEG DP|SEG D|DOUT",
  e:[["SCHIEBEREGISTER 16 BIT§16-BIT SHIFT REGISTER",["DIN",">CLK","LOAD"],["DOUT"]],["ANZEIGE-RAM 8 × 8§DISPLAY RAM 8 × 8",[],[]],["SEGMENTTREIBER§SEGMENT DRIVERS",["ISET"],["SEG A","SEG B","SEG C","SEG D","SEG E","SEG F","SEG G","SEG DP"]],["ZIFFERNTREIBER§DIGIT DRIVERS",[],["DIG0–DIG7"]]],
  t:["LED-Anzeigetreiber für 8 Stellen","8-digit LED display driver"],
@@ -2066,11 +2068,11 @@ function hLines(){const H=[];return {H,
 
 DRAW["555"]=(g,x0,x1,yRow,yb)=>{
   // Wie „Simplified Schematic“ im TI-Datenblatt NE555 (SLFS022), gespiegelt, weil VCC/THRES/CONT im DIP-Gehäuse rechts liegen:
-  // Spannungsteiler, Komparatoren (invertierende Eingänge mit Kreis), Latch R1/R/S, Ausgang über invertierenden Treiber, Entladetransistor
+  // Spannungsteiler aus drei gleichen Widerständen (Werte nicht im TI-Bild, daher ohne Beschriftung), Komparatoren, Latch R1/R/S, Ausgang über invertierenden Treiber, Entladetransistor
   const [y1,y2,y3,y4]=[0,1,2,3].map(yRow),W=x1-x0,X=r=>x0+r,w=sch.w;
   const xd=X(W-62),xb=X(W-110),xa=X(W-158),B=5;          // Teiler, Komparator-Eingänge, -Ausgänge, Platz für Kreis
   const n1=y4,n2=y4+37;                                   // Abgriffe ⅔ VCC (= CONT) und ⅓ VCC
-  w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y4,"5k",8,5);sch.res(g,xd,n1,n2,"5k",5,"n2");sch.res(g,xd,n2,yb-16,"5k","n2","gnd");sch.gnd(g,xd,yb-16);
+  w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y4,"",8,5);sch.res(g,xd,n1,n2,"",5,"n2");sch.res(g,xd,n2,yb-16,"","n2","gnd");sch.gnd(g,xd,yb-16);
   sch.dot(g,xd,n1);sch.dot(g,xd,n2);sch.txt(g,xd-9,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-9,n2-5,"1/3 VCC","end",6.5);
   w(g,[[x1,y4],[xd,y4]],5);
   // Zwei gleich große Komparatoren (Operationsverstärker-Dreieck mit + und −), Eingänge 20 px auseinander
@@ -2696,13 +2698,46 @@ def("74180",{i:L("A,B,C,D,E,F,G,H,EVEN,ODD"),f:I=>{const od=L("A,B,C,D,E,F,G,H")
 
 // ── Analogschalter (als Digitalsignal betrachtet: Y → Z, wenn E = 1)
 // 4051–4053 (TI CD4051B/52B/53B, Table 7-1): INH high = alle Kanäle aus; nur Richtung Kanal → gemeinsamer Anschluss simuliert
-def("4051",{i:L("A,B,C,INH,0,1,2,3,4,5,6,7"),f:I=>({COM:I.INH?"z":I[String(I.A+2*I.B+4*I.C)]})});
-def("4052",{i:L("A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
-def("4053",{i:L("A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
+def("4051",{i:L("VDD,A,B,C,INH,0,1,2,3,4,5,6,7"),f:I=>({COM:I.INH?"z":I[String(I.A+2*I.B+4*I.C)]})});
+def("4052",{i:L("VDD,A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
+def("4053",{i:L("VDD,A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
 // LM393 (TI SLCS005AH): Komparator, Open-Collector-Ausgang mit Pull-up angenommen: high, wenn IN+ > IN−
 // Ausgang in Volt: high = V+ (über Pull-up), low = 0,11 V (VOL typ. bei 4 mA)
 def("LM393",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={};for(const u of ["1","2"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.11;return o}});
 // LM358 (TI SLOS068AB) ohne Gegenkopplung (Leerlauf): Ausgang = Verstärkung × (IN+ − IN−), begrenzt auf 0 … V+ − 1,4 V
+// Operationsverstärker ohne Gegenkopplung (Leerlauf): Ausgang = A · (IN+ − IN−), begrenzt auf die Aussteuerung lt. Datenblatt
+// u = Verstärker-Präfixe, lo/hi(V−, V+) = Aussteuergrenzen, dual = symmetrische Versorgung mit Regler für V−
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const opOL=(u,A,lo,hi,dual)=>({i:["V+",...(dual?["V−"]:[]),...u.flatMap(x=>[x+"IN+",x+"IN−"])],f:I=>{const o={},vp=I["V+"],vm=dual?I["V−"]:0;
+  for(const x of u)o[x+"OUT"]=clamp(A*(I[x+"IN+"]-I[x+"IN−"]),lo(vm,vp),hi(vm,vp));return o}});
+SIM["741"]=opOL([""],2e5,m=>m+1,(m,p)=>p-1,true);              // ST UA741: ±14 V bei ±15 V, 10 kΩ; AVD 200 V/mV
+SIM["LM324"]=opOL(["1","2","3","4"],1e5,()=>0.005,(m,p)=>p-1.5);  // TI SLOS066AE: VOL 5 mV, VOH ≥ VCC − 1,5 V; 100 V/mV
+SIM["TL072"]=opOL(["1","2"],2e5,m=>m+1.5,(m,p)=>p-1.5,true);   // TI SLOS080W: ±13,5 V bei ±15 V, 10 kΩ; 200 V/mV
+SIM["TL074"]=opOL(["1","2","3","4"],2e5,m=>m+1.5,(m,p)=>p-1.5,true);
+SIM["NE5532"]=opOL(["1","2"],1e5,m=>m+1.5,(m,p)=>p-1.5,true);  // onsemi NE5532/D: ±13,5 V bei ±15 V, 2 kΩ; TI 100 V/mV
+// LM386 (TI SNAS545D): Verstärkung 20 (GAIN offen), Ausgang ruht bei VS/2; Aussteuerung ≈ VS − 2 V Spitze-Spitze (Näherung aus Fig. 6-3)
+def("LM386",{i:["VS","IN+","IN−"],f:I=>{const h=I.VS/2,s=(I.VS-2)/2;return {VOUT:clamp(h+20*(I["IN+"]-I["IN−"]),h-s,h+s)}}});
+// LM339 (TI SLCS006Z): Open Collector (Pull-up angenommen): high = V+, low = VOL typ. 0,15 V
+def("LM339",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4IN−"],f:I=>{const o={};
+  for(const u of ["1","2","3","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.15;return o}});
+// LM311 (TI SLCS007K): Emitter (Pin 1) an Masse, Pull-up am Kollektor angenommen: high = V+, low = VOL typ. 0,23 V
+def("LM311",{i:["V+","V−","IN+","IN−"],f:I=>({OUT:I["IN+"]>I["IN−"]?I["V+"]:0.23})});
+// 555/556 (TI NE555 SLFS022K, Table 6-1): RESET vor TRIG vor THRES; Schwellen CTRL = ⅔ VCC (offen) und CTRL/2;
+// OUT high ≈ VCC − 1,7 V (VOH typ. bei −100 mA), low 0,1 V; DIS leitet (0,15 V) bei OUT low
+const t555=(I,S,u)=>{const c=2/3*I.VCC,o={};if(!I[`~${u}RESET`])S[u]=0;else if(I[u+"TRIG"]<c/2)S[u]=1;else if(I[u+"THR"]>c)S[u]=0;
+  o[u+"OUT"]=S[u]?I.VCC-1.7:0.1;o[u+"DIS"]=S[u]?"z":0.15;o[u+"CTRL"]=c;return o};
+def("555",{i:["VCC","TRIG","THR","~RESET"],f:(I,S)=>t555(I,S,"")});
+def("556",{i:["VCC","1TRIG","1THR","~1RESET","2TRIG","2THR","~2RESET"],f:(I,S)=>({...t555(I,S,"1"),...t555(I,S,"2")})});
+// LM3914 (TI SNVS761B): 10 × 1 kΩ zwischen RHI und RLO, Stufe k aktiv bei SIG > RLO + k·(RHI − RLO)/10;
+// MODE high (an V+) = Balken, sonst Punkt (nur höchste aktive Stufe); LED-Ausgang zieht Strom = low; REF OUT 1,25 V über REF ADJ (an Masse)
+def("LM3914",{i:["V+","SIG","RLO","RHI","MODE"],f:I=>{const o={"REF OUT":1.25};let top=0;
+  for(let k=1;k<=10;k++)if(I.SIG>I.RLO+k*(I.RHI-I.RLO)/10)top=k;
+  for(let k=1;k<=10;k++)o["LED"+k]=(I.MODE?k<=top:k===top)?0:1;return o}});
+// Optokoppler: Eingang = LED-Strom IF (mA); PC817 (Sharp OP18002EN) IC = CTR · IF (CTR 50–400 %), 4N35 (Vishay 81181) CTR min. 100 %; IC höchstens 50 mA
+def("PC817",{i:["A","CTR"],f:I=>({C:Math.min(50,I.CTR/100*I.A)})});
+def("4N35",{i:["A"],f:I=>({C:Math.min(50,I.A)})});
+// 6N137 (Vishay 84732): Ausgang low (0,2 V) bei IF ≥ ITH (typ. 2,4 mA) und VE ≥ 2 V; sonst high über Pull-up an VCC
+def("6N137",{i:["VCC","A","VE"],f:I=>({VO:I.A>=2.4&&I.VE>=2?0.2:I.VCC})});
 def("LM358",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={},top=I["V+"]-1.4;
   for(const u of ["1","2"])o[u+"OUT"]=Math.max(0,Math.min(top,1e5*(I[u+"IN+"]-I[u+"IN−"])));return o}});
 def("4016 4066",{i:L("VDD,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
@@ -2715,9 +2750,9 @@ CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x
   SIM[c.id]={gate:true,i:ins,f:I=>{const o={};c.g.forEach(([t,a,out,op={}])=>{let en=true;if(op.en)en=op.low?!I[nm[op.en-1]]:!!I[nm[op.en-1]];
     let r=evalGate(t,a.map(p=>I[nm[p-1]]),en);if(t==="inv"&&op.tri&&!op.en)r=+!I[nm[a[0]-1]];o[nm[out-1]]=r});return o}}});
 // ── Analogpins: chip.an = {Pinname: [min, max, Start]} (Eingänge/Versorgung, Regler), chip.ao = {Pinname: [min, max]} (Ausgänge);
-// Grenzen als Zahl oder relativ zu einem anderen Analogpin („V+-1.5“ = V+ − 1,5 V). Werte in Volt, Leitungsfarbe nach Spannung.
-const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)(-\d+(?:\.\d+)?)?$/.exec(x);return (val[m[1]]??0)+(+m[2]||0)};
-const anFmt=(v,l)=>(Math.abs(v)<10?v.toFixed(2):v.toFixed(1)).replace(".",l==="de"?",":".")+" V";
+// Grenzen als Zahl oder relativ zu einem anderen Analogpin („V+-1.5“ = V+ − 1,5 V, „V−+4“ = V− + 4 V). Werte in Volt, Leitungsfarbe nach Spannung.
+const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)([+-]\d+(?:\.\d+)?)?$/.exec(x);return (val[m[1]]??0)+(+m[2]||0)};
+const anFmt=(v,l,u="V")=>(u==="%"?v.toFixed(0):Math.abs(v)<10?v.toFixed(2):v.toFixed(1)).replace(".",l==="de"?",":".")+(u==="%"?" %":" "+u);
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
@@ -2744,6 +2779,7 @@ function makeSim(svg,chip,n,d){
     // zwei Spalten (Eingänge | Ausgänge) ab 600 px Breite, darunter untereinander über die ganze Breite (CSS .ancols)
     const col=(de,en)=>{const c=document.createElement("div");c.className="ancol";c.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(c);return c};
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
+    P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>k.length))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
     const ci=col("Eingänge – Balken ziehen, Bereich nach Datenblatt","Inputs – drag the bars, range per datasheet");
     for(const k in A){const r=document.createElement("label");r.className="anr";
       r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
@@ -2756,7 +2792,7 @@ function makeSim(svg,chip,n,d){
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:lv[pin[k]];
       if(inp){inp.min=lo;inp.max=hi;inp.value=v}
       const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),pc=t==null?0:Math.max(0,Math.min(100,(t-lo)/((hi-lo)||1)*100));
-      s[0].textContent=t==null?"offen":anFmt(t,"de");s[1].textContent=t==null?"open":anFmt(t,"en");
+      const un=k in A?A[k][3]:AO[k][2];s[0].textContent=t==null?"offen":anFmt(t,"de",un);s[1].textContent=t==null?"open":anFmt(t,"en",un);
       r.style.setProperty("--p",pc.toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
@@ -2889,7 +2925,7 @@ const PF_CHIP={
   "TIMING R":"Zeitwiderstand (Mittenfrequenz)§Timing resistor (centre frequency)","TIMING C":"Zeitkondensator (Mittenfrequenz)§Timing capacitor (centre frequency)",
   OUTPUT:"Ausgang: low bei erkanntem Ton (Open Collector)§Output: low when tone detected (open collector)"},
  "LM3914":{RLO:"Unteres Ende des Spannungsteilers§Low end of the divider",RHI:"Oberes Ende des Spannungsteilers§High end of the divider",SIG:"Signaleingang§Signal input",
-  "REF OUT":"Referenzausgang (1,25 V)§Reference output (1.25 V)","REF ADJ":"Referenzabgleich§Reference adjust",MODE:"Betriebsart: Balken (an V+) oder Punkt (offen)§Mode: bar (to V+) or dot (open)",
+  "REF OUT":"Referenzausgang (1,25 V über REF ADJ)§Reference output (1.25 V above REF ADJ)","REF ADJ":"Referenzabgleich§Reference adjust",MODE:"Betriebsart: Balken (an V+) oder Punkt (offen)§Mode: bar (to V+) or dot (open)",
   "LED#":"LED-Ausgang # (Stromsenke)§LED output # (current sink)"},
  "ULN2003":{COM:"Gemeinsame Kathode der Freilaufdioden§Common cathode of the clamp diodes"},
  "ULN2803":{COM:"Gemeinsame Kathode der Freilaufdioden§Common cathode of the clamp diodes"},
@@ -2900,10 +2936,10 @@ const PF_CHIP={
   "C2−":"Ladungspumpe C2 −§Charge pump C2 −","VS+":"Erzeugte Spannung, ca. +2 × VCC§Generated voltage, about +2 × VCC","VS−":"Erzeugte Spannung, ca. −2 × VCC§Generated voltage, about −2 × VCC",
   "T#IN":"Sender # Eingang (TTL)§Transmitter # input (TTL)","T#OUT":"Sender # Ausgang (RS-232)§Transmitter # output (RS-232)",
   "R#IN":"Empfänger # Eingang (RS-232)§Receiver # input (RS-232)","R#OUT":"Empfänger # Ausgang (TTL)§Receiver # output (TTL)"},
- "PC817":{ANODE:"Anode der LED§LED anode",KATHODE:"Kathode der LED§LED cathode",EMITTER:"Emitter des Fototransistors§Phototransistor emitter",KOLLEKTOR:"Kollektor des Fototransistors§Phototransistor collector"},
- "4N35":{ANODE:"Anode der LED§LED anode",KATHODE:"Kathode der LED§LED cathode",EMITTER:"Emitter des Fototransistors§Phototransistor emitter",
-  KOLLEKTOR:"Kollektor des Fototransistors§Phototransistor collector",BASIS:"Basis des Fototransistors§Phototransistor base"},
- "6N137":{ANODE:"Anode der LED§LED anode",KATHODE:"Kathode der LED§LED cathode",VO:"Ausgang (Open Collector)§Output (open collector)",VE:"Freigabe (Enable)§Enable"},
+ "PC817":{A:"Anode der LED§LED anode",K:"Kathode der LED§LED cathode",E:"Emitter des Fototransistors§Phototransistor emitter",C:"Kollektor des Fototransistors§Phototransistor collector"},
+ "4N35":{A:"Anode der LED§LED anode",K:"Kathode der LED§LED cathode",E:"Emitter des Fototransistors§Phototransistor emitter",
+  C:"Kollektor des Fototransistors§Phototransistor collector",B:"Basis des Fototransistors§Phototransistor base"},
+ "6N137":{A:"Anode der LED§LED anode",K:"Kathode der LED§LED cathode",VO:"Ausgang (offener Kollektor bzw. Drain, Pull-up nötig)§Output (open collector/drain, needs pull-up)",VE:"Freigabe, high-aktiv (offen = frei)§Enable, active high (open = enabled)"},
  "MAX7219":{DIN:"Serieller Dateneingang§Serial data input",DOUT:"Serieller Datenausgang (Kaskadierung)§Serial data output (cascading)",
   LOAD:"Übernahme der Daten (steigende Flanke)§Load data (rising edge)",CLK:"Takteingang§Clock input","DIG#":"Stellentreiber # (gemeinsame Kathode)§Digit driver # (common cathode)",
   "SEG A":"Segmenttreiber A§Segment driver A","SEG B":"Segmenttreiber B§Segment driver B","SEG C":"Segmenttreiber C§Segment driver C","SEG D":"Segmenttreiber D§Segment driver D",

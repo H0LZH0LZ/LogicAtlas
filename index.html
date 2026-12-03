@@ -3410,7 +3410,28 @@ function drawGates(g,chip,n,x0,x1,yRow,lw,rw){
     const sIn=pinPos(ins[0],n).side,sOut=pinPos(out,n).side,rIn=ins.map(p=>pinPos(p,n).row),rOut=pinPos(out,n).row;
     const dirR=sIn==="L",edgeIn=dirR?x0:x1,edgeOut=sOut==="L"?x0:x1,sgn=dirR?1:-1,neg=NEG[type];
     const W=(pts,net)=>el("polyline",{points:pts,class:"w","data-n":net},g);
-    if(sIn===sOut){
+    if(sIn===sOut&&o.en&&ins.length===1){
+      // Treiber mit Freigabe. DE (DIN EN 60617): Freigabe als Eingang auf der Eingangsseite mit Kennzeichen „EN“,
+      // ▽ am Ausgang; EN (ANSI/IEEE 91): Dreieck, Freigabe von oben bzw. unten, Negationskreis bei low-aktiv
+      const yD=yRow(rIn[0]),ye=yRow(pinPos(o.en,n).row),yo=yRow(rOut),GWd=40;
+      const gx=edgeIn+sgn*(Math.max(dirR?lw:rw,22)+14);
+      const de=el("g",{"data-l":"de"},g),en=el("g",{"data-l":"en"},g),Wl=(pts,net,par)=>el("polyline",{points:pts,class:"w","data-n":net},par);
+      {const gxa=dirR?gx:gx-GWd,top=Math.min(yD,ye)-P*.31,bot=Math.max(yD,ye)+P*.31,xi=dirR?gxa:gxa+GWd,xo=dirR?gxa+GWd:gxa;
+        el("rect",{x:gxa,y:top,width:GWd,height:bot-top,class:"gate"},de);
+        el("text",{x:gxa+GWd/2+sgn*4,y:(top+bot)/2+4,"text-anchor":"middle",class:"gsym","font-size":11},de).textContent=SYM[type]||"1";
+        Wl(`${edgeIn},${yD} ${xi},${yD}`,ins[0],de);
+        Wl(`${edgeIn},${ye} ${xi-sgn*(o.low?5:0)},${ye}`,o.en,de);
+        if(o.low)el("circle",{cx:xi-sgn*2.5,cy:ye,r:2.5,class:"bub"},de);
+        el("text",{x:xi+sgn*3,y:ye+2.6,"text-anchor":dirR?"start":"end",class:"ep","font-size":7},de).textContent="EN";
+        el("path",{d:`M${xo-sgn*9-3},${yD-3} h6 l-3,5 Z`,class:"mark"},de);
+        const xj=xo+sgn*10;Wl(`${xo},${yD} ${xj},${yD} ${xj},${yo} ${edgeOut},${yo}`,out,de)}
+      {const h=P*.9,yc=yD,gxa=dirR?gx:gx-GW,xm=gxa+GW/2,up=ye<yc,yb=up?yc-h/2:yc+h/2;
+        Wl(`${edgeIn},${yD} ${dirR?gxa:gxa+GW},${yD}`,ins[0],en);
+        Wl(`${edgeIn},${ye} ${xm},${ye} ${xm},${yb+(up?-1:1)*(o.low?5:0)}`,o.en,en);
+        if(o.low)el("circle",{cx:xm,cy:up?yb-2.5:yb+2.5,r:2.5,class:"bub"},en);
+        gateBox(en,type,gxa,yc-h/2,GW,h,{...o,tri:false},dirR);
+        const xo=dirR?gxa+GW:gxa,xj=xo+sgn*10;Wl(`${xo},${yc} ${xj},${yc} ${xj},${yo} ${edgeOut},${yo}`,out,en)}
+    }else if(sIn===sOut){
       // Gatter auf einer Seite: Eingänge direkt, Ausgang läuft zum Pin zurück
       const minR=Math.min(...rIn),maxR=Math.max(...rIn),yc=(yRow(minR)+yRow(maxR))/2;
       const h=Math.max((maxR-minR)*P+P*.62,P*.9);

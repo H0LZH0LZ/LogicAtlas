@@ -470,20 +470,26 @@ function makeSim(svg,chip,n,d){
   svg.classList.add("live");
   // Regler unter dem Schaltbild (app.js hängt svg._panel an): je Analogeingang ein Schieberegler, Analogausgänge als Anzeige
   if(Object.keys(A).length){const P=document.createElement("div");P.className="anpanel";const rows={};
-    // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt)
-    // zwei Spalten (Eingänge | Ausgänge) ab 600 px Breite, darunter untereinander über die ganze Breite (CSS .ancols)
-    const col=(de,en)=>{const c=document.createElement("div");c.className="ancol";c.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(c);return c};
+    // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt),
+    // nach Funktionseinheiten gruppiert: Versorgung, dann je Einheit (Präfix 1, 2 … bzw. a/b/c beim 4053) erst Eingänge, dann Ausgänge;
+    // Gruppen breit nebeneinander, schmal untereinander über die ganze Breite (CSS .ancols)
+    P.innerHTML=`<p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
     P.style.setProperty("--nw",(Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>k.length))*0.62+0.6).toFixed(1)+"em");   // Namensspalte nach längstem Namen
-    const ci=col("Eingänge – Balken ziehen, Bereich nach Datenblatt","Inputs – drag the bars, range per datasheet");
+    const SUP=/^(V\+|V−|VCC|VDD|VS|VEE)$/,unit=k=>{if(SUP.test(k))return "~";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
+    const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
+      :chip.c==="sw"?["Schalter","Switch"]:["Einheit","Unit"];
+    const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a<b?-1:a>b?1:0));
+    const grp={};for(const u of us){const g=document.createElement("div");g.className="ancol"+(u==="~"?" sup":"");
+      const [de,en]=u==="~"?["Versorgung","Supply"]:u===""?(us.filter(x=>x!=="~").length>1?["Gemeinsam","Common"]:["Signale","Signals"]):[`${word[0]} ${u}`,`${word[1]} ${u}`];
+      g.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(g);grp[u]=g}
     for(const k in A){const r=document.createElement("label");r.className="anr";
       r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
       r.querySelector(".ann").textContent=k;const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
-      inp.addEventListener("input",()=>{val[k]=+inp.value;run()});ci.append(r);rows[k]=r}
-    const co=Object.keys(AO).length?col("Ausgänge","Outputs"):null;
+      inp.addEventListener("input",()=>{val[k]=+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
     for(const k in AO){const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
-      r.querySelector(".ann").textContent=k;co.append(r);rows[k]=r}
+      r.querySelector(".ann").textContent=k;grp[unit(k)].append(r);rows[k]=r}
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:lv[pin[k]];
       if(inp){inp.min=lo;inp.max=hi;inp.value=v}
       const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),pc=t==null?0:Math.max(0,Math.min(100,(t-lo)/((hi-lo)||1)*100));

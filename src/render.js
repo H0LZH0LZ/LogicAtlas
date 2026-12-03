@@ -763,16 +763,19 @@ function drawFz(chip){
   const z=FZ[chip.id],names=pinNames(chip),s=z.k||19/7.2,[vw,vh]=z.vb,rot=z.rot===90,bw=(rot?vh:vw)*s,bh=(rot?vw:vh)*s;
   const pos=z.pins.map(([x,y])=>rot?[(vh-y)*s,x*s]:[x*s,y*s]);
   const side=([x,y])=>{const d={L:x,R:bw-x,T:y+3,B:bh-y+3};return Object.keys(d).reduce((a,k)=>d[k]<d[a]?k:a,"L")};   // bei Gleichstand seitlich
-  const sd=pos.map(p=>z.side||side(p)),need={L:8,R:8,T:8,B:8};names.forEach((nm,i)=>need[sd[i]]=Math.max(need[sd[i]],rowLen(tokens(nm))*(z.ts||1)+14));
+  const sd=pos.map(p=>z.side||side(p)),ts=z.ts||1;
+  // innere Reihe einer Doppelleiste (gleiche Lage entlang der Kante, weiter innen): Leitung um eine halbe Teilung versetzt zwischen den
+  // äußeren Kästchenreihen hindurch, Kästchen in einer zweiten Stufe hinter den längsten Kästchen der äußeren Reihe
+  const Q=7.2*s,along=i=>"LR".includes(sd[i])?pos[i][1]:pos[i][0],depth=i=>({L:pos[i][0],R:bw-pos[i][0],T:pos[i][1],B:bh-pos[i][1]})[sd[i]];
+  const inner=pos.map((_,i)=>pos.some((_,j)=>j!==i&&sd[j]===sd[i]&&Math.abs(along(j)-along(i))<Q/4&&depth(j)<depth(i)-Q/2));
+  const outMax={L:0,R:0,T:0,B:0};names.forEach((nm,i)=>{if(!inner[i])outMax[sd[i]]=Math.max(outMax[sd[i]],rowLen(tokens(nm))*ts)});
+  const need={L:8,R:8,T:8,B:8};names.forEach((nm,i)=>need[sd[i]]=Math.max(need[sd[i]],rowLen(tokens(nm))*ts+(inner[i]?outMax[sd[i]]+8:0)+14));
   const W=bw+need.L+need.R,Hh=bh+need.T+need.B,bx=need.L,by=need.T;
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg board fz",role:"img"}),g=el("g",{},svg);
   const art=el("svg",{x:bx,y:by,width:bw,height:bh,viewBox:rot?`0 0 ${vh} ${vw}`:`0 0 ${vw} ${vh}`,overflow:"visible"},g);
   art.innerHTML=rot?`<g transform="translate(${vh} 0) rotate(90)">${z.svg}</g>`:z.svg;
-  // innere Reihe einer Doppelleiste (gleiche Lage entlang der Kante, weiter innen): Kästchen um eine halbe Teilung versetzt
-  const Q=7.2*s,along=i=>"LR".includes(sd[i])?pos[i][1]:pos[i][0],depth=i=>({L:pos[i][0],R:bw-pos[i][0],T:pos[i][1],B:bh-pos[i][1]})[sd[i]];
-  const inner=pos.map((_,i)=>pos.some((_,j)=>j!==i&&sd[j]===sd[i]&&Math.abs(along(j)-along(i))<Q/4&&depth(j)<depth(i)-Q/2));
-  pos.forEach(([x,y],i)=>{const e=sd[i],hz=e==="T"||e==="B",px=bx+x,py=by+y,dist={L:x,R:bw-x,T:y,B:bh-y}[e]+10,d=e==="L"||e==="B"?-1:1;
-    const ts=z.ts||1,gp=el("g",{transform:`translate(${px} ${py})`+(hz?" rotate(-90)":"")+(ts!==1?` scale(${ts})`:"")},g);tagRow(gp,tokens(names[i]),d,dist/ts,i+1,inner[i]?Q/2/ts:0);
+  pos.forEach(([x,y],i)=>{const e=sd[i],hz=e==="T"||e==="B",px=bx+x,py=by+y,dist={L:x,R:bw-x,T:y,B:bh-y}[e]+10+(inner[i]?outMax[e]+8:0),d=e==="L"||e==="B"?-1:1;
+    const gp=el("g",{transform:`translate(${px} ${py})`+(hz?" rotate(-90)":"")+(ts!==1?` scale(${ts})`:"")},g);tagRow(gp,tokens(names[i]),d,dist/ts,i+1,inner[i]?Q/2/ts:0);
     el("circle",{cx:px,cy:py,r:2.4,class:"fzp","data-n":i+1},g)});
   svg._legend=tagLegendItems(names);
   return svg}

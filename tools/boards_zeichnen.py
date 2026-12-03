@@ -125,7 +125,7 @@ s.text(w/2, 20.6, "ESP-01", 2.6); s.text(5.2, 30.0, "PWR", 1.6); s.text(35.0, 30
 for x, t in zip(xs, ["TX", "EN", "RST", "3V3"]): s.text(x, yi-8.2, t, 1.9)
 for x, t in zip(xs, ["GND", "IO2", "IO0", "RX"]): s.text(x, yi-5.0, t, 1.9)
 s.path(f"M2.6,{f(yi-11.2)}H{f(w-2.6)}", stroke="#FFFFFF", sw=0.25)
-put("ESP-01", s, w, h, pins, k=21/7.2, side="B", ts=0.72)
+put("ESP-01", s, w, h, pins, side="B")
 
 # ── ESP32-C3 SuperMini (22,52 × 18 mm): USB-C oben, links GPIO5–10, 20, 21, rechts 5V, GND, 3V3, GPIO4–0
 w, h = 18*MM, 22.52*MM+6

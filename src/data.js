@@ -2621,10 +2621,10 @@ const CHIPS = [
     "Rugged P-channel HEXFET: RDS(on) max. 20 mΩ at VGS = −10 V, VGS(th) −2 to −4 V, VGS at most ±20 V, dissipation up to 200 W (with heatsink). Source goes to the positive supply. Tab = drain."],
  u:["High-Side-Schalter, Verpolschutz, Akku-Trennschalter, H-Brücken (oben) bis etwa 50 V.","High-side switch, reverse-polarity protection, battery disconnect, H-bridges (upper side) up to about 50 V."],
  f:{1:"Gate§Gate",2:"Drain (auch Kühlfahne)§Drain (also tab)",3:"Source (an +V)§Source (to +V)"}},
-{id:"REF01",s:"mod",c:"vref",b:{d:"2026-12-03",s:"block"},
+{id:"REF01",s:"mod",c:"vref",pk:"DIP-8",b:{d:"2026-12-03",s:"block"},
  v:{n:"Analog Devices REF01/REF02/REF03 (Rev. L)",q:"https://www.analog.com/en/products/ref01.html",d:"2026-12-03"},
  p:"NC|VIN|TEMP|GND|TRIM|VOUT|NC|NC",
- e:[["REFERENZ 10 V§REFERENCE 10 V",["VIN","TRIM"],["VOUT","TEMP"]]],
+ e:[["REFERENZ 10 V§REFERENCE 10 V",["VIN","TRIM"],["VOUT","TEMP"],["10,000 V§10.000 V","10 mA"]]],
  an:{VIN:[0,36,15,"V",0,"VIN§VIN"],T:[-40,85,25,"°C",0,"Temperatur§Temperature"]},
  ao:{VOUT:[0,10.5,"V",0,"VOUT§VOUT"],TEMP:[0,1,"V",0,"TEMP§TEMP"]},
  f:{1:"Nicht angeschlossen (offen lassen oder an Masse)§No connection (leave open or tie to ground)",
@@ -2639,10 +2639,10 @@ const CHIPS = [
  d:["Serien-Spannungsreferenz mit 10,000 V am Ausgang (A-Grad ±0,3 %, Temperaturkoeffizient bis 8,5 ppm/°C), Eingang 12–36 V, Ausgangsstrom bis 10 mA, Ruhestrom 1 mA. TRIM gleicht um ±3 % ab, TEMP liefert eine temperaturabhängige Spannung. Geschwister: REF02 (5 V) und REF03 (2,5 V).",
     "Series voltage reference with 10.000 V output (A grade ±0.3 %, temperature coefficient down to 8.5 ppm/°C), input 12–36 V, output current up to 10 mA, quiescent current 1 mA. TRIM adjusts by ±3 %, TEMP gives a temperature-dependent voltage. Siblings: REF02 (5 V) and REF03 (2.5 V)."],
  u:["Referenz für A/D- und D/A-Wandler, Kalibrierquellen, Messgeräte.","Reference for A/D and D/A converters, calibration sources, instruments."]},
-{id:"REF02",s:"mod",c:"vref",b:{d:"2026-12-03",s:"block"},
+{id:"REF02",s:"mod",c:"vref",pk:"DIP-8",b:{d:"2026-12-03",s:"block"},
  v:{n:"Texas Instruments REF02 (SBVS003B)",q:"https://www.ti.com/lit/gpn/ref02",d:"2026-12-03"},
  p:"NC|VIN|TEMP|GND|TRIM|VOUT|NC|NC",
- e:[["REFERENZ 5 V§REFERENCE 5 V",["VIN","TRIM"],["VOUT","TEMP"]]],
+ e:[["REFERENZ 5 V§REFERENCE 5 V",["VIN","TRIM"],["VOUT","TEMP"],["5,000 V§5.000 V","10 mA"]]],
  an:{VIN:[0,40,12,"V",0,"VIN§VIN"],T:[-40,85,25,"°C",0,"Temperatur§Temperature"]},
  ao:{VOUT:[0,5.5,"V",0,"VOUT§VOUT"],TEMP:[0,1,"V",0,"TEMP§TEMP"]},
  f:{1:"Nicht angeschlossen§No connection",2:"Versorgungseingang 8–40 V§Supply input 8–40 V",
@@ -3485,7 +3485,7 @@ const CHIPS = [
  v:{n:"Waveshare ESP32-C6-LCD-1.47 (Schaltplan ESP32-C6-LCD-1.47_schemetics, Leiste U2, + Pinout-Bild docs.waveshare.com)",q:"https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47_schemetics.pdf",d:"2026-12-03"},
  p:"TXD GPIO16|RXD GPIO17|GPIO13 USB_D+|GPIO12 USB_D-|GPIO23|GPIO20|GPIO19|GPIO18|GPIO9 BOOT"
   +"|5V|GND|3V3|GPIO0|GPIO1|GPIO2|GPIO3|GPIO4 SD_CS|GPIO5 SD_MISO",
- hd:[["L",9,"U2 Pin 9–1§U2 pins 9–1"],["R",9,"U2 Pin 10–18§U2 pins 10–18"]],
+ hd:[["L",9,"U2 Pin 9–1§U2 pins 9–1",[9,1]],["R",9,"U2 Pin 10–18§U2 pins 10–18",[10,18]]],
  f:{1:"GPIO16, UART0-Senden (U0TXD, über 499 Ω); Boot-Meldungen§GPIO16, UART0 transmit (U0TXD, via 499 Ω); boot log", // U2-9
     2:"GPIO17, UART0-Empfang (U0RXD)§GPIO17, UART0 receive (U0RXD)", // U2-8
     3:"GPIO13 = USB D+ (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO13 = USB D+ (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-7
@@ -3529,7 +3529,7 @@ const CHIPS = [
  v:{n:"Waveshare ESP32-S3-LCD-1.47 (Schaltplan ESP32-S3-LCD-1.47_schematic_diagram, Leiste U2, + Pinout-Bild docs.waveshare.net)",q:"https://files.waveshare.com/wiki/ESP32-S3-LCD-1.47/ESP32-S3-LCD-1.47_schematic_diagram.pdf",d:"2026-12-03"},
  p:"TXD GPIO43|RXD GPIO44|GPIO13|GPIO12|GPIO11|GPIO10|GPIO9|GPIO8|GPIO7"
   +"|5V|GND|3V3|GPIO1|GPIO2|GPIO3|GPIO4|GPIO5|GPIO6",
- hd:[["L",9,"U2 Pin 18–10§U2 pins 18–10"],["R",9,"U2 Pin 1–9§U2 pins 1–9"]],
+ hd:[["L",9,"U2 Pin 18–10§U2 pins 18–10",[18,10]],["R",9,"U2 Pin 1–9§U2 pins 1–9",[1,9]]],
  f:{1:"GPIO43, UART0-Senden (U0TXD, über 499 Ω); Boot-Meldungen§GPIO43, UART0 transmit (U0TXD, via 499 Ω); boot log", // U2-18
     2:"GPIO44, UART0-Empfang (U0RXD)§GPIO44, UART0 receive (U0RXD)", // U2-17
     3:"GPIO13, ADC2_CH2, Touch 13§GPIO13, ADC2_CH2, touch 13", // U2-16
@@ -3558,7 +3558,7 @@ const CHIPS = [
   +"|GP8 MISO1 SDA0 TX1|GP9 CS1 SCL0 RX1|GND|GP10 SCK1 SDA1|GP11 MOSI1 SCL1|GP12 MISO1 SDA0 TX0|GP13 CS1 SCL0 RX0|GND|GP14 SCK1 SDA1|GP15 MOSI1 SCL1"
   +"|GP16 MISO0 SDA0 TX0|GP17 CS0 SCL0 RX0|GND|GP18 SCK0 SDA1|GP19 MOSI0 SCL1|GP20 SDA0|GP21 SCL0|GND|GP22|RUN"
   +"|GP26 ADC0 SDA1|GP27 ADC1 SCL1|AGND|GP28 ADC2|ADC_VREF|3V3|3V3_EN|GND|VSYS|VBUS",
- hd:[["L",20,"Linke Seite (Pin 1–20, USB oben)§Left side (pins 1–20, USB at the top)"],["R",20,"Rechte Seite (Pin 21–40, von unten)§Right side (pins 21–40, from the bottom)"]],
+ hd:[["L",20,"Linke Seite (Pin 1–20, USB oben)§Left side (pins 1–20, USB at the top)",[1,20]],["R",20,"Rechte Seite (Pin 21–40, von unten)§Right side (pins 21–40, from the bottom)",[21,40]]],
  f:{1:"GP0; UART0 TX, I²C0 SDA, SPI0 RX (MISO im Master-Betrieb)§GP0; UART0 TX, I²C0 SDA, SPI0 RX (MISO in master mode)",
     2:"GP1; UART0 RX, I²C0 SCL, SPI0 CSn§GP1; UART0 RX, I²C0 SCL, SPI0 CSn",3:"Masse§Ground",
     4:"GP2; I²C1 SDA, SPI0 SCK§GP2; I²C1 SDA, SPI0 SCK",5:"GP3; I²C1 SCL, SPI0 TX (MOSI im Master-Betrieb)§GP3; I²C1 SCL, SPI0 TX (MOSI in master mode)",

@@ -39,8 +39,9 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
   +list.map(i=>`<tr><td class="n">${i+1}</td><td class="pnm${tagged?" tgd":""}">${tagged?tokens(nm[i]).map(t=>`<span class="tg t-${tagOf(t)}">${ol(t)}</span>`).join(" "):ol(nm[i])}</td>${two(fn[i][0],fn[i][1],"td","fn")}</tr>`).join("")+`</table>`;
  const L=R(0,half-1,i=>i),Rr=R(0,half-1,i=>n-1-i);
  // Boards: eine Tabelle je Stiftleiste (Reihenfolge wie im Bild), einreihige Gehäuse: eine Tabelle
- let k=0;const pins=c.hd?c.hd.map(([sd,cnt,lab])=>{const ix=R(0,cnt-1,i=>k+i),[de,en]=(lab||sd).split("§");k+=cnt;
-   return side(ix,de,en||de).replace(/<td class="n">(\d+)<\/td>/g,(m,x)=>`<td class="n">${+x-ix[0]}</td>`)}).join("")
+ // Nummer je Leiste ab 1, oder nach hd[3] = [erste, letzte] Nummer (Zählung des Boards, z. B. Pico 21–40, Steckerleiste U2 9–1)
+ let k=0;const pins=c.hd?c.hd.map(([sd,cnt,lab,nr])=>{const ix=R(0,cnt-1,i=>k+i),[de,en]=(lab||sd).split("§");k+=cnt;
+   return side(ix,de,en||de).replace(/<td class="n">(\d+)<\/td>/g,(m,x)=>{const j=+x-1-ix[0];return `<td class="n">${nr?nr[0]+(nr[1]>=nr[0]?j:-j):j+1}</td>`})}).join("")
   :ROWPK.test(c.pk||"")?side(R(0,n-1,i=>i),`Pin 1–${n} von links (Vorderansicht)`,`Pins 1–${n} from the left (front view)`)
   :side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;

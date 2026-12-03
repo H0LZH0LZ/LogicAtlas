@@ -619,7 +619,8 @@ function drawTransistor(chip,opt={}){
 //    (TL431, LM4040) als Z-Dioden-artiges Zeichen mit Kathode oben, Anode unten und Referenzeingang von links
 const REG_ROLE={INPUT:["IN","Eingang","Input"],VIN:["IN","Eingang","Input"],OUTPUT:["OUT","Ausgang","Output"],VOUT:["OUT","Ausgang","Output"],
   GND:["GND","Masse","Ground"],ADJUST:["ADJ","Einstellung","Adjust"],FEEDBACK:["FB","Rückführung","Feedback"],"~ON/OFF":["~ON/OFF","Ein/Aus","On/off"],
-  CATHODE:["K","Kathode","Cathode"],ADJ:["ADJ","Abgleich","Adjust"],FB:["FB","Rückführung","Feedback"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"]};
+  CATHODE:["K","Kathode","Cathode"],ADJ:["ADJ","Abgleich","Adjust"],FB:["FB","Rückführung","Feedback"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"],
+  TEMP:["TEMP","Temperatur","Temperature"],TRIM:["TRIM","Abgleich","Trim"]};
 function drawReg(chip,opt={}){
   const names=pinNames(chip),n=names.length,pk=chip.pk,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,role=i=>REG_ROLE[names[i]]||[names[i],names[i],names[i]];
@@ -631,6 +632,14 @@ function drawReg(chip,opt={}){
   else if(pk==="SOT-23"){bb=null;el("rect",{x:66,y:74,width:88,height:52,rx:3,class:"pkb"},g);name(110,104,10);el("circle",{cx:76,cy:116,r:2.6,class:"pkd"},g);
     [[84,126,84,146],[136,126,136,146],[110,74,110,54]].forEach(([a,b,c,d],i)=>{el("rect",{x:a-5,y:Math.min(b,d),width:10,height:20,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
       const ly=i<2?164:31;el("text",{x:a,y:ly,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,role(i)[0],a,ly+13,"middle",10,"trl")})}
+  else if(/^(DIP|SOIC)-8$/.test(pk)){bb=null;// Draufsicht wie DIP: Pin 1–4 links von oben, 5–8 rechts von unten, Nummer und Kurzname außen
+    const so=pk[0]==="S",bx0=so?72:66,bx1=so?120:126;
+    el("path",{d:`M${bx0},40 H88 A8,8 0 0 0 104,40 H${bx1} V172 H${bx0} Z`,class:"pkb"},g);el("circle",{cx:bx0+9,cy:52,r:3,class:"pkd"},g);
+    el("text",{x:(bx0+bx1)/2,y:110,"text-anchor":"middle",class:"pkt","font-size":10},g).textContent=chip.id;
+    for(let i=0;i<n;i++){const L=i<n/2,r=L?i:n-1-i,y=58+r*32,x=L?bx0:bx1;
+      el("rect",{x:L?x-14:x,y:y-4,width:14,height:8,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+      el("text",{x:L?x-18:x+18,y:y+4,"text-anchor":L?"end":"start",class:"pnum"},g).textContent=i+1;
+      label(g,role(i)[0],L?x-34:x+34,y+4,L?"end":"start",10,"trl")}}
   else if(pk==="SOT-223"){el("rect",{x:94,y:48,width:32,height:24,class:"tab"},g);el("rect",{x:64,y:70,width:92,height:42,rx:2,class:"pkb"},g);name(110,96,10);bb=112;
     if(chip.tab)bi(g,`Fahne = ${role(names.indexOf(chip.tab))[0]}§Tab = ${role(names.indexOf(chip.tab))[0]}`,{x:110,y:44,class:"tabt","text-anchor":"middle"})}
   else{el("rect",{x:75,y:14,width:70,height:50,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g);el("rect",{x:73,y:60,width:74,height:64,rx:2,class:"pkb"},g);
@@ -659,8 +668,10 @@ function drawReg(chip,opt={}){
     W2([[cx-bw/2,y1],[xl,y1]],pin(IN));inl("IN",cx-bw/2+5,y1+3,"start");txt(IN,xl,y1-7,"start");
     W2([[cx+bw/2,y1],[xr,y1]],pin(OUT));inl("OUT",cx+bw/2-5,y1+3,"end");txt(OUT,xr,y1-7,"end");
     if(bot){W2([[cx,by+bh],[cx,cy+86]],pin(bot));inl(role(names.indexOf(bot))[0],cx,by+bh-6,"middle");txt(bot,cx+8,cy+84,"start")}
-    if(names.includes("FEEDBACK")){W2([[cx+bw/2,y2],[xr,y2]],pin("FEEDBACK"));inl("FB",cx+bw/2-5,y2+3,"end");txt("FEEDBACK",xr,y2+14,"end")}
-    if(names.includes("~ON/OFF")){W2([[cx-bw/2,y2],[xl,y2]],pin("~ON/OFF"));inl("~ON/OFF",cx-bw/2+5,y2+3,"start");txt("~ON/OFF",xl,y2+14,"start")}}
+    // zweiter Anschluss rechts (FEEDBACK, TRIM) bzw. links (~ON/OFF, TEMP) unter Ein- und Ausgang
+    const R2=names.find(k=>/^(FEEDBACK|TRIM)$/.test(k)),L2=names.find(k=>/^(~ON\/OFF|TEMP)$/.test(k));
+    if(R2){W2([[cx+bw/2,y2],[xr,y2]],pin(R2));inl(role(names.indexOf(R2))[0],cx+bw/2-5,y2+3,"end");txt(R2,xr,y2+14,"end")}
+    if(L2){W2([[cx-bw/2,y2],[xl,y2]],pin(L2));inl(role(names.indexOf(L2))[0],cx-bw/2+5,y2+3,"start");txt(L2,xl,y2+14,"start")}}
   g.querySelectorAll(".leg").forEach(e=>g.insertBefore(e,g.firstChild));   // Beinchen hinter das Gehäuse (runde Enden verdeckt)
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
@@ -920,7 +931,7 @@ function drawChip(chip,opt={}){
   if(chip.sym==="rgb")return drawRgb(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
-  if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23)$/.test(chip.pk||""))return drawReg(chip,opt);
+  if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);
   if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
   if(chip.pk==="TO-3")return drawTO3(chip,opt);
   if(chip.sym&&TR_ROLE[chip.sym]&&/^SOIC/.test(chip.pk||"")&&!DRAW[chip.id])DRAW[chip.id]=mosSO8(chip);

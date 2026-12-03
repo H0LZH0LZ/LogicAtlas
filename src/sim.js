@@ -68,12 +68,12 @@ function oct(edge,ctl,dn,qn){return {i:[ctl,edge,...[1,2,3,4,5,6,7,8].map(dn)],f
 SIM["74273"]=oct("CLK","~CLR",k=>k+"D",k=>k+"Q");
 SIM["74374"]=oct("CLK","~OE",k=>k+"D",k=>k+"Q");
 SIM["74373"]=oct("LE","~OE",k=>k+"D",k=>k+"Q");
-SIM["74574"]=oct("CLK","~OE",k=>"D"+k,k=>"Q"+k);
+SIM["74574"]=oct("CLK","~OE",k=>k+"D",k=>k+"Q");
 def("74377",{i:L("~CLKEN,CLK,1D,2D,3D,4D,5D,6D,7D,8D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];const ld=Re("CLK")&&!I["~CLKEN"];
   for(let k=1;k<=8;k++){if(ld)S.q[k]=I[k+"D"];o[k+"Q"]=S.q[k]||0}return o}});
 def("74379",{i:L("~G,CLK,1D,2D,3D,4D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];const ld=Re("CLK")&&!I["~G"];
   for(let k=1;k<=4;k++){if(ld)S.q[k]=I[k+"D"];ffOut(o,k+"Q","~"+k+"Q",S.q[k]||0)}return o}});
-SIM["74573"]=oct("LE","~OE",k=>"D"+k,k=>"Q"+k);
+SIM["74573"]=oct("LE","~OE",k=>k+"D",k=>k+"Q");
 // 74534/74564: 8 D-Flipflops mit invertierenden Tri-State-Ausgängen
 def("74534 74564",{i:L("~OE,CLK,1D,2D,3D,4D,5D,6D,7D,8D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];
   for(let k=1;k<=8;k++){if(Re("CLK"))S.q[k]=I[k+"D"];o["~"+k+"Q"]=I["~OE"]?"z":S.q[k]?0:1}return o}});
@@ -324,6 +324,11 @@ def("74367 74368",{i:L("~1OE,1A1,1A2,1A3,1A4,~2OE,2A1,2A2"),f:(I,S,R,F,id)=>{con
 // 74241: 2 × 4 Tri-State-Treiber, 1OE low-aktiv, 2OE high-aktiv
 def("74241",{i:L("~1OE,1A1,1A2,1A3,1A4,2OE,2A1,2A2,2A3,2A4"),f:I=>{const o={};
   for(let k=1;k<=4;k++){o["1Y"+k]=I["~1OE"]?"z":I["1A"+k];o["2Y"+k]=I["2OE"]?I["2A"+k]:"z"}return o}});
+// 74240/74244 (TI SN74LS240/244 SDLS144D): je Gruppe 4 Treiber, ~1G/~2G low = aktiv, sonst hochohmig (74240 invertierend)
+def("74240 74244",{i:L("~1G,~2G,1A1,1A2,1A3,1A4,2A1,2A2,2A3,2A4"),f:(I,S,R,F,id)=>{const o={};
+  for(const g of [1,2])for(let k=1;k<=4;k++){const a=I[g+"A"+k];o[g+"Y"+k]=I["~"+g+"G"]?"z":(id==="74240"?+!a:a)}return o}});
+// MAX232 (TI SLLS047N): Sender und Empfänger invertierend (Logikpegel; RS-232-Spannungen nicht nachgebildet)
+def("MAX232",{i:L("T1IN,T2IN,R1IN,R2IN"),f:I=>({T1OUT:+!I.T1IN,T2OUT:+!I.T2IN,R1OUT:+!I.R1IN,R2OUT:+!I.R2IN})});
 // 74540/74541: 8 Treiber, aktiv nur bei OE1 = OE2 = 0 (74540 invertierend)
 def("74540 74541",{i:L("~OE1,~OE2,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S,R,F,id)=>{const o={},en=!I["~OE1"]&&!I["~OE2"];
   for(let k=1;k<=8;k++)o["Y"+k]=en?(id==="74540"?+!I["A"+k]:I["A"+k]):"z";return o}});

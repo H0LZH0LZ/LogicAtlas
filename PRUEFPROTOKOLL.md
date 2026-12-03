@@ -174,3 +174,84 @@ Zusätzlich gibt es den Vermerk `k` (Vorabgleich mit dem Buch „CMOS 7400 ICs D
 | 2026-12-03 | NE567 | Texas Instruments LM567C (SNOSBQ4F), pinkompatibel; Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 8 Pins stimmen (1 Ausgangsfilter C3, 2 Schleifenfilter C2, 3 Eingang, 4 V+, 5 R1, 6 C1, 7 GND, 8 Ausgang, low = eingerastet). Ein onsemi/NXP-Datenblatt des NE567 war nicht abrufbar. `b` block. |
 | 2026-12-03 | PC817, 4N35, 6N137 (Innenschaltung) | Sharp PC817XxNSZ1B (OP18002EN) „Internal Connection Diagram“; Vishay 4N35 (81181) und 6N137 (84732) Anschlussbilder S. 1, als Bild angesehen (6N137 mit 400 dpi) | Eigene Zeichnung statt Blöcken: LED (Anode oben, Kathode unten), Lichtpfeile, NPN-Fototransistor (PC817 ohne, 4N35 mit Basis an Pin 6); 6N137: LED, Trennlinie, Licht auf NAND-Gatter mit VE als zweitem Eingang, negierter Ausgang VO. Leitungsfarben aus der Simulation (IF, IC, VE, VO). `b` draw. |
 | 2026-12-03 | Menü und Abschnitt 1 | – | Analog, Treiber/Schnittstellen, Speicher und Prozessoren haben jetzt Unterabschnitte (Timer, Operationsverstärker, Komparatoren, Sonstige; Leistungs- und Anzeigetreiber, Optokoppler, Pegelwandler; Speicher, Busbausteine; Prozessoren, Peripheriebausteine, Mikrocontroller). Pinfunktionen aller Chips unverändert (verglichen). Abschnitt 1 „Schaltbilder lesen“ erklärt Analog-Simulation und Innenschaltungen nach Datenblatt; veralteter Satz zu 74541 und „Analogbausteine ohne Simulation“ entfernt; Kurztext Analog ergänzt. |
+| 2026-12-03 | 4012 | TI CD4012B (SCHS021D); Belegart: nur Pinbild angesehen | Alle 14 Pins stimmen, Pinbelegung wie 4002 (CD4002B gegengeprüft). |
+| 2026-12-03 | 4538 | ST HCF4538B, onsemi MC14538B, TI CD74HC4538; Belegart: Pin-Functions-Tabelle (Text, ST) + Pinbilder angesehen | **Offener Punkt geklärt:** Pin 1/15 sind CX-Anschlüsse und intern mit VSS verbunden (ST: „Terminals 1, 8, 15 are electrically connected internally“; onsemi nennt sie deshalb VSS). Namen bleiben, Pinfunktion ergänzt. Korrigiert: ~CD1/~CD2 → ~R1/~R2 (in keinem Datenblatt „CD“). `b` offen: Monoflop, eigene Zeichnung nach onsemi-Blockbild folgt (nächtliche Aufgabe). |
+| 2026-12-03 | LM358 | TI LM358 (SLOS068AB); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins stimmen. Eingangsbereich der Balken auf die empfohlenen V− … V+ − 2 V geändert (vorher 25-°C-Wert V+ − 1,5 V), ebenso LM393, LM324, LM339. |
+| 2026-12-03 | LM393 | TI LM393 (SLCS005AH); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins stimmen. |
+| 2026-12-03 | ULN2003 | ST ULN2001–2004 (DocID5279 Rev 14), TI ULN2003A (SLRS027T); Belegart: Pin-Functions-Tabelle (Text, TI) + Pinbilder angesehen | Alle 16 Pins stimmen. |
+| 2026-12-03 | ULN2803 | ST ULN2801A–2804A (DocID1536 Rev 4); Belegart: nur Pinbild angesehen | Alle 18 Pins stimmen (TI ULN2803A nicht mehr abrufbar). |
+| 2026-12-03 | L293D | TI L293D (SLRS008D); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 16 Pins stimmen. |
+| 2026-12-03 | MAX232 | TI MAX232 (SLLS047N); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins stimmen (Tabelle ohne Pin 12, Bild: R1OUT). Korrigiert: „±10 V“ und „ca. ±2 × VCC“ nicht belegt → Beschreibung und Pinfunktion VS± nach TI; Simulation neu (Sender und Empfänger invertierend). |
+| 2026-12-03 | MAX7219 | Maxim MAX7219/MAX7221 (19-4452 Rev 4), Kopie über adafruit (analog.com nicht erreichbar); Belegart: Pin-Description-Tabelle (Text) + Pinbild angesehen | Alle 24 Pins stimmen. |
+| 2026-12-03 | 24C02 | onsemi CAT24C02 (CAT24C01/D Rev. 36), ST M24C02; Belegart: Pin-Functions-Tabelle (Text) + Pinbilder angesehen | Alle 8 Pins stimmen (Pin 4 bei onsemi VSS, hier GND). |
+| 2026-12-03 | DS1307 | Maxim DS1307 (REV 100208), Kopie über sparkfun; Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins stimmen. Korrigiert: SQW/OUT kommt laut Blockbild vom Oszillator/Teiler, nicht vom I²C-Block; Anschlussname „ZEIT§TIME“ (wurde wörtlich angezeigt) entfernt; 56 Byte RAM ergänzt. |
+| 2026-12-03 | PCF8574 | TI PCF8574 (SCPS068K); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 16 Pins stimmen (TI GND/VCC, hier VSS/VDD wie NXP). |
+| 2026-12-03 | MCP23017 | Microchip MCP23017/MCP23S17 (DS20001952D); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 28 Pins stimmen. Korrigiert: GPA7/GPB7 sind beim MCP23017 nur Ausgänge (Pinfunktion und Beschreibung). |
+| 2026-12-03 | MCP3008 | Microchip MCP3004/3008 (DS21295D); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 16 Pins stimmen. |
+| 2026-12-03 | 6116 | IDT IDT6116SA/LA (DSC-3089/03), Kopie; Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 24 Pins stimmen (IDT: I/O0–7, ~CS). Korrigiert: „Pinbelegung des 2716“ → weitgehend pinkompatibel (Pin 21 W̄E statt VPP). |
+| 2026-12-03 | 62256 | Alliance Memory AS6C62256 (Rev 1.2); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 28 Pins stimmen (DQ0–7/VSS nur Schreibweise). |
+| 2026-12-03 | 28C256 | Microchip/Atmel AT28C256 (0006M); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 28 Pins stimmen. |
+| 2026-12-03 | Z80 | Zilog Z8400/Z84C00 (PS017801-0602); Belegart: nur Pinbild angesehen (Pinbild und Pin Descriptions als Bild) | Alle 40 Pins und aktiv-low stimmen. Pinfunktion NMI (fallende Flanke) ergänzt. |
+| 2026-12-03 | 6502 | MOS/CSG 6500 Microprocessors (NMOS, 11/1985); W65C02S nicht pingleich; Belegart: Signalbeschreibung (Text) + Pinbild angesehen | Alle 40 Pins stimmen (NMOS-6502). Pinfunktion SO und NMI (fallende Flanke) ergänzt. |
+| 2026-12-03 | 6522 | Rockwell R6522 (29000D47), WDC W65C22; Belegart: Signalbeschreibung (Text) + Pinbild angesehen | Alle 40 Pins stimmen. Pinfunktion IRQ (Open Drain), CB1/CB2 präzisiert. |
+| 2026-12-03 | 8051 | Intel 8051AH (270499-006), Atmel AT89S51; Belegart: Pin Descriptions (Text) + Pinbild angesehen | Korrigiert: Doppelfunktionen P0.x AD0–7 und P2.x A8–15 in Pinnamen und Pinfunktion. Übrige Pins stimmen. |
+| 2026-12-03 | ATmega328P | Microchip ATmega48A…328/P (DS40002061B); Belegart: nur Pinbild angesehen (250/600 dpi) + Pin Descriptions (Text) | Korrigiert: Zweitfunktionen INT0/1, OC0A/B, OC1A/B, OC2A/B, T0/T1, XCK, AIN0/1, ICP1, CLKO, ~SS, ADC4/5 in Pinnamen, TOSC1/2 in der Pinfunktion; Wörterbuch ergänzt. |
+| 2026-12-03 | ATtiny85 | Microchip/Atmel ATtiny25/45/85 (2586Q); Belegart: nur Pinbild angesehen + Pintext | Korrigiert: Zweitfunktionen in Pinnamen (kurz) und vollständig in der Pinfunktion; Beschreibung präzisiert (sechs I/O, fünf ohne Reset-Pin). |
+| 2026-12-03 | PIC16F84A | Microchip PIC16F84A (DS35007C); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle 18 Pins stimmen. Ergänzt: OSC1 CLKIN/OSC2 CLKOUT, Pinfunktionen nach Table 1-1; Beschreibung ohne unbelegtes „einer der ersten mit Flash“. |
+| 2026-12-03 | 7414 | TI SN74LS14 (SDLS049C); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7421 | TI SN74LS21 (SDLS139); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7427 | TI SN74LS27 (SDLS089); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7430 | TI SN74LS30 (SDLS099); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7432 | TI SN74LS32 (SDLS100); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7486 | TI SN74LS86A (SDLS124); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74132 | TI SN74LS132 (SDLS047); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7473 | TI SN74LS73A (SDLS118); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7474 | TI SN74LS74A (SDLS119); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7476 | TI SN74LS76A (SDLS121); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74109 | TI SN74LS109A (SDLS037); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74112 | TI SN74LS112A (SDLS011); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7490 | TI SN74LS90 (SDLS940A); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7493 | TI SN74LS93 (SDLS940A); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74191 | TI SN74191 (SDLS072); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74192 | TI SN74192 (SDLS074); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74193 | TI SN74193 (SDLS074); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74393 | TI SN74HC393 (SCLS143E), SN74LS393; Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7442 | TI SN7442A (SDLS109); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7448 | TI SN7448 (SDLS111); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74138 | TI SN74HC138 (SCLS107G), SN74LS138; Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74139 | TI SN74LS139A (SDLS013A); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74148 | TI SN74LS148 (SDLS053B); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74151 | TI SN74LS151 (SDLS054); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74153 | TI SN74LS153 (SDLS055A); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74157 | TI SN74LS157 (SDLS058); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74164 | TI SN74LS164 (SDLS061); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74165 | TI SN74LS165A (SDLS062D); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74174 | TI SN74LS174 (SDLS068A); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74175 | TI SN74LS175 (SDLS068A); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74194 | TI SN74LS194A (SDLS075); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74259 | TI SN74LS259B (SDLS086); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74595 | TI SN74HC595 (SCLS041J); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7483 | Fairchild DM74LS83A (DS006378), Kopie (TI SN74LS83A nicht abrufbar); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74283 | TI SN74LS283 (SDLS095A); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7485 | TI SN74LS85 (SDLS123); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74181 | TI SN74LS181 (SDLS136); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74688 | TI SN74HC688 (SCLS010F), SN74LS688; Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74280 | TI SN74LS280 (SDLS152); Belegart: nur Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74245 | TI SN74LS245 (SDLS146B); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 74541 | TI SN74HC541 (SCLS305E); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins, Zuordnung und Simulation stimmen. |
+| 2026-12-03 | 7475 | TI SN74LS75 (SDLS120); Belegart: nur Pinbild angesehen | Alle Pins stimmen. Hinweis: TI nennt die Freigaben „1C, 2C“/„3C, 4C“, hier EN12/EN34 (gleiche Funktion, Pinfunktion erklärt sie). |
+| 2026-12-03 | 74123 | TI SN74LS123 (SDLS043); Belegart: nur Pinbild angesehen | Alle Pins stimmen (A laut Logiksymbol/Logikbild low-aktiv). `b` offen: Monoflop, eigene Zeichnung nach Logikbild S. 3 folgt (nächtliche Aufgabe). |
+| 2026-12-03 | 74160 | TI SN74160 (SDLS060); Belegart: nur Pinbild angesehen | Alle Pins stimmen; Pinfunktion „asynchrones Löschen“ (ebenso 74161; 74163 synchron). |
+| 2026-12-03 | 74161 | TI SN74161 (SDLS060); Belegart: nur Pinbild angesehen | Alle Pins stimmen. |
+| 2026-12-03 | 74163 | TI SN74163 (SDLS060); Belegart: nur Pinbild angesehen | Alle Pins stimmen; Pinfunktion „synchrones Löschen“. |
+| 2026-12-03 | 74273 | TI SN74LS273 (SDLS090), SN74HC273 (SCLS136F); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins stimmen; Pinfunktionen nummeriert (Dateneingang n, Ausgang n), ebenso 74373/374/573/574. |
+| 2026-12-03 | 74373 | TI SN74HC373 (SCLS140G); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins stimmen. |
+| 2026-12-03 | 74374 | TI SN74HC374 (SCLS141G); Belegart: nur Pinbild angesehen | Alle Pins stimmen. |
+| 2026-12-03 | 74573 | TI SN74HC573A (SCLS147G); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Korrigiert: Pinnamen D1–D8/Q1–Q8 → 1D–8D/1Q–8Q wie TI. |
+| 2026-12-03 | 74574 | TI SN74HC574 (SCLS148H); Belegart: nur Pinbild angesehen | Korrigiert: Pinnamen wie 74573. |
+| 2026-12-03 | 74125 | TI SN74LS125A (SDLS044A); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins stimmen; Pinfunktion der Ausgänge „(Tri-State)“ (Zeichner: Gattertyp tri), ebenso 74126. |
+| 2026-12-03 | 74126 | TI SN74LS126A (SDLS044A); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | Alle Pins stimmen. |
+| 2026-12-03 | 74240 | TI SN74LS240 (SDLS144D); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | **Korrigiert:** Freigaben ~1G/~2G waren nicht mit den Treibern verbunden und wurden nicht simuliert – jetzt Blöcke je Gruppe mit Freigabe wie im Logikbild, Simulation neu; Pinfunktion der Freigaben (PF_CHIP-Schlüssel griff nicht). |
+| 2026-12-03 | 74244 | TI SN74LS244 (SDLS144D); Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen | **Korrigiert:** wie 74240. |
+| 2026-12-03 | 74154 | nur TI CD74HC154 (SCHS152D) – SN74154/SN74LS154 nicht abrufbar; Belegart: Pin-Functions-Tabelle (Text) + Pinbild angesehen (HC) | **Kein v:** Original-TTL-Datenblatt fehlt, HC-Datenblatt nennt keine Pinkompatibilität. Pins stimmen mit CD74HC154 überein. `b` block. |
+| 2026-12-03 | Prüfung aller übrigen Chips (Hinweise) | – | Damit haben 223 von 224 Chips `v` (offen nur 74154). `b` offen nur 74123 und 4538 (Monoflops, Zeichnung folgt). Hinweise für später: Bei 74160/161/163/191/192/193/138 liegt ein Blockanschluss auf der Höhe von Pin 8 (GND) – Zeichner prüfen; 74192/193 starten mit UP/DOWN = 0 (globaler Takt zählt erst nach Antippen); L293D, MAX232, MAX7219: zwei Leitungen liegen auf derselben senkrechten Linie mit Lücke (wirken durchgehend). |

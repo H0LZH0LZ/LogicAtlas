@@ -24,7 +24,7 @@ const PF_DICT={
  NMI:"Nicht maskierbarer Interrupt§Non-maskable interrupt","XTAL#":"Quarzanschluss #§Crystal pin #","OSC#":"Oszillator/Quarz #§Oscillator/crystal #",
  RXD:"UART-Empfang (RXD)§UART receive (RXD)",TXD:"UART-Senden (TXD)§UART transmit (TXD)",MOSI:"SPI-Daten zum Slave (MOSI)§SPI master out (MOSI)",
  MISO:"SPI-Daten vom Slave (MISO)§SPI master in (MISO)",SCK:"SPI-Takt (SCK)§SPI clock (SCK)","ADC#":"Analogeingang #§Analogue input #",
- "INT#":"Externer Interrupt #§External interrupt #","T#":"Zählereingang Timer #§Timer # counter input",T0CKI:"Takteingang Timer 0§Timer 0 clock input",
+ "INT#":"Externer Interrupt #§External interrupt #","OC#A":"PWM-Ausgang OC#A§PWM output OC#A","OC#B":"PWM-Ausgang OC#B§PWM output OC#B","AIN#":"Analogkomparator, Eingang #§Analogue comparator, input #","ICP#":"Input Capture Timer #§Timer # input capture",CLKO:"Taktausgang (CLKO)§Clock output (CLKO)",XCK:"USART-Takt (XCK)§USART clock (XCK)","TOSC#":"Uhrenquarz Timer 2 (TOSC#)§Timer 2 crystal (TOSC#)","AD#":"Adress-/Datenbus, Bit # (externer Speicher)§Address/data bus, bit # (external memory)","T#":"Zählereingang Timer #§Timer # counter input",T0CKI:"Takteingang Timer 0§Timer 0 clock input",
  MCLR:"Rücksetzen (Master Clear)§Master clear (reset)",ALE:"Adress-Latch-Freigabe§Address latch enable",PSEN:"Programmspeicher lesen§Program store enable",
  EA:"Nur externer Programmspeicher§External program memory only",
  "IN+":"Nichtinvertierender Eingang§Non-inverting input","IN−":"Invertierender Eingang§Inverting input",OUT:"Ausgang§Output",
@@ -42,7 +42,7 @@ const PF_CHIP={
   CEXT:"Zeitkondensator§Timing capacitor","REXT/CEXT":"Zeitwiderstand und -kondensator§Timing resistor and capacitor"},
  "74123":{A:"Triggereingang, fallende Flanke§Trigger input, falling edge",B:"Triggereingang, steigende Flanke§Trigger input, rising edge",
   CEXT:"Zeitkondensator§Timing capacitor","REXT/CEXT":"Zeitwiderstand und -kondensator§Timing resistor and capacitor"},
- "4538":{CX:"Zeitkondensator§Timing capacitor",RX1CX1:"Zeitwiderstand und -kondensator§Timing resistor and capacitor",RX2CX2:"Zeitwiderstand und -kondensator§Timing resistor and capacitor",CD:"Löschen§Clear",
+ "4538":{CX:"Zeitkondensator§Timing capacitor",RX1CX1:"Zeitwiderstand und -kondensator§Timing resistor and capacitor",RX2CX2:"Zeitwiderstand und -kondensator§Timing resistor and capacitor",CD:"Löschen§Clear","R#":"Rücksetzen, Monoflop #§Reset, monostable #",
   "+TR":"Triggereingang, steigende Flanke§Trigger input, rising edge","−TR":"Triggereingang, fallende Flanke§Trigger input, falling edge"},
  "4047":{C:"Zeitkondensator§Timing capacitor",R:"Zeitwiderstand§Timing resistor","RC COMMON":"Gemeinsamer Anschluss R und C§R/C common",
   "~ASTABLE":"Astabiler Betrieb§Astable mode",ASTABLE:"Astabiler Betrieb§Astable mode",
@@ -194,6 +194,9 @@ function pfRule(c,t,raw,out){
     if(p)return [`Port ${p[1]}, Bit ${p[2]} (Ein-/Ausgang)`,`Port ${p[1]}, bit ${p[2]} (I/O)`]}
   return null}
 PF_CHIP["7448"]=PF_CHIP["7447"];
+// 8-Bit-Register/Latches mit TI-Namen 1D–8D, 1Q–8Q
+PF_CHIP["74273"]={"#D":"Dateneingang #§Data input #","#Q":"Ausgang #§Output #"};
+PF_CHIP["74373"]=PF_CHIP["74374"]=PF_CHIP["74573"]=PF_CHIP["74574"]={"#D":"Dateneingang #§Data input #","#Q":"Ausgang # (Tri-State)§Output # (3-state)"};
 // 4020/4040/4060/4029/4518 (TI CD40xxB): Taktflanke und Reset-Polarität laut Datenblatt
 PF_CHIP["4020"]=PF_CHIP["4040"]={CLK:"Takteingang (fallende Flanke, Schmitt-Trigger)§Clock input (falling edge, Schmitt trigger)",RST:"Rücksetzen (high-aktiv, alle Stufen auf 0)§Reset (active high, clears all stages)"};
 Object.assign(PF_CHIP["4060"],{"φI":"Oszillator-/Takteingang (Zähler schaltet bei fallender Flanke)§Oscillator/clock input (counter advances on falling edge)",RST:"Rücksetzen (high-aktiv, hält den Oszillator an)§Reset (active high, stops the oscillator)"});
@@ -209,7 +212,7 @@ PF_CHIP["741"]={"OFFSET N1":"Offset-Abgleich§Offset null","OFFSET N2":"Offset-A
 PF_CHIP["LM339"]=PF_CHIP["LM393"]={"#OUT":"Ausgang, Komparator # (Open Collector)§Output, comparator # (open collector)"};
 PF_CHIP["74673"]={"Y#":"Parallelausgang des Speicherregisters, Bit #§Storage register parallel output, bit #"};
 PF_CHIP["PIC16F84A"]={INT:"Externer Interrupt§External interrupt"};
-PF_CHIP["74240"]={"#G":"Ausgangsfreigabe Gruppe # (Tri-State)§Output enable, group # (3-state)"};PF_CHIP["74244"]=PF_CHIP["74240"];
+PF_CHIP["74240"]={"#G":"Ausgangsfreigabe Gruppe # (Tri-State)§Output enable, group # (3-state)","~#G":"Ausgangsfreigabe Gruppe # (Tri-State)§Output enable, group # (3-state)"};PF_CHIP["74244"]=PF_CHIP["74240"];
 PF_CHIP["74541"]={"OE#":"Ausgangsfreigabe (beide low = aktiv)§Output enable (both low = active)"};
 PF_CHIP["74534"]=PF_CHIP["74564"]={"#D":"Dateneingang #§Data input #","~#Q":"Ausgang # (invertiert, Tri-State)§Output # (inverted, 3-state)"};
 PF_CHIP["74533"]=PF_CHIP["74563"]=PF_CHIP["74576"]=PF_CHIP["74580"]=PF_CHIP["74564"];
@@ -227,7 +230,7 @@ function pinFunc(c){
         :/\+/.test(s)?[`Nichtinvertierender Eingang${Ld}`,`Non-inverting input${Le}`]
         :/−/.test(s)?[`Invertierender Eingang${Ld}`,`Inverting input${Le}`]
         :[`Eingang${Ld}${o.st?" (Schmitt-Trigger)":""}`,`Input${Le}${o.st?" (Schmitt trigger)":""}`]});
-    const x=t==="darl"||o.oc?[" (Open Collector)"," (open collector)"]:o.tri?[" (Tri-State)"," (3-state)"]:["",""];
+    const x=t==="darl"||o.oc?[" (Open Collector)"," (open collector)"]:o.tri||t==="tri"?[" (Tri-State)"," (3-state)"]:["",""];
     F[out-1]=t==="bidir"?[`Kanal ${k+1}, Seite B (bidirektional)`,`Channel ${k+1}, side B (bidirectional)`]:[`Ausgang${Ld}${inv[0]}${x[0]}`,`Output${Le}${inv[1]}${x[1]}`];
     if(o.en)F[o.en-1]=[`Freigabe${Ld}`,`Enable${Le}`]});
   // Ausgänge laut Funktionsblöcken (für Regeln, die Ein- und Ausgänge unterscheiden)

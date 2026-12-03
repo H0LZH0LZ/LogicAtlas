@@ -303,7 +303,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></div>
   <div class="ld-ctl"><label><span>${two("Versorgungsspannung","Supply voltage")}</span><b class="ld-uv"></b><input type="range" class="ld-u" min="0" max="12" step="0.1"></label>
    <label><span>${two("Vorwiderstand","Series resistor")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
-  <div class="ld-out"></div><div class="ld-msg"></div></details>
+  <div class="ld-msg"></div></details>
   <details class="ldd" open><summary>${two("Vorwiderstand berechnen","Calculate the series resistor")}</summary>
   <div class="ld-rec"><label class="ld-sl"><span>${two("Normreihe","E series")}</span><select class="ld-ser"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}"${k==="E12"?" selected":""}>${k}</option>`).join("")}</select></label><label><span>${two("Gewünschter Strom","Desired current")}</span><b class="ld-iv2"></b><input type="range" class="ld-i" min="1" max="30" step="1"></label><div class="ld-rr"></div></div></details>
   <details class="ldd"><summary>${two("Farben und Kennwerte","Colours and characteristics")}</summary>
@@ -311,7 +311,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <tbody>${LED.map((c,i)=>`<tr data-i="${i}"><td><i style="background:var(--ld${i})"></i>${two(c[0],c[1])}</td><td>${two(c[2],c[3])}</td><td>${two(c[5]+" V",c[5].replace(/,/g,".")+" V")}</td><td>${two(c[6],c[7])}</td></tr>`).join("")}</tbody></table>
   <p class="small" data-l="de">U<sub>F</sub> bei 20 mA, typische Werte aus Datenblättern üblicher 5-mm-LEDs; das genaue Datenblatt hat Vorrang. Die Simulation nutzt ein vereinfachtes Diodenmodell (Exponentialkennlinie mit Bahnwiderstand) und rechnet ohne Erwärmung.</p>
   <p class="small" data-l="en">V<sub>F</sub> at 20 mA, typical values from datasheets of common 5 mm LEDs; the actual datasheet takes precedence. The simulation uses a simplified diode model (exponential curve with series resistance) and ignores heating.</p></details>`;
- const pic=B.querySelector(".ld-pic"),sch=B.querySelector(".ld-sch"),iv=B.querySelector(".ld-iv"),out=B.querySelector(".ld-out"),msg=B.querySelector(".ld-msg"),rr=B.querySelector(".ld-rr");
+ const pic=B.querySelector(".ld-pic"),sch=B.querySelector(".ld-sch"),iv=B.querySelector(".ld-iv"),msg=B.querySelector(".ld-msg"),rr=B.querySelector(".ld-rr");
  const uI=B.querySelector(".ld-u"),rI=B.querySelector(".ld-r"),iI=B.querySelector(".ld-i");uI.value=U;rI.value=ri;iI.value=It;
  const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`;
  function draw(){const c=LED[col],l=root.lang,R=RS[ri],I=solve(c,U,R),Uf=I>0?vd(c,I):U,mA=I*1000,br=Math.min(1,Math.sqrt(mA/20)),lit=mA>=.05;
@@ -328,16 +328,19 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    ${lit?`<path class="ld-shine" d="M103,58 a18,18 0 0 1 12,-16"/>`:""}
    <text class="ld-t" x="98" y="160" text-anchor="end">${T("Anode (+)","Anode (+)")}</text><text class="ld-ts" x="98" y="172" text-anchor="end">${T("langes Bein","long leg")}</text>
    <text class="ld-t" x="142" y="150">${T("Kathode (−)","Cathode (−)")}</text><text class="ld-ts" x="142" y="162">${T("kurzes Bein,","short leg,")}</text><text class="ld-ts" x="142" y="174">${T("abgeflachter Rand","flat on the rim")}</text>`;
-  // Schaltung: +U – Vorwiderstand – LED – Masse (Widerstand DE Rechteck, EN Zickzack)
+  // Schaltung: +U – Vorwiderstand – LED – Masse; der Vorwiderstand mit seinen Farbringen (4 Ringe ±5 %, bei drei Ziffern 5 Ringe ±1 %)
+  const bands=v=>{const e=Math.floor(Math.log10(v)+1e-9),m3=Math.round(v/10**(e-2)),five=m3%10!==0,ds=five?String(m3).split("").map(Number):String(Math.round(m3/10)).split("").map(Number),
+    mul=e-(five?2:1),mc=mul>=0?mul:mul===-1?10:11,cs=[...ds,mc,five?1:10],xs=five?[76,85,94,103,120]:[78,88,98,118];return cs.map((c,i)=>[xs[i],c])};
   sch.innerHTML=`<line class="ld-w" x1="22" y1="40" x2="70" y2="40"/><line class="ld-w" x1="130" y1="40" x2="170" y2="40"/><line class="ld-w" x1="196" y1="40" x2="270" y2="40"/>
    <circle class="ld-term" cx="18" cy="40" r="4"/><text class="ld-t" x="18" y="24" text-anchor="middle">+${f(U,1,l)} V</text>
-   <g data-l="de"><rect class="ld-res" x="70" y="32" width="60" height="16"/></g><g data-l="en"><path class="ld-w" d="M70,40 l5,-8 l10,16 l10,-16 l10,16 l10,-16 l10,16 l5,-8"/></g>
-   <text class="ld-t" x="100" y="22" text-anchor="middle">${fr(R,l)}</text><text class="ld-ts" x="100" y="66" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>R</tspan>","V<tspan baseline-shift='sub' font-size='7'>R</tspan>")} = ${f(U-Uf>0?U-Uf:0,2,l)} V</text>
+   <rect class="ld-rb" x="70" y="31" width="60" height="18" rx="6"/>${bands(R).map(([x,c])=>`<rect x="${x}" y="31" width="5" height="18" style="fill:var(--rc${c})"/>`).join("")}<rect class="ld-re" x="70" y="31" width="60" height="18" rx="6"/>
+   <text class="ld-t" x="100" y="22" text-anchor="middle">${fr(R,l)}</text><text class="ld-ts" x="100" y="64" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>R</tspan>","V<tspan baseline-shift='sub' font-size='7'>R</tspan>")} = ${f(U-Uf>0?U-Uf:0,2,l)} V</text>
+   <text class="ld-ts" x="100" y="77" text-anchor="middle">P = ${f(I*I*R*1000,I*I*R*1000<10?1:0,l)} mW</text>
    <path class="ld-sym" d="M170,28 L194,40 L170,52 Z" style="${lit&&col?`fill:var(--ld${col})`:""}"/><line class="ld-w" x1="195" y1="27" x2="195" y2="53"/>
    <path class="ld-w" d="M180,22 l8,-10 M187,24 l8,-10"/><path class="ld-ah" d="M188,12 l-4,1 l2,3 z M195,14 l-4,1 l2,3 z"/>
    <text class="ld-ts" x="183" y="70" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>F</tspan>","V<tspan baseline-shift='sub' font-size='7'>F</tspan>")} = ${f(Uf,2,l)} V</text>
    <line class="ld-w" x1="270" y1="40" x2="270" y2="70"/><path class="ld-w" d="M258,70 h24 M262,75 h16 M266,80 h8"/>
-   <path class="ld-cur" d="M38,48 h20"/><path class="ld-ah2" d="M58,44 l7,4 l-7,4 z"/><text class="ld-ts" x="48" y="62" text-anchor="middle">${f(mA,1,l)} mA</text>`;
+   <path class="ld-cur" d="M28,48 h20"/><path class="ld-ah2" d="M48,44 l7,4 l-7,4 z"/><text class="ld-ts" x="36" y="64" text-anchor="middle">${f(mA,1,l)} mA</text>`;
   // Kennlinie I(U) aller Farben (blass), gewählte Farbe kräftig, Arbeitsgerade des Vorwiderstands und Arbeitspunkt
   const X=u=>40+u/4.2*250,Y=i=>200-i/40*180;let h=`<defs><clipPath id="ldClip"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
   for(let u=0;u<=4;u++)h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="214" text-anchor="middle">${u}</text>`;
@@ -349,8 +352,6 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   if(lit)h+=`<line class="ld-op" x1="${X(Uf)}" y1="${Y(mA)}" x2="${X(Uf)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(mA)}" x2="${X(Uf)}" y2="${Y(mA)}"/><circle class="ld-pt" cx="${X(Uf)}" cy="${Math.max(20,Y(mA))}" r="4.5"/>`;
   iv.innerHTML=h;
   B.querySelector(".ld-uv").textContent=f(U,1,l)+" V";B.querySelector(".ld-rv").textContent=fr(R,l);
-  const P=I*I*R*1000,box=(de,en,v)=>`<div><span>${two(de,en)}</span><b>${v}</b></div>`;
-  out.innerHTML=box("Strom","Current",f(mA,1,l)+" mA")+box("Spannung an der LED","LED voltage",f(Uf,2,l)+" V")+box("Spannung am Widerstand","Resistor voltage",f(Math.max(0,U-Uf),2,l)+" V")+box("Leistung im Widerstand","Resistor power",f(P,P<10?1:0,l)+" mW");
   // Hinweise: über 20 mA im orangen, über 30 mA im roten Kasten (wie „Keine Simulation“), sonst schlichter Text
   const wbox=(cls,de0,en0,de,en)=>`<div class="nosim ${cls}" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two(de0,en0)}</b> ${two(de,en)}</div></div>`;
   msg.innerHTML=mA<.05?two("Die Spannung reicht nicht über die Durchlassspannung – die LED bleibt dunkel.","The voltage does not exceed the forward voltage – the LED stays dark."):

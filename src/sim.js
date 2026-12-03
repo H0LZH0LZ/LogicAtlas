@@ -822,21 +822,55 @@ def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=
 
 // ── Diskrete Halbleiter: Simulation aus den Datenblatt-Kennwerten tr (Beträge, auch bei pnp/pmos)
 // Transistor als Schalter: Versorgung über Lastwiderstand RL, Steuerspannung über RB (BJT) bzw. direkt ans Gate (MOSFET);
-// BJT: IB = (U − VBE)/RB, IC = min(hFE·IB, (V − VCE(sat))/RL, IC max) · MOSFET: unter VGS(th) aus, darüber
-// RDS = RDS(on) · (VGS_Datenblatt − VGS(th))/(UGS − VGS(th)) (Näherung), ID = V/(RL + RDS) · Diode: Strom über Vorwiderstand RS,
-// UF nach der Diodengleichung UF = VF(IF_Datenblatt) + n·UT·ln(I/IF_Datenblatt) mit n·UT = 50 mV (Näherung)
+// BJT: IB = (U − VBE)/RB, IC = min(hFE·IB, (V − VCE(sat))/RL, IC max) · MOSFET: quadratisches Modell (siehe unten) · Dioden: siehe unten
+// Diagramm-Hilfe: Achsen, Gitter, Kurven (pts in Datenwerten), Arbeitsgerade und Arbeitspunkt
+const plotXY=(el,{xr,yr,xl,yl,curves=[],load=null,pt=null,id="p"})=>{const [x0,x1]=xr,[y0,y1]=yr,X=v=>40+(v-x0)/(x1-x0||1)*250,Y=v=>200-(v-y0)/(y1-y0||1)*180;
+  const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,nf=v=>+v.toPrecision(3),tx=v=>T(String(nf(v)).replace(".",","),String(nf(v)));
+  const cid="pc"+id.replace(/\W/g,"");let h=`<defs><clipPath id="${cid}"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
+  for(let k=0;k<=4;k++){const u=x0+(x1-x0)*k/4,v=y0+(y1-y0)*k/4;
+    h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="213" text-anchor="middle">${tx(u)}</text>`;
+    h+=`<line class="ld-grid" x1="40" y1="${Y(v)}" x2="290" y2="${Y(v)}"/><text class="ld-ax" x="34" y="${Y(v)+3}" text-anchor="end">${tx(v)}</text>`}
+  if(x0<0&&x1>0)h+=`<line class="ld-grid" x1="${X(0)}" y1="20" x2="${X(0)}" y2="200" style="stroke:var(--mute)"/>`;
+  h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${T(...xl)}</text><text class="ld-ax" x="40" y="12" text-anchor="start">${T(...yl)}</text><g clip-path="url(#${cid})">`;
+  const ly=[];for(const c of curves){h+=`<path class="ld-crv ${c.on?"on dcrv":"dcrv"}" ${c.dash?'style="stroke-dasharray:4 3"':""} d="${c.pts.map(([u,v],k)=>(k?"L":"M")+X(u).toFixed(1)+","+Y(v).toFixed(1)).join(" ")}"/>`;
+    // Beschriftung am Kurvenende; liegen Kurven übereinander, rücken die Beschriftungen nach unten
+    if(c.label){const [u,v]=c.pts[c.pts.length-1];let y=Math.max(28,Y(v)-4);while(ly.some(q=>Math.abs(q-y)<11))y+=12;ly.push(y);h+=`<text class="ld-ax" x="${Math.min(286,X(u))}" y="${y}" text-anchor="end">${T(...c.label)}</text>`}}
+  if(load)h+=`<path class="ld-load" d="M${X(load[0][0])},${Y(load[0][1])} L${X(load[1][0])},${Y(load[1][1])}"/>`;
+  h+="</g>";if(pt)h+=`<line class="ld-op" x1="${X(pt[0])}" y1="${Y(pt[1])}" x2="${X(pt[0])}" y2="200"/><line class="ld-op" x1="40" y1="${Y(pt[1])}" x2="${X(pt[0])}" y2="${Y(pt[1])}"/><circle class="ld-pt" cx="${X(pt[0])}" cy="${Math.min(200,Math.max(20,Y(pt[1])))}" r="4.5"/>`;
+  el.innerHTML=h};
 CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,en)=>de+"§"+en;
   if(c.sym==="npn"||c.sym==="pnp"){const vmax=A(t.vce),v0=Math.min(12,vmax);
     c.an={VCC:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],U:[0,Math.max(5,v0),0,"V",0,lab("Steuerspannung","Drive voltage")],
       RB:[100,1e6,1e4,"Ω",1,lab("RB (Basis)","RB (base)")],RL:[1,1e5,1e3,"Ω",1,lab("RL (Last)","RL (load)")]};
     const imax=A(t.ic)*1000;c.ao={IB:[0,imax/Math.max(10,t.hfe)*5,"mA",0,lab("IB","IB")],IC:[0,imax,"mA",0,lab("IC","IC")],VCE:[0,vmax,"V",0,lab("UCE","VCE")]};
     SIM[c.id]={i:["VCC","U","RB","RL"],f:I=>{const ib=Math.max(0,(I.U-A(t.vbe||0.7))/I.RB),ic=Math.max(0,Math.min(t.hfe*ib,(I.VCC-A(t.vsat||0.2))/I.RL,A(t.ic)));
-      return {IB:ib*1000,IC:ic*1000,VCE:I.VCC-ic*I.RL}}}}
+      return {IB:ib*1000,IC:ic*1000,VCE:I.VCC-ic*I.RL}},
+      // Ausgangskennlinienfeld IC(UCE) für drei Basisströme (vereinfacht: IC = hFE·IB, im Sättigungsbereich linear bis 2·UCE(sat), ohne Early-Effekt),
+      // Arbeitsgerade des Lastwiderstands und Arbeitspunkt
+      chartTitle:["Ausgangskennlinienfeld IC(UCE)","Output characteristics IC(VCE)"],
+      chart:(el,val,out)=>{const ib=(out.IB||0)/1000,icm=A(t.ic),vs=A(t.vsat||0.2),ibn=ib>0?ib:Math.min(icm/t.hfe/2,(val.VCC-0.7)/1e4),xm=Math.max(2,val.VCC*1.1),
+        ym=Math.min(icm,Math.max(t.hfe*ibn*1.6,val.VCC/val.RL*1.1))*1000,cv=f=>{const i=Math.min(t.hfe*ibn*f,icm);return [...Array(41)].map((_,k)=>{const u=xm*k/40;return [u,i*Math.min(1,u/(2*vs))*1000]})};
+        plotXY(el,{xr:[0,xm],yr:[0,ym],xl:["UCE in V","VCE in V"],yl:["IC in mA","IC in mA"],id:c.id,
+          curves:[0.5,1,1.5].map(f=>({pts:cv(f),on:f===1,label:[`IB = ${+(ibn*f*1000).toPrecision(2)} mA`.replace(".",","),`IB = ${+(ibn*f*1000).toPrecision(2)} mA`]})),
+          load:[[val.VCC,0],[0,val.VCC/val.RL*1000]],pt:[out.VCE,out.IC||0]})}}}
   else if(c.sym==="nmos"||c.sym==="pmos"){const vmax=A(t.vds),v0=Math.min(12,vmax),vg=Math.max(A(t.vgs||10),5);
     c.an={VDD:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],UGS:[0,vg*1.5,0,"V",0,lab("UGS (Betrag)","VGS (magnitude)")],RL:[0.1,1e5,100,"Ω",1,lab("RL (Last)","RL (load)")]};
     c.ao={ID:[0,A(t.id)*1000,"mA",0,lab("ID","ID")],VDS:[0,vmax,"V",0,lab("UDS","VDS")]};
-    SIM[c.id]={i:["VDD","UGS","RL"],f:I=>{const vth=A(t.vth);if(I.UGS<=vth)return {ID:0,VDS:I.VDD};
-      const r=A(t.rds)*Math.max(1,(vg-vth)/(I.UGS-vth)),id=Math.min(I.VDD/(I.RL+r),A(t.id));return {ID:id*1000,VDS:I.VDD-id*I.RL}}}}
+    // Quadratisches MOSFET-Modell (Shichman-Hodges): ID = K·(2·(UGS−Vth)·UDS − UDS²) im Widerstandsbereich, K·(UGS−Vth)² im Abschnürbereich,
+    // höchstens ID max; K aus RDS(on) bei der Datenblatt-Gatespannung: RDS(on) = 1/(2K·(UGS−Vth)) → K = 1/(2·RDS(on)·(UGS−Vth)).
+    // Arbeitspunkt mit Last RL: UDS so, dass UDD − ID(UDS)·RL = UDS (Bisektion)
+    const vth=A(t.vth),K=1/(2*A(t.rds)*Math.max(0.5,vg-vth)),idf=(u,d)=>{const o=u-vth;if(o<=0)return 0;return Math.min(d<o?K*(2*o*d-d*d):K*o*o,A(t.id))};
+    SIM[c.id]={i:["VDD","UGS","RL"],f:I=>{if(I.UGS<=vth)return {ID:0,VDS:I.VDD};let a=0,b=I.VDD;
+      for(let k=0;k<60;k++){const m=(a+b)/2;if(I.VDD-idf(I.UGS,m)*I.RL>m)a=m;else b=m}const d=(a+b)/2;return {ID:idf(I.UGS,d)*1000,VDS:d}},
+      // Ausgangskennlinienfeld ID(UDS) nach demselben Modell (Kanal als Widerstand RDS(UGS), Strom höchstens ID max) für drei Gate-Spannungen,
+      // Arbeitsgerade des Lastwiderstands und Arbeitspunkt
+      chartTitle:["Ausgangskennlinienfeld ID(UDS)","Output characteristics ID(VDS)"],
+      chart:(el,val,out)=>{const idm=A(t.id),xm=Math.max(1,val.VDD*1.1),ym=Math.min(idm,Math.max(val.VDD/val.RL*1.5,(out.ID||0)/1000*1.5))*1000,
+        gs=[...new Set([val.UGS>vth?+val.UGS.toFixed(1):+(vth+(vg-vth)/2).toFixed(1),+(vth+(vg-vth)*0.25).toFixed(1),+vg.toFixed(1)])].sort((a,b)=>a-b),
+        cv=u=>[...Array(61)].map((_,k)=>{const x=xm*k/60;return [x,idf(u,x)*1000]});
+        plotXY(el,{xr:[0,xm],yr:[0,ym],xl:["UDS in V","VDS in V"],yl:["ID in mA","ID in mA"],id:c.id,
+          curves:gs.map(u=>({pts:cv(u),on:Math.abs(u-val.UGS)<0.06,label:[`UGS = ${u} V`.replace(".",","),`VGS = ${u} V`]})),
+          load:[[val.VDD,0],[0,val.VDD/val.RL*1000]],pt:[out.VDS,out.ID||0]})}}}
   // Dioden (sym diode/schottky/zener): Quelle U (Vorzeichen = Richtung: + Durchlass, − Sperrrichtung) über Vorwiderstand RS an Anode–Kathode.
   // Durchlass: UF = VF(IF_Datenblatt) + n·UT·ln(I/IF_Datenblatt) mit n·UT = 50 mV (Näherung), höchstens IF max.
   // Sperrrichtung: normale Diode sperrt (Leckstrom vernachlässigt) bis VR (Datenblatt-Höchstwert, darüber Durchbruch – nicht nachgebildet);
@@ -1020,3 +1054,18 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
    el.innerHTML=h};
  for(const id of ["NTCLE100E3103","KTY81-210","PDV-P8001"])def(id,{i:["U","X","RV"],chartTitle:id==="PDV-P8001"?["Kennlinie R(E)","Characteristic R(E)"]:["Kennlinie R(ϑ)","Characteristic R(ϑ)"],chart:chart(id),
    f:I=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}}})}
+
+// Kennlinien durch Abtasten der Simulation: x = Eingang (an), y = Ausgang; übrige Regler wie eingestellt. Regler: U_aus(U_ein) mit Dropout,
+// Referenzen: Ausgangs- bzw. Kathodenspannung über der Speisespannung, Potis/Trimmer: Schleiferspannung über der Stellung (mit Last, gestrichelt ohne Last)
+{const SW={REF01:["VIN","VOUT"],REF02:["VIN","VOUT"],"LM336-2.5":["V+","CATHODE"],"LM385-2.5":["V+","CATHODE"],LM4040:["V+","CATHODE"],LM4041:["V+","CATHODE"],TL431:["V+","CATHODE"],
+   "7805":["INPUT","OUTPUT"],"78L05":["INPUT","OUTPUT"],"7905":["INPUT","OUTPUT"],LM317:["INPUT","OUTPUT"],LM337:["INPUT","OUTPUT"],AMS1117:["VIN","VOUT"],LM2596:["VIN","VOUT"],MC34063A:["VCC","VOUT"],
+   PTV09A:["W","UW"],"3362P":["W","UW"],"3296W":["W","UW"]};
+ for(const [id,[xk,yk]] of Object.entries(SW)){const d=SIM[id],c=CHIPS.find(c=>c.id===id);if(!d||d.chart||!c||!c.an||!c.an[xk])continue;
+   const lb=k=>{const l=(c.an[k]||c.ao&&c.ao[k]||[])[k in c.an?5:4];return l?l.split("§"):[k,k]},un=k=>k in c.an?c.an[k][3]||"V":(c.ao[k]&&c.ao[k][2])||"V";
+   d.chartTitle=[`Kennlinie: ${lb(yk)[0]} über ${lb(xk)[0]}`,`Characteristic: ${lb(yk)[1]} vs ${lb(xk)[1]}`];
+   d.chart=(el,val)=>{const lo=anRes(c.an[xk][0],val),hi=anRes(c.an[xk][1],val),run=v=>{const I={...val,[xk]:v};return d.f(I,{},()=>0,()=>0,id)||{}};
+     const pts=[...Array(61)].map((_,k)=>{const x=lo+(hi-lo)*k/60,y=run(x)[yk];return [x,typeof y==="number"?y:0]}),ys=pts.map(p=>p[1]).concat([0]);
+     const curves=[{pts,on:true}];if(xk==="W")curves.push({pts:[[0,0],[100,val.U]],dash:true,label:["ohne Last","no load"]});
+     let ymin=Math.min(...ys),ymax=Math.max(...ys,...(xk==="W"?[val.U]:[]));if(ymax-ymin<1e-9)ymax=ymin+1;const pad=(ymax-ymin)*0.08;
+     plotXY(el,{xr:[lo,hi],yr:[ymin<0?ymin-pad:0,ymax>0?ymax+pad:0],xl:[`${lb(xk)[0]} in ${un(xk)}`,`${lb(xk)[1]} in ${un(xk)}`],yl:[`${lb(yk)[0]} in ${un(yk)}`,`${lb(yk)[1]} in ${un(yk)}`],id,
+       curves,pt:[val[xk],run(val[xk])[yk]||0]})}}}

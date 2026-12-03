@@ -489,3 +489,4 @@ Zusätzlich gibt es den Vermerk `k` (Vorabgleich mit dem Buch „CMOS 7400 ICs D
 | 2026-12-03 | KTY81-210 | NXP KTY81 series | neu angelegt: R25 1980–2020 Ω, TC 0,79 %/K; Simulation mit quadratischer Näherung, gegen die Tabelle geprüft (−40…100 °C ≈ 1 %) | Datenblatt (Text) |
 | 2026-12-03 | PDV-P8001 | Advanced Photonix DS PDV-P8001 Rev. B | neu angelegt: 3–11 kΩ bei 10 lx, ≥ 0,2 MΩ dunkel, Steilheit 0,6; Simulation mit 6 kΩ bei 10 lx | Datenblatt (Text) |
 | 2026-12-03 | Gliederung 7 | – | 7.2 „Veränderbare Widerstände“ (Potis, Trimmer, NTC, PTC, LDR); LEDs und 7-Segment-Anzeigen als 7.6 „Leuchtdioden“ zusammengefasst | – |
+| 2026-12-03 | Kapitel 7 (Simulation) | – | Kennlinienfelder ergänzt: BJT IC(UCE), MOSFET ID(UDS) (quadratisches Modell, K aus RDS(on)), Regler/Referenzen Ausgang über Eingang, Potis Schleiferspannung über Stellung; Dioden in Durchlass- und Sperrrichtung | – |

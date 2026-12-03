@@ -932,7 +932,7 @@ function makeSim(svg,chip,n,d){
     const SUP=/^(V\+|V−|VCC|VDD|VS|VEE|VCCA|VCCB|VREF1|VPU\d|VA|U)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
       :chip.c==="sw"?["Schalter","Switch"]:["Einheit","Unit"];
-    const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));
+    const keys=[...Object.keys(A),...Object.keys(AO).filter(k=>!AO[k][5])],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));
     const grp={};for(const u of us){const g=document.createElement("div");g.className="ancol"+(u==="~"?" sup":"");
       const [de,en]=u==="~"?["Versorgung","Supply"]:u==="#"?["Beschaltung und Kennwerte","Components and parameters"]:u===""?(us.filter(x=>x!=="~"&&x!=="#").length>1?["Gemeinsam","Common"]:["Signale","Signals"]):[`${word[0]} ${u}`,`${word[1]} ${u}`];
       g.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(g);grp[u]=g}
@@ -942,7 +942,8 @@ function makeSim(svg,chip,n,d){
       const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
       // logarithmische Balken (Bauteilwerte, Frequenzen): Regler läuft über log10
       inp.addEventListener("input",()=>{val[k]=anSpec(A,AO,k).log?+(10**+inp.value).toPrecision(3):+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
-    for(const k in AO){const r=document.createElement("div");r.className="anr ano";
+    for(const k in AO){if(AO[k][5])continue;   // ao[k][5] = nur Leitungsfarbe, keine Zeile (z. B. feste Pinspannungen)
+      const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
       const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);if(nwc>12)r.querySelector(".ann").classList.add("wrap");grp[unit(k)].append(r);rows[k]=r}
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:pin[k]?lv[pin[k]]:outv[k],sp=anSpec(A,AO,k),L=x=>Math.log10(x);

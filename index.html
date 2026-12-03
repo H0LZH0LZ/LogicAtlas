@@ -3196,7 +3196,7 @@ const CHIPS = [
  v:{n:"Bourns PTV09 Series (9 mm Potentiometer)",q:"https://www.bourns.com/docs/Product-Datasheets/ptv09.pdf",d:"2026-12-03"},
  p:"CCW|W|CW",
  an:{U:[0,24,5,"V",0,"Spannung an 3 (1 an Masse)§Voltage at 3 (1 to ground)"],W:[0,100,50,"%",0,"Stellung (0 % = Linksanschlag)§Position (0 % = CCW stop)"],RT:[1e3,1e6,1e4,"Ω",1,"Nennwert§Nominal value"],RL:[100,1e7,1e6,"Ω",1,"Last am Schleifer§Load at the wiper"]},
- ao:{CCW:[0,"U"],CW:[0,"U"],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,100,"mW",0,"Verlustleistung§Power dissipation"]},
+ ao:{CCW:[0,"U","V",0,"",1],CW:[0,"U","V",0,"",1],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,100,"mW",0,"Verlustleistung§Power dissipation"]},
  f:{1:"Anfang der Widerstandsbahn (CCW): Schleifer am Linksanschlag hier§Start of the track (CCW): wiper is here at the left stop",2:"Schleifer (Wiper): abgegriffene Teilspannung§Wiper: tapped voltage",3:"Ende der Widerstandsbahn (CW): Rechtsdrehen bewegt den Schleifer hierher§End of the track (CW): turning clockwise moves the wiper here"},
  t:["Drehpotentiometer 9 mm (Kohleschicht)","9 mm rotary potentiometer (carbon)"],
  d:["Einstellwiderstand mit Achse: Die Bahn zwischen 1 und 3 hat den Nennwert (1 kΩ bis 1 MΩ, ±20 %), der Schleifer 2 greift eine Teilspannung ab. Drehwinkel 280°, Belastbarkeit 0,05 W, linear oder logarithmisch (Audio). Als Spannungsteiler liefert er U2 = U · Stellung, solange die Last am Schleifer groß gegen den Nennwert ist.",
@@ -3206,7 +3206,7 @@ const CHIPS = [
  v:{n:"Bourns 3362 (1/4 in. Square Single-Turn Trimpot)",q:"https://www.bourns.com/docs/Product-Datasheets/3362.pdf",d:"2026-12-03"},
  p:"CCW|W|CW",
  an:{U:[0,24,5,"V",0,"Spannung an 3 (1 an Masse)§Voltage at 3 (1 to ground)"],W:[0,100,50,"%",0,"Stellung (0 % = Linksanschlag)§Position (0 % = CCW stop)"],RT:[10,2e6,1e4,"Ω",1,"Nennwert§Nominal value"],RL:[100,1e7,1e6,"Ω",1,"Last am Schleifer§Load at the wiper"]},
- ao:{CCW:[0,"U"],CW:[0,"U"],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,500,"mW",0,"Verlustleistung§Power dissipation"]},
+ ao:{CCW:[0,"U","V",0,"",1],CW:[0,"U","V",0,"",1],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,500,"mW",0,"Verlustleistung§Power dissipation"]},
  f:{1:"Anfang der Widerstandsbahn (CCW): Schleifer am Linksanschlag hier§Start of the track (CCW): wiper is here at the left stop",2:"Schleifer (Wiper): abgegriffene Teilspannung§Wiper: tapped voltage",3:"Ende der Widerstandsbahn (CW): Rechtsdrehen bewegt den Schleifer hierher§End of the track (CW): turning clockwise moves the wiper here"},
  t:["Einstellregler 1-Gang (Trimmer)","Single-turn trimmer"],
  d:["Kleiner Cermet-Trimmer zum einmaligen Abgleich auf der Platine: eine Umdrehung, 10 Ω bis 2 MΩ, ±10 %, 0,5 W bei 70 °C. Der Wert steht als Zahlencode auf dem Gehäuse (103 = 10 kΩ), gestellt wird mit dem Schraubendreher.",
@@ -3216,7 +3216,7 @@ const CHIPS = [
  v:{n:"Bourns 3296 (3/8 in. Square Trimpot)",q:"https://www.bourns.com/docs/Product-Datasheets/3296.pdf",d:"2026-12-03"},
  p:"CCW|W|CW",
  an:{U:[0,24,5,"V",0,"Spannung an 3 (1 an Masse)§Voltage at 3 (1 to ground)"],W:[0,100,50,"%",0,"Stellung (0 % = Linksanschlag)§Position (0 % = CCW stop)"],RT:[10,2e6,1e4,"Ω",1,"Nennwert§Nominal value"],RL:[100,1e7,1e6,"Ω",1,"Last am Schleifer§Load at the wiper"]},
- ao:{CCW:[0,"U"],CW:[0,"U"],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,500,"mW",0,"Verlustleistung§Power dissipation"]},
+ ao:{CCW:[0,"U","V",0,"",1],CW:[0,"U","V",0,"",1],UW:[0,"U","V",0,"Spannung am Schleifer§Wiper voltage"],P:[0,500,"mW",0,"Verlustleistung§Power dissipation"]},
  f:{1:"Anfang der Widerstandsbahn (CCW): Schleifer am Linksanschlag hier§Start of the track (CCW): wiper is here at the left stop",2:"Schleifer (Wiper): abgegriffene Teilspannung§Wiper: tapped voltage",3:"Ende der Widerstandsbahn (CW): Rechtsdrehen bewegt den Schleifer hierher§End of the track (CW): turning clockwise moves the wiper here"},
  t:["Spindeltrimmer 25 Gänge","25-turn trimmer"],
  d:["Mehrgang-Trimmer für feinen Abgleich: Die Messingschraube bewegt den Schleifer über 25 Umdrehungen, 10 Ω bis 2 MΩ, ±10 %, 0,5 W bei 70 °C. Wert als Zahlencode auf dem Gehäuse (103 = 10 kΩ); an den Enden läuft der Schleifer ohne Anschlag leer.",
@@ -6328,7 +6328,7 @@ function makeSim(svg,chip,n,d){
     const SUP=/^(V\+|V−|VCC|VDD|VS|VEE|VCCA|VCCB|VREF1|VPU\d|VA|U)$/,unit=k=>{if(SUP.test(k))return "~";if(!pin[k])return "#";let m=/^(\d)\D/.exec(k);if(m)return m[1];m=/^([a-c])[xy]?$/.exec(k);return m?m[1]:""};
     const tps=(chip.g||[]).map(x=>x[0]),word=chip.id==="556"?["Timer","Timer"]:tps.includes("opamp")?["Verstärker","Amplifier"]:tps.includes("cmp")?["Komparator","Comparator"]
       :chip.c==="sw"?["Schalter","Switch"]:["Einheit","Unit"];
-    const keys=[...Object.keys(A),...Object.keys(AO)],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));
+    const keys=[...Object.keys(A),...Object.keys(AO).filter(k=>!AO[k][5])],us=[...new Set(keys.map(unit))].sort((a,b)=>(a==="~"?-1:b==="~"?1:a==="#"?1:b==="#"?-1:a<b?-1:a>b?1:0));
     const grp={};for(const u of us){const g=document.createElement("div");g.className="ancol"+(u==="~"?" sup":"");
       const [de,en]=u==="~"?["Versorgung","Supply"]:u==="#"?["Beschaltung und Kennwerte","Components and parameters"]:u===""?(us.filter(x=>x!=="~"&&x!=="#").length>1?["Gemeinsam","Common"]:["Signale","Signals"]):[`${word[0]} ${u}`,`${word[1]} ${u}`];
       g.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(g);grp[u]=g}
@@ -6338,7 +6338,8 @@ function makeSim(svg,chip,n,d){
       const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
       // logarithmische Balken (Bauteilwerte, Frequenzen): Regler läuft über log10
       inp.addEventListener("input",()=>{val[k]=anSpec(A,AO,k).log?+(10**+inp.value).toPrecision(3):+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
-    for(const k in AO){const r=document.createElement("div");r.className="anr ano";
+    for(const k in AO){if(AO[k][5])continue;   // ao[k][5] = nur Leitungsfarbe, keine Zeile (z. B. feste Pinspannungen)
+      const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
       const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);if(nwc>12)r.querySelector(".ann").classList.add("wrap");grp[unit(k)].append(r);rows[k]=r}
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:pin[k]?lv[pin[k]]:outv[k],sp=anSpec(A,AO,k),L=x=>Math.log10(x);

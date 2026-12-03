@@ -319,6 +319,38 @@ DRAW["74423"]=Object.assign((g,x0,x1,yRow)=>{
     const F=s>0?x1:x0;for(const [k,p] of [[1,pRC],[2,pC],[3,pQ]])w(g,[[X(190),r(k)],[F,r(k)]],p)}},
   {P:44,extra:0,bw:310});
 
+// ── Optokoppler wie das Anschlussbild im Datenblatt (Sharp PC817 „Internal Connection Diagram“, Vishay 4N35, Vishay 6N137)
+// LED senkrecht: Anode oben, Kathode unten (Dreieck nach unten, Strich); n = Netze oben/unten
+sch.diode=(g,x,y1,y2,na,nb)=>{const yc=(y1+y2)/2;sch.w(g,[[x,y1],[x,yc-6]],na);sch.w(g,[[x,yc+6],[x,y2]],nb);
+  el("path",{d:`M${x-7},${yc-6} H${x+7} L${x},${yc+6} Z`,class:"gate"},g);el("line",{x1:x-7,y1:yc+6,x2:x+7,y2:yc+6,class:"w","data-n":nb},g);return yc};
+// Lichtpfeile von (x1,y1) nach (x2,y2), zwei parallel im Abstand d
+sch.light=(g,x1,y1,x2,y2,d=7)=>{const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y2-y1)/L,nx=-uy*d/2,ny=ux*d/2;
+  for(const s of [-1,1]){const a=[x1+s*nx,y1+s*ny],b=[x2+s*nx,y2+s*ny];el("line",{x1:a[0],y1:a[1],x2:b[0],y2:b[1],class:"w"},g);
+    el("path",{d:`M${b[0]},${b[1]} l${-ux*5+uy*2.5},${-uy*5-ux*2.5} l${-uy*5},${ux*5} Z`,class:"dot"},g)}};
+// NPN-Fototransistor: Basisbalken bei xb, Mitte yc; gibt Kollektor- und Emitterende zurück
+sch.npn=(g,xb,yc,nc,ne,nb)=>{el("line",{x1:xb,y1:yc-12,x2:xb,y2:yc+12,class:"w","stroke-width":2,...(nb?{"data-n":nb}:{})},g);
+  sch.w(g,[[xb,yc-5],[xb+14,yc-14]],nc);sch.w(g,[[xb,yc+5],[xb+14,yc+14]],ne);
+  el("path",{d:`M${xb+14},${yc+14} l-5.6,-0.8 l2.8,-3.9 Z`,class:"dot"},g);return {c:[xb+14,yc-14],e:[xb+14,yc+14]}};
+// Transistor nah an der LED (kurze Lichtpfeile), Kollektor/Emitter waagrecht zu den Pins
+const OPTO=(base)=>(g,x0,x1,yRow)=>{const Y=yRow,w=sch.w,X=d=>x0+d;
+  // LED zwischen A (Zeile 0) und K (Zeile 1)
+  const xd=X(46),yc=sch.diode(g,xd,Y(0),Y(1),1,2);w(g,[[x0,Y(0)],[xd,Y(0)]],1);w(g,[[x0,Y(1)],[xd,Y(1)]],2);
+  const xb=Math.min(x1-66,xd+96),yt=base?(Y(1)+Y(2))/2:yc;sch.light(g,xd+14,yc-2,xb-8,yt+(base?-2:0));
+  const t=sch.npn(g,xb,yt,base?5:4,base?4:3,base?6:null);
+  const yC=base?Y(1):Y(0),yE=base?Y(2):Y(1);
+  w(g,[t.c,[t.c[0],yC],[x1,yC]],base?5:4);w(g,[t.e,[t.e[0],yE],[x1,yE]],base?4:3);
+  if(base)w(g,[[xb,yt-12],[xb,Y(0)],[x1,Y(0)]],6)};
+DRAW["PC817"]=Object.assign(OPTO(false),{P:56,extra:0,bw:210});
+DRAW["4N35"]=Object.assign(OPTO(true),{P:56,extra:0,bw:210});
+// 6N137: LED, Trennlinie, Licht auf NAND-Gatter; zweiter Eingang VE (Pin 7), negierter Ausgang VO (Pin 6)
+DRAW["6N137"]=Object.assign((g,x0,x1,yRow)=>{const Y=yRow,w=sch.w,X=d=>x0+d;
+  const xd=X(52),yc=sch.diode(g,xd,Y(1),Y(2),2,3);w(g,[[x0,Y(1)],[xd,Y(1)]],2);w(g,[[x0,Y(2)],[xd,Y(2)]],3);
+  const xm=(x0+x1)/2-6;el("line",{x1:xm,y1:Y(0)-6,x2:xm,y2:Y(3)+6,class:"w","stroke-dasharray":"5 4"},g);
+  const xg=x1-96,o=sch.gate(g,"nand",xg,[Y(2)-6,Y(2)+6]);
+  sch.light(g,xd+14,yc-4,xg-14,Y(2)+6);w(g,[[xg-12,Y(2)+6],[xg,Y(2)+6]],"@L");
+  w(g,[[x1,Y(1)],[xg-22,Y(1)],[xg-22,Y(2)-6],[xg,Y(2)-6]],7);w(g,[[o.x,Y(2)],[x1,Y(2)]],6)},
+  {P:44,extra:0,bw:260});
+
 // 7451 wie „logic diagram“ im TI-Datenblatt SN74LS51 (SDLS113): zwei UND-ODER-Invertierer,
 // 1Y = ¬(1A·1B·1C + 1D·1E·1F), 2Y = ¬(2A·2B + 2C·2D); Gatter 1 (Eingänge rechts, 1A von links) zeichnet nach links
 DRAW["7451"]=Object.assign((g,x0,x1,yRow)=>{

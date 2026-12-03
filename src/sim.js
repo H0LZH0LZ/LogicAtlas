@@ -444,7 +444,7 @@ def("LM3914",{i:["V+","SIG","RLO","RHI","MODE"],f:I=>{const o={"REF OUT":1.25};l
 def("PC817",{i:["A","CTR"],f:I=>({C:Math.min(50,I.CTR/100*I.A)})});
 def("4N35",{i:["A"],f:I=>({C:Math.min(50,I.A)})});
 // 6N137 (Vishay 84732): Ausgang low (0,2 V) bei IF ≥ ITH (typ. 2,4 mA) und VE ≥ 2 V; sonst high über Pull-up an VCC
-def("6N137",{i:["VCC","A","VE"],f:I=>({VO:I.A>=2.4&&I.VE>=2?0.2:I.VCC})});
+def("6N137",{i:["VCC","A","VE"],f:I=>({VO:I.A>=2.4&&I.VE>=2?0.2:I.VCC,"@L":I.A>=2.4?1:0})});
 def("LM358",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={},top=I["V+"]-1.4;
   for(const u of ["1","2"])o[u+"OUT"]=Math.max(0,Math.min(top,1e5*(I[u+"IN+"]-I[u+"IN−"])));return o}});
 def("4016 4066",{i:L("VDD,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});

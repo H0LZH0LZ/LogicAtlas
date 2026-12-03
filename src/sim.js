@@ -303,7 +303,15 @@ def("74298 74398 74399",{i:L("WS,CLK,A1,A2,B1,B2,C1,C2,D1,D2"),f:(I,S,R,F,id)=>{
 function seg(o,names,v,on,blank,tab=SEG){for(let k=0;k<7;k++){const lit=!blank&&v<tab.length&&(tab[v]>>k)&1;o[names[k]]=lit?on:on^1}return o}
 // 7446–7449 (TI SDLS111): 6 ohne a, 9 ohne d, 10–14 eigene Zeichen, 15 dunkel
 const SEG47=[0x3f,0x06,0x5b,0x4f,0x66,0x6d,0x7c,0x07,0x7f,0x67,0x58,0x4c,0x62,0x69,0x78,0x00];
-def("7447 7448",{i:L("A,B,C,D,~LT,~RBI"),f:(I,S,Re,F,id)=>{const v=bin(I,L("A,B,C,D")),lo=id==="7447";
+// 7447 auf Gatterebene wie das Logikbild (T47 und Zeichnung in render.js); die Netze „@…“ färben die Innenschaltung
+def("7447",{i:L("A,B,C,D,~LT,~RBI"),f:I=>{const LT=I["~LT"],n={LT};
+  for(const k of "ABC")n[k+"b"]=+!(I[k]&&LT);n.Db=+!I.D;
+  const rbo=+!(LT&&!I["~RBI"]&&n.Ab&&n.Bb&&n.Cb&&n.Db);for(const k of "ABCD")n[k]=+!(n[k+"b"]&&rbo);
+  const o={"~BI/RBO":rbo,"@RBIn":+!I["~RBI"]};for(const k in n)o["@"+k]=n[k];
+  for(const s in T47){const t=T47[s].map(ts=>+ts.every(k=>n[k]));t.forEach((v,k)=>o[`@t${s}${k}`]=v);
+    const or=+t.some(Boolean);o["@n"+s]=or^1;o["~"+s]=or}
+  return o}});
+def("7448",{i:L("A,B,C,D,~LT,~RBI"),f:(I,S,Re,F,id)=>{const v=bin(I,L("A,B,C,D")),lo=id==="7447";
   const names=(lo?"~a,~b,~c,~d,~e,~f,~g":"a,b,c,d,e,f,g").split(",");
   if(!I["~LT"])return seg({"~BI/RBO":1},names,8,lo?0:1,false,SEG47);
   const bl=!I["~RBI"]&&v===0;return seg({"~BI/RBO":bl?0:1},names,v,lo?0:1,bl,SEG47)}});
@@ -391,15 +399,15 @@ CHIPS.forEach(c=>{if(!c.g||SIM[c.id]||wired(c,pinNames(c).length)||c.g.some(x=>x
     let r=evalGate(t,a.map(p=>I[nm[p-1]]),en);if(t==="inv"&&op.tri&&!op.en)r=+!I[nm[a[0]-1]];o[nm[out-1]]=r});return o}}});
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
-  const lv=new Array(n+1).fill(0),S={};
+  const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
   d.i.forEach(k=>lv[pin[k]]=k.startsWith("~")?1:0);
   let prev={};
   const run=()=>{const I={};d.i.forEach(k=>I[k]=lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
     const o=d.f(I,S,Re,Fe,chip.id)||{};
-    for(const k in o)if(pin[k])lv[pin[k]]=o[k];
+    for(const k in o)if(pin[k])lv[pin[k]]=o[k];else if(k[0]==="@")net[k]=o[k];
     prev=I;
-    svg.querySelectorAll("[data-n]").forEach(e=>{const v=lv[+e.dataset.n];e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")})};
+    svg.querySelectorAll("[data-n]").forEach(e=>{const d=e.dataset.n,v=d[0]==="@"?net[d]:lv[+d];e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")})};
   prev=Object.fromEntries(d.i.map(k=>[k,lv[pin[k]]]));
   svg.classList.add("live");
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p;lv[p]=lv[p]?0:1;run()});

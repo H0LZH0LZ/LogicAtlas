@@ -218,7 +218,21 @@ const sch={
     if(sB)el("text",{x:xb+dx,y:yB+3,"text-anchor":an,class:"gsign"},g).textContent=sB},
   txt:(g,x,y,t,an="start",fs=7.5)=>label(g,t,x,y,an,fs,"ep"),
   tri:(g,xb,xt,y1,y2,inv=[])=>{el("path",{d:`M${xb},${y1} L${xt},${(y1+y2)/2} L${xb},${y2} Z`,class:"gate"},g);
-    const dx=xt>xb?-2.5:2.5;inv.forEach(y=>el("circle",{cx:xb+dx,cy:y,r:2.5,class:"bub"},g))}};
+    const dx=xt>xb?-2.5:2.5;inv.forEach(y=>el("circle",{cx:xb+dx,cy:y,r:2.5,class:"bub"},g))},
+  // Gatter auf Gatterebene (Symbol wie gateBox, DE Rechteck / EN Kennform): x = Eingangskante, Eingänge auf Höhe ys,
+  // dir = 1 Signalfluss nach rechts, −1 nach links; inv = Eingänge mit Negationskreis. Gibt den Ausgangspunkt zurück
+  gate:(g,type,x,ys,{w=26,o={},dir=1,inv=[]}={})=>{const lo=Math.min(...ys),hi=Math.max(...ys),yc=(lo+hi)/2;
+    const h=ys.length>1?hi-lo+10:12,bx=dir>0?x:x-w;gateBox(g,type,bx,yc-h/2,w,h,o,dir>0);
+    inv.forEach(y=>el("circle",{cx:x-dir*2.5,cy:y,r:2.5,class:"bub"},g));
+    const xe=x+dir*w;if(NEG[type])el("circle",{cx:xe+dir*2.5,cy:yc,r:2.5,class:"bub"},g);
+    return {x:xe+dir*(NEG[type]?5:0),y:yc}},
+  // senkrechte Sammelleitung durch alle Anschlusshöhen, Punkt an inneren Abzweigen
+  bus:(g,x,ys,n)=>{const lo=Math.min(...ys),hi=Math.max(...ys);sch.w(g,[[x,lo],[x,hi]],n);
+    [...new Set(ys)].forEach(y=>{if(y>lo+.5&&y<hi-.5)sch.dot(g,x,y)})}};
+// Freie Höhe für eine waagrechte Leitung suchen: keine fremde Leitung auf (fast) gleicher Höhe im selben x-Bereich
+function hLines(){const H=[];return {H,
+  add:(y,a,b,n)=>H.push({y,a:Math.min(a,b),b:Math.max(a,b),n}),
+  free:(y,a,b,n)=>!H.some(s=>s.n!==n&&Math.abs(s.y-y)<3&&Math.min(Math.max(a,b),s.b)-Math.max(Math.min(a,b),s.a)>-1)}}
 
 DRAW["555"]=(g,x0,x1,yRow,yb)=>{
   // Wie „Simplified Schematic“ im TI-Datenblatt NE555 (SLFS022), gespiegelt, weil VCC/THRES/CONT im DIP-Gehäuse rechts liegen:
@@ -255,6 +269,82 @@ DRAW["555"]=(g,x0,x1,yRow,yb)=>{
   w(g,[[kx,by-12],[X(W-120),by-12],[X(W-120),y2],[x1,y2]],7);
   w(g,[[x0,y1],[X(52),y1]],1);sch.gnd(g,X(52),y1)};
 
+// 74121 wie „logic diagram (positive logic)“ im TI-Datenblatt SN74121 (SDLS042A):
+// A1, A2 negiert auf ODER, mit B auf UND mit Schmitt-Trigger, Monoflop; Rint (2 kΩ) zwischen Pin 9 und dem Knoten Rext/Cext
+DRAW["74121"]=Object.assign((g,x0,x1,yRow)=>{
+  const X=d=>x0+d,Y=yRow,w=sch.w;
+  const or=sch.gate(g,"or",X(42),[Y(2),Y(3)],{w:30,inv:[Y(2),Y(3)]});
+  w(g,[[x0,Y(2)],[X(37),Y(2)]],3);w(g,[[x0,Y(3)],[X(37),Y(3)]],4);
+  const and=sch.gate(g,"and",X(92),[or.y,Y(4)],{w:30,o:{st:1}});
+  w(g,[[or.x,or.y],[X(92),or.y]],"@t");w(g,[[x0,Y(4)],[X(92),Y(4)]],5);
+  // Monoflop: Q̄ und Q links zu Pin 1 und 6, RX/CX und CX rechts zu Pin 11 und 10
+  const mx=X(142),mw=84,mt=Y(0)-12,mb=Y(5)+12;
+  el("rect",{x:mx,y:mt,width:mw,height:mb-mt,class:"gate"},g);
+  el("text",{x:mx+mw/2-6,y:mt+15,"text-anchor":"middle",class:"gsym","font-size":11},g).textContent="1";
+  el("path",{d:`M${mx+mw/2},${mt+14} h4 v-8 h6 v8 h4`,class:"w"},g);
+  w(g,[[and.x,and.y],[mx,and.y]],"@m");
+  el("circle",{cx:mx-2.5,cy:Y(0),r:2.5,class:"bub"},g);w(g,[[x0,Y(0)],[mx-5,Y(0)]],1);sch.txt(g,mx+4,Y(0)+3,"~Q");
+  w(g,[[x0,Y(5)],[mx,Y(5)]],6);sch.txt(g,mx+4,Y(5)+3,"Q");
+  w(g,[[mx+mw,Y(3)],[x1,Y(3)]],11);sch.txt(g,mx+mw-4,Y(3)+3,"RX/CX","end");
+  w(g,[[mx+mw,Y(4)],[x1,Y(4)]],10);sch.txt(g,mx+mw-4,Y(4)+3,"CX","end");
+  const xr=x1-72;sch.dot(g,xr,Y(3));sch.res(g,xr,Y(3),Y(4)-4,"2k",11,9);w(g,[[xr,Y(4)-4],[xr,Y(5)],[x1,Y(5)]],9)},
+  {P:40,extra:0,bw:330});
+
+// 7447 auf Gatterebene wie „logic diagrams (positive logic)“ im TI-Datenblatt SN7447A (SDLS111).
+// Eingangsstufe: Ā = ¬(A·LT), A = ¬(Ā·BI) (B, C ebenso; D̄ über Inverter), Sammelleitungen A, Ā … D, D̄, LT;
+// je Segment UND-Terme → NOR → invertierender Open-Collector-Ausgang (Ausgang high = Segment aus).
+// Nullunterdrückung: RBO = ¬(LT·RBI̅·Ā·B̄·C̄·D̄) auf den Knoten BI/RBO, von dort über Treiber auf die BI-Leitung.
+const T47={f:[["A","B"],["B","Cb"],["A","Cb","Db"]],g:[["A","B","C"],["Bb","Cb","Db","LT"]],a:[["B","D"],["Ab","C"],["A","Bb","Cb","Db"]],
+  b:[["B","D"],["A","Bb","C"],["Ab","B","C"]],c:[["C","D"],["Ab","B","Cb"]],d:[["A","Bb","Cb"],["Ab","Bb","C"],["A","B","C"]],e:[["A"],["Bb","C"]]};
+DRAW["7447"]=Object.assign((g,x0,x1,yRow)=>{
+  const X=d=>x0+d,Y=yRow,w=sch.w,G=sch.gate,L=hLines();
+  const BX={A:200,Ab:210,B:220,Bb:230,C:240,Cb:250,D:260,Db:270,LT:280},bx=k=>X(BX[k]),nn=k=>k==="LT"?3:"@"+k;
+  const conn={};for(const k in BX)conn[k]=[];
+  const xG=X(298),xN=X(340),xI=X(382);
+  // Ausgangsgruppen (Pinzeile rechts = 16 − Pin): UND-Terme gestapelt, NOR-Mitte auf Pinhöhe
+  const OUT={f:15,g:14,a:13,b:12,c:11,d:10,e:9};
+  for(const s in OUT){const terms=T47[s],hs=terms.map(t=>t.length>1?t.length*6+4:12);let c=0;const cs=[];
+    hs.forEach((h,k)=>{if(k)c+=hs[k-1]/2+4+h/2;cs.push(c)});
+    const Yp=Y(16-OUT[s]),off=Yp-(cs[0]+cs[cs.length-1])/2,outs=[];
+    terms.forEach((t,k)=>{const yc=cs[k]+off,ys=t.map((_,j)=>yc+(j-(t.length-1)/2)*6);
+      ys.forEach((y,j)=>{w(g,[[bx(t[j]),y],[xG,y]],nn(t[j]));conn[t[j]].push(y);L.add(y,bx(t[j]),xG,nn(t[j]))});
+      const o=G(g,t.length>1?"and":"buf",xG,ys,{w:t.length>1?26:16});w(g,[[o.x,o.y],[xN,o.y]],`@t${s}${k}`);outs.push(o.y)});
+    const no=G(g,"nor",xN,outs);w(g,[[no.x,no.y],[xI,no.y]],"@n"+s);
+    const io=G(g,"inv",xI,[Yp],{w:16});w(g,[[io.x,Yp],[x1,Yp]],OUT[s])}
+  // Nullunterdrückungs-NAND (Signalfluss nach links): Eingänge von den Sammelleitungen und RBI̅
+  const xn=X(40),xLT=X(78),xBr=X(128),xBI=X(136),xq=X(188),Y3=Y(3);
+  const zin=["Ab","Bb","Cb","Db","LT"];let zb=Y3+9;
+  for(let d=0;d<8;d++){const b=Y3+9+(d%2?-1:1)*Math.ceil(d/2);if(zin.every((k,j)=>L.free(b+j*6,X(180),bx(k),nn(k)))){zb=b;break}}
+  const zys=[...zin.map((_,j)=>zb+j*6),zb+30];
+  zin.forEach((k,j)=>{w(g,[[bx(k),zys[j]],[X(180),zys[j]]],nn(k));conn[k].push(zys[j]);L.add(zys[j],X(180),bx(k),nn(k))});
+  const z=G(g,"nand",X(180),zys,{dir:-1});
+  w(g,[[z.x,z.y],[xn,z.y],[xn,Y3]],4);w(g,[[x0,Y3],[X(87),Y3]],4);sch.dot(g,xn,Y3);
+  // RBI über Inverter (negierter Eingang) auf den untersten NAND-Eingang
+  const ri=G(g,"buf",X(47),[Y(4)],{w:14,inv:[Y(4)]});w(g,[[x0,Y(4)],[X(42),Y(4)]],5);
+  w(g,[[ri.x,Y(4)],[xq,Y(4)],[xq,zys[5]],[X(180),zys[5]]],"@RBIn");
+  // BI-Treiber (Kreise an Ein- und Ausgang wie im Datenblatt) auf die BI-Leitung
+  const bt=G(g,"buf",X(92),[Y3],{w:14,inv:[Y3]});el("circle",{cx:bt.x+2.5,cy:Y3,r:2.5,class:"bub"},g);
+  const biY=[Y3];w(g,[[bt.x+5,Y3],[xBI,Y3]],4);
+  // LT-Treiber auf die LT-Leitung (Eingangsstufe) und die LT-Sammelleitung
+  const lt=G(g,"buf",X(47),[Y(2)],{w:14,inv:[Y(2)]});el("circle",{cx:lt.x+2.5,cy:Y(2),r:2.5,class:"bub"},g);
+  w(g,[[x0,Y(2)],[X(42),Y(2)]],3);w(g,[[lt.x+5,Y(2)],[bx("LT"),Y(2)]],3);conn.LT.push(Y(2));L.add(Y(2),lt.x,bx("LT"),3);
+  const ltY=[Y(2)];
+  // Eingangsstufe je Eingang (Pinzeile): 1. Gatter ¬(X·LT) bzw. Inverter für D, 2. Gatter ¬(X̄·BI)
+  for(const [k,r,p] of [["B",0,1],["C",1,2],["D",5,6],["A",6,7]]){const Yp=Y(r);let best=null;
+    for(const s of k==="D"?[0]:[1,-1])for(const d2 of [22,20,24,18,26,28]){const o1=Yp+s*4,o2=o1+d2;
+      if(L.free(o1,X(121),bx(k+"b"),"@"+k+"b")&&L.free(o2,X(177),bx(k),"@"+k)){best=[s,o1,o2,d2];break}}
+    if(!best)best=k==="D"?[0,Yp,Yp+22,22]:[1,Yp+4,Yp+26,22];const [s,o1,o2,d2]=best;
+    w(g,[[x0,Yp],[k==="D"?X(90):X(90),Yp]],p);
+    if(k==="D")G(g,"inv",X(90),[Yp],{w:16});
+    else{const yl=Yp+s*8;G(g,"nand",X(90),[Yp,yl]);w(g,[[xLT,yl],[X(90),yl]],3);ltY.push(yl)}
+    w(g,[[X(k==="D"?111:121),o1],[bx(k+"b"),o1]],"@"+k+"b");conn[k+"b"].push(o1);L.add(o1,X(121),bx(k+"b"),"@"+k+"b");
+    sch.dot(g,xBr,o1);w(g,[[xBr,o1],[xBr,o2-4],[X(146),o2-4]],"@"+k+"b");
+    w(g,[[xBI,o2+4],[X(146),o2+4]],4);biY.push(o2+4);
+    const s2=G(g,"nand",X(146),[o2-4,o2+4]);w(g,[[s2.x,o2],[bx(k),o2]],"@"+k);conn[k].push(o2);L.add(o2,X(177),bx(k),"@"+k)}
+  sch.bus(g,xLT,ltY,3);sch.bus(g,xBI,biY,4);
+  for(const k in BX)sch.bus(g,bx(k),conn[k],nn(k))},
+  {P:72,extra:0,bw:430});
+
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
   const names=pinNames(chip),n=names.length,rows=n/2;
@@ -265,7 +355,7 @@ function drawChip(chip,opt={}){
   const rw=Math.max(...names.slice(rows).map(s=>plain(s).length))*fs*MONO;
   let center=120,B=null,cL=0,cR=0,s=1;P=24;
   const cust=DRAW[chip.id];let extra=0;
-  if(cust){center=440-lw-rw-22;P=60;extra=104}
+  if(cust){center=(cust.bw||440)-lw-rw-22;P=cust.P||60;extra=cust.extra??104}
   else if(isW){if(new Set(chip.g.map(x=>pinPos(x[1][0],n).side)).size>1)center=168;
     if(chip.g.some(x=>pinPos(x[1][0],n).side!==pinPos(x[2],n).side))center=110}
   else if(es){B=prepBlocks(es,names,n);

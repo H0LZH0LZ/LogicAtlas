@@ -6289,42 +6289,36 @@ CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,
     c.ao={ID:[0,A(t.id)*1000,"mA",0,lab("ID","ID")],VDS:[0,vmax,"V",0,lab("UDS","VDS")]};
     SIM[c.id]={i:["VDD","UGS","RL"],f:I=>{const vth=A(t.vth);if(I.UGS<=vth)return {ID:0,VDS:I.VDD};
       const r=A(t.rds)*Math.max(1,(vg-vth)/(I.UGS-vth)),id=Math.min(I.VDD/(I.RL+r),A(t.id));return {ID:id*1000,VDS:I.VDD-id*I.RL}}}}
-  // Z-Diode (tr.vz): Betrieb in Sperrrichtung über Vorwiderstand RS; Kennlinie als Gerade ab der Knickspannung V0 = VZ − ZZ·IZT
-  // mit dem dynamischen Widerstand ZZ (Datenblatt-Höchstwert), IZ = (U − V0)/(RS + ZZ), UZ = V0 + ZZ·IZ, IZ höchstens IZM (= Ptot/VZ)
-  else if(c.sym==="zener"&&t.vz){const vz=t.vz,zz=t.zz||10,izt=t.izt||0.005,im=A(t.izm||t.ifmax||0.1),v0=vz-zz*izt,u0=Math.round(2*vz);
-    c.an={U:[0,Math.max(24,Math.ceil(vz*3)),u0,"V",0,lab("Speisespannung (über RS)","Supply (via RS)")],RS:[10,1e5,Math.round((u0-vz)/izt),"Ω",1,lab("RS (Vorwiderstand)","RS (series)")]};
-    c.ao={IZ:[0,im*1000,"mA",0,lab("IZ","IZ")],UZ:[0,Math.ceil(vz*1.5),"V",0,lab("UZ","VZ")]};
-    const uz=i=>i>0?v0+zz*i:0;
-    SIM[c.id]={i:["U","RS"],chartTitle:["Z-Kennlinie (Sperrbereich) mit Arbeitsgerade","Zener characteristic (reverse region) with load line"],f:I=>{const i=Math.min(Math.max(0,(I.U-v0)/(I.RS+zz)),im);return {IZ:i*1000,UZ:i>0?uz(i):I.U}},
-      // Z-Kennlinie IZ(UZ) bis IZM mit Arbeitsgerade des Vorwiderstands und Arbeitspunkt
-      chart:(el,val,out)=>{const vm=Math.ceil((vz*1.4)/2)*2,X=u=>40+u/vm*250,Y=i=>200-i/im*180,T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,cid="dc"+c.id.replace(/\W/g,"");
+  // Dioden (sym diode/schottky/zener): Quelle U (Vorzeichen = Richtung: + Durchlass, − Sperrrichtung) über Vorwiderstand RS an Anode–Kathode.
+  // Durchlass: UF = VF(IF_Datenblatt) + n·UT·ln(I/IF_Datenblatt) mit n·UT = 50 mV (Näherung), höchstens IF max.
+  // Sperrrichtung: normale Diode sperrt (Leckstrom vernachlässigt) bis VR (Datenblatt-Höchstwert, darüber Durchbruch – nicht nachgebildet);
+  // Z-Diode: Kennlinie als Gerade ab der Knickspannung V0 = VZ − ZZ·IZT mit dem dynamischen Widerstand ZZ, IZ = (|U| − V0)/(RS + ZZ), höchstens IZM
+  else if(c.sym){const zen=c.sym==="zener"&&t.vz,vz=t.vz,zz=t.zz||10,izt=t.izt||0.005,izm=A(t.izm||t.ifmax||0.1),v0=zen?vz-zz*izt:0;
+    const vr=zen?Math.max(24,Math.ceil(vz*3)):Math.min(A(t.vr||50),50),fm=A(t.ifmax||t.if||1),u0=zen?-Math.round(2*vz):5;
+    c.an={U:[-vr,24,u0,"V",0,lab("Quelle U (+ Durchlass, − Sperrrichtung)","Source U (+ forward, − reverse)")],
+      RS:[10,1e5,zen?Math.round((-u0-vz)/izt):1e3,"Ω",1,lab("RS (Vorwiderstand)","RS (series)")]};
+    c.ao={I:[-(zen?izm:fm/10)*1000,fm*1000,"mA",0,lab("Strom (+ Durchlass, − Sperr)","Current (+ forward, − reverse)")],UD:[-vr,1.5,"V",0,lab("Spannung Anode–Kathode","Voltage anode–cathode")]};
+    const vf=i=>i>0?Math.max(0,t.vf+0.05*Math.log(i/(t.if||0.01))):0,uz=i=>v0+zz*i;
+    const op=I=>{if(I.U>=0){let i=0;for(let k=0;k<60;k++)i=Math.max(0,(I.U-vf(Math.max(i,1e-9)))/I.RS);i=Math.min(i,fm);return [i,I.U>0?Math.min(I.U,vf(Math.max(i,1e-9))):0]}
+      if(zen){const i=Math.min(Math.max(0,(-I.U-v0)/(I.RS+zz)),izm);return i>0?[-i,-uz(i)]:[0,I.U]}return [0,I.U]};
+    SIM[c.id]={i:["U","RS"],chartTitle:["Kennlinie (Durchlass und Sperrrichtung) mit Arbeitsgerade","Characteristic (forward and reverse) with load line"],
+      f:I=>{const [i,u]=op(I);return {I:i*1000,UD:u}},
+      // Kennlinie I(U) in beiden Richtungen, Achsen durch den Nullpunkt; Arbeitsgerade U = UD + I·RS und Arbeitspunkt
+      // Stromachse passt sich dem Arbeitspunkt an (doppelter Strom, mindestens 5 % von IF max bzw. IZM)
+      chart:(el,val,out)=>{const um=Math.ceil((t.vf+0.05*Math.log(fm/(t.if||0.01))+0.25)*5)/5,xr=zen?Math.ceil(vz*1.3):Math.min(vr,Math.max(5,Math.abs(val.U)*1.2)),
+          ia=Math.abs(out.I||0)/1000,ip=Math.min(fm,Math.max(ia*2,fm/20)),ineg=zen?Math.min(izm,Math.max(ia*2,izm/20)):ip*0.25,X=u=>40+(u+xr)/(xr+um)*250,Y=i=>20+(ip-i)/(ip+ineg)*180,T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,cid="dc"+c.id.replace(/\W/g,"");
+        const nf=v=>+v.toPrecision(2),tx=v=>T(String(nf(v)).replace(".",","),String(nf(v)));
         let h=`<defs><clipPath id="${cid}"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
-        for(let k=0;k<=4;k++){const u=vm*k/4,i=im*k/4,fu=(+u.toFixed(2)),fi=+(i*1000).toPrecision(3);
-          h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="213" text-anchor="middle">${T(String(fu).replace(".",","),String(fu))}</text>`;
-          h+=`<line class="ld-grid" x1="40" y1="${Y(i)}" x2="290" y2="${Y(i)}"/><text class="ld-ax" x="34" y="${Y(i)+3}" text-anchor="end">${T(String(fi).replace(".",","),String(fi))}</text>`}
-        const d=`M${X(0)},${Y(0)} L${X(v0)},${Y(0)} L${X(uz(im))},${Y(im)}`;
-        const U=val.U,R=val.RS,ip=(out.IZ||0)/1000,up=out.UZ||0;
-        h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${T("UZ in V","VZ in V")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">IZ in mA</text>
+        for(const u of [-xr,-xr/2,0,um])h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="213" text-anchor="middle">${tx(u)}</text>`;
+        for(const i of [ip,ip/2,0,-ineg])h+=`<line class="ld-grid" x1="40" y1="${Y(i)}" x2="290" y2="${Y(i)}"/><text class="ld-ax" x="34" y="${Y(i)+3}" text-anchor="end">${tx(i*1000)}</text>`;
+        let d="";for(let j=80;j>=1;j--){const i=ip*j/80;d+=(j<80?"L":"M")+X(vf(i)).toFixed(1)+","+Y(i).toFixed(1)}d+=` L${X(0)},${Y(0)}`;   // Durchlass
+        if(zen)d+=` L${X(-v0)},${Y(0)} L${X(-uz(ineg))},${Y(-ineg)}`;else d+=` L${X(-xr)},${Y(0)}`;   // Sperrrichtung
+        const U=val.U,R=val.RS,io=(out.I||0)/1000,uo=out.UD||0;
+        h+=`<line class="ld-grid" x1="${X(0)}" y1="20" x2="${X(0)}" y2="200" style="stroke:var(--mute)"/><line class="ld-grid" x1="40" y1="${Y(0)}" x2="290" y2="${Y(0)}" style="stroke:var(--mute)"/>`;
+        h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${T("U an der Diode in V","Diode voltage in V")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">I in mA</text>
           <g clip-path="url(#${cid})"><path class="ld-crv on dcrv" d="${d}"/><path class="ld-load" d="M${X(U)},${Y(0)} L${X(0)},${Y(U/R)}"/></g>`;
-        if(ip>0)h+=`<line class="ld-op" x1="${X(up)}" y1="${Y(ip)}" x2="${X(up)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(ip)}" x2="${X(up)}" y2="${Y(ip)}"/><circle class="ld-pt" cx="${X(up)}" cy="${Math.max(20,Y(ip))}" r="4.5"/>`;
-        el.innerHTML=h}}}
-  else if(c.sym){const vr=Math.min(A(t.vr||50),50);
-    c.an={U:[0,Math.min(24,vr),5,"V",0,lab("Spannung über RS","Voltage across RS")],RS:[10,1e5,1e3,"Ω",1,lab("RS (Vorwiderstand)","RS (series)")]};
-    c.ao={IF:[0,A(t.ifmax||t.if||1)*1000,"mA",0,lab("IF","IF")],UF:[0,1.5,"V",0,lab("UF","VF")]};
-    const vf=i=>i>0?Math.max(0,t.vf+0.05*Math.log(i/(t.if||0.01))):0;
-    SIM[c.id]={i:["U","RS"],f:I=>{let i=0;
-      for(let k=0;k<60;k++)i=Math.max(0,(I.U-vf(Math.max(i,1e-9)))/I.RS);i=Math.min(i,A(t.ifmax||1));return {IF:i*1000,UF:I.U>0?Math.min(I.U,vf(Math.max(i,1e-9))):0}},
-      // Kennlinie IF(UF) im Durchlassbereich bis IF max mit Arbeitsgerade des Vorwiderstands und Arbeitspunkt
-      chart:(el,val,out)=>{const im=A(t.ifmax||1),vm=Math.ceil((t.vf+0.05*Math.log(im/(t.if||0.01))+0.25)*5)/5,X=u=>40+u/vm*250,Y=i=>200-i/im*180,T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`;
-        let h=`<defs><clipPath id="dc${c.id.replace(/\W/g,"")}"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
-        for(let k=0;k<=4;k++){const u=vm*k/4,i=im*k/4,fu=(+u.toFixed(2)),fi=+(i*1000).toPrecision(3);
-          h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="213" text-anchor="middle">${T(String(fu).replace(".",","),String(fu))}</text>`;
-          h+=`<line class="ld-grid" x1="40" y1="${Y(i)}" x2="290" y2="${Y(i)}"/><text class="ld-ax" x="34" y="${Y(i)+3}" text-anchor="end">${T(String(fi).replace(".",","),String(fi))}</text>`}
-        let d="";for(let j=1;j<=80;j++){const i=im*j/80;d+=(j>1?"L":"M")+X(vf(i)).toFixed(1)+","+Y(i).toFixed(1)}
-        const U=val.U,R=val.RS,ip=(out.IF||0)/1000,up=out.UF||0;
-        h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${T("UF in V","VF in V")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">IF in mA</text>
-          <g clip-path="url(#dc${c.id.replace(/\W/g,"")})"><path class="ld-crv on dcrv" d="${d}"/><path class="ld-load" d="M${X(U)},${Y(0)} L${X(0)},${Y(U/R)}"/></g>`;
-        if(ip>0)h+=`<line class="ld-op" x1="${X(up)}" y1="${Y(ip)}" x2="${X(up)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(ip)}" x2="${X(up)}" y2="${Y(ip)}"/><circle class="ld-pt" cx="${X(up)}" cy="${Math.max(20,Y(ip))}" r="4.5"/>`;
+        if(!zen&&-U>A(t.vr||1e9))h+=`<text class="ld-ax" x="${X(-xr)+4}" y="${Y(0)-6}" style="fill:var(--err)">${T("über VR: Durchbruch","above VR: breakdown")}</text>`;
+        h+=`<circle class="ld-pt" cx="${X(uo)}" cy="${Math.min(200,Math.max(20,Y(io)))}" r="4.5"/>`;
         el.innerHTML=h}}}});
 
 // Live-Simulation an ein Schaltbild hängen

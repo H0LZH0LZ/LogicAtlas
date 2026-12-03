@@ -192,8 +192,9 @@ function route(g,ws,edge,end,ch,lab,sgn){
       el("line",{x1:xb,y1:w.b,x2:w.end,y2:w.b,class:"w bus","data-pins":mp},g);return}
     if(w.net){const A={class:"w","data-n":w.pin};
       el("line",{x1:edge,y1:w.a,x2:x,y2:w.a,...A},g);el("line",{x1:x,y1:w.lo,x2:x,y2:w.hi,...A},g);
-      w.net.forEach(n=>{el("line",{x1:x,y1:n.b,x2:n.end,y2:n.b,...A},g);if(n.b>w.lo+.5&&n.b<w.hi-.5)dot(x,n.b)});
-      if(w.a>w.lo+.5&&w.a<w.hi-.5)dot(x,w.a);return}
+      w.net.forEach(n=>el("line",{x1:x,y1:n.b,x2:n.end,y2:n.b,...A},g));
+      // Abzweigpunkt überall, wo mindestens drei Leitungsstücke zusammentreffen (auch Pinleitung, die geradeaus in einen Block weiterläuft)
+      [...new Set([w.a,...w.net.map(n=>n.b)])].forEach(y=>{const k=(Math.abs(y-w.a)<.5?1:0)+w.net.filter(n=>Math.abs(n.b-y)<.5).length+(y>w.lo+.5?1:0)+(y<w.hi-.5?1:0);if(k>=3)dot(x,y)});return}
     el("polyline",{points:x==null?`${edge},${w.a} ${w.end},${w.a}`:`${edge},${w.a} ${x},${w.a} ${x},${w.b} ${w.end},${w.b}`,class:"w","data-n":w.pin},g)})}
 
 // ── Eigene Innenschaltungen (statt Funktionsblöcken), wenn die Blockdarstellung die Schaltung nicht trifft

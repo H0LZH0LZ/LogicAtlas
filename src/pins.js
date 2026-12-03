@@ -93,14 +93,14 @@ const PF_CHIP={
  "74688":{G:"Freigabe§Enable","P=Q":"Ausgang P = Q§Output P = Q","P#":"Vergleichswort P, Bit #§Word P, bit #","Q#":"Vergleichswort Q, Bit #§Word Q, bit #"},
  "74280":{"ΣEVEN":"Ausgang: gerade Anzahl Einsen§Output: even number of ones","ΣODD":"Ausgang: ungerade Anzahl Einsen§Output: odd number of ones"},
  "74245":{DIR:"Richtung: high = A → B, low = B → A§Direction: high = A → B, low = B → A",OE:"Freigabe (high = alle Anschlüsse hochohmig)§Enable (high = all ports high impedance)"},
- "4051":{COM:"Gemeinsamer Ein-/Ausgang§Common input/output",INH:"Sperren (alle Kanäle aus)§Inhibit (all channels off)"},
- "4052":{X:"Gemeinsamer Ein-/Ausgang X§Common input/output X",Y:"Gemeinsamer Ein-/Ausgang Y§Common input/output Y",INH:"Sperren (alle Kanäle aus)§Inhibit (all channels off)"},
+ "4051":{COM:"Gemeinsamer Ein-/Ausgang§Common input/output",INH:"Sperren: high = alle Kanäle aus, low = Kanal nach Adresse durchgeschaltet§Inhibit: high = all channels off, low = addressed channel on"},
+ "4052":{X:"Gemeinsamer Ein-/Ausgang X§Common input/output X",Y:"Gemeinsamer Ein-/Ausgang Y§Common input/output Y",INH:"Sperren: high = alle Kanäle aus, low = Kanal nach Adresse durchgeschaltet§Inhibit: high = all channels off, low = addressed channel on"},
  "4053":{a:"Gemeinsamer Ein-/Ausgang, Schalter a§Common input/output, switch a",b:"Gemeinsamer Ein-/Ausgang, Schalter b§Common input/output, switch b",
   c:"Gemeinsamer Ein-/Ausgang, Schalter c§Common input/output, switch c",A:"Auswahl Schalter a: low = ax, high = ay§Select switch a: low = ax, high = ay",
   B:"Auswahl Schalter b: low = bx, high = by§Select switch b: low = bx, high = by",C:"Auswahl Schalter c: low = cx, high = cy§Select switch c: low = cx, high = cy",
-  INH:"Sperren (alle Kanäle aus)§Inhibit (all channels off)"},
+  INH:"Sperren: high = alle Kanäle aus, low = Kanal nach Adresse durchgeschaltet§Inhibit: high = all channels off, low = addressed channel on"},
  "4046":{"PCP OUT":"Ausgang Phasenimpulse (PC2)§Phase pulses output (PC2)","PC1 OUT":"Ausgang Phasenkomparator 1 (XOR)§Phase comparator 1 output (XOR)",
-  "COMP IN":"Vergleichseingang der Phasenkomparatoren§Comparator input of the phase comparators","VCO OUT":"VCO-Ausgang§VCO output",INH:"VCO sperren (high)§VCO inhibit (high)",
+  "COMP IN":"Vergleichseingang der Phasenkomparatoren§Comparator input of the phase comparators","VCO OUT":"VCO-Ausgang§VCO output",INH:"VCO und Source-Folger sperren (high)§Inhibit VCO and source follower (high)",
   C1A:"VCO-Kondensator§VCO capacitor",C1B:"VCO-Kondensator§VCO capacitor","VCO IN":"Steuerspannung des VCO§VCO control voltage",
   "SF OUT":"Ausgang Source-Folger (Demodulator)§Source follower output (demodulator)",R1:"VCO-Widerstand R1 (Frequenzbereich)§VCO resistor R1 (frequency range)",
   R2:"VCO-Widerstand R2 (Frequenzversatz)§VCO resistor R2 (frequency offset)","PC2 OUT":"Ausgang Phasenkomparator 2 (flankengesteuert)§Phase comparator 2 output (edge-triggered)",
@@ -161,7 +161,7 @@ function pfRule(c,t,raw,out){
   if(g==="cnt"){let m=/^Q(\d+)$/.exec(t);
     if(m&&/^(4020|4040|4060)$/.test(id))return [`Teilerausgang (Takt ÷ ${2**m[1]})`,`Divider output (clock ÷ ${2**m[1]})`];
     if(m&&id==="4017")return [`Dekodierter Ausgang ${m[1]}`,`Decoded output ${m[1]}`];
-    if(m&&id==="4518")return [`Zählerausgang, Wertigkeit ${2**m[1]}`,`Counter output, weight ${2**m[1]}`];
+    if(m&&id==="4518")return [`Zählerausgang, Wertigkeit ${2**(m[1]-1)}`,`Counter output, weight ${2**(m[1]-1)}`];
     if(m&&id==="4029")return [`Zählerausgang, Wertigkeit ${2**(m[1]-1)}`,`Counter output, weight ${2**(m[1]-1)}`];
     m=/^P(\d)$/.exec(t);if(m)return [`Ladeeingang, Wertigkeit ${2**(m[1]-1)}`,`Preset input, weight ${2**(m[1]-1)}`]}
   if(g==="reg"){let m=/^Q([A-H])$/.exec(t);if(m)return [`Parallelausgang ${t}`,`Parallel output ${t}`];
@@ -194,6 +194,11 @@ function pfRule(c,t,raw,out){
     if(p)return [`Port ${p[1]}, Bit ${p[2]} (Ein-/Ausgang)`,`Port ${p[1]}, bit ${p[2]} (I/O)`]}
   return null}
 PF_CHIP["7448"]=PF_CHIP["7447"];
+// 4020/4040/4060/4029/4518 (TI CD40xxB): Taktflanke und Reset-Polarität laut Datenblatt
+PF_CHIP["4020"]=PF_CHIP["4040"]={CLK:"Takteingang (fallende Flanke, Schmitt-Trigger)§Clock input (falling edge, Schmitt trigger)",RST:"Rücksetzen (high-aktiv, alle Stufen auf 0)§Reset (active high, clears all stages)"};
+Object.assign(PF_CHIP["4060"],{"φI":"Oszillator-/Takteingang (Zähler schaltet bei fallender Flanke)§Oscillator/clock input (counter advances on falling edge)",RST:"Rücksetzen (high-aktiv, hält den Oszillator an)§Reset (active high, stops the oscillator)"});
+Object.assign(PF_CHIP["4029"],{PE:"Paralleles Laden, asynchron (high-aktiv)§Asynchronous preset enable (active high)",CLK:"Takteingang (steigende Flanke)§Clock input (rising edge)"});
+Object.assign(PF_CHIP["4518"],{CLK:"Takteingang (steigende Flanke)§Clock input (rising edge)",RST:"Rücksetzen (high-aktiv)§Reset (active high)"});
 // 4013/4027 (TI CD4013B, CD4027B): Setzen/Rücksetzen high-aktiv, Takt steigende Flanke
 PF_CHIP["4013"]={"D#":"Dateneingang D, Flipflop #§Data input D, flip-flop #","S#":"Setzen (high-aktiv), Flipflop #§Set (active high), flip-flop #",
  "R#":"Rücksetzen (high-aktiv), Flipflop #§Reset (active high), flip-flop #","CLK#":"Takteingang, steigende Flanke (Flipflop #)§Clock input, rising edge (flip-flop #)"};

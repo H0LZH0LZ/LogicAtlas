@@ -1541,78 +1541,78 @@ const CHIPS = [
  t:["Dezimalzähler mit 10 Ausgängen","Decade counter with 10 outputs"],
  d:["Johnson-Zähler: Mit jedem Takt wird der nächste von zehn Ausgängen aktiv. Zusammen mit dem 555 das Lauflicht-Duo schlechthin.","Johnson counter: each clock activates the next of ten outputs. Together with the 555 it is the classic chaser duo."],
  u:["Lauflichter, Sequenzer, Würfel.","Chasers, sequencers, dice."]},
-{id:"4020",s:"cmos",c:"cnt",p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|Q1|CLK|RST|Q9|Q8|Q10|Q11|VDD",
+{id:"4020",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4020B (SCHS030D)",q:"https://www.ti.com/lit/gpn/cd4020b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|Q1|CLK|RST|Q9|Q8|Q10|Q11|VDD",
  e:[["CTR 14",[">!CLK","RST"],["Q1",...R(4,14,i=>"Q"+i)]]],
  t:["14-stufiger Binärzähler","14-stage binary counter"],
  d:["Asynchroner Binärzähler mit 14 Stufen. Q2 und Q3 sind nicht herausgeführt.","14-stage ripple counter. Q2 and Q3 are not brought out."],
  u:["Lange Zeitverzögerungen, Frequenzteiler.","Long delays, frequency dividers."]},
-{id:"4029",s:"cmos",c:"cnt",p:"PE|Q4|P4|P1|~CI|Q1|~CO|VSS|B/~D|U/~D|Q2|P2|P3|Q3|CLK|VDD",
+{id:"4029",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4029B (SCHS034C)",q:"https://www.ti.com/lit/gpn/cd4029b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"PE|Q4|P4|P1|~CI|Q1|~CO|VSS|B/~D|U/~D|Q2|P2|P3|Q3|CLK|VDD",
  e:[["STEUERUNG§CONTROL",[">CLK","U/~D","B/~D","PE","~CI"],["~CO"]],["4 BIT ±",["P1","P2","P3","P4"],["Q1","Q2","Q3","Q4"]]],
  t:["Vor-/Rückwärtszähler, binär oder dezimal","Up/down counter, binary or decade"],
  d:["Synchroner Zähler, umschaltbar zwischen binär und BCD sowie zwischen vorwärts und rückwärts, mit Ladeeingang.","Synchronous counter switchable between binary and BCD and between up and down, with preset."],
  u:["Vorwahlzähler, Countdown-Timer.","Preset counters, countdown timers."]},
-{id:"4040",s:"cmos",c:"cnt",p:"Q12|Q6|Q5|Q7|Q4|Q3|Q2|VSS|Q1|CLK|RST|Q9|Q8|Q10|Q11|VDD",
+{id:"4040",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4040B (SCHS030D)",q:"https://www.ti.com/lit/gpn/cd4040b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"Q12|Q6|Q5|Q7|Q4|Q3|Q2|VSS|Q1|CLK|RST|Q9|Q8|Q10|Q11|VDD",
  e:[["CTR 12",[">!CLK","RST"],R(1,12,i=>"Q"+i)]],
  t:["12-stufiger Binärzähler","12-stage binary counter"],
  d:["Asynchroner Binärzähler mit 12 Stufen, alle Ausgänge herausgeführt.","12-stage ripple counter with all outputs brought out."],
  u:["Adresszähler für EPROMs, Teiler.","Address counters for EPROMs, dividers."]},
-{id:"4060",s:"cmos",c:"cnt",p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|φO|~φO|φI|RST|Q9|Q8|Q10|VDD",
+{id:"4060",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4060B (SCHS049C)",q:"https://www.ti.com/lit/gpn/cd4060b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|VSS|φO|~φO|φI|RST|Q9|Q8|Q10|VDD",
  e:[["OSZILLATOR§OSCILLATOR",["φI"],["φO","~φO","T"]],["CTR 14",[">!T","RST"],[...R(4,10,i=>"Q"+i),"Q12","Q13","Q14"]]],
  t:["14-stufiger Zähler mit Oszillator","14-stage counter with oscillator"],
  d:["Binärzähler mit eingebautem Oszillator für Quarz oder RC-Glied. Q1–Q3 und Q11 sind nicht herausgeführt.","Binary counter with built-in oscillator for a crystal or RC network. Q1–Q3 and Q11 are not brought out."],
  u:["Zeitgeber, Uhren-Vorteiler, Langzeit-Timer.","Timers, clock prescalers, long-period timers."]},
-{id:"4518",s:"cmos",c:"cnt",p:"1CLK|1EN|1Q0|1Q1|1Q2|1Q3|1RST|VSS|2CLK|2EN|2Q0|2Q1|2Q2|2Q3|2RST|VDD",
- e:[["BCD 0–9",[">1CLK","1EN","1RST"],["1Q0","1Q1","1Q2","1Q3"]],["BCD 0–9",[">2CLK","2EN","2RST"],["2Q0","2Q1","2Q2","2Q3"]]],
+{id:"4518",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4518B (SCHS076D)",q:"https://www.ti.com/lit/gpn/cd4518b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"1CLK|1EN|1Q1|1Q2|1Q3|1Q4|1RST|VSS|2CLK|2EN|2Q1|2Q2|2Q3|2Q4|2RST|VDD",
+ e:[["BCD 0–9",[">1CLK","1EN","1RST"],["1Q1","1Q2","1Q3","1Q4"]],["BCD 0–9",[">2CLK","2EN","2RST"],["2Q1","2Q2","2Q3","2Q4"]]],
  t:["2 synchrone BCD-Zähler","Dual synchronous BCD counter"],
  d:["Zwei Dezimalzähler, die wahlweise auf die steigende oder fallende Flanke zählen.","Two decade counters that count on either the rising or the falling edge."],
- u:["Mehrstellige Zähler mit 4511-Anzeigen.","Multi-digit counters with 4511 displays."]},
-{id:"4015",s:"cmos",c:"reg",p:"CLKB|Q4B|Q3A|Q2A|Q1A|RSTA|DA|VSS|CLKA|Q4A|Q3B|Q2B|Q1B|RSTB|DB|VDD",
+ u:["Mehrstellige Zähler mit 4511-Anzeigetreibern.","Multi-digit counters with 4511 display drivers."]},
+{id:"4015",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4015B (SCHS025D)",q:"https://www.ti.com/lit/gpn/cd4015b",d:"2026-12-03"},s:"cmos",c:"reg",p:"CLKB|Q4B|Q3A|Q2A|Q1A|RSTA|DA|VSS|CLKA|Q4A|Q3B|Q2B|Q1B|RSTB|DB|VDD",
  e:[["SRG 4",["DA",">CLKA","RSTA"],["Q1A","Q2A","Q3A","Q4A"]],["SRG 4",["DB",">CLKB","RSTB"],["Q1B","Q2B","Q3B","Q4B"]]],
  t:["2 × 4-Bit-Schieberegister","Dual 4-bit shift register"],
  d:["Zwei unabhängige 4-Bit-Schieberegister mit seriellem Eingang und parallelen Ausgängen.","Two independent 4-bit shift registers with serial input and parallel outputs."],
  u:["Verzögerungsketten, Lauflichter.","Delay lines, chasers."]},
-{id:"4094",s:"cmos",c:"reg",p:"STR|D|CP|QP0|QP1|QP2|QP3|VSS|QS1|QS2|QP7|QP6|QP5|QP4|OE|VDD",
+{id:"4094",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4094B (SCHS063B)",q:"https://www.ti.com/lit/gpn/cd4094b",d:"2026-12-03"},s:"cmos",c:"reg",p:"STR|D|CP|QP0|QP1|QP2|QP3|VSS|QS1|QS2|QP7|QP6|QP5|QP4|OE|VDD",
  e:[["SRG 8",["D",">CP"],["QS1","QS2","8 BIT"]],["LATCH 8",["8 BIT","STR"],["8 BIT"]],["TRI-STATE",["8 BIT","OE"],R(0,7,i=>"QP"+i)]],
  t:["8-Bit-Schieberegister mit Latch","8-bit shift register with latch"],
- d:["Schieberegister mit Ausgangsregister und Tri-State-Ausgängen – das CMOS-Pendant zum 74595.","Shift register with output register and 3-state outputs – the CMOS counterpart of the 74595."],
+ d:["Schieberegister mit Speicher-Latch (Strobe high = durchlässig) und Tri-State-Ausgängen – ähnlich dem 74595, aber ohne Reset.","Shift register with storage latch (strobe high = transparent) and 3-state outputs – similar to the 74595, but without reset."],
  u:["Anzeigetreiber, Porterweiterung.","Display drivers, port expansion."]},
-{id:"4028",s:"cmos",c:"dec",p:"Q4|Q2|Q0|Q7|Q9|Q5|Q6|VSS|Q8|A|D|C|B|Q1|Q3|VDD",
+{id:"4028",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4028B (SCHS033C)",q:"https://www.ti.com/lit/gpn/cd4028b",d:"2026-12-03"},s:"cmos",c:"dec",p:"Q4|Q2|Q0|Q7|Q9|Q5|Q6|VSS|Q8|A|D|C|B|Q1|Q3|VDD",
  e:[["BCD → DEZ§BCD → DEC",["A","B","C","D"],R(0,9,i=>"Q"+i)]],
  t:["BCD-zu-Dezimal-Dekoder","BCD-to-decimal decoder"],
  d:["Setzt eine BCD-Zahl in einen von zehn aktiv-high Ausgängen um.","Converts a BCD number into one of ten active-high outputs."],
  u:["Kanalauswahl, Lauflichter mit Zähler.","Channel selection, chasers with a counter."]},
-{id:"4511",s:"cmos",c:"dec",p:"B|C|~LT|~BL|LE|D|A|VSS|e|d|c|b|a|g|f|VDD",
+{id:"4511",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4511B (SCHS072B)",q:"https://www.ti.com/lit/gpn/cd4511b",d:"2026-12-03"},s:"cmos",c:"dec",p:"B|C|~LT|~BL|LE|D|A|VSS|e|d|c|b|a|g|f|VDD",
  e:[["LATCH 4",["A","B","C","D","LE"],["4 BIT"]],["BCD → 7SEG",["4 BIT","~LT","~BL"],["a","b","c","d","e","f","g"]]],
  t:["BCD-zu-7-Segment mit Latch","BCD-to-7-segment latch/decoder/driver"],
  d:["Dekoder mit Zwischenspeicher, dessen Ausgänge Anzeigen mit gemeinsamer Kathode direkt treiben.","Decoder with latch whose outputs drive common-cathode displays directly."],
  u:["Ziffernanzeigen mit 4518 oder 4029.","Digit displays with the 4518 or 4029."]},
-{id:"4016",s:"cmos",c:"sw",p:"1Y|1Z|2Z|2Y|2E|3E|VSS|3Y|3Z|4Z|4Y|4E|1E|VDD",
+{id:"4016",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4016B (SCHS026E)",q:"https://www.ti.com/lit/gpn/cd4016b",d:"2026-12-03"},s:"cmos",c:"sw",p:"1Y|1Z|2Z|2Y|2E|3E|VSS|3Y|3Z|4Z|4Y|4E|1E|VDD",
  e:R(1,4,i=>["SCHALTER§SWITCH",[`${i}Y`,`${i}E`],[`${i}Z`]]),
  t:["4 Analogschalter","Quad bilateral switch"],
  d:["Vorgänger des 4066 mit höherem Durchgangswiderstand, gleiche Pinbelegung.","Predecessor of the 4066 with higher on-resistance, same pinout."],
  u:["Signalumschaltung, Abtastschaltungen.","Signal switching, sampling circuits."]},
-{id:"4066",s:"cmos",c:"sw",p:"1Y|1Z|2Z|2Y|2E|3E|VSS|3Y|3Z|4Z|4Y|4E|1E|VDD",
+{id:"4066",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4066B (SCHS051J)",q:"https://www.ti.com/lit/gpn/cd4066b",d:"2026-12-03"},s:"cmos",c:"sw",p:"1Y|1Z|2Z|2Y|2E|3E|VSS|3Y|3Z|4Z|4Y|4E|1E|VDD",
  e:R(1,4,i=>["SCHALTER§SWITCH",[`${i}Y`,`${i}E`],[`${i}Z`]]),
  t:["4 Analogschalter","Quad bilateral switch"],
  d:["Vier elektronische Schalter, die analoge und digitale Signale in beide Richtungen durchlassen.","Four electronic switches passing analogue and digital signals in both directions."],
- u:["Audio-Umschalter, Sample-and-Hold, Tasten simulieren.","Audio switching, sample-and-hold, simulating key presses."]},
-{id:"4051",s:"cmos",c:"sw",p:"4|6|COM|7|5|~INH|VEE|VSS|C|B|A|3|0|1|2|VDD",
- e:[["DEKODER§DECODER",["A","B","C","~INH"],["S"]],["8 SCHALTER§8 SWITCHES",["S",...R(0,7,String)],["COM"]]],
+ u:["Audio-Umschalter, Signalumschaltung, Tasten simulieren.","Audio switching, signal routing, simulating key presses."]},
+{id:"4051",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4051B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4051b",d:"2026-12-03"},s:"cmos",c:"sw",p:"4|6|COM|7|5|INH|VEE|VSS|C|B|A|3|0|1|2|VDD",
+ e:[["DEKODER§DECODER",["A","B","C","INH"],["S"]],["8 SCHALTER§8 SWITCHES",["S",...R(0,7,String)],["COM"]]],
  t:["8-Kanal-Analogmultiplexer","8-channel analogue multiplexer"],
  d:["Analoger Umschalter: verbindet COM mit einem von acht Kanälen – in beide Richtungen. Auch als 74HC4051.","Analogue selector: connects COM to one of eight channels – in both directions. Also available as 74HC4051."],
  u:["Mehrere Sensoren an einem ADC, Audio-Umschaltung.","Several sensors on one ADC, audio switching."]},
-{id:"4052",s:"cmos",c:"sw",p:"Y0|Y2|Y|Y3|Y1|~INH|VEE|VSS|B|A|X3|X0|X|X1|X2|VDD",
- e:[["DEKODER§DECODER",["A","B","~INH"],["S"]],["4 SCHALTER§4 SWITCHES",["S","X0","X1","X2","X3"],["X"]],["4 SCHALTER§4 SWITCHES",["S","Y0","Y1","Y2","Y3"],["Y"]]],
+{id:"4052",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4052B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4052b",d:"2026-12-03"},s:"cmos",c:"sw",p:"Y0|Y2|Y|Y3|Y1|INH|VEE|VSS|B|A|X3|X0|X|X1|X2|VDD",
+ e:[["DEKODER§DECODER",["A","B","INH"],["S"]],["4 SCHALTER§4 SWITCHES",["S","X0","X1","X2","X3"],["X"]],["4 SCHALTER§4 SWITCHES",["S","Y0","Y1","Y2","Y3"],["Y"]]],
  t:["2 × 4-Kanal-Analogmultiplexer","Dual 4-channel analogue multiplexer"],
  d:["Zwei 4-zu-1-Analogumschalter mit gemeinsamer Auswahl – praktisch für Stereosignale.","Two 4-to-1 analogue selectors with shared select – handy for stereo signals."],
  u:["Stereo-Quellenwahl, differenzielle Signale.","Stereo source selection, differential signals."]},
-{id:"4053",s:"cmos",c:"sw",p:"by|bx|cy|c|cx|~INH|VEE|VSS|C|B|A|ax|ay|a|b|VDD",
- e:[["SCHALTER§SWITCH",["A","ax","ay","~INH"],["a"]],["SCHALTER§SWITCH",["B","bx","by","~INH"],["b"]],["SCHALTER§SWITCH",["C","cx","cy","~INH"],["c"]]],
+{id:"4053",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4053B (SCHS047O)",q:"https://www.ti.com/lit/gpn/cd4053b",d:"2026-12-03"},s:"cmos",c:"sw",p:"by|bx|cy|c|cx|INH|VEE|VSS|C|B|A|ax|ay|a|b|VDD",
+ e:[["SCHALTER§SWITCH",["A","ax","ay","INH"],["a"]],["SCHALTER§SWITCH",["B","bx","by","INH"],["b"]],["SCHALTER§SWITCH",["C","cx","cy","INH"],["c"]]],
  t:["3 × 2-Kanal-Analogumschalter","Triple 2-channel analogue switch"],
  d:["Drei Umschalter, jeder mit eigenem Steuereingang.","Three changeover switches, each with its own control input."],
  u:["Signalwege umschalten, Polaritätswender.","Switching signal paths, polarity reversal."]},
-{id:"4046",s:"cmos",c:"misc",p:"PCP OUT|PC1 OUT|COMP IN|VCO OUT|INH|C1A|C1B|VSS|VCO IN|SF OUT|R1|R2|PC2 OUT|SIG IN|ZENER|VDD",
- e:[["PC1 (XOR)",["SIG IN","COMP IN"],["PC1 OUT"]],["PC2",["SIG IN","COMP IN"],["PC2 OUT","PCP OUT"]],["VCO",["VCO IN","INH","C1A","C1B","R1","R2"],["VCO OUT"]],["PUFFER§FOLLOWER",["VCO IN"],["SF OUT"]]],
+{id:"4046",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4046B (SCHS043B)",q:"https://www.ti.com/lit/gpn/cd4046b",d:"2026-12-03"},s:"cmos",c:"misc",p:"PCP OUT|PC1 OUT|COMP IN|VCO OUT|INH|C1A|C1B|VSS|VCO IN|SF OUT|R1|R2|PC2 OUT|SIG IN|ZENER|VDD",
+ e:[["PC1 (XOR)",["SIG IN","COMP IN"],["PC1 OUT"]],["PC2",["SIG IN","COMP IN"],["PC2 OUT","PCP OUT"]],["VCO",["VCO IN","INH","C1A","C1B","R1","R2"],["VCO OUT"]],["PUFFER§FOLLOWER",["VCO IN","INH"],["SF OUT"]]],
  t:["Phasenregelkreis (PLL)","Phase-locked loop (PLL)"],
  d:["Enthält einen spannungsgesteuerten Oszillator und zwei Phasenvergleicher.","Contains a voltage-controlled oscillator and two phase comparators."],
  u:["Frequenzvervielfacher, FM-Demodulation, Tondecoder.","Frequency multipliers, FM demodulation, tone decoders."]},
@@ -1997,8 +1997,9 @@ function route(g,ws,edge,end,ch,lab,sgn){
       el("line",{x1:xb,y1:w.b,x2:w.end,y2:w.b,class:"w bus","data-pins":mp},g);return}
     if(w.net){const A={class:"w","data-n":w.pin};
       el("line",{x1:edge,y1:w.a,x2:x,y2:w.a,...A},g);el("line",{x1:x,y1:w.lo,x2:x,y2:w.hi,...A},g);
-      w.net.forEach(n=>{el("line",{x1:x,y1:n.b,x2:n.end,y2:n.b,...A},g);if(n.b>w.lo+.5&&n.b<w.hi-.5)dot(x,n.b)});
-      if(w.a>w.lo+.5&&w.a<w.hi-.5)dot(x,w.a);return}
+      w.net.forEach(n=>el("line",{x1:x,y1:n.b,x2:n.end,y2:n.b,...A},g));
+      // Abzweigpunkt überall, wo mindestens drei Leitungsstücke zusammentreffen (auch Pinleitung, die geradeaus in einen Block weiterläuft)
+      [...new Set([w.a,...w.net.map(n=>n.b)])].forEach(y=>{const k=(Math.abs(y-w.a)<.5?1:0)+w.net.filter(n=>Math.abs(n.b-y)<.5).length+(y>w.lo+.5?1:0)+(y<w.hi-.5?1:0);if(k>=3)dot(x,y)});return}
     el("polyline",{points:x==null?`${edge},${w.a} ${w.end},${w.a}`:`${edge},${w.a} ${x},${w.a} ${x},${w.b} ${w.end},${w.b}`,class:"w","data-n":w.pin},g)})}
 
 // ── Eigene Innenschaltungen (statt Funktionsblöcken), wenn die Blockdarstellung die Schaltung nicht trifft
@@ -2443,9 +2444,10 @@ def("4015",{i:L("CLKA,RSTA,DA,CLKB,RSTB,DB"),f:(I,S,Re)=>{const o={};
   for(const u of["A","B"]){S[u]=S[u]||[0,0,0,0];
     if(I["RST"+u])S[u]=[0,0,0,0];else if(Re("CLK"+u))S[u]=[I["D"+u],...S[u].slice(0,3)];
     S[u].forEach((v,k)=>o[`Q${k+1}${u}`]=v)}return o}});
-def("4094",{i:L("D,CP,STR,OE"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
+// 4094 (TI CD4094B): QS1 = Stufe 8 (steigende Flanke), QS2 übernimmt Stufe 8 erst bei der fallenden Flanke
+def("4094",{i:L("D,CP,STR,OE"),f:(I,S,Re,Fe)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
   if(Re("CP"))S.r=[I.D,...S.r.slice(0,7)];if(I.STR)S.l=S.r.slice();
-  const o={QS1:S.r[7],QS2:S.r[7]};S.l.forEach((v,k)=>o["QP"+k]=I.OE?v:"z");return o}});
+  if(Fe("CP"))S.q2=S.r[7];const o={QS1:S.r[7],QS2:S.q2||0};S.l.forEach((v,k)=>o["QP"+k]=I.OE?v:"z");return o}});
 
 // ── Zähler
 def("7490",{i:L("CKA,CKB,R0(1),R0(2),R9(1),R9(2)"),f:(I,S,Re,F)=>{S.a=S.a||0;S.b=S.b||0;
@@ -2517,16 +2519,17 @@ def("74593",{i:L("G,~G,RCK,~RCKEN,~CLOAD,CCK,CCKEN,~CCKEN,~CCLR,A/QA,B/QB,C/QC,D
 def("4017",{i:L("CLK,~EN,RST"),f:(I,S,Re)=>{S.c=S.c||0;
   if(I.RST)S.c=0;else if(Re("CLK")&&!I["~EN"])S.c=(S.c+1)%10;
   const o={CO:S.c<5?1:0};for(let k=0;k<10;k++)o["Q"+k]=S.c===k?1:0;return o}});
+// 4060 (CD4060B Fig. 1): φI → Inverter → φ̄O → Inverter → φO, also φO = φI
 function ripple(bitsN,clk,outs){return {i:[clk,"RST"],f:(I,S,Re,F)=>{S.c=S.c||0;
   if(I.RST)S.c=0;else if(F(clk))S.c=(S.c+1)%(1<<bitsN);
-  const o={};outs.forEach(k=>o["Q"+k]=(S.c>>(k-1))&1);if(clk==="φI"){o["φO"]=I["φI"]?0:1;o["~φO"]=I["φI"]}return o}}}
+  const o={};outs.forEach(k=>o["Q"+k]=(S.c>>(k-1))&1);if(clk==="φI"){o["φO"]=I["φI"];o["~φO"]=I["φI"]?0:1}return o}}}
 SIM["4020"]=ripple(14,"CLK",[1,4,5,6,7,8,9,10,11,12,13,14]);
 SIM["4040"]=ripple(12,"CLK",[1,2,3,4,5,6,7,8,9,10,11,12]);
 SIM["4060"]=ripple(14,"φI",[4,5,6,7,8,9,10,12,13,14]);
 def("4518",{i:L("1CLK,1EN,1RST,2CLK,2EN,2RST"),f:(I,S,Re,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
     if(I[u+"RST"])S[u]=0;else if((Re(u+"CLK")&&I[u+"EN"])||(F(u+"EN")&&!I[u+"CLK"]))S[u]=(S[u]+1)%10;
-    put(o,[u+"Q0",u+"Q1",u+"Q2",u+"Q3"],S[u])}return o}});
+    put(o,[u+"Q1",u+"Q2",u+"Q3",u+"Q4"],S[u])}return o}});
 def("4029",{i:L("CLK,U/~D,B/~D,PE,~CI,P1,P2,P3,P4"),f:(I,S,Re)=>{S.c=S.c||0;const m=I["B/~D"]?16:10;
   if(I.PE)S.c=bin(I,L("P1,P2,P3,P4"))%m;else if(Re("CLK")&&!I["~CI"])S.c=(S.c+(I["U/~D"]?1:m-1))%m;
   const tc=I["U/~D"]?S.c===m-1:S.c===0;return put({"~CO":tc&&!I["~CI"]?0:1},L("Q1,Q2,Q3,Q4"),S.c)}});
@@ -2588,7 +2591,8 @@ def("7447 7448",{i:L("A,B,C,D,~LT,~RBI"),f:(I,S,Re,F,id)=>{const v=bin(I,L("A,B,
   if(!I["~LT"])return seg({"~BI/RBO":1},names,8,lo?0:1,false,SEG47);
   const bl=!I["~RBI"]&&v===0;return seg({"~BI/RBO":bl?0:1},names,v,lo?0:1,bl,SEG47)}});
 def("4511",{i:L("A,B,C,D,LE,~LT,~BL"),f:(I,S)=>{if(!I.LE)S.v=bin(I,L("A,B,C,D"));const v=S.v||0,n=L("a,b,c,d,e,f,g");
-  if(!I["~LT"])return seg({},n,8,1,false);return seg({},n,v,1,!I["~BL"]||v>9)}});
+  // CD4511B: 6 ohne Segment a, 9 ohne Segment d (wie 7447), 10–15 dunkel
+  if(!I["~LT"])return seg({},n,8,1,false,SEG47);return seg({},n,v,1,!I["~BL"]||v>9,SEG47)}});
 
 // 7451: UND-ODER-Invertierer; „@t..“ = UND-Terme der Innenschaltung (DRAW["7451"])
 def("7451",{i:L("1A,1B,1C,1D,1E,1F,2A,2B,2C,2D"),f:I=>{const t11=+(I["1A"]&&I["1B"]&&I["1C"]),t12=+(I["1D"]&&I["1E"]&&I["1F"]),t21=+(I["2A"]&&I["2B"]),t22=+(I["2C"]&&I["2D"]);
@@ -2668,6 +2672,10 @@ def("74180",{i:L("A,B,C,D,E,F,G,H,EVEN,ODD"),f:I=>{const od=L("A,B,C,D,E,F,G,H")
   return {"ΣEVEN":I.ODD&&ev||I.EVEN&&od?0:1,"ΣODD":I.EVEN&&ev||I.ODD&&od?0:1}}});
 
 // ── Analogschalter (als Digitalsignal betrachtet: Y → Z, wenn E = 1)
+// 4051–4053 (TI CD4051B/52B/53B, Table 7-1): INH high = alle Kanäle aus; nur Richtung Kanal → gemeinsamer Anschluss simuliert
+def("4051",{i:L("A,B,C,INH,0,1,2,3,4,5,6,7"),f:I=>({COM:I.INH?"z":I[String(I.A+2*I.B+4*I.C)]})});
+def("4052",{i:L("A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
+def("4053",{i:L("A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
 def("4016 4066",{i:L("1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
 
 // Live-Simulation an ein Schaltbild hängen
@@ -2797,14 +2805,14 @@ const PF_CHIP={
  "74688":{G:"Freigabe§Enable","P=Q":"Ausgang P = Q§Output P = Q","P#":"Vergleichswort P, Bit #§Word P, bit #","Q#":"Vergleichswort Q, Bit #§Word Q, bit #"},
  "74280":{"ΣEVEN":"Ausgang: gerade Anzahl Einsen§Output: even number of ones","ΣODD":"Ausgang: ungerade Anzahl Einsen§Output: odd number of ones"},
  "74245":{DIR:"Richtung: high = A → B, low = B → A§Direction: high = A → B, low = B → A",OE:"Freigabe (high = alle Anschlüsse hochohmig)§Enable (high = all ports high impedance)"},
- "4051":{COM:"Gemeinsamer Ein-/Ausgang§Common input/output",INH:"Sperren (alle Kanäle aus)§Inhibit (all channels off)"},
- "4052":{X:"Gemeinsamer Ein-/Ausgang X§Common input/output X",Y:"Gemeinsamer Ein-/Ausgang Y§Common input/output Y",INH:"Sperren (alle Kanäle aus)§Inhibit (all channels off)"},
+ "4051":{COM:"Gemeinsamer Ein-/Ausgang§Common input/output",INH:"Sperren: high = alle Kanäle aus, low = Kanal nach Adresse durchgeschaltet§Inhibit: high = all channels off, low = addressed channel on"},
+ "4052":{X:"Gemeinsamer Ein-/Ausgang X§Common input/output X",Y:"Gemeinsamer Ein-/Ausgang Y§Common input/output Y",INH:"Sperren: high = alle Kanäle aus, low = Kanal nach Adresse durchgeschaltet§Inhibit: high = all channels off, low = addressed channel on"},
  "4053":{a:"Gemeinsamer Ein-/Ausgang, Schalter a§Common input/output, switch a",b:"Gemeinsamer Ein-/Ausgang, Schalter b§Common input/output, switch b",
   c:"Gemeinsamer Ein-/Ausgang, Schalter c§Common input/output, switch c",A:"Auswahl Schalter a: low = ax, high = ay§Select switch a: low = ax, high = ay",
   B:"Auswahl Schalter b: low = bx, high = by§Select switch b: low = bx, high = by",C:"Auswahl Schalter c: low = cx, high = cy§Select switch c: low = cx, high = cy",
-  INH:"Sperren (alle Kanäle aus)§Inhibit (all channels off)"},
+  INH:"Sperren: high = alle Kanäle aus, low = Kanal nach Adresse durchgeschaltet§Inhibit: high = all channels off, low = addressed channel on"},
  "4046":{"PCP OUT":"Ausgang Phasenimpulse (PC2)§Phase pulses output (PC2)","PC1 OUT":"Ausgang Phasenkomparator 1 (XOR)§Phase comparator 1 output (XOR)",
-  "COMP IN":"Vergleichseingang der Phasenkomparatoren§Comparator input of the phase comparators","VCO OUT":"VCO-Ausgang§VCO output",INH:"VCO sperren (high)§VCO inhibit (high)",
+  "COMP IN":"Vergleichseingang der Phasenkomparatoren§Comparator input of the phase comparators","VCO OUT":"VCO-Ausgang§VCO output",INH:"VCO und Source-Folger sperren (high)§Inhibit VCO and source follower (high)",
   C1A:"VCO-Kondensator§VCO capacitor",C1B:"VCO-Kondensator§VCO capacitor","VCO IN":"Steuerspannung des VCO§VCO control voltage",
   "SF OUT":"Ausgang Source-Folger (Demodulator)§Source follower output (demodulator)",R1:"VCO-Widerstand R1 (Frequenzbereich)§VCO resistor R1 (frequency range)",
   R2:"VCO-Widerstand R2 (Frequenzversatz)§VCO resistor R2 (frequency offset)","PC2 OUT":"Ausgang Phasenkomparator 2 (flankengesteuert)§Phase comparator 2 output (edge-triggered)",
@@ -2865,7 +2873,7 @@ function pfRule(c,t,raw,out){
   if(g==="cnt"){let m=/^Q(\d+)$/.exec(t);
     if(m&&/^(4020|4040|4060)$/.test(id))return [`Teilerausgang (Takt ÷ ${2**m[1]})`,`Divider output (clock ÷ ${2**m[1]})`];
     if(m&&id==="4017")return [`Dekodierter Ausgang ${m[1]}`,`Decoded output ${m[1]}`];
-    if(m&&id==="4518")return [`Zählerausgang, Wertigkeit ${2**m[1]}`,`Counter output, weight ${2**m[1]}`];
+    if(m&&id==="4518")return [`Zählerausgang, Wertigkeit ${2**(m[1]-1)}`,`Counter output, weight ${2**(m[1]-1)}`];
     if(m&&id==="4029")return [`Zählerausgang, Wertigkeit ${2**(m[1]-1)}`,`Counter output, weight ${2**(m[1]-1)}`];
     m=/^P(\d)$/.exec(t);if(m)return [`Ladeeingang, Wertigkeit ${2**(m[1]-1)}`,`Preset input, weight ${2**(m[1]-1)}`]}
   if(g==="reg"){let m=/^Q([A-H])$/.exec(t);if(m)return [`Parallelausgang ${t}`,`Parallel output ${t}`];
@@ -2898,6 +2906,11 @@ function pfRule(c,t,raw,out){
     if(p)return [`Port ${p[1]}, Bit ${p[2]} (Ein-/Ausgang)`,`Port ${p[1]}, bit ${p[2]} (I/O)`]}
   return null}
 PF_CHIP["7448"]=PF_CHIP["7447"];
+// 4020/4040/4060/4029/4518 (TI CD40xxB): Taktflanke und Reset-Polarität laut Datenblatt
+PF_CHIP["4020"]=PF_CHIP["4040"]={CLK:"Takteingang (fallende Flanke, Schmitt-Trigger)§Clock input (falling edge, Schmitt trigger)",RST:"Rücksetzen (high-aktiv, alle Stufen auf 0)§Reset (active high, clears all stages)"};
+Object.assign(PF_CHIP["4060"],{"φI":"Oszillator-/Takteingang (Zähler schaltet bei fallender Flanke)§Oscillator/clock input (counter advances on falling edge)",RST:"Rücksetzen (high-aktiv, hält den Oszillator an)§Reset (active high, stops the oscillator)"});
+Object.assign(PF_CHIP["4029"],{PE:"Paralleles Laden, asynchron (high-aktiv)§Asynchronous preset enable (active high)",CLK:"Takteingang (steigende Flanke)§Clock input (rising edge)"});
+Object.assign(PF_CHIP["4518"],{CLK:"Takteingang (steigende Flanke)§Clock input (rising edge)",RST:"Rücksetzen (high-aktiv)§Reset (active high)"});
 // 4013/4027 (TI CD4013B, CD4027B): Setzen/Rücksetzen high-aktiv, Takt steigende Flanke
 PF_CHIP["4013"]={"D#":"Dateneingang D, Flipflop #§Data input D, flip-flop #","S#":"Setzen (high-aktiv), Flipflop #§Set (active high), flip-flop #",
  "R#":"Rücksetzen (high-aktiv), Flipflop #§Reset (active high), flip-flop #","CLK#":"Takteingang, steigende Flanke (Flipflop #)§Clock input, rising edge (flip-flop #)"};

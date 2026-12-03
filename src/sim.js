@@ -164,9 +164,10 @@ def("4015",{i:L("CLKA,RSTA,DA,CLKB,RSTB,DB"),f:(I,S,Re)=>{const o={};
   for(const u of["A","B"]){S[u]=S[u]||[0,0,0,0];
     if(I["RST"+u])S[u]=[0,0,0,0];else if(Re("CLK"+u))S[u]=[I["D"+u],...S[u].slice(0,3)];
     S[u].forEach((v,k)=>o[`Q${k+1}${u}`]=v)}return o}});
-def("4094",{i:L("D,CP,STR,OE"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
+// 4094 (TI CD4094B): QS1 = Stufe 8 (steigende Flanke), QS2 übernimmt Stufe 8 erst bei der fallenden Flanke
+def("4094",{i:L("D,CP,STR,OE"),f:(I,S,Re,Fe)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
   if(Re("CP"))S.r=[I.D,...S.r.slice(0,7)];if(I.STR)S.l=S.r.slice();
-  const o={QS1:S.r[7],QS2:S.r[7]};S.l.forEach((v,k)=>o["QP"+k]=I.OE?v:"z");return o}});
+  if(Fe("CP"))S.q2=S.r[7];const o={QS1:S.r[7],QS2:S.q2||0};S.l.forEach((v,k)=>o["QP"+k]=I.OE?v:"z");return o}});
 
 // ── Zähler
 def("7490",{i:L("CKA,CKB,R0(1),R0(2),R9(1),R9(2)"),f:(I,S,Re,F)=>{S.a=S.a||0;S.b=S.b||0;
@@ -238,16 +239,17 @@ def("74593",{i:L("G,~G,RCK,~RCKEN,~CLOAD,CCK,CCKEN,~CCKEN,~CCLR,A/QA,B/QB,C/QC,D
 def("4017",{i:L("CLK,~EN,RST"),f:(I,S,Re)=>{S.c=S.c||0;
   if(I.RST)S.c=0;else if(Re("CLK")&&!I["~EN"])S.c=(S.c+1)%10;
   const o={CO:S.c<5?1:0};for(let k=0;k<10;k++)o["Q"+k]=S.c===k?1:0;return o}});
+// 4060 (CD4060B Fig. 1): φI → Inverter → φ̄O → Inverter → φO, also φO = φI
 function ripple(bitsN,clk,outs){return {i:[clk,"RST"],f:(I,S,Re,F)=>{S.c=S.c||0;
   if(I.RST)S.c=0;else if(F(clk))S.c=(S.c+1)%(1<<bitsN);
-  const o={};outs.forEach(k=>o["Q"+k]=(S.c>>(k-1))&1);if(clk==="φI"){o["φO"]=I["φI"]?0:1;o["~φO"]=I["φI"]}return o}}}
+  const o={};outs.forEach(k=>o["Q"+k]=(S.c>>(k-1))&1);if(clk==="φI"){o["φO"]=I["φI"];o["~φO"]=I["φI"]?0:1}return o}}}
 SIM["4020"]=ripple(14,"CLK",[1,4,5,6,7,8,9,10,11,12,13,14]);
 SIM["4040"]=ripple(12,"CLK",[1,2,3,4,5,6,7,8,9,10,11,12]);
 SIM["4060"]=ripple(14,"φI",[4,5,6,7,8,9,10,12,13,14]);
 def("4518",{i:L("1CLK,1EN,1RST,2CLK,2EN,2RST"),f:(I,S,Re,F)=>{const o={};
   for(const u of["1","2"]){S[u]=S[u]||0;
     if(I[u+"RST"])S[u]=0;else if((Re(u+"CLK")&&I[u+"EN"])||(F(u+"EN")&&!I[u+"CLK"]))S[u]=(S[u]+1)%10;
-    put(o,[u+"Q0",u+"Q1",u+"Q2",u+"Q3"],S[u])}return o}});
+    put(o,[u+"Q1",u+"Q2",u+"Q3",u+"Q4"],S[u])}return o}});
 def("4029",{i:L("CLK,U/~D,B/~D,PE,~CI,P1,P2,P3,P4"),f:(I,S,Re)=>{S.c=S.c||0;const m=I["B/~D"]?16:10;
   if(I.PE)S.c=bin(I,L("P1,P2,P3,P4"))%m;else if(Re("CLK")&&!I["~CI"])S.c=(S.c+(I["U/~D"]?1:m-1))%m;
   const tc=I["U/~D"]?S.c===m-1:S.c===0;return put({"~CO":tc&&!I["~CI"]?0:1},L("Q1,Q2,Q3,Q4"),S.c)}});
@@ -309,7 +311,8 @@ def("7447 7448",{i:L("A,B,C,D,~LT,~RBI"),f:(I,S,Re,F,id)=>{const v=bin(I,L("A,B,
   if(!I["~LT"])return seg({"~BI/RBO":1},names,8,lo?0:1,false,SEG47);
   const bl=!I["~RBI"]&&v===0;return seg({"~BI/RBO":bl?0:1},names,v,lo?0:1,bl,SEG47)}});
 def("4511",{i:L("A,B,C,D,LE,~LT,~BL"),f:(I,S)=>{if(!I.LE)S.v=bin(I,L("A,B,C,D"));const v=S.v||0,n=L("a,b,c,d,e,f,g");
-  if(!I["~LT"])return seg({},n,8,1,false);return seg({},n,v,1,!I["~BL"]||v>9)}});
+  // CD4511B: 6 ohne Segment a, 9 ohne Segment d (wie 7447), 10–15 dunkel
+  if(!I["~LT"])return seg({},n,8,1,false,SEG47);return seg({},n,v,1,!I["~BL"]||v>9,SEG47)}});
 
 // 7451: UND-ODER-Invertierer; „@t..“ = UND-Terme der Innenschaltung (DRAW["7451"])
 def("7451",{i:L("1A,1B,1C,1D,1E,1F,2A,2B,2C,2D"),f:I=>{const t11=+(I["1A"]&&I["1B"]&&I["1C"]),t12=+(I["1D"]&&I["1E"]&&I["1F"]),t21=+(I["2A"]&&I["2B"]),t22=+(I["2C"]&&I["2D"]);
@@ -389,6 +392,10 @@ def("74180",{i:L("A,B,C,D,E,F,G,H,EVEN,ODD"),f:I=>{const od=L("A,B,C,D,E,F,G,H")
   return {"ΣEVEN":I.ODD&&ev||I.EVEN&&od?0:1,"ΣODD":I.EVEN&&ev||I.ODD&&od?0:1}}});
 
 // ── Analogschalter (als Digitalsignal betrachtet: Y → Z, wenn E = 1)
+// 4051–4053 (TI CD4051B/52B/53B, Table 7-1): INH high = alle Kanäle aus; nur Richtung Kanal → gemeinsamer Anschluss simuliert
+def("4051",{i:L("A,B,C,INH,0,1,2,3,4,5,6,7"),f:I=>({COM:I.INH?"z":I[String(I.A+2*I.B+4*I.C)]})});
+def("4052",{i:L("A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
+def("4053",{i:L("A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
 def("4016 4066",{i:L("1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
 
 // Live-Simulation an ein Schaltbild hängen

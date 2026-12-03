@@ -27,8 +27,8 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
    for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
- $("nav").querySelector('a[href="#kap1"]').insertAdjacentHTML("afterend",navH);
- $("kap1").parentNode.insertAdjacentHTML("afterend",secH)}
+ $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
+ $("links-h").parentNode.insertAdjacentHTML("afterend",secH)}
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)

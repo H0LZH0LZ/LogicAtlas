@@ -9,21 +9,21 @@
 // b: Innenschaltung mit Logik-/Blockschaltbild des Datenblatts abgeglichen {d: Datum, s: "draw" (eigene Zeichnung DRAW[id]) | "block" (Blockdarstellung stimmt)}
 // v: Prüfvermerk {n: Datenblatt (Hersteller, Typ, Dokumentnummer), q: URL, d: Datum JJJJ-MM-TT} – nur nach Abgleich aller Pins mit dem Datenblatt
 const SERIES = [
- {id:"ttl", n:2, de:"7400er-Logik (TTL/CMOS)", en:"7400-series logic (TTL/CMOS)",
+ {id:"ttl", n:1, de:"7400er-Logik (TTL/CMOS)", en:"7400-series logic (TTL/CMOS)",
   ide:"TTL und CMOS mit gleicher Pinbelegung: 74LS, 74HC, 74HCT, 74F … Die Nummer nach der Familie bestimmt die Funktion.",
   ien:"TTL and CMOS with identical pinouts: 74LS, 74HC, 74HCT, 74F … The number after the family defines the function."},
- {id:"cmos", n:3, de:"4000er-Logik (CMOS)", en:"4000-series logic (CMOS)",
+ {id:"cmos", n:2, de:"4000er-Logik (CMOS)", en:"4000-series logic (CMOS)",
   ide:"Die klassische CMOS-Reihe für 3 bis 15 V – sparsam, langsamer als 74HC und ideal für Batteriegeräte.",
   ien:"The classic CMOS family for 3 to 15 V – low power, slower than 74HC and ideal for battery devices."},
- {id:"analog", n:4, de:"Analog", en:"Analog",
+ {id:"analog", n:3, de:"Analog", en:"Analog",
   ide:"Timer, Operationsverstärker, Komparatoren sowie Audioverstärker, Tondecoder und LED-Balkenanzeige.", ien:"Timers, operational amplifiers, comparators plus an audio amplifier, a tone decoder and an LED bar driver."},
- {id:"iface", n:5, de:"Treiber und Schnittstellen", en:"Drivers and interfaces",
+ {id:"iface", n:4, de:"Treiber und Schnittstellen", en:"Drivers and interfaces",
   ide:"Leistungstreiber, Anzeigetreiber und Optokoppler.", ien:"Power drivers, display drivers and optocouplers."},
- {id:"mem", n:6, de:"Speicher und I²C-Bausteine", en:"Memory and I²C devices",
+ {id:"mem", n:5, de:"Speicher und I²C-Bausteine", en:"Memory and I²C devices",
   ide:"Statischer RAM, EEPROM und Bausteine am I²C-Bus.", ien:"Static RAM, EEPROM and devices on the I²C bus."},
- {id:"cpu", n:7, de:"Prozessoren und Mikrocontroller", en:"Processors and microcontrollers",
+ {id:"cpu", n:6, de:"Prozessoren und Mikrocontroller", en:"Processors and microcontrollers",
   ide:"Vom Z80 bis zum ATmega328P des Arduino Uno.", ien:"From the Z80 to the ATmega328P of the Arduino Uno."},
- {id:"mod", n:8, sep:true, de:"Pegelwandler, Regler und Boards", en:"Level shifters, regulators and boards",
+ {id:"mod", n:7, sep:true, de:"Pegelwandler, Regler und Boards", en:"Level shifters, regulators and boards",
   ide:"Außerhalb der klassischen DIP-Reihen: Pegelwandler zwischen 1,8, 3,3 und 5 V, Spannungsregler im TO-220-, TO-92- oder SOT-223-Gehäuse sowie Arduino- und ESP-Boards mit ihren Stiftleisten – jeweils in der echten Bauform gezeichnet.",
   ien:"Beyond the classic DIP families: level shifters between 1.8, 3.3 and 5 V, voltage regulators in TO-220, TO-92 or SOT-223 packages, and Arduino and ESP boards with their pin headers – each drawn in its real package."},
 ];

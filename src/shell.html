@@ -366,6 +366,11 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 #nav h3{font-size:13px;color:var(--mute);text-transform:uppercase;letter-spacing:.06em;margin:4px 8px 12px}
 #nav a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:var(--rad);color:var(--fg);text-decoration:none;font-weight:400}
 #nav a.subnav{min-height:34px;padding-left:28px;font-size:14px;color:var(--mute)}
+#nav a.subnav.fold{display:none!important}
+#nav .navc{margin-left:auto;flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--rad);cursor:pointer}
+#nav .navc::before{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s}
+#nav .navc[aria-expanded="true"]::before{transform:rotate(45deg)}
+#nav .navc:hover{background:var(--card2)}
 #nav a:hover,#nav a.cur{background:var(--hov)}#nav a.cur{color:var(--acc)}
 #nav .navopt{margin:0 12px 10px}
 #nav .navopt+h3{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}

@@ -22,15 +22,21 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
   const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&k==="led")).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
   const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
-  navH+=`<a href="#kap${s.n}"${s.sep?' class="navsep"':''}><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></a>`;
+  // Menü: Unterkapitel über den Pfeil auf- und zuklappen; Kapitel 7 und 8 beim Laden zugeklappt
+  const fold=sub&&s.n>=7,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
+  navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
-   if(sub){navH+=`<a class="subnav" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="subnav" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
+   if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${s.n}.${i+1} ${esc(en)}</h3><div class="subb">`}
    if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;if(k==="@led")for(const c of list.filter(c=>c.c==="led"))body+=chipHTML(c)}else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
-  secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
+  // Kapitel 7 und 8 beim Laden zugeklappt (öffnen per Klick, Menü, Suche oder Sprungmarke)
+  secH+=`<div class="grp${s.sep?" sep":""}${s.n>=7?" closed":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="${s.n<7}"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
+ const navTog=e=>{const b=e.target.closest(".navc");if(!b)return;e.preventDefault();e.stopPropagation();const open=b.getAttribute("aria-expanded")!=="true";
+   b.setAttribute("aria-expanded",open);$("nav").querySelectorAll(".subnav.g"+b.dataset.g).forEach(a=>a.classList.toggle("fold",!open))};
+ $("nav").addEventListener("click",navTog,true);$("nav").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("navc"))navTog(e)},true);
  $("links-h").parentNode.insertAdjacentHTML("afterend",secH)}
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.hd||c.c==="mcu";   // Boards/Mikrocontroller: Funktionskästchen

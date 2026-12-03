@@ -766,7 +766,7 @@ def("TSM102",{i:["V+","1IN+","1IN−","2IN+","2IN−","3IN+","3IN−","4IN+","4I
   for(const u of ["1","4"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.25;
   for(const u of ["2","3"])o[u+"OUT"]=clamp(1e5*(I[u+"IN+"]-I[u+"IN−"]),0.1,I["V+"]-2);return o}});
 
-// ── Pegelwandler und Spannungsregler (Abschnitt 7)
+// ── Pegelwandler (Abschnitt 4) und Spannungsregler (Abschnitt 7)
 // Pegelwandler mit Spannungen: Eingänge als Logikpegel, Ausgänge in Volt bezogen auf die Versorgung der Ausgangsseite
 // TXS0108E (TI SCES642L, VCCA 1,4–3,6 V, VCCB 1,65–5,5 V, VCCA ≤ VCCB) / TXB0108 (TI SCES643L, VCCA 1,2–3,6 V):
 // richtungsunabhängig, nur Richtung A → B simuliert: B = A · VCCB; OE = 0: alle Anschlüsse hochohmig

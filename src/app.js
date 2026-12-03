@@ -20,7 +20,7 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
-  const cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(s.sep&&k==="led")).flatMap(k=>s.sep&&k==="diode"?[k,"@led"]:[k]);if(s.sep)cats.unshift("@rcalc","@ccalc");const sub=cats.length>1;
+  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&k==="led")).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.unshift("@rcalc","@ccalc");/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
   const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
   navH+=`<a href="#kap${s.n}"${s.sep?' class="navsep"':''}><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></a>`;
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;

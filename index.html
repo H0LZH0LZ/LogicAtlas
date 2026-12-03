@@ -196,6 +196,11 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg.live .pin.hi{fill:var(--hi);opacity:1}
 .chipsvg.live .pin.pwr:not(.an){fill:var(--hi);opacity:1}
 .chipsvg.live .pin.gnd:not(.an){fill:var(--fg);opacity:1}
+.chipsvg .pwrsw{cursor:pointer}
+/* Versorgung aus: alle Pegel grau, VCC-Pin grau */
+.chipsvg.live.off .w.hi,.chipsvg.live.off .w.an{stroke:var(--fg);stroke-width:1.1}
+.chipsvg.live.off .w.z{stroke-dasharray:none;stroke:var(--fg)}
+.chipsvg.live.off .pin.hi,.chipsvg.live.off .pin.an,.chipsvg.live.off .pin.pwr{fill:var(--mute);opacity:.55}
 .chipsvg.live .w.z{stroke-dasharray:2 2;stroke:var(--mute)}
 /* Analogpins: Farbe zwischen Grundfarbe (0) und --hi (Maximum) nach Spannung */
 .chipsvg.live .w.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--fg));stroke-width:calc(1.1px + var(--lv)*1.4px)}
@@ -314,8 +319,8 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <p data-l="en">Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets (the German version shows the rectangular IEC 60617 symbols); larger functions appear as labelled blocks. Thick lines are buses, dots mark junctions. Where blocks do not capture the circuit (e.g. 555, monostables, optocouplers), the <b>internal circuit is drawn as in the datasheet</b> – with gates, transistors, diodes and resistors.</p>
  <div class="tw"><table class="leg" id="legend"></table></div>
  <h3 data-l="de">Digitale Simulation</h3><h3 data-l="en">Digital simulation</h3>
- <p data-l="de">Steht unter einem Schaltbild „Eingänge antippen“, läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, Leitungen mit Pegel 1 werden farbig, hochohmige Ausgänge gestrichelt. Low-aktive Eingänge (Überstrich) starten auf 1. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. „Takt“ in der Kopfleiste treibt alle Takteingänge gemeinsam (0,5 bis 10 Hz); Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161).</p>
- <p data-l="en">If a diagram says “Tap the inputs”, it runs a simulation: tapping an input toggles it between 0 and 1, lines at logic 1 are coloured and high-impedance outputs dashed. Active-low inputs (overline) start at 1. Clock inputs react to edges – two taps make one clock pulse. “Clock” in the header drives all clock inputs together (0.5 to 10 Hz); counters still need their enables (e.g. ENP/ENT on the 74161).</p>
+ <p data-l="de">Steht unter einem Schaltbild „Eingänge antippen“, läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, Leitungen mit Pegel 1 werden farbig, hochohmige Ausgänge gestrichelt. Low-aktive Eingänge (Überstrich) starten auf 1. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. „Takt“ in der Kopfleiste treibt alle Takteingänge gemeinsam (0,5 bis 10 Hz); Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161). VCC (grün) antippen schaltet die Versorgung ab – alle Pegel werden grau –, erneut antippen wieder ein; beim Laden ist sie immer eingeschaltet. GND ist schwarz.</p>
+ <p data-l="en">If a diagram says “Tap the inputs”, it runs a simulation: tapping an input toggles it between 0 and 1, lines at logic 1 are coloured and high-impedance outputs dashed. Active-low inputs (overline) start at 1. Clock inputs react to edges – two taps make one clock pulse. “Clock” in the header drives all clock inputs together (0.5 to 10 Hz); counters still need their enables (e.g. ENP/ENT on the 74161). Tapping VCC (green) switches the supply off – all levels turn grey – and tapping again switches it back on; it is always on after loading. GND is black.</p>
  <h3 data-l="de">Analoge Simulation</h3><h3 data-l="en">Analogue simulation</h3>
  <p data-l="de">Operationsverstärker, Komparatoren, Timer, Analogschalter, Optokoppler und Spannungsregler haben unter dem Schaltbild den aufklappbaren Bereich „Simulation“: Spannungen, Ströme und Bauteilwerte (R, C) stellt man an Balken ein, der Bereich folgt dem Herstellerdatenblatt; Ausgänge, Frequenzen und Zeiten erscheinen als Balken mit Wert. Die Leitungsfarbe zeigt die Spannung stufenlos, negative Spannungen füllen den Balken nach links. Ein Tipp auf einen Analogpin springt zu seinem Balken.</p>
  <p data-l="en">Op-amps, comparators, timers, analogue switches, optocouplers and voltage regulators have a collapsible “Simulation” area below the diagram: voltages, currents and component values (R, C) are set with bars whose range follows the manufacturer's datasheet; outputs, frequencies and times appear as bars with values. The wire colour shows the voltage continuously; negative voltages fill the bar to the left. Tapping an analogue pin jumps to its bar.</p>
@@ -3406,6 +3411,14 @@ function drawChip(chip,opt={}){
   io.forEach(p=>{const {side,row}=pinPos(p,n),y=yRow(row),wl=plain(names[p-1]).length*fs*MONO;
     el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit","data-p":p},g)});
   if(opt.interactive!==false){if(isW&&!ana)makeLive(svg,chip,n);else if(SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id])}
+  // Versorgung schaltbar: VCC/VDD antippen schaltet den Baustein aus (alle Pegel grau), erneut antippen wieder ein;
+  // beim Laden immer eingeschaltet. Nicht bei Analogbausteinen, deren Versorgung ein Regler ist
+  if(opt.interactive!==false&&svg.classList.contains("live"))names.forEach((nm,i)=>{if(supCls(nm)!==" pwr"||(chip.an&&nm in chip.an))return;
+    const {side,row}=pinPos(i+1,n),y=yRow(row),wl=plain(nm).length*fs*MONO;
+    svg.querySelectorAll(`.pin[data-n="${i+1}"],.pnum`).forEach(e=>{if(e.classList.contains("pnum")&&+e.textContent!==i+1)return;e.classList.add("pwrsw")});
+    const h=el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit pwrsw","data-pwr":i+1},g);
+    el("title",{},h).textContent="VCC ein/aus · on/off"});
+  svg.addEventListener("click",ev=>{if(!ev.target.closest("[data-pwr]"))return;ev.stopPropagation();svg.classList.toggle("off")});
   return svg}
 
 function ioPins(chip){const s=new Set();if(!chip.g||chip.g.some(x=>x[0]==="opamp"||x[0]==="cmp"))return s;

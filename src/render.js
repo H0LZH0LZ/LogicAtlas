@@ -544,6 +544,14 @@ function drawChip(chip,opt={}){
   io.forEach(p=>{const {side,row}=pinPos(p,n),y=yRow(row),wl=plain(names[p-1]).length*fs*MONO;
     el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit","data-p":p},g)});
   if(opt.interactive!==false){if(isW&&!ana)makeLive(svg,chip,n);else if(SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id])}
+  // Versorgung schaltbar: VCC/VDD antippen schaltet den Baustein aus (alle Pegel grau), erneut antippen wieder ein;
+  // beim Laden immer eingeschaltet. Nicht bei Analogbausteinen, deren Versorgung ein Regler ist
+  if(opt.interactive!==false&&svg.classList.contains("live"))names.forEach((nm,i)=>{if(supCls(nm)!==" pwr"||(chip.an&&nm in chip.an))return;
+    const {side,row}=pinPos(i+1,n),y=yRow(row),wl=plain(nm).length*fs*MONO;
+    svg.querySelectorAll(`.pin[data-n="${i+1}"],.pnum`).forEach(e=>{if(e.classList.contains("pnum")&&+e.textContent!==i+1)return;e.classList.add("pwrsw")});
+    const h=el("rect",{x:side==="L"?x0-M+2:x1-wl-8,y:y-P/2+1,width:M-2+wl+8,height:P-2,class:"hit pwrsw","data-pwr":i+1},g);
+    el("title",{},h).textContent="VCC ein/aus · on/off"});
+  svg.addEventListener("click",ev=>{if(!ev.target.closest("[data-pwr]"))return;ev.stopPropagation();svg.classList.toggle("off")});
   return svg}
 
 function ioPins(chip){const s=new Set();if(!chip.g||chip.g.some(x=>x[0]==="opamp"||x[0]==="cmp"))return s;

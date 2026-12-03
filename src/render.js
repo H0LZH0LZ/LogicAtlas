@@ -452,7 +452,13 @@ function drawBoard(chip){
     for(let i=0;i<=N;i++){if(hz){const xx=x+4+i*(w-8)/N;dd+=(i?`L${xx},${i%2?y+4:y+h-4}`:`M${xx},${y+h-4}`)+`L${xx},${i%2?y+h-4:y+4}`}
       else{const yy=y+4+i*(h-8)/N;dd+=(i?`L${i%2?x+4:x+w-4},${yy}`:`M${x+w-4},${yy}`)+`L${i%2?x+w-4:x+4},${yy}`}}
     el("path",{d:dd,class:"ant"},g)}
-  if(chip.mcu){const sz=Math.max(40,Math.min(76,ax1-ax0-8,ay1-ay0-8)),cx=(ax0+ax1)/2,cy=(ay0+ay1)/2;
+  // Board mit Display (Draufsicht Displayseite): Displayfläche statt Hauptchip, Chipname darunter
+  if(chip.lcd){const w=Math.min(ax1-ax0-10,110),h=Math.min(ay1-ay0-10,w*320/172),cx=(ax0+ax1)/2,cy=(ay0+ay1)/2;
+    el("rect",{x:cx-w/2,y:cy-h/2,width:w,height:h,rx:3,class:"lcd"},g);
+    bi(g,"Display§Display",{x:cx,y:cy-6,"text-anchor":"middle",class:"brdt"});
+    el("text",{x:cx,y:cy+7,"text-anchor":"middle",class:"brdt"},g).textContent=chip.lcd;
+    if(chip.mcu)el("text",{x:cx,y:cy+h/2-8,"text-anchor":"middle",class:"tabt"},g).textContent=chip.mcu}
+  else if(chip.mcu){const sz=Math.max(40,Math.min(76,ax1-ax0-8,ay1-ay0-8)),cx=(ax0+ax1)/2,cy=(ay0+ay1)/2;
     el("rect",{x:cx-sz/2,y:cy-sz/2,width:sz,height:sz,rx:2,class:"eb"},g);
     const parts=chip.mcu.length*5.2>sz-6?chip.mcu.split(/(?<=-)/):[chip.mcu];
     parts.forEach((t,i)=>el("text",{x:cx,y:cy+3+(i-(parts.length-1)/2)*10,"text-anchor":"middle",class:"brdt"},g).textContent=t)}

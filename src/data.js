@@ -1332,6 +1332,137 @@ const CHIPS = [
  d:["Nicht invertierender 8-Bit-Transceiver mit zwei Versorgungen: Seite A an VCCA (5 V), Seite B an VCCB (3,3 V). DIR bestimmt die Richtung (1 = A → B, 0 = B → A), O̅E̅ = 1 trennt beide Busse; DIR und O̅E̅ beziehen sich auf VCCA. Liegt eine der beiden Versorgungen unter 100 mV, werden alle Anschlüsse hochohmig. Nur in SMD-Gehäusen mit 24 Pins (SOIC, SSOP, TSSOP); Pin 2–11 und 14–23 entsprechen Pin 1–20 des 74245. Die Simulation zeigt nur die Richtung A → B.",
     "Non-inverting octal transceiver with two supplies: side A on VCCA (5 V), side B on VCCB (3.3 V). DIR sets the direction (1 = A → B, 0 = B → A), O̅E̅ = 1 isolates both buses; DIR and O̅E̅ are referenced to VCCA. If either supply is below 100 mV, all I/Os go high impedance. Only in 24-pin SMD packages (SOIC, SSOP, TSSOP); pins 2–11 and 14–23 match pins 1–20 of the 74245. The simulation shows the A → B direction only."],
  u:["3,3-V-Mikrocontroller oder FPGA an einem 5-V-Datenbus, z. B. an alten 8-Bit-Systemen.","3.3 V microcontroller or FPGA on a 5 V data bus, e.g. on vintage 8-bit systems."]},
+{id:"7425",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN7425 (SDLS082)",q:"https://www.ti.com/lit/gpn/sn7425",d:"2026-12-03"},s:"ttl",c:"gate",p:"1A|1B|1G|1C|1D|1Y|GND|2Y|2A|2B|2G|2C|2D|VCC",
+ e:[["≥1",["1G","1A","1B","1C","1D"],["!1Y"]],["≥1",["2G","2A","2B","2C","2D"],["!2Y"]]],
+ f:{1:"NOR-Eingang, Gatter 1§NOR input, gate 1",2:"NOR-Eingang, Gatter 1§NOR input, gate 1",4:"NOR-Eingang, Gatter 1§NOR input, gate 1",5:"NOR-Eingang, Gatter 1§NOR input, gate 1",9:"NOR-Eingang, Gatter 2§NOR input, gate 2",10:"NOR-Eingang, Gatter 2§NOR input, gate 2",12:"NOR-Eingang, Gatter 2§NOR input, gate 2",13:"NOR-Eingang, Gatter 2§NOR input, gate 2",
+    3:"Strobe (Freigabe) Gatter 1, aktiv high§Strobe (enable) gate 1, active high",11:"Strobe (Freigabe) Gatter 2, aktiv high§Strobe (enable) gate 2, active high"},
+ t:["2 NOR-Gatter, je 4 Eingänge, mit Strobe","Dual 4-input NOR gate with strobe"],
+ d:["Zwei NOR-Gatter mit je vier Eingängen und einem Strobe-Eingang G: Y = ¬(G·(A+B+C+D)). Ist G low, bleibt der Ausgang high.","Two NOR gates with four inputs each plus a strobe input G: Y = ¬(G·(A+B+C+D)). With G low the output stays high."],
+ u:["Verknüpfung mehrerer Signale mit Freigabe, ältere TTL-Steuerlogik.","Combining several signals with an enable, older TTL control logic."]},
+{id:"7426",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS26 (SDLS087)",q:"https://www.ti.com/lit/gpn/sn74ls26",d:"2026-12-03"},s:"ttl",c:"gate",p:Q2,g:Q2G("nand",{oc:true}),
+ t:["4 NAND-Gatter, Open Collector, Hochspannung","Quad 2-input NAND, high-voltage open collector"],
+ d:["Vier NAND-Gatter mit offenen Kollektor-Ausgängen, die bis 15 V vertragen; VCC bleibt bei 5 V. Pinbelegung wie beim 7400.","Four NAND gates with open-collector outputs rated up to 15 V; VCC stays at 5 V. Same pinout as the 7400."],
+ u:["Ansteuerung von MOS-Logik und 12-V-Schaltungen aus TTL.","Driving MOS logic and 12 V circuits from TTL."]},
+{id:"7437",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS37 (SDLS103)",q:"https://www.ti.com/lit/gpn/sn74ls37",d:"2026-12-03"},s:"ttl",c:"gate",p:Q2,g:Q2G("nand"),
+ t:["4 NAND-Puffer, je 2 Eingänge","Quad 2-input NAND buffer"],
+ d:["Vier NAND-Gatter mit verstärkten Gegentakt-Ausgängen für hohe Lasten (große Ausgangsströme). Pinbelegung wie beim 7400.","Four NAND gates with buffered totem-pole outputs for heavy loads (high output currents). Same pinout as the 7400."],
+ u:["Treiben vieler Eingänge, Taktverteilung, Leitungstreiber.","Driving many inputs, clock distribution, line driving."]},
+{id:"7438",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS38 (SDLS105)",q:"https://www.ti.com/lit/gpn/sn74ls38",d:"2026-12-03"},s:"ttl",c:"gate",p:Q2,g:Q2G("nand",{oc:true}),
+ t:["4 NAND-Puffer, Open Collector","Quad 2-input NAND buffer, open collector"],
+ d:["Vier NAND-Puffer mit offenen Kollektor-Ausgängen und hoher Stromaufnahme im Low-Zustand. Die Ausgänge brauchen Pull-up-Widerstände und lassen sich zusammenschalten (Wired-AND). Pinbelegung wie beim 7400.","Four NAND buffers with open-collector outputs and high low-level sink current. The outputs need pull-up resistors and can be tied together (wired AND). Same pinout as the 7400."],
+ u:["Busleitungen, Lampen- und LED-Treiber, Pegelanpassung.","Bus lines, lamp and LED drivers, level matching."]},
+{id:"74279",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS279A (SDLS093)",q:"https://www.ti.com/lit/gpn/sn74ls279a",d:"2026-12-03"},k:{s:153,d:"2026-12-03"},s:"ttl",c:"ff",p:"~1R|~1S1|~1S2|1Q|~2R|~2S|2Q|GND|3Q|~3R|~3S1|~3S2|4Q|~4R|~4S|VCC",
+ e:[["RS-LATCH",["~1S1","~1S2","~1R"],["1Q"]],["RS-LATCH",["~2S","~2R"],["2Q"]],["RS-LATCH",["~3S1","~3S2","~3R"],["3Q"]],["RS-LATCH",["~4S","~4R"],["4Q"]]],
+ t:["4 S̄-R̄-Latches","Quad S̄-R̄ latch"],
+ d:["Vier Speicher aus je zwei NAND-Gattern mit low-aktiven Setz- und Rücksetzeingängen; Latch 1 und 3 haben zwei Setzeingänge (UND-verknüpft, einer low genügt). S̄ low setzt Q auf 1, R̄ low auf 0; sind beide low, ist Q high, aber nicht stabil.","Four latches made of two NAND gates each with active-low set and reset inputs; latches 1 and 3 have two set inputs (one low is enough). S̄ low sets Q to 1, R̄ low to 0; with both low Q is high but not stable."],
+ u:["Entprellen von Tastern, Merker für Ereignisse.","Debouncing switches, storing events."]},
+{id:"74293",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS293 (SDLS097)",q:"https://www.ti.com/lit/gpn/sn74ls293",d:"2026-12-03"},k:{s:156,d:"2026-12-03"},s:"ttl",c:"cnt",p:"NC|NC|NC|QC|QB|NC|GND|QD|QA|CKA|CKB|R0(1)|R0(2)|VCC",
+ e:[["&",["R0(1)","R0(2)"],["R0"]],["÷2",[">!CKA","R0"],["QA"]],["÷8",[">!CKB","R0"],["QB","QC","QD"]]],
+ f:{10:"Takteingang A (÷2-Stufe → QA)§Clock input A (÷2 stage → QA)",11:"Takteingang B (÷8-Stufe → QB–QD)§Clock input B (÷8 stage → QB–QD)",
+    12:"Rücksetzen auf 0 (mit R0(2), beide high)§Reset to 0 (with R0(2), both high)",13:"Rücksetzen auf 0 (mit R0(1), beide high)§Reset to 0 (with R0(1), both high)"},
+ t:["4-Bit-Binärzähler","4-bit binary counter"],
+ d:["Asynchroner Zähler aus einem Teiler durch 2 und einem durch 8, mit QA an CKB zählt er von 0 bis 15. Funktion wie beim 7493, aber GND und VCC an den Eckpins 7 und 14.","Ripple counter made of a divide-by-2 and a divide-by-8 stage; with QA tied to CKB it counts 0 to 15. Same function as the 7493 but with GND and VCC on corner pins 7 and 14."],
+ u:["Frequenzteiler, einfache Adressgeneratoren.","Frequency dividers, simple address generators."]},
+{id:"74122",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS122 (SDLS043)",q:"https://www.ti.com/lit/gpn/sn74ls122",d:"2026-12-03"},s:"ttl",c:"mono",p:"~A1|~A2|B1|B2|~CLR|~Q|GND|Q|RINT|NC|CEXT|NC|REXT/CEXT|VCC",
+ e:[["MONOFLOP",["~A1","~A2","B1","B2","~CLR","RINT","CEXT","REXT/CEXT"],["Q","~Q"]]],
+ f:{1:"Triggereingang A1 (low-aktiv)§Trigger input A1 (active low)",2:"Triggereingang A2 (low-aktiv)§Trigger input A2 (active low)",3:"Triggereingang B1 (high-aktiv, Schmitt-Trigger)§Trigger input B1 (active high, Schmitt trigger)",4:"Triggereingang B2 (high-aktiv, Schmitt-Trigger)§Trigger input B2 (active high, Schmitt trigger)",
+  5:"Löschen (low-aktiv, beendet den Impuls)§Clear (active low, terminates the pulse)",9:"Interner Zeitwiderstand (ca. 10 kΩ, an VCC legen)§Internal timing resistor (approx. 10 kΩ, connect to VCC)",11:"Zeitkondensator§Timing capacitor",13:"Zeitwiderstand und -kondensator§Timing resistor and capacitor"},
+ t:["Nachtriggerbares Monoflop mit Clear","Retriggerable monostable with clear"],
+ d:["Ein nachtriggerbares Monoflop: Es startet, wenn mindestens ein A-Eingang low und beide B-Eingänge high sind, und lässt sich während des Impulses erneut triggern. C̅L̅R̅ beendet den Impuls vorzeitig. Ein interner Widerstand von etwa 10 kΩ erlaubt den Betrieb nur mit einem externen Kondensator.",
+    "A single retriggerable monostable: it starts when at least one A input is low and both B inputs are high, and can be retriggered during the pulse. C̅L̅R̅ ends the pulse early. An internal resistor of about 10 kΩ allows operation with just an external capacitor."],
+ u:["Watchdog-Schaltungen, Ausfallerkennung, Impulsverlängerung.","Watchdog circuits, missing-pulse detection, pulse stretching."]},
+{id:"74348",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS348 (SDLS161)",q:"https://www.ti.com/lit/gpn/sn74ls348",d:"2026-12-03"},s:"ttl",c:"dec",p:"~4|~5|~6|~7|~EI|~A2|~A1|GND|~A0|~0|~1|~2|~3|~GS|~EO|VCC",
+ e:[["PRIO 8 → 3",[...R(0,7,i=>"~"+i),"~EI"],["~A0","~A1","~A2","~GS","~EO"],["TRI-STATE"]]],
+ f:{...Object.fromEntries([[10,0],[11,1],[12,2],[13,3],[1,4],[2,5],[3,6],[4,7]].map(([p,i])=>[p,`Dateneingang ${i} (low-aktiv${i===7?", höchste Priorität":i===0?", niedrigste Priorität":""})§Data input ${i} (active low${i===7?", highest priority":i===0?", lowest priority":""})`])),
+  5:"Freigabeeingang (low-aktiv, E̅I̅)§Enable input (active low, E̅I̅)",14:"Gruppensignal (low = mindestens ein Eingang aktiv)§Group select (low = at least one input active)",15:"Freigabeausgang (low = freigegeben, aber kein Eingang aktiv; an E̅I̅ der nächsten Stufe)§Enable output (low = enabled but no input active; to E̅I̅ of the next stage)",
+  6:"Codeausgang, Wertigkeit 4 (low-aktiv, Tri-State)§Code output, weight 4 (active low, 3-state)",7:"Codeausgang, Wertigkeit 2 (low-aktiv, Tri-State)§Code output, weight 2 (active low, 3-state)",9:"Codeausgang, Wertigkeit 1 (low-aktiv, Tri-State)§Code output, weight 1 (active low, 3-state)"},
+ t:["8-zu-3-Prioritätsencoder, Tri-State","8-to-3 priority encoder, 3-state"],
+ d:["Wie der 74148 mit gleicher Pinbelegung, aber mit Tri-State-Codeausgängen: Ist E̅I̅ high oder kein Eingang aktiv, sind A̅0̅–A̅2̅ hochohmig. So lassen sich mehrere Encoder ohne Zusatzlogik an einen Bus legen.",
+    "Like the 74148 with the same pinout, but with 3-state code outputs: when E̅I̅ is high or no input is active, A̅0̅–A̅2̅ are high-impedance. Several encoders can thus share a bus without extra logic."],
+ u:["Interrupt-Priorisierung, Tastaturkodierung, Erweiterung auf 16 bis 64 Eingänge.","Interrupt priority, keyboard encoding, expansion to 16 to 64 inputs."]},
+{id:"74378",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS378 (SDLS167)",q:"https://www.ti.com/lit/gpn/sn74ls378",d:"2026-12-03"},k:{s:176,d:"2026-12-03"},s:"ttl",c:"reg",p:"~G|1Q|1D|2D|2Q|3D|3Q|GND|CLK|4Q|4D|5Q|5D|6D|6Q|VCC",
+ e:[["STEUERUNG§CONTROL",[">CLK","~G"],[]],...R(1,6,i=>["D-FF",[`${i}D`],[`${i}Q`]])],
+ f:{1:"Freigabe (low = Übernahme bei steigender Flanke)§Enable (low = load on rising edge)",9:"Takteingang (steigende Flanke)§Clock input (rising edge)"},
+ t:["6 D-Flipflops mit Freigabe","Hex D flip-flop with enable"],
+ d:["Sechs D-Flipflops mit gemeinsamem Takt. Nur wenn Ḡ low ist, übernehmen sie bei steigender Flanke die Daten. Pinbelegung wie beim 74174, statt Clear hat Pin 1 die Freigabe.",
+    "Six D flip-flops with a common clock. They load data on the rising edge only while Ḡ is low. Same pinout as the 74174, with the enable on pin 1 instead of clear."],
+ u:["Register, die nur bei Bedarf übernehmen.","Registers that load only when needed."]},
+{id:"74HC4017",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD74HC4017 (SCHS200D)",q:"https://www.ti.com/lit/gpn/cd74hc4017",d:"2026-12-03"},s:"ttl",c:"cnt",p:"Q5|Q1|Q0|Q2|Q6|Q7|Q3|GND|Q8|Q4|Q9|TC|~CE|CP|MR|VCC",
+ e:[["JOHNSON 5",[">CP","~CE","MR"],["5 BIT"]],["DEK 1 AUS 10§DEC 1 OF 10",["5 BIT"],[...R(0,9,i=>"Q"+i),"TC"]]],
+ f:{...Object.fromEntries([3,2,4,7,10,1,5,6,9,11].map((p,i)=>[p,`Dekodierter Ausgang ${i} (high bei Zählerstand ${i})§Decoded output ${i} (high at count ${i})`])),
+  12:"Übertrag (Terminal Count): high bei Zählerstand 0–4§Carry (terminal count): high for counts 0–4",13:"Taktfreigabe (low-aktiv; fallende Flanke bei CP = high zählt ebenfalls)§Clock enable (active low; a falling edge while CP is high also counts)",14:"Takteingang (steigende Flanke)§Clock input (rising edge)",15:"Rücksetzen (high-aktiv, Q0 = high)§Master reset (active high, Q0 = high)"},
+ t:["Dezimalzähler mit 10 Ausgängen, Highspeed-CMOS","Decade counter with 10 outputs, high-speed CMOS"],
+ d:["Johnson-Zähler wie der 4017 mit gleicher Pinbelegung: Mit jeder steigenden Taktflanke wird der nächste der zehn Ausgänge high. C̅E̅ = high sperrt den Takt, MR = high setzt auf Q0. TC ist bei den Zählerständen 0–4 high. Versorgung 2–6 V.",
+    "Johnson counter like the 4017 with the same pinout: each rising clock edge drives the next of the ten outputs high. C̅E̅ = high inhibits the clock, MR = high resets to Q0. TC is high for counts 0–4. Supply 2–6 V."],
+ u:["Lauflichter, Sequenzer, Frequenzteiler durch 2 bis 10.","Chasers, sequencers, divide-by-2 to 10."]},
+{id:"74HC4060",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD74HC4060 (SCHS207G)",q:"https://www.ti.com/lit/gpn/cd74hc4060",d:"2026-12-03"},s:"ttl",c:"cnt",an:{Rx:[1e3,2e7,1e5,"Ω",1],Cx:[1e-11,1e-4,1e-8,"F",1]},ao:{fosc:[1e-4,5e7,"Hz",1,"f osc ≈§f osc ≈"],f14:[1e-8,5e3,"Hz",1,"f Q14§f Q14"]},p:"Q12|Q13|Q14|Q6|Q5|Q7|Q4|GND|φO|~φO|φI|MR|Q9|Q8|Q10|VCC",
+ e:[["OSZILLATOR§OSCILLATOR",["φI"],["φO","~φO","T"]],["CTR 14",[">!T","MR"],[...R(4,10,i=>"Q"+i),"Q12","Q13","Q14"]]],
+ f:{...Object.fromEntries([[7,4],[5,5],[4,6],[6,7],[14,8],[13,9],[15,10],[1,12],[2,13],[3,14]].map(([p,n])=>[p,`Zählerstufe ${n} (Eingangstakt geteilt durch ${2**n})§Counter stage ${n} (input clock divided by ${2**n})`])),
+  9:"Oszillatorausgang (gleichphasig zu φI)§Oscillator output (in phase with φI)",10:"Oszillatorausgang, invertiert§Oscillator output, inverted",11:"Oszillator- bzw. Takteingang (fallende Flanke zählt)§Oscillator or clock input (counts on falling edge)",12:"Rücksetzen (high-aktiv, alle Stufen auf 0, Oszillator gestoppt)§Master reset (active high, clears all stages, stops the oscillator)"},
+ t:["14-stufiger Zähler mit Oszillator, Highspeed-CMOS","14-stage counter with oscillator, high-speed CMOS"],
+ d:["Binärzähler mit eingebautem Oszillator für Quarz oder RC-Glied wie der 4060, mit gleicher Pinbelegung. Mit RC-Glied gilt f ≈ 1/(2,2·Rx·Cx). MR = high setzt alle Stufen auf 0 und hält den Oszillator an. Q1–Q3 und Q11 sind nicht herausgeführt. Versorgung 2–6 V.",
+    "Binary counter with built-in oscillator for a crystal or RC network like the 4060, with the same pinout. With an RC network f ≈ 1/(2.2·Rx·Cx). MR = high clears all stages and stops the oscillator. Q1–Q3 and Q11 are not brought out. Supply 2–6 V."],
+ u:["Quarz-Zeitbasen (z. B. 32,768 kHz → 2 Hz), Zeitgeber, Langzeit-Timer.","Crystal time bases (e.g. 32.768 kHz → 2 Hz), timers, long-period timers."]},
+{id:"74HC4520",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD74HC4520 (SCHS216D)",q:"https://www.ti.com/lit/gpn/cd74hc4520",d:"2026-12-03"},s:"ttl",c:"cnt",p:"1CP|1E|1Q0|1Q1|1Q2|1Q3|1MR|GND|2CP|2E|2Q0|2Q1|2Q2|2Q3|2MR|VCC",
+ e:[["BIN 0–15",[">1CP","1E","1MR"],["1Q0","1Q1","1Q2","1Q3"]],["BIN 0–15",[">2CP","2E","2MR"],["2Q0","2Q1","2Q2","2Q3"]]],
+ f:{1:"Takteingang, Zähler 1 (steigende Flanke)§Clock input, counter 1 (rising edge)",2:"Freigabe, Zähler 1 (oder Takteingang für fallende Flanken)§Enable, counter 1 (or clock input for falling edges)",3:"Zählerausgang 1, Wertigkeit 1§Counter 1 output, weight 1",4:"Zählerausgang 1, Wertigkeit 2§Counter 1 output, weight 2",5:"Zählerausgang 1, Wertigkeit 4§Counter 1 output, weight 4",6:"Zählerausgang 1, Wertigkeit 8§Counter 1 output, weight 8",7:"Rücksetzen, Zähler 1 (high-aktiv)§Master reset, counter 1 (active high)",9:"Takteingang, Zähler 2 (steigende Flanke)§Clock input, counter 2 (rising edge)",10:"Freigabe, Zähler 2 (oder Takteingang für fallende Flanken)§Enable, counter 2 (or clock input for falling edges)",11:"Zählerausgang 2, Wertigkeit 1§Counter 2 output, weight 1",12:"Zählerausgang 2, Wertigkeit 2§Counter 2 output, weight 2",13:"Zählerausgang 2, Wertigkeit 4§Counter 2 output, weight 4",14:"Zählerausgang 2, Wertigkeit 8§Counter 2 output, weight 8",15:"Rücksetzen, Zähler 2 (high-aktiv)§Master reset, counter 2 (active high)"},
+ t:["2 synchrone 4-Bit-Binärzähler, Highspeed-CMOS","Dual synchronous 4-bit binary counter, high-speed CMOS"],
+ d:["Zwei Binärzähler 0–15 wie der 4520 mit gleicher Pinbelegung: Sie zählen mit der steigenden Flanke an CP (E = high) oder der fallenden Flanke an E (CP = low). MR = high setzt auf 0. Versorgung 2–6 V.",
+    "Two 0–15 binary counters like the 4520 with the same pinout: they count on the rising edge of CP (E = high) or the falling edge of E (CP = low). MR = high clears. Supply 2–6 V."],
+ u:["Frequenzteiler durch 2 bis 256, mehrstufige Binärzähler (Q3 an E der nächsten Stufe).","Divide-by-2 to 256, multi-stage binary counters (Q3 to E of the next stage)."]},
+{id:"74HC4015",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD74HC4015 (SCHS198C)",q:"https://www.ti.com/lit/gpn/cd74hc4015",d:"2026-12-03"},s:"ttl",c:"reg",p:"2CP|2Q3|1Q2|1Q1|1Q0|1MR|1D|GND|1CP|1Q3|2Q2|2Q1|2Q0|2MR|2D|VCC",
+ e:[["SRG 4",["1D",">1CP","1MR"],["1Q0","1Q1","1Q2","1Q3"]],["SRG 4",["2D",">2CP","2MR"],["2Q0","2Q1","2Q2","2Q3"]]],
+ t:["2 × 4-Bit-Schieberegister, Highspeed-CMOS","Dual 4-bit shift register, high-speed CMOS"],
+ d:["Zwei unabhängige 4-stufige Schieberegister mit seriellem Eingang und parallelen Ausgängen wie der 4015. Mit jeder steigenden Taktflanke wird D in Q0 übernommen und weitergeschoben; MR = high setzt alle Stufen auf 0. Versorgung 2–6 V.","Two independent 4-stage shift registers with serial input and parallel outputs like the 4015. Each rising clock edge loads D into Q0 and shifts on; MR = high clears all stages. Supply 2–6 V."],
+ u:["Verzögerungsketten, Lauflichter, Serien-Parallel-Wandlung.","Delay lines, chasers, serial-to-parallel conversion."],
+ f:{1:"Takteingang Register 2 (steigende Flanke)§Clock input register 2 (rising edge)",9:"Takteingang Register 1 (steigende Flanke)§Clock input register 1 (rising edge)",
+  6:"Rücksetzen Register 1 (high-aktiv)§Master reset register 1 (active high)",14:"Rücksetzen Register 2 (high-aktiv)§Master reset register 2 (active high)",
+  7:"Serieller Dateneingang Register 1§Serial data input register 1",15:"Serieller Dateneingang Register 2§Serial data input register 2",
+  ...Object.fromEntries([[5,1,0],[4,1,1],[3,1,2],[10,1,3],[13,2,0],[12,2,1],[11,2,2],[2,2,3]].map(([p,r,k])=>[p,`Ausgang Stufe ${k}, Register ${r}§Output stage ${k}, register ${r}`]))}},
+{id:"74HC4016",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD74HC4016 (SCHS199C)",q:"https://www.ti.com/lit/gpn/cd74hc4016",d:"2026-12-03"},s:"ttl",c:"sw",an:{VCC:[2,10,5],"1Y":[0,"VCC",1],"2Y":[0,"VCC",2],"3Y":[0,"VCC",3],"4Y":[0,"VCC",4.5]},ao:{"1Z":[0,"VCC"],"2Z":[0,"VCC"],"3Z":[0,"VCC"],"4Z":[0,"VCC"]},p:"1Y|1Z|2Z|2Y|2E|3E|GND|3Y|3Z|4Z|4Y|4E|1E|VCC",
+ e:R(1,4,i=>["SCHALTER§SWITCH",[`${i}Y`,`${i}E`],[`${i}Z`]]),
+ t:["4 Analogschalter, Highspeed-CMOS","Quad bilateral switch, high-speed CMOS"],
+ d:["Vier unabhängige Analogschalter wie der 4016, in HC-Technik (Durchgangswiderstand typ. 45 Ω bei 4,5 V). nE = high schließt Schalter n. Pinbelegung wie 74HC4066, Versorgung 2–10 V.","Four independent analogue switches like the 4016, in HC technology (on-resistance typ. 45 Ω at 4.5 V). nE = high closes switch n. Same pinout as the 74HC4066, supply 2–10 V."],
+ u:["Signalumschaltung, Abtast-Halte-Schaltungen.","Signal switching, sample-and-hold circuits."],
+ f:Object.fromEntries(R(1,4,i=>[[[1,4,8,11][i-1],`Schalter ${i}, Anschluss Y (Ein-/Ausgang)§Switch ${i}, terminal Y (input/output)`],[[2,3,9,10][i-1],`Schalter ${i}, Anschluss Z (Ein-/Ausgang)§Switch ${i}, terminal Z (input/output)`],[[13,5,6,12][i-1],`Steuereingang Schalter ${i}: high = ein§Control input switch ${i}: high = on`]]).flat())},
+{id:"74HC4514",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD74HC4514 (SCHS280C)",q:"https://www.ti.com/lit/gpn/cd74hc4514",d:"2026-12-03"},s:"ttl",c:"dec",p:"LE|A0|A1|Y7|Y6|Y5|Y4|Y3|Y1|Y2|Y0|GND|Y13|Y12|Y15|Y14|Y9|Y8|Y11|Y10|A2|A3|~E|VCC",
+ e:[["LATCH 4",["A0","A1","A2","A3","LE"],["4 BIT"]],["4 → 16",["4 BIT","~E"],R(0,15,i=>"Y"+i)]],
+ t:["4-zu-16-Dekoder mit Latch, Ausgänge high, Highspeed-CMOS","4-to-16 line decoder with input latches, outputs high, high-speed CMOS"],
+ d:["Vier Latches und ein 4-zu-16-Dekoder wie der 4514: Der gewählte Ausgang geht auf 1. Bei LE = 1 folgen die Latches den Adresseingängen, bei LE = 0 halten sie den letzten Wert. ~E = 1 setzt alle Ausgänge auf 0; mit ~E als Dateneingang arbeitet der Baustein als 1-zu-16-Demultiplexer. Versorgung 2–6 V.",
+   "Four latches and a 4-to-16 decoder like the 4514: the selected output goes to 1. With LE = 1 the latches follow the address inputs; with LE = 0 they hold the last value. ~E = 1 forces all outputs to 0; using ~E as data input makes the device a 1-to-16 demultiplexer. Supply 2–6 V."],
+ u:["Adressdekodierung, Lauflichter mit Zähler, Demultiplexer.","Address decoding, chasers with a counter, demultiplexing."],
+ f:{...Object.fromEntries(R(0,15,i=>[[11,9,10,8,7,6,5,4,18,17,20,19,14,13,16,15][i],`Ausgang ${i} (high = gewählt)§Output ${i} (high = selected)`])),
+  2:"Adresseingang, Wertigkeit 1§Address input, weight 1",3:"Adresseingang, Wertigkeit 2§Address input, weight 2",21:"Adresseingang, Wertigkeit 4§Address input, weight 4",22:"Adresseingang, Wertigkeit 8§Address input, weight 8",
+  1:"Latch Enable: high = Latches transparent, low = gespeichert§Latch enable: high = latches transparent, low = held",23:"Freigabe (low-aktiv): high = alle Ausgänge low§Enable (active low): high = all outputs low"}},
+{id:"74HC4538",v:{n:"Texas Instruments CD74HC4538 (SCHS123E)",q:"https://www.ti.com/lit/gpn/cd74hc4538",d:"2026-12-03"},s:"ttl",c:"mono",p:"1CX|1RXCX|~1R|1A|~1B|1Q|~1Q|GND|~2Q|2Q|~2B|2A|~2R|2RXCX|2CX|VCC",
+ e:[["MONOFLOP",["1A","~1B","~1R","1CX","1RXCX"],["1Q","~1Q"]],["MONOFLOP",["2A","~2B","~2R","2CX","2RXCX"],["2Q","~2Q"]]],
+ t:["2 Präzisions-Monoflops, Highspeed-CMOS","Dual precision monostable, high-speed CMOS"],
+ d:["Zwei nachtriggerbare und rücksetzbare Monoflops wie der 4538, in HC-Technik. A triggert mit der steigenden, ~B mit der fallenden Flanke (beide mit Schmitt-Trigger); ~R = low setzt zurück. Impulsdauer τ = 0,7 · RX · CX (RX mindestens 5 kΩ). Versorgung 2–6 V.",
+   "Two retriggerable, resettable monostables like the 4538, in HC technology. A triggers on the rising edge, ~B on the falling edge (both with Schmitt trigger); ~R = low resets. Pulse width τ = 0.7 · RX · CX (RX at least 5 kΩ). Supply 2–6 V."],
+ u:["Impulsdehnung, Zeitverzögerung, Fehlimpulserkennung.","Pulse stretching, time delays, missing-pulse detection."],
+ f:{1:"Zeitkondensator CX (zweiter Anschluss an RXCX), laut Logikbild mit GND (Pin 8) verbunden§Timing capacitor CX (other terminal to RXCX), connected to GND (pin 8) per logic diagram",15:"Zeitkondensator CX (zweiter Anschluss an RXCX), laut Logikbild mit GND (Pin 8) verbunden§Timing capacitor CX (other terminal to RXCX), connected to GND (pin 8) per logic diagram",
+  2:"Anschluss für RX (nach VCC) und CX§Terminal for RX (to VCC) and CX",14:"Anschluss für RX (nach VCC) und CX§Terminal for RX (to VCC) and CX",
+  4:"Triggereingang, steigende Flanke (Schmitt-Trigger)§Trigger input, rising edge (Schmitt trigger)",12:"Triggereingang, steigende Flanke (Schmitt-Trigger)§Trigger input, rising edge (Schmitt trigger)",
+  5:"Triggereingang, fallende Flanke (Schmitt-Trigger)§Trigger input, falling edge (Schmitt trigger)",11:"Triggereingang, fallende Flanke (Schmitt-Trigger)§Trigger input, falling edge (Schmitt trigger)",
+  3:"Rücksetzen (low-aktiv)§Reset (active low)",13:"Rücksetzen (low-aktiv)§Reset (active low)"}},
+{id:"74HC4543",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD74HC4543 (SCHS217B)",q:"https://www.ti.com/lit/gpn/cd74hc4543",d:"2026-12-03"},s:"ttl",c:"dec",p:"LD|D2|D1|D3|D0|PH|BI|GND|a|b|c|d|e|g|f|VCC",
+ e:[["LATCH 4",["D0","D1","D2","D3","LD"],["4 BIT"]],["BCD → 7SEG",["4 BIT","BI","PH"],["a","b","c","d","e","f","g"]]],
+ t:["BCD-zu-7-Segment mit Latch für LCD, Highspeed-CMOS","BCD-to-7-segment latch/decoder/driver for LCD, high-speed CMOS"],
+ d:["Dekoder mit Zwischenspeicher für Flüssigkristallanzeigen wie der 4543, in HC-Technik. LD = 1 lässt den BCD-Code durch, LD = 0 hält ihn. BI = 1 schaltet die Anzeige dunkel, ungültige Codes (10–15) ebenfalls. PH kehrt alle Segmentausgänge um: für LCD ein Rechtecksignal wie an der Rückelektrode, für LED-Anzeigen (über Treiber) wählt es aktiv-high oder aktiv-low. Versorgung 2–6 V.",
+   "Decoder with latch for liquid-crystal displays like the 4543, in HC technology. LD = 1 passes the BCD code, LD = 0 holds it. BI = 1 blanks the display, as do invalid codes (10–15). PH inverts all segment outputs: for LCD a square wave like the backplane; for LED displays (via drivers) it selects active-high or active-low. Supply 2–6 V."],
+ u:["LCD-Ziffern in Messgeräten und Uhren.","LCD digits in meters and clocks."],
+ f:{1:"Latch Disable: high = BCD-Code durchlassen, low = speichern§Latch disable: high = pass BCD code, low = hold",6:"Phase: kehrt die Segmentausgänge um (LCD: Rechteck wie Rückelektrode)§Phase: inverts the segment outputs (LCD: square wave like the backplane)",
+  7:"Dunkeltastung: high = alle Segmente aus§Blanking: high = all segments off",5:"BCD-Eingang, Wertigkeit 1§BCD input, weight 1",3:"BCD-Eingang, Wertigkeit 2§BCD input, weight 2",2:"BCD-Eingang, Wertigkeit 4§BCD input, weight 4",4:"BCD-Eingang, Wertigkeit 8§BCD input, weight 8"}},
+{id:"74LV4046A",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LV4046A (SCES656E)",q:"https://www.ti.com/lit/gpn/sn74lv4046a",d:"2026-12-03"},s:"ttl",c:"misc",p:"PCP OUT|PC1 OUT|COMP IN|VCO OUT|INH|C1A|C1B|GND|VCO IN|DEM OUT|R1|R2|PC2 OUT|SIG IN|PC3 OUT|VCC",
+ e:[["PC1 (XOR)",["SIG IN","COMP IN"],["PC1 OUT"]],["PC2",["SIG IN","COMP IN"],["PC2 OUT","PCP OUT"]],["PC3 (RS)",["SIG IN","COMP IN"],["PC3 OUT"]],["VCO",["VCO IN","INH","C1A","C1B","R1","R2"],["VCO OUT","DEM OUT"]]],
+ t:["Phasenregelkreis (PLL) mit VCO, Niedervolt-CMOS","Phase-locked loop (PLL) with VCO, low-voltage CMOS"],
+ d:["PLL mit spannungsgesteuertem Oszillator und drei Phasenvergleichern: PC1 = Exklusiv-ODER, PC2 = flankengesteuerter Phasen-/Frequenzvergleicher mit Tri-State-Ausgang, PC3 = flankengesteuertes RS-Flipflop. C1 zwischen C1A und C1B sowie R1 (und für einen Frequenzversatz R2) nach GND legen den Frequenzbereich fest. DEM OUT gibt die VCO-Eingangsspannung gepuffert aus; INH = high schaltet VCO und Demodulator ab. Anstelle der Zenerdiode des 4046 liegt an Pin 15 der Ausgang von PC3. Versorgung 3–5,5 V.",
+   "PLL with voltage-controlled oscillator and three phase comparators: PC1 = exclusive-OR, PC2 = edge-triggered phase/frequency detector with 3-state output, PC3 = edge-triggered RS flip-flop. C1 between C1A and C1B plus R1 (and R2 for a frequency offset) to GND set the frequency range. DEM OUT provides the buffered VCO input voltage; INH = high turns off VCO and demodulator. Instead of the 4046 zener diode, pin 15 carries the PC3 output. Supply 3–5.5 V."],
+ u:["Frequenzvervielfacher, Taktrückgewinnung, FM-Demodulation.","Frequency multipliers, clock recovery, FM demodulation."],
+ f:{1:"Impulsausgang Phasenvergleicher 2§Phase comparator 2 pulse output",2:"Ausgang Phasenvergleicher 1 (XOR)§Phase comparator 1 output (XOR)",3:"Vergleichereingang (meist vom VCO-Ausgang)§Comparator input (usually from VCO output)",
+  4:"VCO-Ausgang (Tastverhältnis 50 %)§VCO output (50 % duty cycle)",5:"Sperre: high = VCO und Demodulator aus§Inhibit: high = VCO and demodulator off",6:"Kondensator C1, Anschluss A§Capacitor C1, terminal A",7:"Kondensator C1, Anschluss B§Capacitor C1, terminal B",
+  9:"VCO-Steuerspannung§VCO control voltage",10:"Demodulatorausgang (= VCO-Eingangsspannung, Lastwiderstand nach GND)§Demodulator output (= VCO input voltage, load resistor to GND)",11:"Widerstand R1 nach GND (Frequenzbereich)§Resistor R1 to GND (frequency range)",12:"Widerstand R2 nach GND (Frequenzversatz)§Resistor R2 to GND (frequency offset)",
+  13:"Ausgang Phasenvergleicher 2 (Tri-State)§Phase comparator 2 output (3-state)",14:"Signaleingang§Signal input",15:"Ausgang Phasenvergleicher 3 (RS-Flipflop)§Phase comparator 3 output (RS flip-flop)"}},
 {id:"4001",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4001B (SCHS015C)",q:"https://www.ti.com/lit/gpn/cd4001b",d:"2026-12-03"},s:"cmos",c:"gate",p:C4,g:C4G("nor"),
  t:["4 NOR-Gatter, je 2 Eingänge","Quad 2-input NOR gate"],
  d:["Vier CMOS-NOR-Gatter für 3 bis 18 V. Achtung: Pinbelegung anders als beim 7402.","Four CMOS NOR gates for 3 to 18 V. Note: pinout differs from the 7402."],
@@ -1732,6 +1863,137 @@ const CHIPS = [
   [p[2],`Abgriff Stufe 48, Register ${u} (WE = 1: Eingang Stufe 49, Tri-State)§Stage 48 tap, register ${u} (WE = 1: input to stage 49, 3-state)`],
   [p[3],`Ausgang Stufe 64, Register ${u} (WE = 1: hochohmig)§Stage 64 output, register ${u} (WE = 1: high impedance)`],
   [p[4],`Schreibfreigabe, Register ${u}§Write enable, register ${u}`],[p[5],`Takteingang, Register ${u} (steigende Flanke)§Clock input, register ${u} (rising edge)`],[p[6],`Serieller Dateneingang, Register ${u}§Serial data input, register ${u}`]]))}},
+{id:"4022",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4022B (SCHS027C)",q:"https://www.ti.com/lit/gpn/cd4022b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"Q1|Q0|Q2|Q5|Q6|NC|Q3|VSS|NC|Q7|Q4|CO|~EN|CLK|RST|VDD",
+ e:[["JOHNSON 4",[">CLK","~EN","RST"],["4 BIT"]],["DEK 1 AUS 8§DEC 1 OF 8",["4 BIT"],[...R(0,7,i=>"Q"+i),"CO"]]],
+ f:{...Object.fromEntries([[2,0],[1,1],[3,2],[7,3],[11,4],[4,5],[5,6],[10,7]].map(([p,k])=>[p,`Dekodierter Ausgang ${k} (high bei Zählerstand ${k})§Decoded output ${k} (high at count ${k})`])),12:"Übertragsausgang (Takt ÷ 8): high bei 0–3, low bei 4–7§Carry output (clock ÷ 8): high for 0–3, low for 4–7",13:"Takt sperren (CLOCK INHIBIT): high = gesperrt, low = zählt; bei CLK high zählt die fallende Flanke§Clock inhibit: high = inhibited, low = counting; with CLK high the falling edge counts",
+  14:"Takteingang (steigende Flanke, Schmitt-Trigger)§Clock input (rising edge, Schmitt trigger)",15:"Rücksetzen auf 0 (high-aktiv)§Reset to 0 (active high)"},
+ t:["Oktalzähler mit 8 Ausgängen (1 aus 8)","Octal counter with 8 decoded outputs"],
+ d:["Vierstufiger Johnson-Zähler: Mit jeder steigenden Taktflanke wird der nächste von acht Ausgängen high, nach Q7 folgt wieder Q0. Der Übertragsausgang CO durchläuft einmal pro acht Takte eine Periode. Gleiche Familie wie der 4017, aber andere Pinbelegung.","Four-stage Johnson counter: each rising clock edge drives the next of eight outputs high; Q7 is followed by Q0. The carry output CO completes one cycle every eight clocks. Same family as the 4017, but with a different pinout."],
+ u:["Teiler durch 8, Lauflichter und Ablaufsteuerungen mit acht Schritten.","Divide-by-8, chasers and sequencers with eight steps."]},
+{id:"4026",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4026B (SCHS031B)",q:"https://www.ti.com/lit/gpn/cd4026b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"CLK|~EN|DEI|DEO|CO|f|g|VSS|d|a|e|b|c|UCS|RST|VDD",
+ e:[["JOHNSON 5",[">CLK","~EN","RST"],["5 BIT","CO"]],["DEK → 7SEG§DEC → 7SEG",["5 BIT","DEI"],["a","b","c","d","e","f","g","UCS","DEO"]]],
+ f:{...Object.fromEntries([[10,"a"],[12,"b"],[13,"c"],[9,"d"],[11,"e"],[6,"f"],[7,"g"]].map(([p,s])=>[p,`Segmentausgang ${s} (high = an)§Segment output ${s} (high = on)`])),1:"Takteingang (steigende Flanke, Schmitt-Trigger)§Clock input (rising edge, Schmitt trigger)",2:"Takt sperren (CLOCK INHIBIT): high = gesperrt, low = zählt; bei CLK high zählt die fallende Flanke§Clock inhibit: high = inhibited, low = counting; with CLK high the falling edge counts",
+  3:"Anzeige-Freigabe (DISPLAY ENABLE IN): low = Segmentausgänge low§Display enable in: low = segment outputs forced low",4:"Anzeige-Freigabe-Ausgang (DISPLAY ENABLE OUT)§Display enable out",
+  5:"Übertragsausgang (Takt ÷ 10): high bei 0–4, low bei 5–9§Carry output (clock ÷ 10): high for 0–4, low for 5–9",14:"Segment c ohne Freigabe (UNGATED C SEGMENT), z. B. für Teiler durch 60 oder 12§Ungated c segment output, e.g. for divide-by-60 or 12",15:"Rücksetzen auf 0 (high-aktiv)§Reset to 0 (active high)"},
+ t:["Dezimalzähler mit 7-Segment-Ausgängen","Decade counter with 7-segment outputs"],
+ d:["Fünfstufiger Johnson-Zähler mit Dekoder, dessen Ausgänge a–g die Ziffern 0–9 auf einer 7-Segment-Anzeige darstellen (high = Segment an). DEI = low schaltet alle Segmente ab, CO und das ungesteuerte Segment c (UCS) arbeiten weiter.","Five-stage Johnson counter with decoder whose outputs a–g show digits 0–9 on a 7-segment display (high = segment on). DEI low turns all segments off; CO and the ungated c segment (UCS) keep working."],
+ u:["Stromsparende Zähleranzeigen, Uhren und Teiler durch 60 oder 12.","Low-power counter displays, clocks and divide-by-60 or 12."]},
+{id:"4033",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4033B (SCHS031B)",q:"https://www.ti.com/lit/gpn/cd4033b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"CLK|~EN|~RBI|~RBO|CO|f|g|VSS|d|a|e|b|c|LT|RST|VDD",
+ e:[["JOHNSON 5",[">CLK","~EN","RST"],["5 BIT","CO"]],["DEK → 7SEG§DEC → 7SEG",["5 BIT","~RBI","LT"],["a","b","c","d","e","f","g","~RBO"]]],
+ f:{...Object.fromEntries([[10,"a"],[12,"b"],[13,"c"],[9,"d"],[11,"e"],[6,"f"],[7,"g"]].map(([p,s])=>[p,`Segmentausgang ${s} (high = an)§Segment output ${s} (high = on)`])),1:"Takteingang (steigende Flanke, Schmitt-Trigger)§Clock input (rising edge, Schmitt trigger)",2:"Takt sperren (CLOCK INHIBIT): high = gesperrt, low = zählt; bei CLK high zählt die fallende Flanke§Clock inhibit: high = inhibited, low = counting; with CLK high the falling edge counts",
+  3:"Nullunterdrückung Eingang (RIPPLE BLANKING IN): low = Ziffer 0 dunkel§Ripple blanking in: low = digit 0 blanked",4:"Nullunterdrückung Ausgang (RIPPLE BLANKING OUT): low, wenn die 0 dunkel ist; an RBI der nächsten Stelle§Ripple blanking out: low while 0 is blanked; to RBI of the next digit",
+  5:"Übertragsausgang (Takt ÷ 10): high bei 0–4, low bei 5–9§Carry output (clock ÷ 10): high for 0–4, low for 5–9",14:"Lampentest: high = alle Segmente an§Lamp test: high = all segments on",15:"Rücksetzen auf 0 (high-aktiv)§Reset to 0 (active high)"},
+ t:["Dezimalzähler mit 7-Segment-Ausgängen und Nullunterdrückung","Decade counter with 7-segment outputs and ripple blanking"],
+ d:["Fünfstufiger Johnson-Zähler mit Dekoder für eine 7-Segment-Anzeige (high = Segment an). Über RBI/RBO lassen sich führende und nachfolgende Nullen mehrstelliger Anzeigen ausblenden, LT schaltet zur Prüfung alle Segmente ein.","Five-stage Johnson counter with decoder for a 7-segment display (high = segment on). RBI/RBO blank leading and trailing zeros of multi-digit displays; LT turns all segments on for testing."],
+ u:["Mehrstellige Zähleranzeigen, Uhren, Frequenzzähler.","Multi-digit counter displays, clocks, frequency counters."]},
+{id:"4018",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4018B (SCHS028C)",q:"https://www.ti.com/lit/gpn/cd4018b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"DATA|JAM1|JAM2|~Q2|~Q1|~Q3|JAM3|VSS|JAM4|PE|~Q4|JAM5|~Q5|CLK|RST|VDD",
+ e:[["JOHNSON 5 ÷N",[">CLK","DATA","RST","PE","JAM1","JAM2","JAM3","JAM4","JAM5"],["~Q1","~Q2","~Q3","~Q4","~Q5"]]],
+ f:{...Object.fromEntries([[2,1],[3,2],[7,3],[9,4],[12,5]].map(([p,k])=>[p,`Voreinstellwert Stufe ${k} (mit PE)§Preset value stage ${k} (with PE)`])),...Object.fromEntries([[5,1],[4,2],[6,3],[11,4],[13,5]].map(([p,k])=>[p,`Invertierter Ausgang Stufe ${k} (gepuffert)§Inverted output stage ${k} (buffered)`])),1:"Dateneingang der ersten Stufe; Rückführung von ~Qn legt das Teilerverhältnis fest§Data input of the first stage; feedback from ~Qn sets the division ratio",10:"Voreinstellung (PRESET ENABLE): high = JAM1–JAM5 übernehmen§Preset enable: high = load JAM1–JAM5",
+  14:"Takteingang (steigende Flanke, Schmitt-Trigger)§Clock input (rising edge, Schmitt trigger)",15:"Rücksetzen: high = alle Stufen 0 (~Q high)§Reset: high = all stages 0 (~Q high)"},
+ t:["Programmierbarer Teiler durch N (2–10)","Presettable divide-by-N counter (2–10)"],
+ d:["Fünf Johnson-Zählerstufen mit gepufferten invertierten Ausgängen ~Q1–~Q5 und Voreinstellung über JAM1–JAM5. ~Q5, ~Q4, ~Q3, ~Q2 oder ~Q1 auf DATA zurückgeführt ergibt Teiler durch 10, 8, 6, 4 oder 2; mit einem zusätzlichen Gatter (z. B. 4011) auch 9, 7, 5 oder 3. Die Simulation zeigt die Stufen als Schieberegister mit DATA als freiem Eingang.","Five Johnson counter stages with buffered inverted outputs ~Q1–~Q5 and preset via JAM1–JAM5. Feeding ~Q5, ~Q4, ~Q3, ~Q2 or ~Q1 back to DATA divides by 10, 8, 6, 4 or 2; with an extra gate (e.g. 4011) also by 9, 7, 5 or 3. The simulation shows the stages as a shift register with DATA as a free input."],
+ u:["Frequenzteiler, Frequenzsynthese, programmierbare Zähler.","Frequency dividers, frequency synthesis, programmable counters."]},
+{id:"4025",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4025B (SCHS015C)",q:"https://www.ti.com/lit/gpn/cd4025b",d:"2026-12-03"},s:"cmos",c:"gate",p:"1A|1B|2A|2B|2C|2Y|VSS|1C|1Y|3Y|3C|3B|3A|VDD",g:[["nor",[1,2,8],9],["nor",[3,4,5],6],["nor",[11,12,13],10]],
+ t:["3 NOR-Gatter, je 3 Eingänge","Triple 3-input NOR gate"],
+ d:["Drei CMOS-NOR-Gatter mit je drei Eingängen, Pinbelegung wie beim 4023. Gatter 1 verteilt sich auf beide Gehäuseseiten.","Three CMOS NOR gates with three inputs each, same pinout as the 4023. Gate 1 spans both sides of the package."],
+ u:["Null-Erkennung, Freigabelogik, Flipflops aus Gattern.","Zero detection, enable logic, latches built from gates."]},
+{id:"4068",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4068B (SCHS053C)",q:"https://www.ti.com/lit/gpn/cd4068b",d:"2026-12-03"},s:"cmos",c:"gate",p:"K|A|B|C|D|NC|VSS|NC|E|F|G|H|J|VDD",
+ e:[["&",["A","B","C","D","E","F","G","H"],["K","!J"]]],
+ f:{...Object.fromEntries([[2,"A"],[3,"B"],[4,"C"],[5,"D"],[9,"E"],[10,"F"],[11,"G"],[12,"H"]].map(([p,s])=>[p,`Eingang ${s}§Input ${s}`])),1:"Ausgang UND (K = A·B·…·H)§AND output (K = A·B·…·H)",13:"Ausgang NAND (J = nicht (A·B·…·H))§NAND output (J = not (A·B·…·H))"},
+ t:["NAND/UND-Gatter mit 8 Eingängen","8-input NAND/AND gate"],
+ d:["Ein Gatter mit acht Eingängen und zwei Ausgängen: J liefert das NAND, K das UND aller Eingänge. Pinbelegung wie beim 4078.","One gate with eight inputs and two outputs: J gives the NAND and K the AND of all inputs. Same pinout as the 4078."],
+ u:["Erkennung eines 8-Bit-Musters, z. B. Zählerstand 255, Adressdekodierung.","Detecting an 8-bit pattern, e.g. count 255, address decoding."]},
+{id:"40174",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD40174B (SCHS104C)",q:"https://www.ti.com/lit/gpn/cd40174b",d:"2026-12-03"},s:"cmos",c:"reg",p:"~CLEAR|Q1|D1|D2|Q2|D3|Q3|VSS|CLOCK|Q4|D4|Q5|D5|D6|Q6|VDD",
+ e:[["STEUERUNG§CONTROL",[">CLOCK","~CLEAR"],[]],...R(1,6,i=>["D-FF",[`D${i}`],[`Q${i}`]])],
+ t:["6 D-Flipflops mit Clear","Hex D flip-flop with clear"],
+ d:["Sechs D-Flipflops mit gemeinsamem Takt (steigende Flanke) und gemeinsamem, asynchronem Löschen (low-aktiv). Pinbelegung wie 74174.","Six D flip-flops with a common clock (rising edge) and a common asynchronous clear (active low). Same pinout as the 74174."],
+ u:["Register, Zwischenspeicher, Schieberegister.","Registers, buffer storage, shift registers."],
+ f:{1:"Löschen, asynchron (low-aktiv)§Clear, asynchronous (active low)",9:"Takteingang (steigende Flanke)§Clock input (rising edge)"}},
+{id:"40175",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD40175B (SCHS105C)",q:"https://www.ti.com/lit/gpn/cd40175b",d:"2026-12-03"},s:"cmos",c:"reg",p:"~CLEAR|Q1|~Q1|D1|D2|~Q2|Q2|VSS|CLOCK|Q3|~Q3|D3|D4|~Q4|Q4|VDD",
+ e:[["STEUERUNG§CONTROL",[">CLOCK","~CLEAR"],[]],...R(1,4,i=>["D-FF",[`D${i}`],[`Q${i}`,`~Q${i}`]])],
+ t:["4 D-Flipflops, Q und Q̄","Quad D flip-flop, Q and Q̄"],
+ d:["Vier D-Flipflops mit gemeinsamem Takt (steigende Flanke) und gemeinsamem, asynchronem Löschen (low-aktiv); jeder Ausgang liegt auch invertiert vor. Pinbelegung wie 74175.","Four D flip-flops with a common clock (rising edge) and a common asynchronous clear (active low); each output is also available inverted. Same pinout as the 74175."],
+ u:["Register, Schieberegister, Teiler mit T-Flipflops.","Registers, shift registers, dividers using toggle flip-flops."],
+ f:{1:"Löschen, asynchron (low-aktiv)§Clear, asynchronous (active low)",9:"Takteingang (steigende Flanke)§Clock input (rising edge)",
+  3:"Ausgang 1, invertiert§Output 1, inverted",6:"Ausgang 2, invertiert§Output 2, inverted",11:"Ausgang 3, invertiert§Output 3, inverted",14:"Ausgang 4, invertiert§Output 4, inverted"}},
+{id:"40192",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD40192B (SCHS106B)",q:"https://www.ti.com/lit/gpn/cd40192b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"J2|Q2|Q1|CLOCK DOWN|CLOCK UP|Q3|Q4|VSS|J4|J3|~PE|~CARRY|~BORROW|RESET|J1|VDD",
+ e:[["STEUERUNG§CONTROL",[">CLOCK UP",">CLOCK DOWN","~PE","RESET"],["~CARRY","~BORROW"]],["BCD ±",["J1","J2","J3","J4"],["Q1","Q2","Q3","Q4"]]],
+ t:["Dezimal-Vor-/Rückwärtszähler, 2 Takte","Decade up/down counter, dual clock"],
+ d:["Synchroner BCD-Zähler mit getrennten Takteingängen für vorwärts und rückwärts, asynchronem Laden über J1–J4 (P̅E̅ low) und asynchronem Rücksetzen (RESET high). C̅A̅R̅R̅Y̅ und B̅O̅R̅R̅O̅W̅ zum Kaskadieren. Pinbelegung wie 74192.",
+   "Synchronous BCD counter with separate clock inputs for up and down, asynchronous preset from J1–J4 (P̅E̅ low) and asynchronous reset (RESET high). C̅A̅R̅R̅Y̅ and B̅O̅R̅R̅O̅W̅ for cascading. Same pinout as the 74192."],
+ u:["Ereigniszähler, Vorwahlzähler, Sollwertsteller.","Event counters, preset counters, set-point selectors."],
+ f:{4:"Takteingang rückwärts (steigende Flanke, CLOCK UP high)§Count-down clock input (rising edge, CLOCK UP high)",5:"Takteingang vorwärts (steigende Flanke, CLOCK DOWN high)§Count-up clock input (rising edge, CLOCK DOWN high)",
+  11:"Laden freigeben (PRESET ENABLE, low-aktiv, asynchron)§Preset enable (active low, asynchronous)",12:"Übertrag (low-aktiv)§Carry output (active low)",13:"Borgen (low-aktiv)§Borrow output (active low)",14:"Rücksetzen (high-aktiv, asynchron)§Reset (active high, asynchronous)",
+  3:"Zählerausgang Q1 (niederwertigstes Bit)§Counter output Q1 (least significant bit)",2:"Zählerausgang Q2§Counter output Q2",6:"Zählerausgang Q3§Counter output Q3",7:"Zählerausgang Q4 (höchstwertiges Bit)§Counter output Q4 (most significant bit)",
+  15:"Ladeeingang J1§Preset input J1",1:"Ladeeingang J2§Preset input J2",10:"Ladeeingang J3§Preset input J3",9:"Ladeeingang J4§Preset input J4"}},
+{id:"40193",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD40193B (SCHS106B)",q:"https://www.ti.com/lit/gpn/cd40193b",d:"2026-12-03"},s:"cmos",c:"cnt",p:"J2|Q2|Q1|CLOCK DOWN|CLOCK UP|Q3|Q4|VSS|J4|J3|~PE|~CARRY|~BORROW|RESET|J1|VDD",
+ e:[["STEUERUNG§CONTROL",[">CLOCK UP",">CLOCK DOWN","~PE","RESET"],["~CARRY","~BORROW"]],["4 BIT ±",["J1","J2","J3","J4"],["Q1","Q2","Q3","Q4"]]],
+ t:["Binär-Vor-/Rückwärtszähler, 2 Takte","Binary up/down counter, dual clock"],
+ d:["Binäre Variante des 40192 (Zählbereich 0–15); Pinbelegung wie 40192 und 74193.","Binary version of the 40192 (count range 0–15); same pinout as the 40192 and the 74193."],
+ u:["Drehgeber-Auswertung, Zähler mit Richtung.","Rotary encoder decoding, bidirectional counting."],
+ f:{4:"Takteingang rückwärts (steigende Flanke, CLOCK UP high)§Count-down clock input (rising edge, CLOCK UP high)",5:"Takteingang vorwärts (steigende Flanke, CLOCK DOWN high)§Count-up clock input (rising edge, CLOCK DOWN high)",
+  11:"Laden freigeben (PRESET ENABLE, low-aktiv, asynchron)§Preset enable (active low, asynchronous)",12:"Übertrag (low-aktiv)§Carry output (active low)",13:"Borgen (low-aktiv)§Borrow output (active low)",14:"Rücksetzen (high-aktiv, asynchron)§Reset (active high, asynchronous)",
+  3:"Zählerausgang Q1 (niederwertigstes Bit)§Counter output Q1 (least significant bit)",2:"Zählerausgang Q2§Counter output Q2",6:"Zählerausgang Q3§Counter output Q3",7:"Zählerausgang Q4 (höchstwertiges Bit)§Counter output Q4 (most significant bit)",
+  15:"Ladeeingang J1§Preset input J1",1:"Ladeeingang J2§Preset input J2",10:"Ladeeingang J3§Preset input J3",9:"Ladeeingang J4§Preset input J4"}},
+{id:"4076",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4076B (SCHS058C)",q:"https://www.ti.com/lit/gpn/cd4076b",d:"2026-12-03"},s:"cmos",c:"reg",p:"M|N|Q1|Q2|Q3|Q4|CLOCK|VSS|G1|G2|D4|D3|D2|D1|RESET|VDD",
+ e:[["STEUERUNG§CONTROL",[">CLOCK","RESET","G1","G2","M","N"],[]],...R(1,4,i=>["D-FF",[`D${i}`],[`Q${i}`]])],
+ t:["4-Bit-D-Register mit Tri-State","4-bit D-type register, 3-state"],
+ d:["Vier D-Flipflops mit gemeinsamem Takt (steigende Flanke) und asynchronem Rücksetzen (RESET high). Geladen wird nur, wenn G1 und G2 low sind; ist M oder N high, sind die Ausgänge hochohmig. Pinbelegung wie 74173.",
+   "Four D flip-flops with a common clock (rising edge) and asynchronous reset (RESET high). Data is loaded only when G1 and G2 are low; when M or N is high, the outputs are high impedance. Same pinout as the 74173."],
+ u:["Busregister, Zwischenspeicher am Datenbus.","Bus registers, buffer storage on a data bus."],
+ f:{1:"Ausgang sperren M (high = hochohmig)§Output disable M (high = high impedance)",2:"Ausgang sperren N (high = hochohmig)§Output disable N (high = high impedance)",
+  9:"Dateneingang sperren G1 (high = Halten)§Data input disable G1 (high = hold)",10:"Dateneingang sperren G2 (high = Halten)§Data input disable G2 (high = hold)",
+  7:"Takteingang (steigende Flanke)§Clock input (rising edge)",15:"Rücksetzen (high-aktiv, asynchron)§Reset (active high, asynchronous)"}},
+{id:"4035",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4035B (SCHS038C)",q:"https://www.ti.com/lit/gpn/cd4035b",d:"2026-12-03"},s:"cmos",c:"reg",p:"Q1/~Q1|T/C|~K|J|RESET|CLOCK|P/S|VSS|PI-1|PI-2|PI-3|PI-4|Q4/~Q4|Q3/~Q3|Q2/~Q2|VDD",
+ e:[["STEUERUNG§CONTROL",["P/S",">CLOCK","RESET","T/C"],[]],["SRG 4",["J","!~K","PI-1","PI-2","PI-3","PI-4"],["Q1/~Q1","Q2/~Q2","Q3/~Q3","Q4/~Q4"]]],
+ t:["4-Bit-Schieberegister, J/K̄-Eingang","4-stage shift register, J/K̄ input"],
+ d:["Vierstufiges Schieberegister (steigende Flanke) mit J/K̄-Eingang an der ersten Stufe und synchronem Paralleleingang (P/S high = parallel laden, low = schieben). T/C wählt asynchron wahre (high) oder invertierte (low) Ausgänge; RESET (high) löscht asynchron.",
+   "Four-stage shift register (rising edge) with a J/K̄ input on the first stage and synchronous parallel entry (P/S high = parallel load, low = shift). T/C selects true (high) or complement (low) outputs asynchronously; RESET (high) clears asynchronously."],
+ u:["Zähler, Seriell-Parallel-Wandlung, Folgesteuerungen, Binär-BCD-Wandler.","Counters, serial-to-parallel conversion, sequence generation, binary-to-BCD conversion."],
+ f:{1:"Ausgang Stufe 1 (wahr oder invertiert nach T/C)§Stage 1 output (true or complement per T/C)",15:"Ausgang Stufe 2 (wahr oder invertiert nach T/C)§Stage 2 output (true or complement per T/C)",
+  14:"Ausgang Stufe 3 (wahr oder invertiert nach T/C)§Stage 3 output (true or complement per T/C)",13:"Ausgang Stufe 4 (wahr oder invertiert nach T/C)§Stage 4 output (true or complement per T/C)",
+  2:"Wahr/invertiert (high = wahre Ausgänge)§True/complement (high = true outputs)",3:"K-Eingang der ersten Stufe (low-aktiv)§K input of the first stage (active low)",4:"J-Eingang der ersten Stufe§J input of the first stage",
+  5:"Rücksetzen (high-aktiv, asynchron)§Reset (active high, asynchronous)",6:"Takteingang (steigende Flanke)§Clock input (rising edge)",7:"Parallel (high) / seriell (low)§Parallel (high) / serial (low)",
+  9:"Paralleler Dateneingang Stufe 1§Parallel data input stage 1",10:"Paralleler Dateneingang Stufe 2§Parallel data input stage 2",11:"Paralleler Dateneingang Stufe 3§Parallel data input stage 3",12:"Paralleler Dateneingang Stufe 4§Parallel data input stage 4"}},
+{id:"4075",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4075B (SCHS056D)",q:"https://www.ti.com/lit/gpn/cd4075b",d:"2026-12-03"},s:"cmos",c:"gate",p:"1A|1B|2A|2B|2C|2Y|VSS|1C|1Y|3Y|3C|3B|3A|VDD",g:[["or",[1,2,8],9],["or",[3,4,5],6],["or",[11,12,13],10]],
+ t:["3 ODER-Gatter, je 3 Eingänge","Triple 3-input OR gate"],
+ d:["Drei CMOS-ODER-Gatter mit je drei Eingängen, Pinbelegung wie beim 4023 und 4073.","Three CMOS OR gates with three inputs each, same pinout as the 4023 and 4073."],
+ u:["Mehrere Signale zusammenfassen, Sammelmeldungen.","Combining several signals, common alarms."]},
+{id:"4082",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4082B (SCHS057C)",q:"https://www.ti.com/lit/gpn/cd4082b",d:"2026-12-03"},s:"cmos",c:"gate",p:"1Y|1A|1B|1C|1D|NC|VSS|NC|2A|2B|2C|2D|2Y|VDD",g:[["and",[2,3,4,5],1],["and",[9,10,11,12],13]],
+ t:["2 UND-Gatter, je 4 Eingänge","Dual 4-input AND gate"],
+ d:["Zwei CMOS-UND-Gatter mit je vier Eingängen, Pinbelegung wie beim 4012 und 4072.","Two CMOS AND gates with four inputs each, same pinout as the 4012 and 4072."],
+ u:["Freigabelogik, Erkennen eines Bitmusters.","Enable logic, detecting a bit pattern."]},
+{id:"4099",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4099B (SCHS066C)",q:"https://www.ti.com/lit/gpn/cd4099b",d:"2026-12-03"},s:"cmos",c:"reg",p:"Q7|RESET|DATA|WD|A0|A1|A2|VSS|Q0|Q1|Q2|Q3|Q4|Q5|Q6|VDD",
+ e:[["STEUERUNG§CONTROL",["A0","A1","A2","WD","RESET"],[]],["8 LATCHES",["DATA"],["Q0","Q1","Q2","Q3","Q4","Q5","Q6","Q7"]]],
+ f:{2:"Rücksetzen (high-aktiv); mit WD = 0 Demultiplexer-Betrieb§Reset (active high); with WD = 0 demultiplexer mode",
+    3:"Dateneingang§Data input",4:"Schreibsperre (Write Disable, high-aktiv)§Write disable (active high)",
+    5:"Adresseingang, Wertigkeit 1§Address input, weight 1",6:"Adresseingang, Wertigkeit 2§Address input, weight 2",7:"Adresseingang, Wertigkeit 4§Address input, weight 4"},
+ t:["8-Bit-adressierbares Latch","8-bit addressable latch"],
+ d:["Schreibt das Bit an DATA in eines von acht Latches, ausgewählt über A0–A2, solange WD (Write Disable) low ist; die übrigen behalten ihren Wert. RESET = 1 bei WD = 1 löscht alle Latches, bei WD = 0 arbeitet der Baustein als 1-aus-8-Demultiplexer. Gegenstück zum 74259.",
+    "Writes the bit on DATA into one of eight latches selected by A0–A2 while WD (write disable) is low; the others keep their value. RESET = 1 with WD = 1 clears all latches, with WD = 0 the device acts as a 1-of-8 demultiplexer. Counterpart of the 74259."],
+ u:["Ausgabeports mit wenigen Leitungen, Steuerbits, Demultiplexer.","Output ports with few wires, control bits, demultiplexers."]},
+{id:"4532",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4532B (SCHS082C)",q:"https://www.ti.com/lit/gpn/cd4532b",d:"2026-12-03"},s:"cmos",c:"dec",p:"D4|D5|D6|D7|EI|Q2|Q1|VSS|Q0|D0|D1|D2|D3|GS|EO|VDD",
+ e:[["PRIO 8 → 3",["D0","D1","D2","D3","D4","D5","D6","D7","EI"],["Q0","Q1","Q2","GS","EO"]]],
+ f:{5:"Freigabe, Eingang (high-aktiv)§Enable input (active high)",6:"Codeausgang, Wertigkeit 4§Code output, weight 4",7:"Codeausgang, Wertigkeit 2§Code output, weight 2",9:"Codeausgang, Wertigkeit 1§Code output, weight 1",14:"Gruppensignal: ein Eingang aktiv§Group select: an input is active",15:"Freigabe, Ausgang: high, wenn kein Eingang aktiv (Kaskadierung)§Enable output: high when no input is active (cascading)"},
+ t:["8-zu-3-Prioritätsencoder","8-to-3 priority encoder"],
+ d:["Gibt die Nummer des höchstwertigen aktiven Eingangs (D7 hat Vorrang) als 3-Bit-Code an Q2–Q0 aus, alle Signale high-aktiv. GS meldet einen aktiven Eingang, EO ist high, wenn EI high und kein Eingang aktiv ist. Mit EI low sind alle Ausgänge low.",
+    "Outputs the number of the highest active input (D7 has priority) as a 3-bit code on Q2–Q0, all signals active high. GS signals an active input, EO is high when EI is high and no input is active. With EI low all outputs are low."],
+ u:["Interrupt-Priorisierung, Tastaturkodierung, kaskadiert für mehr Eingänge.","Interrupt priority, keyboard encoding, cascaded for more inputs."]},
+{id:"4556",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4556B (SCHS087D)",q:"https://www.ti.com/lit/gpn/cd4556b",d:"2026-12-03"},s:"cmos",c:"dec",p:"~1E|1A|1B|~1Q0|~1Q1|~1Q2|~1Q3|VSS|~2Q3|~2Q2|~2Q1|~2Q0|2B|2A|~2E|VDD",
+ e:[["2 → 4",["1A","1B","~1E"],R(0,3,i=>"~1Q"+i)],["2 → 4",["2A","2B","~2E"],R(0,3,i=>"~2Q"+i)]],
+ f:{1:"Freigabe (low-aktiv); high = alle Ausgänge high§Enable (active low); high = all outputs high",15:"Freigabe (low-aktiv); high = alle Ausgänge high§Enable (active low); high = all outputs high"},
+ t:["2 × 1-aus-4-Dekoder, Ausgänge aktiv low","Dual 1-of-4 decoder, active-low outputs"],
+ d:["Zwei unabhängige Dekoder: Die 2-Bit-Adresse an A und B schaltet einen von vier Ausgängen low. Ist E high, bleiben alle Ausgänge high. Gegenstück zum 4555 mit high-aktiven Ausgängen.",
+    "Two independent decoders: the 2-bit address on A and B drives one of four outputs low. With E high all outputs stay high. Counterpart of the 4555 with active-high outputs."],
+ u:["Adressdekodierung, Chip-Select-Signale, Demultiplexer (Daten an E).","Address decoding, chip-select signals, demultiplexing (data on E)."]},
+{id:"4063",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments CD4063B (SCHS050C)",q:"https://www.ti.com/lit/gpn/cd4063b",d:"2026-12-03"},s:"cmos",c:"arith",p:"B3|A<Bin|A=Bin|A>Bin|A>Bout|A=Bout|A<Bout|VSS|B0|A0|B1|A1|A2|B2|A3|VDD",
+ e:[["COMP",["A0","A1","A2","A3","B0","B1","B2","B3","A<Bin","A=Bin","A>Bin"],["A<Bout","A=Bout","A>Bout"]]],
+ f:{2:"Kaskadeneingang A < B§Cascade input A < B",3:"Kaskadeneingang A = B§Cascade input A = B",4:"Kaskadeneingang A > B§Cascade input A > B",
+    5:"Ausgang A > B§Output A > B",6:"Ausgang A = B§Output A = B",7:"Ausgang A < B§Output A < B"},
+ t:["4-Bit-Größenvergleicher","4-bit magnitude comparator"],
+ d:["Vergleicht zwei 4-Bit-Zahlen und meldet A>B, A=B oder A<B. Bei Gleichheit entscheiden die Kaskadeneingänge; einzeln: A<B-Eingang low, A=B high, A>B low. Pinkompatibel zum 7485.",
+    "Compares two 4-bit numbers and signals A>B, A=B or A<B. When equal, the cascading inputs decide; stand-alone: A<B input low, A=B high, A>B low. Pin-compatible with the 7485."],
+ u:["Grenzwerterkennung, Regelungen, breitere Vergleicher (8, 12, 16 … Bit).","Limit detection, control systems, wider comparators (8, 12, 16 … bits)."]},
 // ═════════ Analog ═════════
 {id:"555",b:{d:"2026-12-03",s:"draw"},v:{n:"Texas Instruments NE555 (SLFS022K)",q:"https://www.ti.com/lit/gpn/ne555",d:"2026-12-03"},s:"analog",c:"timer",an:{VCC:[4.5,16,5],TRIG:[0,"VCC",2.5],THR:[0,"VCC",2.5],RA:[1e3,1e6,1e4,"Ω",1],RB:[1e3,1e6,1e4,"Ω",1],C:[1e-9,1e-4,1e-8,"F",1]},
  ao:{OUT:[0,"VCC"],DIS:[0,"VCC"],CTRL:[0,"VCC"],f:[1e-3,1e6,"Hz",1,"f astabil§f astable"],D:[50,100,"%",0,"Tastgrad§Duty"],tH:[1e-7,1e4,"s",1,"t high§t high"],tL:[1e-7,1e4,"s",1,"t low§t low"],tw:[1e-7,1e4,"s",1,"t mono§t mono"]},p:"GND|TRIG|OUT|~RESET|CTRL|THR|DIS|VCC",
@@ -2094,6 +2356,31 @@ const CHIPS = [
  d:["Kleinstes ESP8266-Modul von Ai-Thinker: 32-Bit-CPU bis 160 MHz, WLAN 802.11 b/g/n mit Leiterplattenantenne, 8 Mbit (1 MB) SPI-Flash, ab Werk AT-Befehle über UART (115200 Bd). Nur GPIO0, GPIO2 und die UART sind herausgeführt; Versorgung ausschließlich 3,3 V. Die Variante ESP-01S hat dieselbe Belegung mit Pull-ups an EN, RST und GPIO0 auf dem Modul.",
     "Smallest ESP8266 module from Ai-Thinker: 32-bit CPU up to 160 MHz, 802.11 b/g/n Wi-Fi with PCB antenna, 8 Mbit (1 MB) SPI flash, AT commands over UART (115200 Bd) out of the box. Only GPIO0, GPIO2 and the UART are broken out; supply 3.3 V only. The ESP-01S variant has the same pinout with pull-ups on EN, RST and GPIO0 on the module."],
  u:["WLAN-Anbindung für Mikrocontroller per AT-Befehle, kleine eigenständige IoT-Schalter und Sensoren.","Wi-Fi for microcontrollers via AT commands, small standalone IoT switches and sensors."]},
+{id:"D1 mini",s:"mod",c:"esp",pk:"Board",mcu:"ESP8266EX",usb:"L",ant:"R",
+ v:{n:"WEMOS LOLIN D1 mini V3.1.0 (Pin-Tabelle) / V4.0.0 (Pinbild, Schaltplan sch_d1_mini_v4.0.0)",q:"https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html",d:"2026-12-03"},
+ p:"3V3|D8 GPIO15 SS|D7 GPIO13 MOSI|D6 GPIO12 MISO|D5 GPIO14 SCK|D0 GPIO16|A0|~RST"
+  +"|5V|GND|D4 GPIO2 LED|D3 GPIO0|D2 GPIO4 SDA|D1 GPIO5 SCL|RX GPIO3|TX GPIO1",
+ hd:[["T",8,"J2§J2"],["B",8,"J3§J3"]],
+ f:{1:"3,3 V vom Regler (Ausgang; alle I/O arbeiten mit 3,3 V)§3.3 V from the regulator (output; all I/O run at 3.3 V)", // J2-8
+    2:"D8: GPIO15, SPI-SS; Strapping-Pin: muss beim Start Low sein (Pull-down 10 kΩ auf dem Board)§D8: GPIO15, SPI SS; strapping pin: must be low at boot (10 kΩ pull-down on the board)", // J2-7
+    3:"D7: GPIO13, SPI-MOSI§D7: GPIO13, SPI MOSI", // J2-6
+    4:"D6: GPIO12, SPI-MISO§D6: GPIO12, SPI MISO", // J2-5
+    5:"D5: GPIO14, SPI-Takt (SCK)§D5: GPIO14, SPI clock (SCK)", // J2-4
+    6:"D0: GPIO16; einfacher Ein-/Ausgang ohne Interrupt/PWM/I²C/1-Wire; für Deep-Sleep-Wecken mit RST verbinden§D0: GPIO16; plain I/O without interrupt/PWM/I²C/1-wire; connect to RST for deep-sleep wake-up", // J2-3
+    7:"Analogeingang (ADC, TOUT über Spannungsteiler), max. 3,2 V§Analogue input (ADC, TOUT via divider), max. 3.2 V", // J2-2
+    8:"Reset, low-aktiv (EXT_RSTB), Taste RESET/RST§Reset, active low (EXT_RSTB), RESET/RST button", // J2-1
+    9:"5 V von USB (V4: VBUS) bzw. Versorgungseingang 5 V für den 3,3-V-Regler§5 V from USB (V4: VBUS) or 5 V supply input for the 3.3 V regulator", // J3-8
+    10:"Masse (Aufdruck G bzw. GND)§Ground (marked G or GND)", // J3-7
+    11:"D4: GPIO2, eingebaute LED (BUILTIN_LED, low-aktiv); Strapping-Pin: muss beim Start High sein (Pull-up 10 kΩ)§D4: GPIO2, built-in LED (BUILTIN_LED, active low); strapping pin: must be high at boot (10 kΩ pull-up)", // J3-6
+    12:"D3: GPIO0; Strapping-Pin: Low beim Start = Flash-Modus (Pull-up 10 kΩ; die USB-Schaltung setzt ihn zum Hochladen automatisch)§D3: GPIO0; strapping pin: low at boot = flash mode (10 kΩ pull-up; the USB circuit drives it automatically for uploads)", // J3-5
+    13:"D2: GPIO4, I²C SDA§D2: GPIO4, I²C SDA", // J3-4
+    14:"D1: GPIO5, I²C SCL§D1: GPIO5, I²C SCL", // J3-3
+    15:"UART0-Empfang (RXD, GPIO3), am USB-Seriell-Wandler CH340§UART0 receive (RXD, GPIO3), to the CH340 USB-serial bridge", // J3-2
+    16:"UART0-Senden (TXD, GPIO1), am USB-Seriell-Wandler CH340§UART0 transmit (TXD, GPIO1), to the CH340 USB-serial bridge"}, // J3-1
+ t:["Kleines ESP8266-Board","Small ESP8266 board"],
+ d:["Sehr kleines WLAN-Board (34,2 × 25,6 mm) mit ESP8266EX und 4 MB Flash, USB-Seriell-Wandler CH340 und 3,3-V-Regler; 11 digitale I/O (Interrupt, PWM, I²C, 1-Wire außer D0) und ein Analogeingang bis 3,2 V. Aufsteckplatinen („Shields“) passen auf die beiden 8-poligen Leisten; Version 4 hat USB-C und zusätzlich einen I²C-Stecker.",
+    "Very small Wi-Fi board (34.2 × 25.6 mm) with ESP8266EX and 4 MB flash, CH340 USB-serial bridge and 3.3 V regulator; 11 digital I/O (interrupt, PWM, I²C, 1-wire except D0) and one analogue input up to 3.2 V. Shields plug onto the two 8-pin headers; version 4 has USB-C and an extra I²C connector."],
+ u:["Kompakte WLAN-Sensoren und -Aktoren, Hausautomation, Projekte mit Aufsteckplatinen.","Compact Wi-Fi sensors and actuators, home automation, projects with shields."]},
 {id:"NodeMCU",s:"mod",c:"esp",pk:"Board",mcu:"ESP-12E",usb:"L",ant:"R",
  v:{n:"NodeMCU Team NodeMCU DEVKIT V1.0 (Schaltplan NODEMCU_DEVKIT_V1.0.PDF, Pin-Map)",q:"https://github.com/nodemcu/nodemcu-devkit-v1.0",d:"2026-12-03"},
  p:"VIN|GND|~RST|EN|3V3|GND|CLK GPIO6|SD0 GPIO7|CMD GPIO11|SD1 GPIO8|SD2 GPIO9|SD3 GPIO10|RSV|RSV|A0 ADC0"
@@ -2133,31 +2420,33 @@ const CHIPS = [
  d:["Offenes Entwicklungsboard mit dem Modul ESP-12E (ESP8266, 4 MB Flash), USB-Seriell-Wandler CP2102 an Micro-USB, Regler NCP1117 für 3,3 V und Tasten RST und FLASH; die Programmierschaltung setzt Reset und GPIO0 über DTR/RTS automatisch. Die Pins heißen D0–D10 wie bei Arduino, die Logik arbeitet mit 3,3 V.",
     "Open development board with the ESP-12E module (ESP8266, 4 MB flash), CP2102 USB-serial bridge on micro-USB, NCP1117 3.3 V regulator and RST and FLASH buttons; the auto-program circuit drives reset and GPIO0 from DTR/RTS. The pins are named D0–D10 like on an Arduino, logic is 3.3 V."],
  u:["WLAN-Projekte mit NodeMCU-Lua, Arduino oder MicroPython auf dem Steckbrett.","Wi-Fi projects with NodeMCU Lua, Arduino or MicroPython on a breadboard."]},
-{id:"D1 mini",s:"mod",c:"esp",pk:"Board",mcu:"ESP8266EX",usb:"L",ant:"R",
- v:{n:"WEMOS LOLIN D1 mini V3.1.0 (Pin-Tabelle) / V4.0.0 (Pinbild, Schaltplan sch_d1_mini_v4.0.0)",q:"https://www.wemos.cc/en/latest/d1/d1_mini_3.1.0.html",d:"2026-12-03"},
- p:"3V3|D8 GPIO15 SS|D7 GPIO13 MOSI|D6 GPIO12 MISO|D5 GPIO14 SCK|D0 GPIO16|A0|~RST"
-  +"|5V|GND|D4 GPIO2 LED|D3 GPIO0|D2 GPIO4 SDA|D1 GPIO5 SCL|RX GPIO3|TX GPIO1",
- hd:[["T",8,"J2§J2"],["B",8,"J3§J3"]],
- f:{1:"3,3 V vom Regler (Ausgang; alle I/O arbeiten mit 3,3 V)§3.3 V from the regulator (output; all I/O run at 3.3 V)", // J2-8
-    2:"D8: GPIO15, SPI-SS; Strapping-Pin: muss beim Start Low sein (Pull-down 10 kΩ auf dem Board)§D8: GPIO15, SPI SS; strapping pin: must be low at boot (10 kΩ pull-down on the board)", // J2-7
-    3:"D7: GPIO13, SPI-MOSI§D7: GPIO13, SPI MOSI", // J2-6
-    4:"D6: GPIO12, SPI-MISO§D6: GPIO12, SPI MISO", // J2-5
-    5:"D5: GPIO14, SPI-Takt (SCK)§D5: GPIO14, SPI clock (SCK)", // J2-4
-    6:"D0: GPIO16; einfacher Ein-/Ausgang ohne Interrupt/PWM/I²C/1-Wire; für Deep-Sleep-Wecken mit RST verbinden§D0: GPIO16; plain I/O without interrupt/PWM/I²C/1-wire; connect to RST for deep-sleep wake-up", // J2-3
-    7:"Analogeingang (ADC, TOUT über Spannungsteiler), max. 3,2 V§Analogue input (ADC, TOUT via divider), max. 3.2 V", // J2-2
-    8:"Reset, low-aktiv (EXT_RSTB), Taste RESET/RST§Reset, active low (EXT_RSTB), RESET/RST button", // J2-1
-    9:"5 V von USB (V4: VBUS) bzw. Versorgungseingang 5 V für den 3,3-V-Regler§5 V from USB (V4: VBUS) or 5 V supply input for the 3.3 V regulator", // J3-8
-    10:"Masse (Aufdruck G bzw. GND)§Ground (marked G or GND)", // J3-7
-    11:"D4: GPIO2, eingebaute LED (BUILTIN_LED, low-aktiv); Strapping-Pin: muss beim Start High sein (Pull-up 10 kΩ)§D4: GPIO2, built-in LED (BUILTIN_LED, active low); strapping pin: must be high at boot (10 kΩ pull-up)", // J3-6
-    12:"D3: GPIO0; Strapping-Pin: Low beim Start = Flash-Modus (Pull-up 10 kΩ; die USB-Schaltung setzt ihn zum Hochladen automatisch)§D3: GPIO0; strapping pin: low at boot = flash mode (10 kΩ pull-up; the USB circuit drives it automatically for uploads)", // J3-5
-    13:"D2: GPIO4, I²C SDA§D2: GPIO4, I²C SDA", // J3-4
-    14:"D1: GPIO5, I²C SCL§D1: GPIO5, I²C SCL", // J3-3
-    15:"UART0-Empfang (RXD, GPIO3), am USB-Seriell-Wandler CH340§UART0 receive (RXD, GPIO3), to the CH340 USB-serial bridge", // J3-2
-    16:"UART0-Senden (TXD, GPIO1), am USB-Seriell-Wandler CH340§UART0 transmit (TXD, GPIO1), to the CH340 USB-serial bridge"}, // J3-1
- t:["Kleines ESP8266-Board","Small ESP8266 board"],
- d:["Sehr kleines WLAN-Board (34,2 × 25,6 mm) mit ESP8266EX und 4 MB Flash, USB-Seriell-Wandler CH340 und 3,3-V-Regler; 11 digitale I/O (Interrupt, PWM, I²C, 1-Wire außer D0) und ein Analogeingang bis 3,2 V. Aufsteckplatinen („Shields“) passen auf die beiden 8-poligen Leisten; Version 4 hat USB-C und zusätzlich einen I²C-Stecker.",
-    "Very small Wi-Fi board (34.2 × 25.6 mm) with ESP8266EX and 4 MB flash, CH340 USB-serial bridge and 3.3 V regulator; 11 digital I/O (interrupt, PWM, I²C, 1-wire except D0) and one analogue input up to 3.2 V. Shields plug onto the two 8-pin headers; version 4 has USB-C and an extra I²C connector."],
- u:["Kompakte WLAN-Sensoren und -Aktoren, Hausautomation, Projekte mit Aufsteckplatinen.","Compact Wi-Fi sensors and actuators, home automation, projects with shields."]},
+{id:"ESP32-C6-LCD-1.47",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-C6FH4",usb:"T",ant:"B",lcd:"1,47″ 172×320",
+ v:{n:"Waveshare ESP32-C6-LCD-1.47 (Schaltplan ESP32-C6-LCD-1.47_schemetics, Leiste U2, + Pinout-Bild docs.waveshare.com)",q:"https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47_schemetics.pdf",d:"2026-12-03"},
+ p:"TXD GPIO16|RXD GPIO17|GPIO13 USB_D+|GPIO12 USB_D-|GPIO23|GPIO20|GPIO19|GPIO18|GPIO9 BOOT"
+  +"|5V|GND|3V3|GPIO0|GPIO1|GPIO2|GPIO3|GPIO4 SD_CS|GPIO5 SD_MISO",
+ hd:[["L",9,"U2 Pin 9–1§U2 pins 9–1"],["R",9,"U2 Pin 10–18§U2 pins 10–18"]],
+ f:{1:"GPIO16, UART0-Senden (U0TXD, über 499 Ω); Boot-Meldungen§GPIO16, UART0 transmit (U0TXD, via 499 Ω); boot log", // U2-9
+    2:"GPIO17, UART0-Empfang (U0RXD)§GPIO17, UART0 receive (U0RXD)", // U2-8
+    3:"GPIO13 = USB D+ (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO13 = USB D+ (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-7
+    4:"GPIO12 = USB D− (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO12 = USB D− (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-6
+    5:"GPIO23§GPIO23", // U2-5
+    6:"GPIO20§GPIO20", // U2-4
+    7:"GPIO19§GPIO19", // U2-3
+    8:"GPIO18§GPIO18", // U2-2
+    9:"GPIO9, parallel zur Taste BOOT (10 kΩ Pull-up); Strapping-Pin: Low beim Start = Download-Modus§GPIO9, in parallel with the BOOT button (10 kΩ pull-up); strapping pin: low at boot = download mode", // U2-1
+    10:"5-V-Versorgung (VBUS der USB-C-Buchse, Eingang des 3,3-V-Reglers ME6217)§5 V supply (VBUS of the USB-C socket, input of the ME6217 3.3 V regulator)", // U2-10
+    11:"Masse§Ground", // U2-11
+    12:"3,3-V-Ausgang des Reglers ME6217 (max. 800 mA)§3.3 V output of the ME6217 regulator (max. 800 mA)", // U2-12
+    13:"GPIO0, ADC1_CH0, 32-kHz-Quarz (XTAL_32K_P)§GPIO0, ADC1_CH0, 32 kHz crystal (XTAL_32K_P)", // U2-13
+    14:"GPIO1, ADC1_CH1, 32-kHz-Quarz (XTAL_32K_N)§GPIO1, ADC1_CH1, 32 kHz crystal (XTAL_32K_N)", // U2-14
+    15:"GPIO2, ADC1_CH2§GPIO2, ADC1_CH2", // U2-15
+    16:"GPIO3, ADC1_CH3§GPIO3, ADC1_CH3", // U2-16
+    17:"GPIO4, ADC1_CH4, JTAG MTMS; intern auch CS der microSD-Karte; Strapping-Pin§GPIO4, ADC1_CH4, JTAG MTMS; also microSD card CS on board; strapping pin", // U2-17
+    18:"GPIO5, ADC1_CH5, JTAG MTDI; intern auch MISO der microSD-Karte; Strapping-Pin§GPIO5, ADC1_CH5, JTAG MTDI; also microSD card MISO on board; strapping pin"}, // U2-18
+ t:["ESP32-C6-Board mit 1,47″-Display von Waveshare","Waveshare ESP32-C6 board with 1.47″ display"],
+ d:["Kleines Board mit USB-C und ESP32-C6FH4 (RISC-V bis 160 MHz plus Niedrigenergie-Kern, WLAN 6, Bluetooth LE, Zigbee/Thread), 4 MB Flash im Chip, Keramikantenne, 3,3-V-Regler ME6217 und den Tasten BOOT (GPIO9) und RESET. Fest belegt sind das LCD 1,47″ 172×320 mit ST7789 (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, Hintergrundlicht GPIO22), die RGB-LED WS2812B an GPIO8 und der microSD-Halter im SPI-Modus (MOSI/SCLK gemeinsam mit dem LCD an GPIO6/7, MISO GPIO5, CS GPIO4). Die Lötreihen führen GPIO0–5, 9, 12, 13, 18–20, 23, UART0, 5V, 3V3 und GND heraus. GPIO4/5 teilt sich die Leiste mit der SD-Karte, GPIO12/13 mit USB.",
+    "Small board with USB-C and ESP32-C6FH4 (RISC-V up to 160 MHz plus a low-power core, Wi-Fi 6, Bluetooth LE, Zigbee/Thread), 4 MB in-package flash, ceramic antenna, ME6217 3.3 V regulator and BOOT (GPIO9) and RESET buttons. Hard-wired are the 1.47″ 172×320 ST7789 LCD (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, backlight GPIO22), the WS2812B RGB LED on GPIO8 and the microSD socket in SPI mode (MOSI/SCLK shared with the LCD on GPIO6/7, MISO GPIO5, CS GPIO4). The solder rows break out GPIO0–5, 9, 12, 13, 18–20, 23, UART0, 5V, 3V3 and GND. GPIO4/5 are shared with the SD card, GPIO12/13 with USB."],
+ u:["Kleine Anzeigen und Bedienoberflächen (LVGL), WLAN-6-/BLE-/Zigbee-Sensoren mit Statusanzeige.","Small displays and user interfaces (LVGL), Wi-Fi 6/BLE/Zigbee sensors with a status display."]},
 {id:"ESP32-DevKitC",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-WROOM-32E",usb:"L",ant:"R",
  v:{n:"Espressif ESP32-DevKitC V4 User Guide (esp-dev-kits, Header Block J2/J3)",q:"https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",d:"2026-12-03"},
  p:"5V|CMD GPIO11|D3 GPIO10|D2 GPIO9|GPIO13|GND|GPIO12 MTDI|GPIO14|GPIO27|GPIO26 DAC2|GPIO25 DAC1|GPIO33|GPIO32|GPIO35|GPIO34|VN GPIO39|VP GPIO36|EN|3V3"
@@ -2205,45 +2494,6 @@ const CHIPS = [
  d:["Referenzboard von Espressif mit Modul ESP32-WROOM-32E (Zweikern-Xtensa bis 240 MHz, WLAN, Bluetooth Classic und BLE, 4 MB Flash), USB-Seriell-Wandler an Micro-USB und Tasten EN (Reset) und Boot. Fast alle Modulpins liegen auf zwei 19-poligen Leisten; die sechs Flash-Pins (CLK, D0–D3, CMD) bei der USB-Buchse sind belegt. GPIO34–39 sind reine Eingänge.",
     "Espressif reference board with the ESP32-WROOM-32E module (dual-core Xtensa up to 240 MHz, Wi-Fi, Bluetooth Classic and BLE, 4 MB flash), USB-serial bridge on micro-USB and EN (reset) and Boot buttons. Almost all module pins are on two 19-pin headers; the six flash pins (CLK, D0–D3, CMD) next to the USB socket are in use. GPIO34–39 are input only."],
  u:["Entwicklung mit ESP-IDF, Arduino oder MicroPython; WLAN-/Bluetooth-Projekte auf dem Steckbrett.","Development with ESP-IDF, Arduino or MicroPython; Wi-Fi/Bluetooth projects on a breadboard."]},
-{id:"ESP32-C3-DevKitM-1",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-C3-MINI-1",usb:"L",ant:"R",
- v:{n:"Espressif ESP32-C3-DevKitM-1 User Guide (esp-dev-kits, Header Block J1/J3)",q:"https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/user_guide.html",d:"2026-12-03"},
- p:"GND|5V|5V|GND|GPIO10|GPIO1|GPIO0|GND|RST|GND|GPIO3|GPIO2|3V3|3V3|GND"
-  +"|GND|GPIO19 USB_D+|GPIO18 USB_D-|GND|GPIO4|GPIO5|GPIO6|GPIO7|GND|GPIO8 LED|GPIO9 BOOT|GND|RX GPIO20|TX GPIO21|GND",
- hd:[["T",15,"J1§J1"],["B",15,"J3§J3"]],
- f:{1:"Masse§Ground", // J1-15
-    2:"5-V-Versorgung (von USB bzw. Eingang für den 3,3-V-Regler)§5 V supply (from USB or input to the 3.3 V regulator)", // J1-14
-    3:"5-V-Versorgung (von USB bzw. Eingang für den 3,3-V-Regler)§5 V supply (from USB or input to the 3.3 V regulator)", // J1-13
-    4:"Masse§Ground", // J1-12
-    5:"GPIO10, FSPICS0§GPIO10, FSPICS0", // J1-11
-    6:"GPIO1, ADC1_CH1, 32-kHz-Quarz (XTAL_32K_N)§GPIO1, ADC1_CH1, 32 kHz crystal (XTAL_32K_N)", // J1-10
-    7:"GPIO0, ADC1_CH0, 32-kHz-Quarz (XTAL_32K_P)§GPIO0, ADC1_CH0, 32 kHz crystal (XTAL_32K_P)", // J1-9
-    8:"Masse§Ground", // J1-8
-    9:"Reset/Chip-Freigabe (CHIP_PU): High = Betrieb, Low bzw. Taste RST = Reset§Reset/chip enable (CHIP_PU): high = running, low or RST button = reset", // J1-7
-    10:"Masse§Ground", // J1-6
-    11:"GPIO3, ADC1_CH3§GPIO3, ADC1_CH3", // J1-5
-    12:"GPIO2, ADC1_CH2, FSPIQ; Strapping-Pin (Boot-Konfiguration)§GPIO2, ADC1_CH2, FSPIQ; strapping pin (boot configuration)", // J1-4
-    13:"3,3-V-Versorgung§3.3 V supply", // J1-3
-    14:"3,3-V-Versorgung§3.3 V supply", // J1-2
-    15:"Masse§Ground", // J1-1
-    16:"Masse§Ground", // J3-15
-    17:"GPIO19, USB D+ (eingebautes USB-Serial/JTAG des ESP32-C3)§GPIO19, USB D+ (built-in USB Serial/JTAG of the ESP32-C3)", // J3-14
-    18:"GPIO18, USB D− (eingebautes USB-Serial/JTAG des ESP32-C3)§GPIO18, USB D− (built-in USB Serial/JTAG of the ESP32-C3)", // J3-13
-    19:"Masse§Ground", // J3-12
-    20:"GPIO4, ADC1_CH4, FSPIHD, JTAG MTMS§GPIO4, ADC1_CH4, FSPIHD, JTAG MTMS", // J3-11
-    21:"GPIO5, ADC2_CH0, FSPIWP, JTAG MTDI§GPIO5, ADC2_CH0, FSPIWP, JTAG MTDI", // J3-10
-    22:"GPIO6, FSPICLK, JTAG MTCK§GPIO6, FSPICLK, JTAG MTCK", // J3-9
-    23:"GPIO7, FSPID, JTAG MTDO§GPIO7, FSPID, JTAG MTDO", // J3-8
-    24:"Masse§Ground", // J3-7
-    25:"GPIO8, adressierbare RGB-LED auf dem Board; Strapping-Pin (Boot-Meldungen; für den Download-Modus High)§GPIO8, addressable RGB LED on the board; strapping pin (boot log; high for download mode)", // J3-6
-    26:"GPIO9, Taste Boot; Strapping-Pin: Low beim Start = Download-Modus (Boot halten, RST drücken), sonst interner Pull-up§GPIO9, Boot button; strapping pin: low at boot = download mode (hold Boot, press RST), otherwise internal pull-up", // J3-5
-    27:"Masse§Ground", // J3-4
-    28:"GPIO20, UART0-Empfang (U0RXD), am USB-Seriell-Wandler§GPIO20, UART0 receive (U0RXD), to the USB-serial bridge", // J3-3
-    29:"GPIO21, UART0-Senden (U0TXD), am USB-Seriell-Wandler§GPIO21, UART0 transmit (U0TXD), to the USB-serial bridge", // J3-2
-    30:"Masse§Ground"}, // J3-1
- t:["ESP32-C3-Entwicklungsboard von Espressif","Espressif ESP32-C3 development board"],
- d:["Einsteigerboard von Espressif mit Modul ESP32-C3-MINI-1 (RISC-V-Einkern bis 160 MHz, WLAN, Bluetooth LE 5, 4 MB Flash im Chipgehäuse), USB-Seriell-Wandler an Micro-USB, 5-V-auf-3,3-V-Regler, RGB-LED an GPIO8 und Tasten Boot und Reset. Alle freien GPIOs liegen auf zwei 15-poligen Leisten.",
-    "Espressif entry-level board with the ESP32-C3-MINI-1 module (single-core RISC-V up to 160 MHz, Wi-Fi, Bluetooth LE 5, 4 MB flash in the chip package), USB-serial bridge on micro-USB, 5 V to 3.3 V regulator, RGB LED on GPIO8 and Boot and Reset buttons. All free GPIOs are on two 15-pin headers."],
- u:["Kostengünstige WLAN-/BLE-Projekte mit ESP-IDF, Arduino oder MicroPython.","Low-cost Wi-Fi/BLE projects with ESP-IDF, Arduino or MicroPython."]},
 {id:"ESP32-S3-LCD-1.47",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-S3R8",usb:"T",ant:"B",lcd:"1,47″ 172×320",
  v:{n:"Waveshare ESP32-S3-LCD-1.47 (Schaltplan ESP32-S3-LCD-1.47_schematic_diagram, Leiste U2, + Pinout-Bild docs.waveshare.net)",q:"https://files.waveshare.com/wiki/ESP32-S3-LCD-1.47/ESP32-S3-LCD-1.47_schematic_diagram.pdf",d:"2026-12-03"},
  p:"TXD GPIO43|RXD GPIO44|GPIO13|GPIO12|GPIO11|GPIO10|GPIO9|GPIO8|GPIO7"
@@ -2271,31 +2521,4 @@ const CHIPS = [
  d:["Board im USB-Stick-Format mit USB-A-Stecker und ESP32-S3R8 (Zweikern-Xtensa LX7 bis 240 MHz, WLAN, Bluetooth LE, 8 MB PSRAM), 16 MB Flash (W25Q128), Keramikantenne, 3,3-V-Regler ME6217 und den Tasten BOOT (GPIO0) und RST. USB läuft direkt über GPIO19/20 des Chips. Fest belegt sind das LCD 1,47″ 172×320 mit ST7789 (SPI: MOSI GPIO45, SCLK GPIO40, CS GPIO42, DC GPIO41, RST GPIO39, Hintergrundlicht GPIO48), die RGB-LED WS2812B an GPIO38 und der microSD-Halter (SDMMC 4 Bit: CLK GPIO14, CMD GPIO15, D0 GPIO16, D1 GPIO18, D2 GPIO17, D3 GPIO21). Auf zwei 9-poligen Lötreihen liegen GPIO1–13, UART0, 5V, 3V3 und GND.",
     "USB stick board with a USB-A plug and ESP32-S3R8 (dual-core Xtensa LX7 up to 240 MHz, Wi-Fi, Bluetooth LE, 8 MB PSRAM), 16 MB flash (W25Q128), ceramic antenna, ME6217 3.3 V regulator and BOOT (GPIO0) and RST buttons. USB goes directly to GPIO19/20 of the chip. Hard-wired are the 1.47″ 172×320 ST7789 LCD (SPI: MOSI GPIO45, SCLK GPIO40, CS GPIO42, DC GPIO41, RST GPIO39, backlight GPIO48), the WS2812B RGB LED on GPIO38 and the microSD socket (4-bit SDMMC: CLK GPIO14, CMD GPIO15, D0 GPIO16, D1 GPIO18, D2 GPIO17, D3 GPIO21). Two 9-pin solder rows carry GPIO1–13, UART0, 5V, 3V3 and GND."],
  u:["Kleine Anzeigen am USB-Port (Systemmonitor, Uhr, Statusanzeige), LVGL-Oberflächen, WLAN-/BLE-Gadgets.","Small displays on a USB port (system monitor, clock, status display), LVGL user interfaces, Wi-Fi/BLE gadgets."]},
-{id:"ESP32-C6-LCD-1.47",s:"mod",c:"esp",pk:"Board",mcu:"ESP32-C6FH4",usb:"T",ant:"B",lcd:"1,47″ 172×320",
- v:{n:"Waveshare ESP32-C6-LCD-1.47 (Schaltplan ESP32-C6-LCD-1.47_schemetics, Leiste U2, + Pinout-Bild docs.waveshare.com)",q:"https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47_schemetics.pdf",d:"2026-12-03"},
- p:"TXD GPIO16|RXD GPIO17|GPIO13 USB_D+|GPIO12 USB_D-|GPIO23|GPIO20|GPIO19|GPIO18|GPIO9 BOOT"
-  +"|5V|GND|3V3|GPIO0|GPIO1|GPIO2|GPIO3|GPIO4 SD_CS|GPIO5 SD_MISO",
- hd:[["L",9,"U2 Pin 9–1§U2 pins 9–1"],["R",9,"U2 Pin 10–18§U2 pins 10–18"]],
- f:{1:"GPIO16, UART0-Senden (U0TXD, über 499 Ω); Boot-Meldungen§GPIO16, UART0 transmit (U0TXD, via 499 Ω); boot log", // U2-9
-    2:"GPIO17, UART0-Empfang (U0RXD)§GPIO17, UART0 receive (U0RXD)", // U2-8
-    3:"GPIO13 = USB D+ (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO13 = USB D+ (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-7
-    4:"GPIO12 = USB D− (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO12 = USB D− (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-6
-    5:"GPIO23§GPIO23", // U2-5
-    6:"GPIO20§GPIO20", // U2-4
-    7:"GPIO19§GPIO19", // U2-3
-    8:"GPIO18§GPIO18", // U2-2
-    9:"GPIO9, parallel zur Taste BOOT (10 kΩ Pull-up); Strapping-Pin: Low beim Start = Download-Modus§GPIO9, in parallel with the BOOT button (10 kΩ pull-up); strapping pin: low at boot = download mode", // U2-1
-    10:"5-V-Versorgung (VBUS der USB-C-Buchse, Eingang des 3,3-V-Reglers ME6217)§5 V supply (VBUS of the USB-C socket, input of the ME6217 3.3 V regulator)", // U2-10
-    11:"Masse§Ground", // U2-11
-    12:"3,3-V-Ausgang des Reglers ME6217 (max. 800 mA)§3.3 V output of the ME6217 regulator (max. 800 mA)", // U2-12
-    13:"GPIO0, ADC1_CH0, 32-kHz-Quarz (XTAL_32K_P)§GPIO0, ADC1_CH0, 32 kHz crystal (XTAL_32K_P)", // U2-13
-    14:"GPIO1, ADC1_CH1, 32-kHz-Quarz (XTAL_32K_N)§GPIO1, ADC1_CH1, 32 kHz crystal (XTAL_32K_N)", // U2-14
-    15:"GPIO2, ADC1_CH2§GPIO2, ADC1_CH2", // U2-15
-    16:"GPIO3, ADC1_CH3§GPIO3, ADC1_CH3", // U2-16
-    17:"GPIO4, ADC1_CH4, JTAG MTMS; intern auch CS der microSD-Karte; Strapping-Pin§GPIO4, ADC1_CH4, JTAG MTMS; also microSD card CS on board; strapping pin", // U2-17
-    18:"GPIO5, ADC1_CH5, JTAG MTDI; intern auch MISO der microSD-Karte; Strapping-Pin§GPIO5, ADC1_CH5, JTAG MTDI; also microSD card MISO on board; strapping pin"}, // U2-18
- t:["ESP32-C6-Board mit 1,47″-Display von Waveshare","Waveshare ESP32-C6 board with 1.47″ display"],
- d:["Kleines Board mit USB-C und ESP32-C6FH4 (RISC-V bis 160 MHz plus Niedrigenergie-Kern, WLAN 6, Bluetooth LE, Zigbee/Thread), 4 MB Flash im Chip, Keramikantenne, 3,3-V-Regler ME6217 und den Tasten BOOT (GPIO9) und RESET. Fest belegt sind das LCD 1,47″ 172×320 mit ST7789 (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, Hintergrundlicht GPIO22), die RGB-LED WS2812B an GPIO8 und der microSD-Halter im SPI-Modus (MOSI/SCLK gemeinsam mit dem LCD an GPIO6/7, MISO GPIO5, CS GPIO4). Die Lötreihen führen GPIO0–5, 9, 12, 13, 18–20, 23, UART0, 5V, 3V3 und GND heraus. GPIO4/5 teilt sich die Leiste mit der SD-Karte, GPIO12/13 mit USB.",
-    "Small board with USB-C and ESP32-C6FH4 (RISC-V up to 160 MHz plus a low-power core, Wi-Fi 6, Bluetooth LE, Zigbee/Thread), 4 MB in-package flash, ceramic antenna, ME6217 3.3 V regulator and BOOT (GPIO9) and RESET buttons. Hard-wired are the 1.47″ 172×320 ST7789 LCD (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, backlight GPIO22), the WS2812B RGB LED on GPIO8 and the microSD socket in SPI mode (MOSI/SCLK shared with the LCD on GPIO6/7, MISO GPIO5, CS GPIO4). The solder rows break out GPIO0–5, 9, 12, 13, 18–20, 23, UART0, 5V, 3V3 and GND. GPIO4/5 are shared with the SD card, GPIO12/13 with USB."],
- u:["Kleine Anzeigen und Bedienoberflächen (LVGL), WLAN-6-/BLE-/Zigbee-Sensoren mit Statusanzeige.","Small displays and user interfaces (LVGL), Wi-Fi 6/BLE/Zigbee sensors with a status display."]},
 ];

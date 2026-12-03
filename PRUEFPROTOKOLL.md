@@ -329,3 +329,40 @@ Zusätzlich gibt es den Vermerk `k` (Vorabgleich mit dem Buch „CMOS 7400 ICs D
 | 2026-12-03 | 74HC4053 | TI CD74HC4053 (SCHS122O) | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
 | 2026-12-03 | 74HC4316 | TI CD74HC4316 (SCHS212E) | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
 | 2026-12-03 | 74LVC4245A | TI SN74LVC4245A (SCAS375K) | neu angelegt, Pins geprüft (Pin 23 im Pinbild „NC,VCCB“, Tabelle VCCB) | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 4022 | Texas Instruments CD4022B (SCHS027C) | neu angelegt, Pins geprüft (Anschlussbild, Funktionsbild und Logikbild) | nur Pinbild angesehen |
+| 2026-12-03 | 4026 | Texas Instruments CD4026B (SCHS031B) | neu angelegt, Pins geprüft (Anschlussbild, Funktionsbild und Logikbild) | nur Pinbild angesehen |
+| 2026-12-03 | 4033 | Texas Instruments CD4033B (SCHS031B) | neu angelegt, Pins geprüft (Anschlussbild, Funktionsbild und Logikbild) | nur Pinbild angesehen |
+| 2026-12-03 | 4018 | Texas Instruments CD4018B (SCHS028C) | neu angelegt, Pins geprüft (Anschlussbild, Funktionsbild und Logikbild) | nur Pinbild angesehen |
+| 2026-12-03 | 4025 | Texas Instruments CD4025B (SCHS015C) | neu angelegt, Pins geprüft (Anschlussbild, Funktionsbild und Logikbild) | nur Pinbild angesehen |
+| 2026-12-03 | 4068 | Texas Instruments CD4068B (SCHS053C) | neu angelegt, Pins geprüft (Anschlussbild, Funktionsbild und Logikbild) | nur Pinbild angesehen |
+| 2026-12-03 | 40174 | TI CD40174B (SCHS104C), https://www.ti.com/lit/gpn/cd40174b | neu angelegt, Pins geprüft (wie 74174) | nur Pinbild angesehen (Scan ohne Textebene: Terminal Assignment, Functional Diagram, Logikbild, Truth Table) |
+| 2026-12-03 | 40175 | TI CD40175B (SCHS105C), https://www.ti.com/lit/gpn/cd40175b | neu angelegt, Pins geprüft (wie 74175) | nur Pinbild angesehen (Scan ohne Textebene: Terminal Assignment, Function Diagram) |
+| 2026-12-03 | 40192 | TI CD40192B/CD40193B (SCHS106B), https://www.ti.com/lit/gpn/cd40192b | neu angelegt, Pins geprüft (wie 74192) | nur Pinbild angesehen (Scan ohne Textebene: Terminal Assignment, Functional Diagram, Truth Table) |
+| 2026-12-03 | 40193 | TI CD40192B/CD40193B (SCHS106B), https://www.ti.com/lit/gpn/cd40193b | neu angelegt, Pins geprüft (wie 74193) | nur Pinbild angesehen (Scan ohne Textebene: Terminal Assignment, Functional Diagram, Truth Table) |
+| 2026-12-03 | 4076 | TI CD4076B (SCHS058C), https://www.ti.com/lit/gpn/cd4076b | neu angelegt, Pins geprüft (wie 74173, G1/G2/M/N high-aktiv „disable“) | nur Pinbild angesehen (Scan ohne Textebene: Terminal Assignment, Functional Diagram, Logikbild Fig. 8, Truth Table) |
+| 2026-12-03 | 4035 | TI CD4035B (SCHS038C), https://www.ti.com/lit/gpn/cd4035b | neu angelegt, Pins geprüft | nur Pinbild angesehen (Scan ohne Textebene: Terminal Diagram S. 5, Functional Diagram, First Stage Truth Table) |
+| 2026-12-03 | 4075 | Texas Instruments CD4075B (SCHS056D), https://www.ti.com/lit/gpn/cd4075b | neu angelegt, Pins geprüft (Anschlussbild + Funktions-/Logikbild: 1,2,8→9; 3,4,5→6; 11,12,13→10) | nur Pinbild angesehen |
+| 2026-12-03 | 4082 | Texas Instruments CD4082B (SCHS057C), https://www.ti.com/lit/gpn/cd4082b | neu angelegt, Pins geprüft (2–5→1; 9–12→13; 6, 8 NC) | nur Pinbild angesehen |
+| 2026-12-03 | 4099 | Texas Instruments CD4099B (SCHS066C), https://www.ti.com/lit/gpn/cd4099b | neu angelegt, Pins geprüft, Simulation nach Tabelle „Mode Selection“ | nur Pinbild angesehen |
+| 2026-12-03 | 4532 | Texas Instruments CD4532B (SCHS082C), https://www.ti.com/lit/gpn/cd4532b | neu angelegt, Pins geprüft, Simulation nach Wahrheitstabelle | nur Pinbild angesehen |
+| 2026-12-03 | 4556 | Texas Instruments CD4556B (SCHS087D), https://www.ti.com/lit/gpn/cd4556b | neu angelegt, Pins geprüft | nur Pinbild angesehen |
+| 2026-12-03 | 4063 | Texas Instruments CD4063B (SCHS050C), https://www.ti.com/lit/gpn/cd4063b | neu angelegt, Pins geprüft, Simulation nach Wahrheitstabelle | nur Pinbild angesehen |
+| 2026-12-03 | 7425 | Texas Instruments SN7425 (SDLS082), https://www.ti.com/lit/gpn/sn7425 | neu angelegt, Pins geprüft (Logikbild: 4 UND mit G → NOR; Block ≥1 mit Strobe G) | nur Pinbild angesehen |
+| 2026-12-03 | 7426 | Texas Instruments SN74LS26 (SDLS087), https://www.ti.com/lit/gpn/sn74ls26 | neu angelegt, Pins geprüft (Pinbelegung wie 7400, NAND offener Kollektor, Ausgang bis 15 V) | nur Pinbild angesehen |
+| 2026-12-03 | 7437 | Texas Instruments SN74LS37 (SDLS103), https://www.ti.com/lit/gpn/sn74ls37 | neu angelegt, Pins geprüft (Pinbelegung wie 7400) | nur Pinbild angesehen |
+| 2026-12-03 | 7438 | Texas Instruments SN74LS38 (SDLS105), https://www.ti.com/lit/gpn/sn74ls38 | neu angelegt, Pins geprüft (Pinbelegung wie 7400, NAND-Puffer offener Kollektor) | nur Pinbild angesehen |
+| 2026-12-03 | 74279 | Texas Instruments SN74LS279A (SDLS093), https://www.ti.com/lit/gpn/sn74ls279a | neu angelegt, Pins geprüft (Latch 1 und 3 mit zwei S̄-Eingängen); Buch S. 153 stimmt überein | nur Pinbild angesehen |
+| 2026-12-03 | 74293 | Texas Instruments SN74LS293 (SDLS097), https://www.ti.com/lit/gpn/sn74ls293 | neu angelegt, Pins geprüft (Logiksymbol ÷2/÷8, Reset R0(1)·R0(2)); Buch S. 156 stimmt überein | nur Pinbild angesehen |
+| 2026-12-03 | 74378 | Texas Instruments SN74LS378 (SDLS167), https://www.ti.com/lit/gpn/sn74ls378; Vorabgleich ECA-Buch S. 176 | neu angelegt, Pins geprüft | nur Pinbild angesehen (Scan ohne Textebene; Anschlussbild, Logiksymbol und Logikbild) |
+| 2026-12-03 | 74348 | Texas Instruments SN74LS348 (SDLS161), https://www.ti.com/lit/gpn/sn74ls348 | neu angelegt, Pins geprüft | nur Pinbild angesehen (Scan ohne Textebene; Anschlussbild, Funktionstabelle, Logiksymbol und Logikbild) |
+| 2026-12-03 | 74122 | Texas Instruments SN74LS122 (SDLS043), https://www.ti.com/lit/gpn/sn74ls122 | neu angelegt, Pins geprüft | nur Pinbild angesehen (Scan ohne Textebene; Anschlussbild, Funktionstabelle, Logiksymbol und Logikbild) |
+| 2026-12-03 | 74HC4017 | Texas Instruments CD74HC4017 (SCHS200D), https://www.ti.com/lit/gpn/cd74hc4017 | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 74HC4060 | Texas Instruments CD74HC4060 (SCHS207G), https://www.ti.com/lit/gpn/cd74hc4060 | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 74HC4520 | Texas Instruments CD74HC4520 (SCHS216D), https://www.ti.com/lit/gpn/cd74hc4520 | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 74HC4015 | TI CD74HC4015 (SCHS198C) | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 74HC4016 | TI CD74HC4016 (SCHS199C) | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 74HC4514 | TI CD74HC4514 (SCHS280C) | neu angelegt, Pins geprüft; Pin 1 als „LE“ (high = transparent) trotz Überstrich im TI-Pinbild, siehe Hinweis | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 74HC4538 | TI CD74HC4538 (SCHS123E) | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 74HC4543 | TI CD74HC4543 (SCHS217B) | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | 74LV4046A | TI SN74LV4046A (SCES656E) | neu angelegt, Pins geprüft | Pin-Functions-Tabelle (Text) + Pinbild angesehen |
+| 2026-12-03 | ESP32-C3-DevKitM-1 | – | auf Wunsch entfernt | – |

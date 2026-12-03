@@ -33,12 +33,13 @@ function wired(chip,n){if(!chip.g)return false;
   return chip.g.every(([,ins,,o={}])=>{const s=new Set(ins.map(p=>pinPos(p,n).side));if(o.en)s.add(pinPos(o.en,n).side);return s.size===1})}
 // Gatter ohne Verdrahtung werden zu Funktionsblöcken
 function gatesAsBlocks(chip){const nm=pinNames(chip);
-  return chip.g.map(([t,ins,out])=>[SYM[t],ins.map(p=>nm[p-1]),[(NEG[t]?"!":"")+nm[out-1]]])}
+  // Open Collector (◇) und Tri-State (▽) als IEC-Zeichen im Titel
+  return chip.g.map(([t,ins,out,o={}])=>[SYM[t]+(o.oc?" ◇":"")+(o.tri?" ▽":""),ins.map(p=>nm[p-1]),[(NEG[t]?"!":"")+nm[out-1]]])}
 
 // ── Funktionsblöcke: Anschlüsse liegen auf der Seite ihres Pins und werden verdrahtet
 const EF=7.5, ECW=EF*MONO, EPITCH=11, ETITLE=14, EGAP=10;
 // Anschlussname im Block: Einheitennummer vorn weglassen (1CLK → CLK, ~1PRE → PRE)
-const portText=s=>s.replace(/^([~!>]*)\d(?=[A-Za-z~])/,"$1");
+const portText=s=>s.replace(/^([~!>]*)\d(?=[A-Za-zΣ~])/,"$1");
 // Pins zu einem Anschluss finden: exakt, als Namensteil ("RXD" in "P3.0 RXD"), als Bereich ("D0–D7") oder Gruppe ("P0" → P0.0 … P0.7)
 function pinMatcher(names){
   const nm=names.map(plain),tok=nm.map(s=>s.split(" "));
@@ -71,7 +72,7 @@ function prepBlocks(es,names,n){
     const side=s=>b.ports.filter(p=>p.side===s).sort((p,q)=>(p.row??99)-(q.row??99));
     b.L=side("L");b.R=side("R");
     const ml=Math.max(0,...b.L.map(p=>plain(p.txt).length)),mr=Math.max(0,...b.R.map(p=>plain(p.txt).length));
-    const ll=Math.max(0,...b.lines.map(s=>s.length));
+    const ll=Math.max(0,...b.lines.map(titleLen));
     b.w=Math.max(titleLen(b.t)*8*.62+14,(ml+mr)*ECW+(ml&&mr?16:10)+(b.ports.some(p=>p.clk)?7:0),ll*ECW+14,44);
     b.n=Math.max(b.L.length,b.R.length,b.lines.length);
     b.h=ETITLE+b.n*EPITCH+(b.n?4:3)}
@@ -149,7 +150,7 @@ function drawBlocks(g,B,x0,x1,lw,rw,yRow,y0,bh,cL,cR,s,n){
       label(gg,p.txt,x,yy,L?"start":"end",EF,"ep");
       if(p.pin)wires[sd].push({a:yRow(p.row),b:b.y+(yy-2.6)*s,pin:p.pin,end:L?ex-(p.neg?4.4*s:0):ex+EW+(p.neg?4.4*s:0),
         bus:p.bus&&p.bus.map(q=>({pin:q,y:yRow(pinPos(q,B.n).row)}))})});
-    b.lines.forEach((t,k)=>el("text",{x:w/2,y:ETITLE+k*EPITCH+8,"text-anchor":"middle",class:"ep","font-size":EF},gg).textContent=t)});
+    b.lines.forEach((t,k)=>bi(gg,t,{x:w/2,y:ETITLE+k*EPITCH+8,"text-anchor":"middle",class:"ep","font-size":EF}))});
   route(g,wires.L,x0,ex,cL,lw,1);route(g,wires.R,x1,ex+EW,cR,rw,-1);
   return EW}
 
@@ -289,6 +290,51 @@ DRAW["74121"]=Object.assign((g,x0,x1,yRow)=>{
   w(g,[[mx+mw,Y(4)],[x1,Y(4)]],10);sch.txt(g,mx+mw-4,Y(4)+3,"CX","end");
   const xr=x1-72;sch.dot(g,xr,Y(3));sch.res(g,xr,Y(3),Y(4)-4,"2k",11,9);w(g,[[xr,Y(4)-4],[xr,Y(5)],[x1,Y(5)]],9)},
   {P:40,extra:0,bw:330});
+
+// Monoflop-Kasten (IEC): Titel „1⎍“ (nicht nachtriggerbar) bzw. „⎍“ (nachtriggerbar), Anschlüsse links/rechts mit Beschriftung,
+// trig = Höhe und Seite des Triggereingangs (dynamischer Eingang ▷), neg = Negationskreis am Rand
+sch.mono=(g,x,y1,w,y2,{one=true,trig,ports=[]})=>{el("rect",{x,y:y1,width:w,height:y2-y1,class:"gate"},g);
+  const cx=x+w/2;if(one)el("text",{x:cx-6,y:y1+15,"text-anchor":"middle",class:"gsym","font-size":11},g).textContent="1";
+  el("path",{d:`M${one?cx:cx-7},${y1+14} h4 v-8 h6 v8 h4`,class:"w"},g);
+  if(trig){const L=trig.side==="L",xe=L?x:x+w;el("path",{d:`M${xe},${trig.y-4} l${L?6:-6},4 l${L?-6:6},4`,class:"w"},g)}
+  ports.forEach(p=>{const L=p.side==="L",xe=L?x:x+w;if(p.neg)el("circle",{cx:xe+(L?-2.5:2.5),cy:p.y,r:2.5,class:"bub"},g);
+    if(p.txt)sch.txt(g,L?x+4:x+w-4,p.y+3,p.txt,L?"start":"end")})};
+
+// 74423 wie „logic diagrams (positive logic) 'LS423“ im TI-Datenblatt SN74LS423 (SDLS175): je Hälfte
+// A über Treiber mit negiertem Eingang, UND mit B → dynamischer Triggereingang des nachtriggerbaren Monoflops,
+// CLR̄ negiert an R, Ausgänge Q und Q̄ (negiert), Anschlüsse RX/CX und CX
+DRAW["74423"]=Object.assign((g,x0,x1,yRow)=>{
+  const Y=yRow,w=sch.w,G=sch.gate;
+  // u = Hälfte, s = 1 (Eingänge links, Zeilen 0–3) bzw. −1 (Eingänge rechts, Zeilen 7–4)
+  for(const [u,s] of [[1,1],[2,-1]]){const E=s>0?x0:x1,X=d=>E+s*d,r=k=>Y(s>0?k:7-k);
+    const pA=s>0?1:9,pB=s>0?2:10,pR=s>0?3:11,pQn=s>0?4:12,pQ=s>0?13:5,pC=s>0?14:6,pRC=s>0?15:7;
+    const bf=G(g,"buf",X(32),[r(0)],{w:14,dir:s,inv:[r(0)]});w(g,[[E,r(0)],[X(27),r(0)]],pA);
+    const an=G(g,"and",X(66),[r(0),r(1)],{dir:s});w(g,[[bf.x,r(0)],[X(66),r(0)]],"@a"+u);w(g,[[E,r(1)],[X(66),r(1)]],pB);
+    const bx=s>0?X(110):X(190),bw=80,top=Math.min(r(0),r(3))-10,bot=Math.max(r(0),r(3))+10,near=s>0?"L":"R",far=s>0?"R":"L";
+    w(g,[[an.x,an.y],[X(110),an.y]],"@t"+u);
+    sch.mono(g,bx,top,bw,bot,{one:false,trig:{y:an.y,side:near},ports:[{y:r(2),side:near,txt:"R",neg:1},{y:r(3),side:near,txt:"~Q",neg:1},
+      {y:r(1),side:far,txt:"RX/CX"},{y:r(2),side:far,txt:"CX"},{y:r(3),side:far,txt:"Q"}]});
+    w(g,[[E,r(2)],[X(105),r(2)]],pR);w(g,[[E,r(3)],[X(105),r(3)]],pQn);
+    const F=s>0?x1:x0;for(const [k,p] of [[1,pRC],[2,pC],[3,pQ]])w(g,[[X(190),r(k)],[F,r(k)]],p)}},
+  {P:44,extra:0,bw:310});
+
+// 7451 wie „logic diagram“ im TI-Datenblatt SN74LS51 (SDLS113): zwei UND-ODER-Invertierer,
+// 1Y = ¬(1A·1B·1C + 1D·1E·1F), 2Y = ¬(2A·2B + 2C·2D); Gatter 1 (Eingänge rechts, 1A von links) zeichnet nach links
+DRAW["7451"]=Object.assign((g,x0,x1,yRow)=>{
+  const Y=yRow,w=sch.w,G=sch.gate,X=d=>x0+d,R=d=>x1-d;
+  // Gatter 2: 2A, 2B (Zeilen 1, 2) und 2C, 2D (3, 4) → NOR → 2Y (Pin 6, Zeile 5 links)
+  const a1=G(g,"and",X(34),[Y(1),Y(2)]),a2=G(g,"and",X(34),[Y(3),Y(4)]);
+  [[2,1],[3,2],[4,3],[5,4]].forEach(([p,k])=>w(g,[[x0,Y(k)],[X(34),Y(k)]],p));
+  const n2=G(g,"nor",X(80),[a1.y,a2.y]);w(g,[[a1.x,a1.y],[X(80),a1.y]],"@t21");w(g,[[a2.x,a2.y],[X(80),a2.y]],"@t22");
+  w(g,[[n2.x,n2.y],[X(124),n2.y],[X(124),Y(5)],[x0,Y(5)]],6);
+  // Gatter 1: 1A (Pin 1, oben links, über alles nach rechts), 1C, 1B (Zeilen 1, 2 rechts); 1F, 1E, 1D (Zeilen 3–5 rechts)
+  const yA=Y(0)+16;
+  const b1=G(g,"and",R(40),[yA,Y(1),Y(2)],{dir:-1}),b2=G(g,"and",R(40),[Y(3),Y(4),Y(5)],{dir:-1});
+  w(g,[[x0,Y(0)],[R(28),Y(0)],[R(28),yA],[R(40),yA]],1);
+  [[13,1],[12,2],[11,3],[10,4],[9,5]].forEach(([p,k])=>w(g,[[x1,Y(k)],[R(40),Y(k)]],p));
+  const n1=G(g,"nor",R(84),[b1.y,b2.y],{dir:-1});w(g,[[b1.x,b1.y],[R(84),b1.y]],"@t11");w(g,[[b2.x,b2.y],[R(84),b2.y]],"@t12");
+  w(g,[[n1.x,n1.y],[R(128),n1.y],[R(128),Y(6)],[x1,Y(6)]],8)},
+  {P:40,extra:0,bw:300});
 
 
 // ── Chip zeichnen; gibt das SVG zurück

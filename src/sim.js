@@ -310,13 +310,21 @@ def("7447 7448",{i:L("A,B,C,D,~LT,~RBI"),f:(I,S,Re,F,id)=>{const v=bin(I,L("A,B,
 def("4511",{i:L("A,B,C,D,LE,~LT,~BL"),f:(I,S)=>{if(!I.LE)S.v=bin(I,L("A,B,C,D"));const v=S.v||0,n=L("a,b,c,d,e,f,g");
   if(!I["~LT"])return seg({},n,8,1,false);return seg({},n,v,1,!I["~BL"]||v>9)}});
 
-def("7451",{i:L("1A,1B,1C,1D,1E,1F,2A,2B,2C,2D"),f:I=>({"1Y":I["1A"]&&I["1B"]&&I["1C"]||I["1D"]&&I["1E"]&&I["1F"]?0:1,"2Y":I["2A"]&&I["2B"]||I["2C"]&&I["2D"]?0:1})});
+// 7451: UND-ODER-Invertierer; „@t..“ = UND-Terme der Innenschaltung (DRAW["7451"])
+def("7451",{i:L("1A,1B,1C,1D,1E,1F,2A,2B,2C,2D"),f:I=>{const t11=+(I["1A"]&&I["1B"]&&I["1C"]),t12=+(I["1D"]&&I["1E"]&&I["1F"]),t21=+(I["2A"]&&I["2B"]),t22=+(I["2C"]&&I["2D"]);
+  return {"1Y":t11||t12?0:1,"2Y":t21||t22?0:1,"@t11":t11,"@t12":t12,"@t21":t21,"@t22":t22}}});
 // 74367/74368: 4 + 2 Tri-State-Treiber, Freigabe low-aktiv
 def("74367 74368",{i:L("~1OE,1A1,1A2,1A3,1A4,~2OE,2A1,2A2"),f:(I,S,R,F,id)=>{const o={},n=id==="74368";
   for(const[g,k]of[[1,4],[2,2]])for(let j=1;j<=k;j++)o[`${g}Y${j}`]=I[`~${g}OE`]?"z":(n?+!I[`${g}A${j}`]:I[`${g}A${j}`]);return o}});
 // 74241: 2 × 4 Tri-State-Treiber, 1OE low-aktiv, 2OE high-aktiv
 def("74241",{i:L("~1OE,1A1,1A2,1A3,1A4,2OE,2A1,2A2,2A3,2A4"),f:I=>{const o={};
   for(let k=1;k<=4;k++){o["1Y"+k]=I["~1OE"]?"z":I["1A"+k];o["2Y"+k]=I["2OE"]?I["2A"+k]:"z"}return o}});
+// 74540/74541: 8 Treiber, aktiv nur bei OE1 = OE2 = 0 (74540 invertierend)
+def("74540 74541",{i:L("~OE1,~OE2,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S,R,F,id)=>{const o={},en=!I["~OE1"]&&!I["~OE2"];
+  for(let k=1;k<=8;k++)o["Y"+k]=en?(id==="74540"?+!I["A"+k]:I["A"+k]):"z";return o}});
+// 74245/74645: nicht invertierender Transceiver, nur Richtung A → B simuliert (DIR = 0: B ist Eingang, hier hochohmig gezeigt)
+def("74245 74645",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
+  for(let k=1;k<=8;k++)o["B"+k]=!I["~OE"]&&I.DIR?I["A"+k]:"z";return o}});
 // 74640: invertierender Transceiver, nur Richtung A → B simuliert (DIR = 0: B ist Eingang, hier hochohmig gezeigt)
 def("74640",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
   for(let k=1;k<=8;k++)o["B"+k]=!I["~OE"]&&I.DIR?(I["A"+k]?0:1):"z";return o}});

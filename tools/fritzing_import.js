@@ -18,7 +18,9 @@ const B={
   // cid: Pin (Index in p) → Connector-Id (connectorN), wenn Namen mehrdeutig sind; pt: Rastermaß im viewBox (Grafiken mit 1000 Einheiten je Zoll: 100);
   // side: Kante der Kästchen (eine für alle Pins oder je Pin als Zeichenkette), in Zeichenlage nach der Drehung
   // 40-polige Leiste: Pin 1 innen links (ungerade Pins innere Reihe), Pin 2 außen; rot 90 → Leiste rechts, Pin 1 oben
+  // mv: Grafikelemente ganz im Bereich [x0,y0,x1,y1] um [dx,dy] verschieben (Platz für die Pinnummern neben der Leiste)
   "Raspberry Pi 3 B":{num:"pair",fzp:"core/Raspberry Pi 3.fzp",svg:"raspberry_pi_3_rev-1.2.svg",rot:90,side:"R",cid:i=>i%2?40-(i+1)/2:i/2,
+    mv:[[40,16,130,32,0,13]],
     cut:[[57,17,77,39]]},
   "Raspberry Pi Zero":{num:"pair",fzp:"core/Raspberry_Pi_Zero_1.fzp",svg:"raspberrypi_zero_1_breadboard.svg",rot:90,pt:100,side:"R",cid:i=>i,cut:[[1690,280,1930,570]]},
   "STM32 Blue Pill":{fzp:"core/STM32F103C8T6 blue mini board.fzp",svg:"STM32F103C8T6_blue_mini_2.svg",rot:90,pt:100,
@@ -37,7 +39,7 @@ const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(
       .map(q=>({id:(/\bid=["']([^"']+)/.exec(q[1])||[])[1],name:(/\bname=["']([^"']*)/.exec(q[1])||[])[1]||"",svgId:(/<breadboardView>[\s\S]*?svgId=["']([^"']+)["']/.exec(q[2])||[])[1]}));
     let svg=fs.readFileSync(path.join(FP,"svg/core/breadboard",c.svg),"utf8").replace(/<\?xml[^>]*>/,"").replace(/<!DOCTYPE[^>]*>/,"");
     await pg.setContent(`<body style="margin:0">${svg}</body>`);
-    const res=await pg.evaluate(({cons,cut,ids})=>{const s=document.querySelector("svg");s.removeAttribute("width");s.removeAttribute("height");s.style.width="1000px";
+    const res=await pg.evaluate(({cons,cut,ids,mv})=>{const s=document.querySelector("svg");s.removeAttribute("width");s.removeAttribute("height");s.style.width="1000px";
       const R=s.getBoundingClientRect(),vb=s.viewBox.baseVal,f=vb.width/R.width,box=e=>{const r=e.getBoundingClientRect();return [(r.x-R.x)*f,(r.y-R.y)*f,(r.right-R.x)*f,(r.bottom-R.y)*f]};
       const pos=cons.map(q=>{const e=q.svgId&&document.getElementById(q.svgId);if(!e)return null;const a=box(e);return [(a[0]+a[2])/2,(a[1]+a[3])/2]});
       (ids||[]).forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});
@@ -48,7 +50,9 @@ const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(
       // Logos als Bereich: alle Grafikelemente, die ganz darin liegen
       (cut||[]).forEach(([x0,y0,x1,y1])=>[...s.querySelectorAll("path,polygon,rect,circle,ellipse,text,line,polyline,image")].forEach(e=>{if(e.closest("[id*=connector]"))return;const a=box(e);
         if(a[2]-a[0]>0&&a[0]>=x0&&a[1]>=y0&&a[2]<=x1&&a[3]<=y1)e.remove()}));
-      return {vb:[vb.width,vb.height],pos,svg:s.innerHTML}},{cons,cut:c.cut,ids:c.ids});
+      (mv||[]).forEach(([x0,y0,x1,y1,dx,dy])=>[...s.querySelectorAll("path,polygon,rect,circle,ellipse,text,line,polyline,image")].forEach(e=>{if(e.closest("[id*=connector]"))return;const a=box(e);
+        if(a[2]-a[0]>0&&a[0]>=x0&&a[1]>=y0&&a[2]<=x1&&a[3]<=y1){const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("transform",`translate(${dx} ${dy})`);e.replaceWith(g);g.append(e)}}));
+      return {vb:[vb.width,vb.height],pos,svg:s.innerHTML}},{cons,cut:c.cut,ids:c.ids,mv:c.mv});
     // Zuordnung Pin → Connector
     // Zuordnung in zwei Durchgängen: erst Pins, deren erster Name einem Connector-Namen vorne entspricht, dann der Rest;
     // bei mehreren gleichnamigen Connectoren der nächste zum Nachbarpin derselben Leiste

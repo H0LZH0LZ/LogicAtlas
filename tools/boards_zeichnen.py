@@ -183,6 +183,8 @@ def lcdboard(id, top, chip):
     display(s, 10.5, o+31.0, w-21.0, 74.0, ["1.47\u2033 LCD", "172×320", chip])
     ceramic(s, w/2-8, h-6.0, 11.0, 3.4, "#DDDDDD"); led(s, w/2+12, h-6.0, "#FFFFFF", 0)
     for x in (w/2-20, w/2+20): res(s, x, h-6.0, 90)
+    for i, y in enumerate(ys):   # Bestückungsdruck: Pinnummern je Lötreihe wie in der Pinbelegung (oben 1)
+        s.text(xl+2.9, y+0.8, str(i+1), 2.2, anchor="start"); s.text(xr-2.9, y+0.8, str(i+1), 2.2, anchor="end")
     put(id, s, w, h, pins)
 # ── LILYGO T-Display (ESP32, 1,14″-LCD): Display oben, USB-C unten mittig, Tasten GPIO0 links und GPIO35 rechts, RST seitlich
 w, h = 71.4, 144.8+8

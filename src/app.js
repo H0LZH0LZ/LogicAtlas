@@ -313,7 +313,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   <div class="ld-grid"><div class="ld-pane"><svg class="ld-svg ld-pic" viewBox="0 0 240 200" role="img" aria-label="LED" tabindex="0"></svg>
    <div class="ld-sw"><button type="button" class="ld-prev" aria-label="Vorige Farbe / previous colour">‹</button><span class="ld-cn"></span><button type="button" class="ld-next" aria-label="Nächste Farbe / next colour">›</button></div>
    <p class="ld-hint">${two("Über die LED wischen oder die Pfeile antippen, um die Farbe zu wechseln.","Swipe across the LED or tap the arrows to change the colour.")}</p><svg class="ld-svg ld-sch" viewBox="0 0 300 92" role="img" aria-label="Schaltung / circuit"></svg></div>
-   <div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></div>
+   <details class="ldd ldk" open><summary>${two("Kennlinienfeld","Characteristic curves")}</summary><div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></details></div>
   <div class="ld-ctl"><label><span>${two("Versorgungsspannung","Supply voltage")}</span><b class="ld-uv"></b><input type="range" class="ld-u" min="0" max="12" step="0.1"></label>
    <label><span>${two("Vorwiderstand","Series resistor")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
   <div class="ld-msg"></div></details>
@@ -380,13 +380,16 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   rr.innerHTML=`<div>${two(`errechnet: R = (${f(U,1,"de")} V − ${f(uf,2,"de")} V) / ${It} mA = `,`calculated: R = (${f(U,1,"en")} V − ${f(uf,2,"en")} V) / ${It} mA = `)}<b>${two(f(rq,0,"de")+" Ω",f(rq,0,"en")+" Ω")}</b></div>`+
    (re?`<div>${two(`nächster ${ser}-Wert: `,`nearest ${ser} value: `)}<b>${fr(re,l)}</b>${two(` → ${f(ie,1,"de")} mA`,` → ${f(ie,1,"en")} mA`)}</div>${take(re)}`:"")}
  // Farbe wechseln: waagrecht über die LED wischen (je 30 px eine Farbe), Pfeile antippen oder Pfeiltasten
- const stepCol=d=>{col=(col+d+LED.length)%LED.length;draw()};
+ // beim Farbwechsel den Vorwiderstand für den Wunschstrom übernehmen (nächster Wert der Reglerskala bzw. Normreihe)
+ const autoR=()=>{const c=LED[col],it=It/1000,rq=(U-vd(c,it))/it;if(!(rq>0))return;
+   ri=RS.reduce((b,v,j)=>Math.abs(Math.log(v/rq))<Math.abs(Math.log(RS[b]/rq))?j:b,0);rI.value=ri};
+ const stepCol=d=>{col=(col+d+LED.length)%LED.length;autoR();draw()};
  B.querySelector(".ld-prev").onclick=()=>stepCol(-1);B.querySelector(".ld-next").onclick=()=>stepCol(1);
  let sw=null;pic.addEventListener("pointerdown",e=>{sw={x:e.clientX,id:e.pointerId}});
  pic.addEventListener("pointermove",e=>{if(!sw)return;const d=e.clientX-sw.x;if(Math.abs(d)>=30){stepCol(d<0?1:-1);sw.x=e.clientX}});
  ["pointerup","pointercancel","pointerleave"].forEach(t=>pic.addEventListener(t,()=>sw=null));
  pic.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();stepCol(e.key==="ArrowRight"?1:-1)}});
- B.querySelector(".ld-tab").onclick=e=>{const t=e.target.closest("tr[data-i]");if(t){col=+t.dataset.i;draw()}};
+ B.querySelector(".ld-tab").onclick=e=>{const t=e.target.closest("tr[data-i]");if(t){col=+t.dataset.i;autoR();draw()}};
  uI.oninput=()=>{U=+uI.value;draw()};rI.oninput=()=>{ri=+rI.value;draw()};iI.oninput=()=>{It=+iI.value;draw()};
  rr.onclick=e=>{const b=e.target.closest(".ld-take");if(b){ri=+b.dataset.r;rI.value=ri;draw()}};
  B.querySelector(".ld-ser").onchange=e=>{const R0=RS[ri];ser=e.target.value;RS=list();rI.max=RS.length-1;ri=RS.reduce((b,v,j)=>Math.abs(Math.log(v/R0))<Math.abs(Math.log(RS[b]/R0))?j:b,0);rI.value=ri;draw()};

@@ -1,0 +1,56 @@
+// Fritzing-Grafiken (Steckplatinen-Ansicht, CC BY-SA 3.0, github.com/fritzing/fritzing-parts) für die Boards übernehmen.
+// Aufruf: node tools/fritzing_import.js <Pfad zu fritzing-parts> [<Pfad zu svgo>]
+// Ergebnis: src/fz.js mit FZ[id] = {vb:[Breite,Höhe], rot, svg:"…", pins:[[x,y], …]} – pins in der Reihenfolge von p (data.js),
+// Koordinaten im viewBox der Grafik. Logos (Hersteller-, Prüf- und Funkzeichen) werden entfernt, Ids erhalten ein Präfix je Board.
+const fs=require("fs"),path=require("path");
+const {chromium}=require(process.env.PLAYWRIGHT||"playwright");
+const FP=process.argv[2],SVGO=process.argv[3]||"svgo";
+const {optimize}=require(SVGO);
+// Board: fzp, Grafik, Drehung (90 = im Uhrzeigersinn ins Hochformat), Logos per Id oder als Bereich [x0,y0,x1,y1] im viewBox,
+// map: Zuordnung Pin (Index in p) → Connector; ohne map über die Namen (nächster freier Connector gleichen Namens)
+const B={
+  "Arduino Uno":{fzp:"core/arduino_Uno_Rev3(fix).fzp",svg:"arduino_Uno_Rev3_breadboard.svg",rot:90,cut:[[104,29,183,59]]},
+  "Arduino Nano":{fzp:"core/Arduino Nano3(fix).fzp",svg:"Arduino Nano3_breadboard.svg",rot:0,skip:([x,y])=>y<15&&x>10&&x<40},   // ICSP-Leiste nicht zuordnen
+  "Arduino Pro Mini":{fzp:"core/Arduino-Pro-Mini_5v-v14.fzp",svg:"Arduino-Pro-Mini_breadboard.svg",rot:0,cut:[[9,64,19,77]]},
+  "D1 mini":{fzp:"core/WeMos-D1-mini-male-headers-above_fixed.fzp",svg:"WeMos-D1-mini-male-headers-above_breadboard.svg",rot:0,ids:["label-logo","wemos-logo","fcc-logo"]},
+  "NodeMCU":{fzp:"core/Amica_NodeMCU_DEVKIT_1.0.fzp",svg:"Amica_NodeMCU_DEVKIT_1.0_breadboard.svg",rot:0,ids:["FCC","WiFi","espressif"],
+    map:i=>i<15?30-i:i-14}};
+const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(/RESET2?/,"RST").replace(/\s*PWM/,"").split(/[\/\s]+/).filter(Boolean);
+(async()=>{
+  const data=fs.readFileSync(path.join(__dirname,"../src/data.js"),"utf8");
+  const b=await chromium.launch(),pg=await b.newPage({viewport:{width:1200,height:1200}}),out={};let k=0;
+  for(const [id,c] of Object.entries(B)){
+    const m=new RegExp(`\\{id:"${id}"[\\s\\S]*?\\bp:"([^"]*)"((?:\\s*\\+"[^"]*")*)`).exec(data);
+    const names=(m[1]+(m[2]||"").replace(/\s*\+"/g,"").replace(/"/g,"")).split("|").map(s=>s.replace(/^~/,""));
+    const x=fs.readFileSync(path.join(FP,c.fzp),"utf8");
+    const cons=[...x.matchAll(/<connector\b[^>]*?id=["']([^"']+)["'][^>]*?name=["']([^"']*)["'][\s\S]*?<\/connector>/g)]
+      .map(q=>({name:q[2],svgId:(/<breadboardView>[\s\S]*?svgId=["']([^"']+)["']/.exec(q[0])||[])[1]}));
+    let svg=fs.readFileSync(path.join(FP,"svg/core/breadboard",c.svg),"utf8").replace(/<\?xml[^>]*>/,"").replace(/<!DOCTYPE[^>]*>/,"");
+    await pg.setContent(`<body style="margin:0">${svg}</body>`);
+    const res=await pg.evaluate(({cons,cut,ids})=>{const s=document.querySelector("svg");s.removeAttribute("width");s.removeAttribute("height");s.style.width="1000px";
+      const R=s.getBoundingClientRect(),vb=s.viewBox.baseVal,f=vb.width/R.width,box=e=>{const r=e.getBoundingClientRect();return [(r.x-R.x)*f,(r.y-R.y)*f,(r.right-R.x)*f,(r.bottom-R.y)*f]};
+      const pos=cons.map(q=>{const e=q.svgId&&document.getElementById(q.svgId);if(!e)return null;const a=box(e);return [(a[0]+a[2])/2,(a[1]+a[3])/2]});
+      (ids||[]).forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});
+      // Logos als Bereich: alle Grafikelemente, die ganz darin liegen
+      (cut||[]).forEach(([x0,y0,x1,y1])=>[...s.querySelectorAll("path,polygon,rect,circle,ellipse,text,line,polyline,image")].forEach(e=>{if(e.closest("[id*=connector]"))return;const a=box(e);
+        if(a[2]-a[0]>0&&a[0]>=x0&&a[1]>=y0&&a[2]<=x1&&a[3]<=y1)e.remove()}));
+      return {vb:[vb.width,vb.height],pos,svg:s.innerHTML}},{cons,cut:c.cut,ids:c.ids});
+    // Zuordnung Pin → Connector
+    // Zuordnung in zwei Durchgängen: erst Pins, deren erster Name einem Connector-Namen vorne entspricht, dann der Rest;
+    // bei mehreren gleichnamigen Connectoren der nächste zum Nachbarpin derselben Leiste
+    const used=new Set(),pins=[],first=nm=>cons.some(q=>norm(q.name)[0]===norm(nm)[0]);
+    const order=[...names.keys()].sort((a,b)=>(first(names[b])-first(names[a]))||a-b);
+    for(const i of order){const nm=names[i];let j=-1;const prev=pins[i-1]||pins[i+1]||null;
+      if(c.map){const t=String(c.map(i));j=cons.findIndex(q=>q.name.replace(/\D/g,"")===t)}
+      else{const want=norm(nm);let best=1e9;cons.forEach((q,ci)=>{if(used.has(ci)||!res.pos[ci]||(c.skip&&c.skip(res.pos[ci])))return;const have=norm(q.name);if(!want.some(w=>have.includes(w)))return;
+        const d=(have[0]===want[0]?0:have.includes(want[0])?200:500)+(prev?Math.hypot(res.pos[ci][0]-prev[0],res.pos[ci][1]-prev[1]):0);if(d<best){best=d;j=ci}})}
+      if(j<0)throw new Error(`${id}: kein Connector für ${nm}`);used.add(j);pins[i]=res.pos[j].map(v=>+v.toFixed(2))}
+    // verkleinern, Ids mit Präfix
+    let inner=optimize(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${res.vb[0]} ${res.vb[1]}">${res.svg}</svg>`,{multipass:true,
+      plugins:[{name:"preset-default",params:{overrides:{cleanupIds:{minify:true}}}}]}).data.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
+    const P="fz"+(k++)+"-";inner=inner.replace(/id="([^"]+)"/g,`id="${P}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${P}$1)`).replace(/href="#([^"]+)"/g,`href="#${P}$1"`);
+    out[id]={vb:res.vb.map(v=>+v.toFixed(3)),rot:c.rot,pins,svg:inner};
+    console.log(id,names.length,"Pins,",inner.length,"Zeichen")}
+  await b.close();
+  fs.writeFileSync(path.join(__dirname,"../src/fz.js"),"// Erzeugt von tools/fritzing_import.js – nicht von Hand bearbeiten.\n// Board-Grafiken aus der Fritzing-Bibliothek (fritzing-parts, CC BY-SA 3.0), Logos entfernt.\nconst FZ="+JSON.stringify(out)+";\n");
+})();

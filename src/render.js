@@ -717,10 +717,28 @@ const ART={
   "ESP32-C6-LCD-1.47":[["btn",.28,.12,"BOOT"],["btn",.72,.12,"RST"],["lcd",.22,.24,.78,.8],["cer",.4,.9],["led",.68,.9,7,"RGB"]],
   "ESP32-S3-LCD-1.47":[["btn",.28,.1,"BOOT"],["btn",.72,.1,"RST"],["lcd",.22,.22,.78,.8],["cer",.4,.9],["led",.68,.9,7,"RGB"]]};
 
+// ── Boards mit Fritzing-Grafik (src/fz.js): Grafik im Maßstab der Stiftleisten (0,1″ = P), bei rot = 90 ins Hochformat gedreht;
+//    jeder Pin bekommt seine Kästchenreihe zur nächstgelegenen Platinenkante hin, Leitung vom Pin bis über die Kante
+function drawFz(chip){
+  const z=FZ[chip.id],names=pinNames(chip),s=19/7.2,[vw,vh]=z.vb,rot=z.rot===90,bw=(rot?vh:vw)*s,bh=(rot?vw:vh)*s;
+  const pos=z.pins.map(([x,y])=>rot?[(vh-y)*s,x*s]:[x*s,y*s]);
+  const side=([x,y])=>{const d={L:x,R:bw-x,T:y+3,B:bh-y+3};return Object.keys(d).reduce((a,k)=>d[k]<d[a]?k:a,"L")};   // bei Gleichstand seitlich
+  const sd=pos.map(side),need={L:8,R:8,T:8,B:8};names.forEach((nm,i)=>need[sd[i]]=Math.max(need[sd[i]],rowLen(tokens(nm))+14));
+  const W=bw+need.L+need.R,lgH=tagLegend(null,names,W,0),Hh=bh+need.T+need.B+lgH,bx=need.L,by=need.T;
+  const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg board fz",role:"img"}),g=el("g",{},svg);
+  const art=el("svg",{x:bx,y:by,width:bw,height:bh,viewBox:rot?`0 0 ${vh} ${vw}`:`0 0 ${vw} ${vh}`,overflow:"visible"},g);
+  art.innerHTML=rot?`<g transform="translate(${vh} 0) rotate(90)">${z.svg}</g>`:z.svg;
+  pos.forEach(([x,y],i)=>{const e=sd[i],hz=e==="T"||e==="B",px=bx+x,py=by+y,dist={L:x,R:bw-x,T:y,B:bh-y}[e]+10,d=e==="L"||e==="B"?-1:1;
+    const gp=el("g",{transform:`translate(${px} ${py})`+(hz?" rotate(-90)":"")},g);tagRow(gp,tokens(names[i]),d,dist,i+1);
+    el("circle",{cx:px,cy:py,r:2.4,class:"fzp","data-n":i+1},g)});
+  tagLegend(g,names,W,bh+need.T+need.B);
+  return svg}
+
 // ── Boards und Module: Draufsicht (Platine mit Bestückung nach ART, Stiftleisten, USB), jede Stiftleiste mit Kästchenreihen nach außen;
 //    breite Boards im Hochformat (90° gedreht), Seitenverhältnis wie im Original (chip.mm = [Breite, Höhe] in mm in Zeichenlage).
 //    Doppelleisten: beide Reihen nach außen beschriftet, Kästchen der inneren Reihe um eine halbe Teilung versetzt
 function drawBoard(chip){
+  if(typeof FZ!=="undefined"&&FZ[chip.id])return drawFz(chip);
   const names=pinNames(chip),P=19,P2=32,G=16,pad=16;
   let k=0,H=chip.hd.map(([sd,cnt])=>{const ix=R(k,k+cnt-1,i=>i);k+=cnt;return {sd,ix}});
   const span=e=>H.filter(h=>h.sd===e).reduce((a,h)=>a+h.ix.length,0),rot=Math.max(span("T"),span("B"))>Math.max(span("L"),span("R"));

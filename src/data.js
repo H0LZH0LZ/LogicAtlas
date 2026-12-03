@@ -23,9 +23,9 @@ const SERIES = [
   ide:"Statischer RAM, EEPROM und Bausteine am I²C-Bus.", ien:"Static RAM, EEPROM and devices on the I²C bus."},
  {id:"cpu", n:6, de:"Prozessoren und Mikrocontroller", en:"Processors and microcontrollers",
   ide:"Vom Z80 bis zum ATmega328P des Arduino Uno.", ien:"From the Z80 to the ATmega328P of the Arduino Uno."},
- {id:"mod", n:7, sep:true, de:"Weitere Bausteine und Bauformen", en:"More devices and packages",
-  ide:"Ergänzungen außerhalb der klassischen Reihen, vom Kleinen zum Großen: Spannungsregler im TO-220-, TO-92- oder SOT-223-Gehäuse, Pegelwandler zwischen 1,8, 3,3 und 5 V sowie Arduino- und ESP-Boards mit ihren Stiftleisten – jeweils in der echten Bauform gezeichnet.",
-  ien:"Additions beyond the classic families, from small to large: voltage regulators in TO-220, TO-92 or SOT-223 packages, level shifters between 1.8, 3.3 and 5 V, and Arduino and ESP boards with their pin headers – each drawn in its real package."},
+ {id:"mod", n:7, sep:true, de:"Bauelemente und Boards", en:"Components and boards",
+  ide:"Alles rund um die Logik, vom Kleinen zum Großen: Widerstände mit Farbcode-Rechner, Dioden und LEDs, Transistoren, Spannungsreferenzen und -regler, Pegelwandler sowie Arduino- und ESP-Boards – jeweils in der echten Bauform gezeichnet.",
+  ien:"Everything around the logic, from small to large: resistors with a colour-code calculator, diodes and LEDs, transistors, voltage references and regulators, level shifters, and Arduino and ESP boards – each drawn in its real package."},
 ];
 const CATS = {
  gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],

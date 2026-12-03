@@ -30,9 +30,9 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 - Diskrete Halbleiter (Baureihe `mod`, Gruppen `diode`, `bjt`, `fet`): `sym` = `npn|pnp|nmos|pmos|diode|zener|schottky`, Pinnamen sind
   Rollen (E/B/C, G/D/S, A/K), `pk` `TO-92|TO-220|SOT-223|SOT-23|TO-3|SOIC-8|DO-35|DO-41|DO-201AD|SMA`; `tr` = Datenblatt-Kennwerte
   (BJT: hfe, vbe, vsat, ic, vce · FET: vth, rds bei vgs, id, vds · Diode: vf bei if, ifmax, vr), daraus erzeugt `sim.js` Regler und Simulation.
-  Zeichner: `trSym`/`diodeSym`, `drawSot`, `drawAxial`, `drawTO3`, SOIC-8-MOSFET über `mosSO8`.
+  Zeichner: `trSym`/`diodeSym`, `drawDiode` (Dioden im Transistor-Stil: Gehäuse links, Schaltzeichen rechts), `drawTO3`, SOIC-8-MOSFET über `mosSO8`.
 - Boards: vereinfachte Platinengrafik, jede Funktion eines Pinnamens (durch Leerzeichen getrennt, z. B. "D13 SCK") als farbiges Kästchen
-  (`TAGS`/`tagRow` in `render.js`, Farben `--tg-*`); dieselben Kästchen in der Pinbelegungstabelle von Boards und Mikrocontrollern.
+  (`TAGS`/`tagRow` in `render.js`, Farben `--tg-*`; Legende als HTML-Raster `.lgd` mit drei Spalten unter dem Bild über `svg._legend`); dieselben Kästchen in der Pinbelegungstabelle von Boards und Mikrocontrollern.
   Mikrocontroller im DIP-Gehäuse färben Pins nach `PF_CLS` (`--pf-*`).
 - `g`: verdrahtete Gatter `[typ, [eingangspins], ausgangspin, {st, oc, tri, en, low}]` – nur wenn jedes Gatter
   seine Eingänge auf einer Gehäuseseite hat, sonst automatisch als Block gezeichnet.

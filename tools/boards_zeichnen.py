@@ -67,14 +67,12 @@ def button(s, x, y, w=8.4, h=6.0):   # SMD-Taster: Metallrahmen mit schwarzem St
     s.rect(x-w/2-0.8, y-h/2+0.6, 0.8, 1.6, "#AAAAAA"); s.rect(x+w/2, y-h/2+0.6, 0.8, 1.6, "#AAAAAA")
     s.rect(x-w/2-0.8, y+h/2-2.2, 0.8, 1.6, "#AAAAAA"); s.rect(x+w/2, y+h/2-2.2, 0.8, 1.6, "#AAAAAA")
     s.rect(x-w/2, y-h/2, w, h, "#DDDDDD", 0.5, "#AAAAAA"); s.circ(x, y, min(w, h)*0.3, "#333333")
-def usbc(s, x, y):   # USB-C-Buchse in Draufsicht wie bei Fritzing: Blechgehäuse mit runden Ecken, Kante an der Steckseite, Lötfahnen
+def usbc(s, x, y):   # USB-C-Buchse in reiner Draufsicht: flache Blechoberseite (Rechteck), zwei Rastfenster hinten, Lötfahnen seitlich
     w, d = 25.0, 20.0
     for o in (-1, 1):
-        s.rect(x+o*(w/2+0.6)-0.8, y+d*0.30, 1.6, 2.6, "#AAAAAA"); s.rect(x+o*(w/2+0.6)-0.8, y+d*0.72, 1.6, 2.6, "#AAAAAA")
-    s.rect(x-w/2, y, w, d, "#D9D9D9", 3.2, "#9A9A9A", 0.5)
-    s.rect(x-w/2+0.6, y+0.6, w-1.2, 2.6, "#C4C4C4", 1.6)
-    s.path(f"M{f(x-w/2+3)},{f(y+d-4.2)}h{f(w-6)}", stroke="#AAAAAA", sw=0.5)
-    for o in (-1, 1): s.rect(x+o*6.5-1.0, y+d*0.42, 2.0, 2.0, "#B0B0B0", 0.4)
+        s.rect(x+o*(w/2+0.7)-0.9, y+d*0.30, 1.8, 2.8, "#AAAAAA"); s.rect(x+o*(w/2+0.7)-0.9, y+d*0.70, 1.8, 2.8, "#AAAAAA")
+    s.rect(x-w/2, y, w, d, "#D9D9D9", 0.8, "#9A9A9A", 0.5)
+    for o in (-1, 1): s.rect(x+o*6.0-1.6, y+d-5.2, 3.2, 2.4, "#A8A8A8", 0.3)
 def usbmicro(s, x, y):   # Micro-USB, Öffnung unten (y = Vorderkante)
     w, d = 21.0, 15.0
     s.rect(x-w/2-1.4, y-d*0.6, 1.6, 3.0, "#AAAAAA"); s.rect(x+w/2-0.2, y-d*0.6, 1.6, 3.0, "#AAAAAA")
@@ -106,10 +104,11 @@ def board(w, h, col, r=3.0, y0=0):
     s = S(); s.rect(0, y0, w, h, col, r); return s
 
 OUT = {}
-def put(id, s, w, h, pins, k=None, rot=0, side=None):
+def put(id, s, w, h, pins, k=None, rot=0, side=None, ts=None):
     OUT[id] = {"vb": [round(w, 3), round(h, 3)], "rot": rot, "pins": [[round(a, 2), round(b, 2)] for a, b in pins], "svg": "".join(s.o)}
     if k: OUT[id]["k"] = k
     if side: OUT[id]["side"] = side
+    if ts: OUT[id]["ts"] = ts
 
 # ── ESP-01 (Ai-Thinker, 24,8 × 14,3 mm): Hochformat, Antenne oben, 2×4-Stiftleiste unten
 w, h = 14.3*MM, 24.8*MM
@@ -121,7 +120,7 @@ for (a, b, r) in [(6.0, 33, 90), (6.0, 40, 90), (25.5, 45.5, 0), (34.5, 45.5, 0)
 xs = [w/2-10.8, w/2-3.6, w/2+3.6, w/2+10.8]; yi, yo = h-10.8, h-3.6
 pins = [(x, yi) for x in xs]+[(x, yo) for x in xs]
 for x, y in pins: hdr(s, x, y)
-put("ESP-01", s, w, h, pins, k=26/7.2, side="B")
+put("ESP-01", s, w, h, pins, k=21/7.2, side="B", ts=0.72)
 
 # ── ESP32-C3 SuperMini (22,52 × 18 mm): USB-C oben, links GPIO5–10, 20, 21, rechts 5V, GND, 3V3, GPIO4–0
 w, h = 18*MM, 22.52*MM+6

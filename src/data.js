@@ -1372,7 +1372,7 @@ const CHIPS = [
  d:["Kleiner Audioverstärker für Lautsprecher bis etwa 1 W. Verstärkung 20, mit Kondensator zwischen den GAIN-Pins bis 200.","Small audio amplifier for speakers up to about 1 W. Gain 20, up to 200 with a capacitor between the GAIN pins."],
  u:["Mini-Lautsprecher, Radios, Gitarren-Kleinverstärker.","Small speakers, radios, practice guitar amps."]},
 {id:"LM393",s:"analog",c:"misc",p:"1OUT|1IN−|1IN+|GND|2IN+|2IN−|2OUT|V+",g:DOPG("cmp"),
- an:{"V+":[2,30,5],"1IN+":[0,"V+-1.5",2],"1IN−":[0,"V+-1.5",1.5],"2IN+":[0,"V+-1.5",1],"2IN−":[0,"V+-1.5",2.5]},
+ an:{"V+":[2,30,5],"1IN+":[0,"V+-1.5",2],"1IN−":[0,"V+-1.5",1.5],"2IN+":[0,"V+-1.5",1],"2IN−":[0,"V+-1.5",2.5]},ao:{"1OUT":[0,"V+"],"2OUT":[0,"V+"]},
  t:["2 Komparatoren","Dual comparator"],
  d:["Zwei Komparatoren mit Open-Collector-Ausgang und der Pinbelegung des LM358.","Two open-collector comparators with the pinout of the LM358."],
  u:["Lichtschranken, Grenzwertschalter.","Light barriers, threshold switches."]},

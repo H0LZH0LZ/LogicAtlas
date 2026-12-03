@@ -397,7 +397,8 @@ def("4051",{i:L("A,B,C,INH,0,1,2,3,4,5,6,7"),f:I=>({COM:I.INH?"z":I[String(I.A+2
 def("4052",{i:L("A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
 def("4053",{i:L("A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
 // LM393 (TI SLCS005AH): Komparator, Open-Collector-Ausgang mit Pull-up angenommen: high, wenn IN+ > IN−
-def("LM393",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>({"1OUT":I["1IN+"]>I["1IN−"]?1:0,"2OUT":I["2IN+"]>I["2IN−"]?1:0})});
+// Ausgang in Volt: high = V+ (über Pull-up), low = 0,11 V (VOL typ. bei 4 mA)
+def("LM393",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={};for(const u of ["1","2"])o[u+"OUT"]=I[u+"IN+"]>I[u+"IN−"]?I["V+"]:0.11;return o}});
 // LM358 (TI SLOS068AB) ohne Gegenkopplung (Leerlauf): Ausgang = Verstärkung × (IN+ − IN−), begrenzt auf 0 … V+ − 1,4 V
 def("LM358",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={},top=I["V+"]-1.4;
   for(const u of ["1","2"])o[u+"OUT"]=Math.max(0,Math.min(top,1e5*(I[u+"IN+"]-I[u+"IN−"])));return o}});
@@ -436,19 +437,22 @@ function makeSim(svg,chip,n,d){
   svg.classList.add("live");
   // Regler unter dem Schaltbild (app.js hängt svg._panel an): je Analogeingang ein Schieberegler, Analogausgänge als Anzeige
   if(Object.keys(A).length){const P=document.createElement("div");P.className="anpanel";const rows={};
-    P.innerHTML=`<p class="anh"><span data-l="de">Spannungen – Bereich nach Datenblatt</span><span data-l="en">Voltages – range per datasheet</span></p>`;
+    // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt)
+    const head=(de,en)=>{const h=document.createElement("p");h.className="anh";h.innerHTML=`<span data-l="de">${de}</span><span data-l="en">${en}</span>`;P.append(h)};
+    head("Eingänge – Balken ziehen, Bereich nach Datenblatt","Inputs – drag the bars, range per datasheet");
     for(const k in A){const r=document.createElement("label");r.className="anr";
-      r.innerHTML=`<span class="ann"></span><input type="range" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
+      r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
       r.querySelector(".ann").textContent=k;const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
       inp.addEventListener("input",()=>{val[k]=+inp.value;run()});P.append(r);rows[k]=r}
+    if(Object.keys(AO).length)head("Ausgänge","Outputs");
     for(const k in AO){const r=document.createElement("div");r.className="anr ano";
-      r.innerHTML=`<span class="ann"></span><span class="anbar"><i></i></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
+      r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
       r.querySelector(".ann").textContent=k;P.append(r);rows[k]=r}
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:lv[pin[k]];
       if(inp){inp.min=lo;inp.max=hi;inp.value=v}
-      const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span");
+      const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),pc=t==null?0:Math.max(0,Math.min(100,(t-lo)/((hi-lo)||1)*100));
       s[0].textContent=t==null?"offen":anFmt(t,"de");s[1].textContent=t==null?"open":anFmt(t,"en");
-      const b=r.querySelector(".anbar i");if(b)b.style.width=t==null?"0":Math.max(0,Math.min(100,(t-lo)/((hi-lo)||1)*100))+"%"}};
+      r.style.setProperty("--p",pc.toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
     if(nm in A){const inp=svg._panel&&[...svg._panel.querySelectorAll("input")].find(i=>i.getAttribute("aria-label")===nm);

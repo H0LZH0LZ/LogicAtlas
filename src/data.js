@@ -3262,7 +3262,7 @@ const CHIPS = [
  d:["Abwärts-Schaltregler (Buck) mit eingebautem 3-A-Schalter und 150-kHz-Oszillator; braucht außen nur Spule, Schottkydiode und Kondensatoren. Die einstellbare Version regelt FEEDBACK auf 1,23 V: VOUT = 1,23 V · (1 + R2/R1). Fest gibt es 3,3, 5 und 12 V.",
     "Step-down (buck) switching regulator with a built-in 3 A switch and 150 kHz oscillator; needs only an inductor, a Schottky diode and capacitors. The adjustable version regulates FEEDBACK to 1.23 V: VOUT = 1.23 V · (1 + R2/R1). Fixed 3.3, 5 and 12 V versions exist."],
  u:["Effiziente Versorgung aus 12–24 V, fertige Step-down-Module.","Efficient supply from 12–24 V, ready-made step-down modules."]},
-{id:"MC34063A",s:"mod",c:"vreg",b:{d:"2026-12-03",s:"block"},
+{id:"MC34063A",s:"mod",c:"vreg",pk:"DIP-8",b:{d:"2026-12-03",s:"block"},
  v:{n:"Texas Instruments MC33063A, MC34063A (SLLS636N)",q:"https://www.ti.com/lit/gpn/mc34063a",d:"2026-12-03"},
  p:"SWC|SWE|CT|GND|CII|VCC|IPK|DRC",
  e:[["SCHALTREGLER§SWITCHING REGULATOR",["VCC","IPK","CT","CII","DRC","GND"],["SWC","SWE"],["VREF 1,25 V§VREF 1.25 V","bis 100 kHz§up to 100 kHz","1,5 A Schalter§1.5 A switch"]]],

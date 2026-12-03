@@ -480,3 +480,4 @@ Zusätzlich gibt es den Vermerk `k` (Vorabgleich mit dem Buch „CMOS 7400 ICs D
 | 2026-12-03 | ESP32-C6-LCD-1.47, ESP32-S3-LCD-1.47 | Waveshare-Schaltpläne (files.waveshare.com, Leiste U2) | Pinnummern auf dem Board und in der Pinbelegung nach U2 (C6: links 9–1, rechts 10–18; S3: links 18–10, rechts 1–9) statt doppelt 1–9; Zuordnung aller 18 Pins bestätigt | Schaltplan (Bild angesehen) |
 | 2026-12-03 | Raspberry Pi Pico | Raspberry Pi Pico Datasheet (datasheets.raspberrypi.com) | Pinbelegung rechts jetzt 21–40 statt 1–20, Pin 40 VBUS … 21 GP16 bestätigt | Datenblatt (Text) |
 | 2026-12-03 | REF01, REF02 | – | Zeichnung im Stil des Kapitels: DIP-8 in Draufsicht links, Schaltzeichen mit IN/OUT/GND, TEMP und TRIM rechts | – |
+| 2026-12-03 | MC34063A | TI SLLS636N | Zeichnung im Stil der Regler: DIP-8 in Draufsicht, Kasten mit VCC/IPK/DRC links, SWC/SWE/CII rechts, CT und GND unten; Schaltbildprüfung schließt jetzt die zugeklappten Kapitel 7 und 8 ein | – |

@@ -620,9 +620,12 @@ function drawTransistor(chip,opt={}){
 const REG_ROLE={INPUT:["IN","Eingang","Input"],VIN:["IN","Eingang","Input"],OUTPUT:["OUT","Ausgang","Output"],VOUT:["OUT","Ausgang","Output"],
   GND:["GND","Masse","Ground"],ADJUST:["ADJ","Einstellung","Adjust"],FEEDBACK:["FB","Rückführung","Feedback"],"~ON/OFF":["~ON/OFF","Ein/Aus","On/off"],
   CATHODE:["K","Kathode","Cathode"],ADJ:["ADJ","Abgleich","Adjust"],FB:["FB","Rückführung","Feedback"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"],
-  TEMP:["TEMP","Temperatur","Temperature"],TRIM:["TRIM","Abgleich","Trim"]};
+  TEMP:["TEMP","Temperatur","Temperature"],TRIM:["TRIM","Abgleich","Trim"],
+  VCC:["VCC","Versorgung","Supply"],IPK:["IPK","Strommessung","Current sense"],DRC:["DRC","Treiber","Driver"],CT:["CT","Zeitglied","Timing"],
+  CII:["CII","Rückführung","Feedback"],SWC:["SWC","Schalter C","Switch C"],SWE:["SWE","Schalter E","Switch E"]};
 function drawReg(chip,opt={}){
-  const names=pinNames(chip),n=names.length,pk=chip.pk,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  // ohne IN/OUT bzw. CATHODE (z. B. MC34063A): allgemeiner Kasten nach dem Block e[0], dafür breiter
+  const names=pinNames(chip),n=names.length,pk=chip.pk,gen=!names.some(k=>/^(INPUT|VIN|CATHODE)$/.test(k)),W=gen?520:460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,role=i=>REG_ROLE[names[i]]||[names[i],names[i],names[i]];
   const name=(x,y,sz=11)=>{const t=chip.id;el("text",{x,y,"text-anchor":"middle",class:"pkt","font-size":sz},g).textContent=t};
   // Gehäuse
@@ -635,7 +638,7 @@ function drawReg(chip,opt={}){
   else if(/^(DIP|SOIC)-8$/.test(pk)){bb=null;// Draufsicht wie DIP: Pin 1–4 links von oben, 5–8 rechts von unten, Nummer und Kurzname außen
     const so=pk[0]==="S",bx0=so?72:66,bx1=so?120:126;
     el("path",{d:`M${bx0},40 H88 A8,8 0 0 0 104,40 H${bx1} V172 H${bx0} Z`,class:"pkb"},g);el("circle",{cx:bx0+9,cy:52,r:3,class:"pkd"},g);
-    el("text",{x:(bx0+bx1)/2,y:110,"text-anchor":"middle",class:"pkt","font-size":10},g).textContent=chip.id;
+    {const t=el("text",{x:(bx0+bx1)/2,y:110,"text-anchor":"middle",class:"pkt"},g);t.textContent=chip.id;t.style.fontSize=(chip.id.length>6?8.5:10)+"px"}
     for(let i=0;i<n;i++){const L=i<n/2,r=L?i:n-1-i,y=58+r*32,x=L?bx0:bx1;
       el("rect",{x:L?x-14:x,y:y-4,width:14,height:8,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
       el("text",{x:L?x-18:x+18,y:y+4,"text-anchor":L?"end":"start",class:"pnum"},g).textContent=i+1;
@@ -659,6 +662,14 @@ function drawReg(chip,opt={}){
     const rf=["REF","FB","ADJ"].find(k=>names.includes(k))||null;
     if(rf){W2([[cx-8,cy+2],[cx-110,cy+2]],pin(rf));txt(rf,cx-110,cy-5,"start")}
     else{const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:cx-130,y:cy+60,"text-anchor":"start",class:"trn"})}}
+  else if(gen){// Kasten: Titel und Kennwerte oben, Anschlüsse darunter – links Eingänge, rechts Ausgänge und Rückführung, unten Masse und Zeitglied
+    const [ti,ins=[],outs=[],sp=[]]=chip.e[0],B=["CT","GND"].filter(k=>names.includes(k)),Rr=[...outs,...ins.filter(k=>/^(CII|FB|FEEDBACK)$/.test(k))],Ll=ins.filter(k=>!B.includes(k)&&!Rr.includes(k));
+    const cx2=360,bw=110,bh=140,by=cy-66,xl=184,xr=W-4,ys=j=>by+62+j*22,inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
+    el("rect",{x:cx2-bw/2,y:by,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx2,y:by+14,"text-anchor":"middle",class:"et"});
+    sp.forEach((t,j)=>bi(g,t,{x:cx2,y:by+27+j*10,"text-anchor":"middle",class:"ep","font-size":7.5}));
+    Ll.forEach((k,j)=>{W2([[cx2-bw/2,ys(j)],[xl,ys(j)]],pin(k));inl(k,cx2-bw/2+5,ys(j)+3,"start");txt(k,xl,ys(j)-7,"start")});
+    Rr.forEach((k,j)=>{W2([[cx2+bw/2,ys(j)],[xr,ys(j)]],pin(k));inl(k,cx2+bw/2-5,ys(j)+3,"end");txt(k,xr,ys(j)-7,"end")});
+    B.forEach((k,j)=>{const x=cx2+(j?24:-24);W2([[x,by+bh],[x,cy+104]],pin(k));inl(k,x,by+bh-6,"middle");txt(k,j?x+8:x-8,cy+102,j?"start":"end")})}
   else{// Regler: Kasten mit Typ und Kennwert oben, Eingang links, Ausgang rechts, Masse/Einstellung unten
     const IN=names.find(k=>/^(INPUT|VIN)$/.test(k)),OUT=names.find(k=>/^(OUTPUT|VOUT)$/.test(k)),bot=names.find(k=>/^(GND|ADJUST)$/.test(k)),big=n>3,bw=big?84:100,bh=big?96:66,by=cy-bh/2;
     const y1=big?cy+2:cy+8,y2=cy+22,xl=cx-136,xr=W-4;

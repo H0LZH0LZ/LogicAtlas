@@ -5062,7 +5062,7 @@ function drawChip(chip,opt={}){
     if(gbW)center=Math.max(center,200)}   // mehrere Gatter-Blöcke: Platz in der Mitte für die englische Kennform-Zeichnung
   const bw=Math.max(rows<=2?130:150,Math.round(lw+rw+center+22));
   const bh=rows*P+P*.5+extra+T, M=PIN_LEN+20;
-  const mcu=chip.c==="mcu",W=bw+2*M,lgH=0,Hh=bh+16;   // Mikrocontroller: Pins nach Funktion gefärbt, Legende darunter
+  const mcu=false,W=bw+2*M,lgH=0,Hh=bh+16;   // Pins im Schaltbild nicht nach Funktion färben (Farbe zeigt in der Simulation den Pegel); Funktionskästchen nur in der Pinbelegung
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"});
   const g=el("g",{},svg);
   const x0=M,x1=M+bw,y0=8,yRow=r=>y0+T+P*.75+r*P;

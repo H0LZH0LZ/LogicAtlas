@@ -33,7 +33,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
   Zeichner: `trSym`/`diodeSym`, `drawDiode` (Dioden im Transistor-Stil: Gehäuse links, Schaltzeichen rechts), `drawTO3`, SOIC-8-MOSFET über `mosSO8`.
 - Boards: vereinfachte Platinengrafik, jede Funktion eines Pinnamens (durch Leerzeichen getrennt, z. B. "D13 SCK") als farbiges Kästchen
   (`TAGS`/`tagRow` in `render.js`, Farben `--tg-*`; Legende als HTML-Raster `.lgd` mit drei Spalten unter dem Bild über `svg._legend`); dieselben Kästchen in der Pinbelegungstabelle von Boards und Mikrocontrollern.
-  Mikrocontroller im DIP-Gehäuse färben Pins nach `PF_CLS` (`--pf-*`).
+  Mikrocontroller im DIP-Gehäuse: Schaltbild ohne Funktionsfarben (Farbe zeigt sonst den Pegel), Funktionskästchen nur in der Pinbelegung.
 - `g`: verdrahtete Gatter `[typ, [eingangspins], ausgangspin, {st, oc, tri, en, low}]` – nur wenn jedes Gatter
   seine Eingänge auf einer Gehäuseseite hat, sonst automatisch als Block gezeichnet.
 - `e`: Funktionsblöcke `[titel "de§en", [eingänge], [ausgänge], [textzeilen]]`. Anschlussnamen = Pinnamen,

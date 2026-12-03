@@ -6462,7 +6462,22 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
 // KTY81/210 (NXP): R = R25 · (1 + 7,88·10⁻³ · ΔT + 1,937·10⁻⁵ · ΔT²), ΔT = T − 25 °C (Näherung, stimmt mit der Datenblatt-Tabelle von −40 bis 100 °C auf etwa 1 % überein)
 // LDR (Advanced Photonix PDV-P8001): R = R10 · (E/10 lx)^−0,6 mit R10 ≈ 6 kΩ (Datenblatt 3–11 kΩ), Dunkelwiderstand ≥ 0,2 MΩ
 {const RS={"NTCLE100E3103":t=>1e4*Math.exp(3977*(1/(t+273.15)-1/298.15)),"KTY81-210":t=>2000*(1+7.88e-3*(t-25)+1.937e-5*(t-25)**2),"PDV-P8001":e=>6e3*Math.pow(e/10,-0.6)};
- def("NTCLE100E3103 KTY81-210 PDV-P8001",{i:["U","X","RV"],f:(I,S,R,F,id)=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}}})}
+ // Kennlinie R(T) bzw. R(E): Widerstand logarithmisch (Dekaden), Temperatur linear, Beleuchtungsstärke logarithmisch; Punkt = Arbeitspunkt
+ const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,fm=v=>v>=1e6?+(v/1e6).toPrecision(2)+"M":v>=1e3?+(v/1e3).toPrecision(2)+"k":String(+v.toPrecision(2));
+ const chart=id=>(el,val,out)=>{const ldr=id==="PDV-P8001",x0=ldr?0.1:id==="KTY81-210"?-55:-40,x1=ldr?1e4:id==="KTY81-210"?150:125,L=Math.log10;
+   const xs=[...Array(81)].map((_,k)=>ldr?10**(L(x0)+(L(x1)-L(x0))*k/80):x0+(x1-x0)*k/80),rs=xs.map(RS[id]);
+   // KTY81 (fast linear) mit linearer Widerstandsachse, NTC und LDR logarithmisch
+   const lin=id==="KTY81-210",lo=lin?0:Math.floor(L(Math.min(...rs))),hi=lin?5000:Math.ceil(L(Math.max(...rs)));
+   const X=v=>40+250*(ldr?(L(v)-L(x0))/(L(x1)-L(x0)):(v-x0)/(x1-x0)),Y=r=>200-180*(lin?r/hi:(L(r)-lo)/(hi-lo||1));
+   let h="";for(const r of lin?[0,1000,2000,3000,4000,5000]:[...Array(hi-lo+1)].map((_,k)=>10**(lo+k)))h+=`<line class="ld-grid" x1="40" y1="${Y(r)}" x2="290" y2="${Y(r)}"/><text class="ld-ax" x="34" y="${Y(r)+3}" text-anchor="end">${fm(r)}</text>`;
+   const tk=ldr?[0.1,1,10,100,1e3,1e4]:lin?[-50,0,50,100,150]:[-25,0,25,50,75,100,125];
+   for(const v of tk)h+=`<line class="ld-grid" x1="${X(v)}" y1="20" x2="${X(v)}" y2="200"/><text class="ld-ax" x="${X(v)}" y="213" text-anchor="middle">${T((v>=1e3?fm(v):String(v)).replace(".",","),v>=1e3?fm(v):String(v))}</text>`;
+   h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${ldr?T("E in lx","E in lx"):T("ϑ in °C","ϑ in °C")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">R in Ω</text>`;
+   h+=`<path class="ld-crv on dcrv" d="${xs.map((v,k)=>(k?"L":"M")+X(v).toFixed(1)+","+Y(rs[k]).toFixed(1)).join(" ")}"/>`;
+   const xp=val.X,rp=out.R;if(rp>0)h+=`<line class="ld-op" x1="${X(xp)}" y1="${Y(rp)}" x2="${X(xp)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(rp)}" x2="${X(xp)}" y2="${Y(rp)}"/><circle class="ld-pt" cx="${X(xp)}" cy="${Y(rp)}" r="4.5"/>`;
+   el.innerHTML=h};
+ for(const id of ["NTCLE100E3103","KTY81-210","PDV-P8001"])def(id,{i:["U","X","RV"],chartTitle:id==="PDV-P8001"?["Kennlinie R(E)","Characteristic R(E)"]:["Kennlinie R(ϑ)","Characteristic R(ϑ)"],chart:chart(id),
+   f:I=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}}})}
 // ───────────── Pinfunktionen für die Tabelle „Pinbelegung“ ─────────────
 // Reihenfolge: 1. c.f {Pinnummer: "de§en"} in data.js, 2. PF_CHIP[id][Pinname] (Sonderfälle),
 // 3. Versorgung, 4. Gatter aus g, 5. Regeln je Funktionsgruppe, 6. Wörterbuch der Signalnamen.

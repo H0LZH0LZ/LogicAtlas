@@ -40,7 +40,7 @@ const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(
       .map(q=>({id:(/\bid=["']([^"']+)/.exec(q[1])||[])[1],name:(/\bname=["']([^"']*)/.exec(q[1])||[])[1]||"",svgId:(/<breadboardView>[\s\S]*?svgId=["']([^"']+)["']/.exec(q[2])||[])[1]}));
     let svg=fs.readFileSync(path.join(FP,"svg/core/breadboard",c.svg),"utf8").replace(/<\?xml[^>]*>/,"").replace(/<!DOCTYPE[^>]*>/,"");
     await pg.setContent(`<body style="margin:0">${svg}</body>`);
-    const res=await pg.evaluate(({cons,cut,ids,mv,segs})=>{const s=document.querySelector("svg");s.removeAttribute("width");s.removeAttribute("height");s.style.width="1000px";
+    const res=await pg.evaluate(({cons,cut,ids,mv,segs})=>{const segc={};const s=document.querySelector("svg");s.removeAttribute("width");s.removeAttribute("height");s.style.width="1000px";
       const R=s.getBoundingClientRect(),vb=s.viewBox.baseVal,f=vb.width/R.width,box=e=>{const r=e.getBoundingClientRect();return [(r.x-R.x)*f,(r.y-R.y)*f,(r.right-R.x)*f,(r.bottom-R.y)*f]};
       const pos=cons.map(q=>{const e=q.svgId&&document.getElementById(q.svgId);if(!e)return null;const a=box(e);return [(a[0]+a[2])/2,(a[1]+a[3])/2]});
       (ids||[]).forEach(i=>{const e=document.getElementById(i);if(e)e.remove()});
@@ -52,10 +52,11 @@ const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(
       (cut||[]).forEach(([x0,y0,x1,y1])=>[...s.querySelectorAll("path,polygon,rect,circle,ellipse,text,line,polyline,image")].forEach(e=>{if(e.closest("[id*=connector]"))return;const a=box(e);
         if(a[2]-a[0]>0&&a[0]>=x0&&a[1]>=y0&&a[2]<=x1&&a[3]<=y1)e.remove()}));
       if(segs){const el=[...s.querySelectorAll("[fill='#FF034B'],[fill='#ff034b']")].flatMap(e=>e.tagName==="g"?[...e.children]:[e]);
-        if(el.length!==segs.length)throw new Error("Segmente: "+el.length);el.forEach((e,i)=>{e.setAttribute("data-seg",segs[i]);if(!e.getAttribute("fill"))e.setAttribute("fill","#FF034B")})}
+        if(el.length!==segs.length)throw new Error("Segmente: "+el.length);el.forEach((e,i)=>{e.setAttribute("data-seg",segs[i]);if(!e.getAttribute("fill"))e.setAttribute("fill","#FF034B");
+          const a=box(e);segc[segs[i]]=[+((a[0]+a[2])/2).toFixed(2),+((a[1]+a[3])/2).toFixed(2)]})}
       (mv||[]).forEach(([x0,y0,x1,y1,dx,dy])=>[...s.querySelectorAll("path,polygon,rect,circle,ellipse,text,line,polyline,image")].forEach(e=>{if(e.closest("[id*=connector]"))return;const a=box(e);
         if(a[2]-a[0]>0&&a[0]>=x0&&a[1]>=y0&&a[2]<=x1&&a[3]<=y1){const g=document.createElementNS("http://www.w3.org/2000/svg","g");g.setAttribute("transform",`translate(${dx} ${dy})`);e.replaceWith(g);g.append(e)}}));
-      return {vb:[vb.width,vb.height],pos,svg:s.innerHTML}},{cons,cut:c.cut,ids:c.ids,mv:c.mv,segs:c.segs});
+      return {vb:[vb.width,vb.height],pos,svg:s.innerHTML,segc}},{cons,cut:c.cut,ids:c.ids,mv:c.mv,segs:c.segs});
     // Zuordnung Pin → Connector
     // Zuordnung in zwei Durchgängen: erst Pins, deren erster Name einem Connector-Namen vorne entspricht, dann der Rest;
     // bei mehreren gleichnamigen Connectoren der nächste zum Nachbarpin derselben Leiste
@@ -71,7 +72,7 @@ const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(
     let inner=optimize(`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 ${res.vb[0]} ${res.vb[1]}">${res.svg}</svg>`,{multipass:true,
       plugins:[{name:"preset-default",params:{overrides:{cleanupIds:{minify:true}}}}]}).data.replace(/^<svg[^>]*>/,"").replace(/<\/svg>$/,"");
     const P="fz"+(k++)+"-";inner=inner.replace(/id="([^"]+)"/g,`id="${P}$1"`).replace(/url\(#([^)]+)\)/g,`url(#${P}$1)`).replace(/href="#([^"]+)"/g,`href="#${P}$1"`);
-    out[id]={vb:res.vb.map(v=>+v.toFixed(3)),rot:c.rot,pins,svg:inner};if(c.pt)out[id].pt=c.pt;if(c.side)out[id].side=c.side;if(c.num)out[id].num=c.num;
+    out[id]={vb:res.vb.map(v=>+v.toFixed(3)),rot:c.rot,pins,svg:inner};if(c.pt)out[id].pt=c.pt;if(c.side)out[id].side=c.side;if(c.num)out[id].num=c.num;if(c.segs)out[id].segc=res.segc;
     console.log(id,names.length,"Pins,",inner.length,"Zeichen")}
   await b.close();
   fs.writeFileSync(path.join(__dirname,"../src/fz.js"),"// Erzeugt von tools/fritzing_import.js – nicht von Hand bearbeiten.\n// Board-Grafiken aus der Fritzing-Bibliothek (fritzing-parts, CC BY-SA 3.0), Logos entfernt.\nconst FZ="+JSON.stringify(out)+";\n");

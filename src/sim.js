@@ -917,7 +917,7 @@ const anRes=(x,val)=>{if(typeof x==="number")return x;const m=/^(.+?)([+-]\d+(?:
 const SI={"-12":"p","-9":"n","-6":"µ","-3":"m","0":"","3":"k","6":"M"};
 const anFmt=(v,l,u="V")=>{const d=x=>x.replace(".",l==="de"?",":".");
   if(/^(Hz|Ω|F|s)$/.test(u)){if(!v)return "0 "+u;const e=Math.max(-12,Math.min(6,Math.floor(Math.log10(Math.abs(v))/3)*3));return d(String(+(v/10**e).toPrecision(3)))+" "+SI[e]+u}
-  if(u==="#")return String(Math.round(v));   // Zahl ohne Einheit (Ziffer, 0/1)
+  if(u==="#")return String(Math.round(v));if(u==="an/aus")return v?(l==="de"?"an":"on"):(l==="de"?"aus":"off");   // Zahl ohne Einheit (Ziffer, 0/1)
   if(u==="lx")return d(String(+v.toPrecision(v<10?2:3)))+" lx";if(u==="°C")return d(v.toFixed(0))+" °C";
   if(u==="%"||u==="mV")return d(Math.abs(v)<10?v.toFixed(1):v.toFixed(0))+" "+u;
   return d(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+" "+u};
@@ -966,17 +966,20 @@ function makeSim(svg,chip,n,d){
       const [de,en]=u==="~"?["Versorgung","Supply"]:u==="#"?["Beschaltung und Kennwerte","Components and parameters"]:u===""?(us.filter(x=>x!=="~"&&x!=="#").length>1?["Gemeinsam","Common"]:["Signale","Signals"]):[`${word[0]} ${u}`,`${word[1]} ${u}`];
       g.innerHTML=`<p class="anh"><span data-l="de">${de}</span><span data-l="en">${en}</span></p>`;cols.append(g);grp[u]=g}
     for(const k in A){const r=document.createElement("label");r.className="anr";
-      r.innerHTML=`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
+      // Einheit "an/aus": Schalter statt Balken (Wert 0 oder 1)
+      const sw=A[k][3]==="an/aus";
+      r.innerHTML=sw?`<span class="ann"></span><input type="checkbox" class="answ"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`:`<span class="ann"></span><input type="range" class="anbar" step="0.05"><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
       const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);if(nwc>12)r.querySelector(".ann").classList.add("wrap");
       const inp=r.querySelector("input");inp.setAttribute("aria-label",k);
       // logarithmische Balken (Bauteilwerte, Frequenzen): Regler läuft über log10
-      inp.addEventListener("input",()=>{val[k]=anSpec(A,AO,k).log?+(10**+inp.value).toPrecision(3):+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
+      if(sw)inp.addEventListener("change",()=>{val[k]=inp.checked?1:0;run()});
+      else inp.addEventListener("input",()=>{val[k]=anSpec(A,AO,k).log?+(10**+inp.value).toPrecision(3):+inp.value;run()});grp[unit(k)].append(r);rows[k]=r}
     for(const k in AO){if(AO[k][5])continue;   // ao[k][5] = nur Leitungsfarbe, keine Zeile (z. B. feste Pinspannungen)
       const r=document.createElement("div");r.className="anr ano";
       r.innerHTML=`<span class="ann"></span><span class="anbar"></span><span class="anv"><span data-l="de"></span><span data-l="en"></span></span>`;
       const nl=labOf(k);r.querySelector(".ann").innerHTML=`<span data-l="de"></span><span data-l="en"></span>`;r.querySelectorAll(".ann span").forEach((x,i)=>x.textContent=nl[i]);if(nwc>12)r.querySelector(".ann").classList.add("wrap");grp[unit(k)].append(r);rows[k]=r}
     ui=()=>{for(const k in rows){const r=rows[k],[lo,hi]=rng(k),inp=r.querySelector("input"),v=k in A?val[k]:pin[k]?lv[pin[k]]:outv[k],sp=anSpec(A,AO,k),L=x=>Math.log10(x);
-      if(inp){if(sp.log){inp.step=0.01;inp.min=L(lo);inp.max=L(hi);inp.value=L(v)}else{inp.min=lo;inp.max=hi;inp.value=v}}
+      if(inp&&inp.type==="checkbox")inp.checked=!!v;else if(inp){if(sp.log){inp.step=0.01;inp.min=L(lo);inp.max=L(hi);inp.value=L(v)}else{inp.min=lo;inp.max=hi;inp.value=v}}
       const t=typeof v==="number"?v:null,s=r.querySelectorAll(".anv span"),f=x=>Math.max(0,Math.min(100,sp.log?(L(Math.max(x,1e-30))-L(lo))/((L(hi)-L(lo))||1)*100:(x-lo)/((hi-lo)||1)*100));
       // Füllung ab 0 V: positive Werte nach rechts, negative nach links (Bereiche nur unter 0 füllen von rechts)
       const z=sp.log?0:f(0),pc=t==null?0:f(t);

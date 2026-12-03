@@ -909,6 +909,8 @@ function drawFz(chip){
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg board fz",role:"img"}),g=el("g",{},svg);
   const art=el("svg",{x:bx,y:by,width:bw,height:bh,viewBox:rot?`0 0 ${vh} ${vw}`:`0 0 ${vw} ${vh}`,overflow:"visible"},g);
   art.innerHTML=rot?`<g transform="translate(${vh} 0) rotate(90)">${z.svg}</g>`:z.svg;
+  // 7-Segment-Anzeige: Segmentbuchstaben klein in Schwarz auf die Segmente (Mittelpunkte aus dem Import, z.segc)
+  if(z.segc&&!rot)for(const [k,[cx,cy]] of Object.entries(z.segc))el("text",{x:cx,y:cy+1.1,"text-anchor":"middle",class:"segl"},art).textContent=k.toLowerCase();
   pos.forEach(([x,y],i)=>{const e=sd[i],hz=e==="T"||e==="B",px=bx+x,py=by+y,dist={L:x,R:bw-x,T:y,B:bh-y}[e]+10+(inner[i]?outMax[e]+8:0),d=e==="L"||e==="B"?-1:1;
     const gp=el("g",{transform:`translate(${px} ${py})`+(hz?" rotate(-90)":"")+(ts!==1?` scale(${ts})`:"")},g);tagRow(gp,tokens(names[i]),d,dist/ts,i+1,inner[i]?Q/2/ts:0);
     el("circle",{cx:px,cy:py,r:2.4,class:"fzp","data-n":i+1},g)});

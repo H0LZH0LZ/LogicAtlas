@@ -120,6 +120,11 @@ for (a, b, r) in [(6.0, 33, 90), (6.0, 40, 90), (25.5, 45.5, 0), (34.5, 45.5, 0)
 xs = [w/2-10.8, w/2-3.6, w/2+3.6, w/2+10.8]; yi, yo = h-10.8, h-3.6
 pins = [(x, yi) for x in xs]+[(x, yo) for x in xs]
 for x, y in pins: hdr(s, x, y)
+# Bestückungsdruck: Typ unter der Antenne, Pinnamen über der Leiste (obere Zeile = äußere Reihe, untere Zeile = innere Reihe)
+s.text(w/2, 20.6, "ESP-01", 2.6); s.text(5.2, 30.0, "PWR", 1.6); s.text(35.0, 30.0, "LINK", 1.6)
+for x, t in zip(xs, ["TX", "EN", "RST", "3V3"]): s.text(x, yi-8.2, t, 1.9)
+for x, t in zip(xs, ["GND", "IO2", "IO0", "RX"]): s.text(x, yi-5.0, t, 1.9)
+s.path(f"M2.6,{f(yi-11.2)}H{f(w-2.6)}", stroke="#FFFFFF", sw=0.25)
 put("ESP-01", s, w, h, pins, k=21/7.2, side="B", ts=0.72)
 
 # ── ESP32-C3 SuperMini (22,52 × 18 mm): USB-C oben, links GPIO5–10, 20, 21, rechts 5V, GND, 3V3, GPIO4–0

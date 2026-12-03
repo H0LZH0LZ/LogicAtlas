@@ -589,7 +589,7 @@ function drawTransistor(chip,opt={}){
 //    (TL431, LM4040) als Z-Dioden-artiges Zeichen mit Kathode oben, Anode unten und Referenzeingang von links
 const REG_ROLE={INPUT:["IN","Eingang","Input"],VIN:["IN","Eingang","Input"],OUTPUT:["OUT","Ausgang","Output"],VOUT:["OUT","Ausgang","Output"],
   GND:["GND","Masse","Ground"],ADJUST:["ADJ","Einstellung","Adjust"],FEEDBACK:["FB","Rückführung","Feedback"],"~ON/OFF":["~ON/OFF","Ein/Aus","On/off"],
-  CATHODE:["K","Kathode","Cathode"],ADJ:["ADJ","Abgleich","Adjust"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"]};
+  CATHODE:["K","Kathode","Cathode"],ADJ:["ADJ","Abgleich","Adjust"],FB:["FB","Rückführung","Feedback"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"]};
 function drawReg(chip,opt={}){
   const names=pinNames(chip),n=names.length,pk=chip.pk,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,role=i=>REG_ROLE[names[i]]||[names[i],names[i],names[i]];
@@ -598,12 +598,15 @@ function drawReg(chip,opt={}){
   const x0=110,pitch=pk==="TO-220-5"?14:pk==="TO-92"?18:pk==="SOT-223"?24:18,xs=i=>x0+(i-(n-1)/2)*pitch,fx=i=>x0+(i-(n-1)/2)*(pk==="TO-220-5"?30:58);
   let bb;
   if(pk==="TO-92"){el("path",{d:"M78,112 V54 Q78,44 88,44 H132 Q142,44 142,54 V112 Z",class:"pkb"},g);el("line",{x1:78,y1:52,x2:142,y2:52,class:"pke"},g);name(110,84,10);bb=112}
+  else if(pk==="SOT-23"){bb=null;el("rect",{x:66,y:74,width:88,height:52,rx:3,class:"pkb"},g);name(110,104,10);el("circle",{cx:76,cy:116,r:2.6,class:"pkd"},g);
+    [[84,126,84,146],[136,126,136,146],[110,74,110,54]].forEach(([a,b,c,d],i)=>{el("rect",{x:a-5,y:Math.min(b,d),width:10,height:20,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+      const ly=i<2?164:31;el("text",{x:a,y:ly,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,role(i)[0],a,ly+13,"middle",10,"trl")})}
   else if(pk==="SOT-223"){el("rect",{x:94,y:48,width:32,height:24,class:"tab"},g);el("rect",{x:64,y:70,width:92,height:42,rx:2,class:"pkb"},g);name(110,96,10);bb=112;
     if(chip.tab)bi(g,`Fahne = ${role(names.indexOf(chip.tab))[0]}§Tab = ${role(names.indexOf(chip.tab))[0]}`,{x:110,y:44,class:"tabt","text-anchor":"middle"})}
   else{el("rect",{x:75,y:14,width:70,height:50,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g);el("rect",{x:73,y:60,width:74,height:64,rx:2,class:"pkb"},g);
     name(110,96,pk==="TO-220-5"?10:11);bb=124;
     if(chip.tab){const r=role(names.indexOf(chip.tab));bi(g,`Fahne = ${r[0]}§Tab = ${r[0]}`,{x:110,y:56,class:"tabt","text-anchor":"middle"})}}
-  for(let i=0;i<n;i++){const a=xs(i),b=fx(i),y1=bb+16,y2=pk==="TO-220-5"?y1+30:y1+20;
+  if(bb!=null)for(let i=0;i<n;i++){const a=xs(i),b=fx(i),y1=bb+16,y2=pk==="TO-220-5"?y1+30:y1+20;
     el("polyline",{points:`${a},${bb} ${a},${y1} ${b},${y2} ${b},188`,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
     el("text",{x:b,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,role(i)[0],b,217,"middle",10,"trl")}
   // Schaltzeichen mit Leitungen und Beschriftung „Pin Name“
@@ -879,10 +882,10 @@ function drawChip(chip,opt={}){
   if(chip.sym&&TR_ROLE[chip.sym])return drawTransistor(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
+  if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23)$/.test(chip.pk||""))return drawReg(chip,opt);
   if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
   if(chip.pk==="TO-3")return drawTO3(chip,opt);
   if(chip.sym&&TR_ROLE[chip.sym]&&/^SOIC/.test(chip.pk||"")&&!DRAW[chip.id])DRAW[chip.id]=mosSO8(chip);
-  if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223)$/.test(chip.pk||""))return drawReg(chip,opt);
   if(ROWPK.test(chip.pk||""))return drawRow(chip,opt);
   const names=pinNames(chip),n=names.length,rows=n/2;
   const isW=wired(chip,n);

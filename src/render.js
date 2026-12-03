@@ -550,7 +550,7 @@ function drawTransistor(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
-// ── Spannungsregler und Referenzen (Gruppe vreg) wie die Transistoren: links das Gehäuse in Vorderansicht mit Beinchen (Nummer und
+// ── Spannungsregler und Referenzen (Gruppen vreg, vref) wie die Transistoren: links das Gehäuse in Vorderansicht mit Beinchen (Nummer und
 //    Kurzname), rechts das Schaltzeichen – Regler als Kasten mit Eingang links, Ausgang rechts, Masse/Einstellung unten; Shunt-Referenzen
 //    (TL431, LM4040) als Z-Dioden-artiges Zeichen mit Kathode oben, Anode unten und Referenzeingang von links
 const REG_ROLE={INPUT:["IN","Eingang","Input"],VIN:["IN","Eingang","Input"],OUTPUT:["OUT","Ausgang","Output"],VOUT:["OUT","Ausgang","Output"],
@@ -841,7 +841,7 @@ function drawChip(chip,opt={}){
   if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
   if(chip.pk==="TO-3")return drawTO3(chip,opt);
   if(chip.sym&&TR_ROLE[chip.sym]&&/^SOIC/.test(chip.pk||"")&&!DRAW[chip.id])DRAW[chip.id]=mosSO8(chip);
-  if(chip.c==="vreg"&&/^(TO-220|TO-220-5|TO-92|SOT-223)$/.test(chip.pk||""))return drawReg(chip,opt);
+  if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223)$/.test(chip.pk||""))return drawReg(chip,opt);
   if(ROWPK.test(chip.pk||""))return drawRow(chip,opt);
   const names=pinNames(chip),n=names.length,rows=n/2;
   const isW=wired(chip,n);

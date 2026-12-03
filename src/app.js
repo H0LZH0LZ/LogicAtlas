@@ -320,9 +320,9 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   B.querySelectorAll(".ld-tab tr[data-i]").forEach(t=>t.classList.toggle("on",+t.dataset.i===col));
   // LED in Seitenansicht: Linse, Kragen mit Abflachung auf der Kathodenseite, langes Anodenbein, Amboss (Kathode) und Pfosten (Anode)
   pic.innerHTML=`<defs><radialGradient id="ldGlow"><stop offset="0" style="stop-color:var(--ld${col});stop-opacity:${(.9*br).toFixed(2)}"/><stop offset=".5" style="stop-color:var(--ld${col});stop-opacity:${(.35*br).toFixed(2)}"/><stop offset="1" style="stop-color:var(--ld${col});stop-opacity:0"/></radialGradient></defs>
-   ${lit&&col?`<circle cx="120" cy="62" r="70" fill="url(#ldGlow)"/>`:""}
+   ${lit&&col?`<circle cx="120" cy="62" r="${(34+56*br).toFixed(0)}" fill="url(#ldGlow)"/>`:""}
    <line class="ld-leg" x1="106" y1="128" x2="106" y2="196"/><line class="ld-leg" x1="134" y1="128" x2="134" y2="176"/>
-   <path class="ld-lens" d="M96,128 V62 A24,24 0 0 1 144,62 V128 Z" style="fill:var(--ld${col})"/>
+   <path class="ld-lens" d="M96,128 V62 A24,24 0 0 1 144,62 V128 Z" style="fill:var(--ld${col});fill-opacity:${(col&&lit?.22+.7*br:.2).toFixed(2)}"/>
    <path class="ld-in" d="M106,128 V92 h6 v-6 M134,128 V100 h-10 l-4,-10 h14 z"/>
    <path class="ld-rim" d="M91,122 h55 v6 h-55 z"/><line class="ld-flat" x1="146" y1="120" x2="146" y2="130"/>
    ${lit?`<path class="ld-shine" d="M103,58 a18,18 0 0 1 12,-16"/>`:""}
@@ -352,12 +352,13 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   if(lit)h+=`<line class="ld-op" x1="${X(Uf)}" y1="${Y(mA)}" x2="${X(Uf)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(mA)}" x2="${X(Uf)}" y2="${Y(mA)}"/><circle class="ld-pt" cx="${X(Uf)}" cy="${Math.max(20,Y(mA))}" r="4.5"/>`;
   iv.innerHTML=h;
   B.querySelector(".ld-uv").textContent=f(U,1,l)+" V";B.querySelector(".ld-rv").textContent=fr(R,l);
-  // Hinweise: über 20 mA im orangen, über 30 mA im roten Kasten (wie „Keine Simulation“), sonst schlichter Text
-  const wbox=(cls,de0,en0,de,en)=>`<div class="nosim ${cls}" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two(de0,en0)}</b> ${two(de,en)}</div></div>`;
-  msg.innerHTML=mA<.05?two("Die Spannung reicht nicht über die Durchlassspannung – die LED bleibt dunkel.","The voltage does not exceed the forward voltage – the LED stays dark."):
+  // Hinweis immer im Kasten: grün = passt, gelb = wenig Strom oder knapp über 20 mA, rot = LED dunkel oder überlastet
+  const wbox=(cls,de0,en0,de,en)=>`<div class="nosim ${cls}" role="note"><span class="ico" aria-hidden="true">${cls==="ok"?"✓":"!"}</span><div><b>${two(de0,en0)}</b> ${two(de,en)}</div></div>`;
+  msg.innerHTML=mA<.05?wbox("err","LED bleibt dunkel","LED stays dark","Die Spannung reicht nicht über die Durchlassspannung.","The voltage does not exceed the forward voltage."):
    mA>30?wbox("err","Zu viel Strom","Too much current","Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","The LED is overloaded and will age quickly or fail. Choose a larger resistor."):
-   mA>20?wbox("","Über 20 mA","Above 20 mA","Mehr als der übliche Dauerstrom – Datenblatt prüfen.","More than the usual continuous current – check the datasheet."):
-   mA<1?two("Sehr wenig Strom: Die LED glimmt nur schwach.","Very little current: the LED only glows faintly."):two("Im üblichen Bereich.","Within the usual range.");
+   mA>20?wbox("cau","Etwas zu viel Strom","Slightly too much current","Mehr als der übliche Dauerstrom von 20 mA – Datenblatt prüfen oder größeren Widerstand wählen.","More than the usual 20 mA continuous current – check the datasheet or choose a larger resistor."):
+   mA<1?wbox("cau","Wenig Strom","Low current","Die LED glimmt nur schwach. Kleineren Widerstand wählen, wenn sie heller sein soll.","The LED only glows faintly. Choose a smaller resistor for more brightness."):
+   wbox("ok","Passt","Fine","Strom im üblichen Bereich bis 20 mA.","Current within the usual range up to 20 mA.");
   // Empfehlung: Widerstand für den Wunschstrom, nächster größerer E12-Wert
   const it=It/1000,uf=vd(c,it),rq=(U-uf)/it;B.querySelector(".ld-iv2").textContent=It+" mA";
   if(rq<=0){rr.innerHTML=two(`Bei ${f(U,1,"de")} V lassen sich ${It} mA nicht erreichen (U<sub>F</sub> ≈ ${f(uf,2,"de")} V).`,`${It} mA cannot be reached at ${f(U,1,"en")} V (V<sub>F</sub> ≈ ${f(uf,2,"en")} V).`).replace(/&lt;(\/?)sub&gt;/g,"<$1sub>");return}

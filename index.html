@@ -21,10 +21,10 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
-:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
+:root{--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--ok:#1e7e34;--okbg:#e9f6ec;--cau:#9a6b00;--caubg:#fff8db;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}}
-:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--ok:#30d158;--okbg:#0d2416;--cau:#ffd60a;--caubg:#2a2405;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}}
+:root[data-theme="dark"]{--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--ok:#30d158;--okbg:#0d2416;--cau:#ffd60a;--caubg:#2a2405;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}
 *{box-sizing:border-box}
 b,strong{font-weight:600}
 html{background:var(--card)}
@@ -131,7 +131,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .ld-pane{border:1px solid var(--line);border-radius:var(--rad);background:var(--card);padding:8px}
 .ld-svg{display:block;width:100%;height:auto}.ld-pic{max-width:220px;margin:0 auto}
 .ld-svg .ld-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}
-.ld-svg .ld-lens{fill-opacity:.45;stroke:var(--mute);stroke-width:1.2}.ld-svg .ld-rim{fill:var(--line);stroke:var(--mute);stroke-width:1}
+.ld-svg .ld-lens{stroke:var(--mute);stroke-width:1.2}.ld-svg .ld-rim{fill:var(--line);stroke:var(--mute);stroke-width:1}
 .ld-svg .ld-flat{stroke:var(--card);stroke-width:3}.ld-svg .ld-in{fill:none;stroke:var(--mute);stroke-width:2;opacity:.6}
 .ld-svg .ld-shine{fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round;opacity:.7}
 .ld-svg .ld-t{font:600 11px var(--sans);fill:var(--fg)}.ld-svg .ld-ts{font:400 10px var(--sans);fill:var(--mute)}
@@ -200,6 +200,8 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .nosim{display:flex;gap:10px;align-items:flex-start;margin:6px 0 10px;padding:9px 12px;border:1px solid var(--warn);border-left-width:4px;border-radius:var(--rad);background:var(--warnbg);font-size:13px;color:var(--fg)}
 .nosim b{color:var(--warn);font-weight:700;margin-right:4px}
 .nosim.err{border-color:var(--err);background:var(--errbg)}.nosim.err b{color:var(--err)}.nosim.err .ico{background:var(--err)}
+.nosim.ok{border-color:var(--ok);background:var(--okbg)}.nosim.ok b{color:var(--ok)}.nosim.ok .ico{background:var(--ok)}
+.nosim.cau{border-color:var(--cau);background:var(--caubg)}.nosim.cau b{color:var(--cau)}.nosim.cau .ico{background:var(--cau)}
 .ld-msg .nosim{margin:0;font-size:14px;font-weight:400}
 .nosim .ico{flex:none;width:18px;height:18px;border-radius:50%;background:var(--warn);color:var(--card);font-weight:700;font-size:12px;line-height:18px;text-align:center;margin-top:1px}
 .fig .hint{font-size:12px;color:var(--mute);text-align:center;margin:2px 0 4px}
@@ -481,7 +483,7 @@ const CATS = {
  reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
  bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"],
  timer:["Timer","Timers"], opamp:["Operationsverstärker","Operational amplifiers"], cmp:["Komparatoren","Comparators"],
- drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], diode:["Dioden","Diodes"], bjt:["Bipolartransistoren","Bipolar transistors"], fet:["MOSFETs","MOSFETs"], vreg:["Spannungsregler und Referenzen","Voltage regulators and references"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp:["ESP-Module und -Boards","ESP modules and boards"],
+ drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], diode:["Dioden","Diodes"], bjt:["Bipolartransistoren","Bipolar transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp:["ESP-Module und -Boards","ESP modules and boards"],
  memory:["Speicher","Memory"], per:["Busbausteine (I²C, SPI)","Bus peripherals (I²C, SPI)"],
  cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"],
 };
@@ -2812,7 +2814,7 @@ const CHIPS = [
     "Rugged P-channel HEXFET: RDS(on) max. 20 mΩ at VGS = −10 V, VGS(th) −2 to −4 V, VGS at most ±20 V, dissipation up to 200 W (with heatsink). Source goes to the positive supply. Tab = drain."],
  u:["High-Side-Schalter, Verpolschutz, Akku-Trennschalter, H-Brücken (oben) bis etwa 50 V.","High-side switch, reverse-polarity protection, battery disconnect, H-bridges (upper side) up to about 50 V."],
  f:{1:"Gate§Gate",2:"Drain (auch Kühlfahne)§Drain (also tab)",3:"Source (an +V)§Source (to +V)"}},
-{id:"REF01",s:"mod",c:"vreg",b:{d:"2026-12-03",s:"block"},
+{id:"REF01",s:"mod",c:"vref",b:{d:"2026-12-03",s:"block"},
  v:{n:"Analog Devices REF01/REF02/REF03 (Rev. L)",q:"https://www.analog.com/en/products/ref01.html",d:"2026-12-03"},
  p:"NC|VIN|TEMP|GND|TRIM|VOUT|NC|NC",
  e:[["REFERENZ 10 V§REFERENCE 10 V",["VIN","TRIM"],["VOUT","TEMP"]]],
@@ -2830,7 +2832,7 @@ const CHIPS = [
  d:["Serien-Spannungsreferenz mit 10,000 V am Ausgang (A-Grad ±0,3 %, Temperaturkoeffizient bis 8,5 ppm/°C), Eingang 12–36 V, Ausgangsstrom bis 10 mA, Ruhestrom 1 mA. TRIM gleicht um ±3 % ab, TEMP liefert eine temperaturabhängige Spannung. Geschwister: REF02 (5 V) und REF03 (2,5 V).",
     "Series voltage reference with 10.000 V output (A grade ±0.3 %, temperature coefficient down to 8.5 ppm/°C), input 12–36 V, output current up to 10 mA, quiescent current 1 mA. TRIM adjusts by ±3 %, TEMP gives a temperature-dependent voltage. Siblings: REF02 (5 V) and REF03 (2.5 V)."],
  u:["Referenz für A/D- und D/A-Wandler, Kalibrierquellen, Messgeräte.","Reference for A/D and D/A converters, calibration sources, instruments."]},
-{id:"LM4040",s:"mod",c:"vreg",pk:"TO-92",b:{d:"2026-12-03",s:"block"},
+{id:"LM4040",s:"mod",c:"vref",pk:"TO-92",b:{d:"2026-12-03",s:"block"},
  v:{n:"Texas Instruments LM4040-N (SNOS633N)",q:"https://www.ti.com/lit/gpn/lm4040-n",d:"2026-12-03"},
  p:"NC|CATHODE|ANODE",
  e:[["SPANNUNGSREFERENZ§SHUNT REFERENCE",["ANODE"],["CATHODE"],["VR 2,500 V§VR 2.500 V"]]],
@@ -2843,7 +2845,7 @@ const CHIPS = [
  d:["Präzise „Z-Diode“ mit fester Spannung: 2,500 V (auch 2,048/3/4,096/5/8,192/10 V), Toleranz A-Grad ±0,1 %, höchstens 100 ppm/°C. Strom 60 µA bis 15 mA über einen Vorwiderstand RS; kein Ausgangskondensator nötig. Hier die TO-92-Bauform (Pin 1 unbelegt), meist im SOT-23.",
     "Precision fixed-voltage \"zener\": 2.500 V (also 2.048/3/4.096/5/8.192/10 V), A grade ±0.1 %, at most 100 ppm/°C. Current 60 µA to 15 mA through a series resistor RS; no output capacitor needed. Shown in TO-92 (pin 1 unused), usually used in SOT-23."],
  u:["Referenz für A/D-Wandler und Mikrocontroller, Spannungsüberwachung.","Reference for A/D converters and microcontrollers, voltage monitoring."]},
-{id:"LM4041",s:"mod",c:"vreg",pk:"SOT-23",b:{d:"2026-12-03",s:"block"},
+{id:"LM4041",s:"mod",c:"vref",pk:"SOT-23",b:{d:"2026-12-03",s:"block"},
  v:{n:"Texas Instruments LM4041-N (SNOS641I)",q:"https://www.ti.com/lit/gpn/lm4041-n",d:"2026-12-03"},
  p:"FB|CATHODE|ANODE",
  e:[["SPANNUNGSREFERENZ§SHUNT REFERENCE",["FB","ANODE"],["CATHODE"],["VREF 1,233 V§VREF 1.233 V"]]],
@@ -3146,7 +3148,7 @@ const CHIPS = [
  d:["Abwärts-Schaltregler (Buck) mit eingebautem 3-A-Schalter und 150-kHz-Oszillator; braucht außen nur Spule, Schottkydiode und Kondensatoren. Die einstellbare Version regelt FEEDBACK auf 1,23 V: VOUT = 1,23 V · (1 + R2/R1). Fest gibt es 3,3, 5 und 12 V.",
     "Step-down (buck) switching regulator with a built-in 3 A switch and 150 kHz oscillator; needs only an inductor, a Schottky diode and capacitors. The adjustable version regulates FEEDBACK to 1.23 V: VOUT = 1.23 V · (1 + R2/R1). Fixed 3.3, 5 and 12 V versions exist."],
  u:["Effiziente Versorgung aus 12–24 V, fertige Step-down-Module.","Efficient supply from 12–24 V, ready-made step-down modules."]},
-{id:"TL431",s:"mod",c:"vreg",pk:"TO-92",b:{d:"2026-12-03",s:"block"},
+{id:"TL431",s:"mod",c:"vref",pk:"TO-92",b:{d:"2026-12-03",s:"block"},
  v:{n:"onsemi TL431A, B Series (TL431/D Rev. 45)",q:"https://www.onsemi.com/download/data-sheet/pdf/tl431-d.pdf",d:"2026-12-03"},
  p:"REF|ANODE|CATHODE",
  e:[["SPANNUNGSREFERENZ§SHUNT REFERENCE",["REF","ANODE"],["CATHODE"],["VREF 2,495 V§VREF 2.495 V"]]],
@@ -3935,7 +3937,7 @@ function drawTransistor(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
-// ── Spannungsregler und Referenzen (Gruppe vreg) wie die Transistoren: links das Gehäuse in Vorderansicht mit Beinchen (Nummer und
+// ── Spannungsregler und Referenzen (Gruppen vreg, vref) wie die Transistoren: links das Gehäuse in Vorderansicht mit Beinchen (Nummer und
 //    Kurzname), rechts das Schaltzeichen – Regler als Kasten mit Eingang links, Ausgang rechts, Masse/Einstellung unten; Shunt-Referenzen
 //    (TL431, LM4040) als Z-Dioden-artiges Zeichen mit Kathode oben, Anode unten und Referenzeingang von links
 const REG_ROLE={INPUT:["IN","Eingang","Input"],VIN:["IN","Eingang","Input"],OUTPUT:["OUT","Ausgang","Output"],VOUT:["OUT","Ausgang","Output"],
@@ -4226,7 +4228,7 @@ function drawChip(chip,opt={}){
   if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
   if(chip.pk==="TO-3")return drawTO3(chip,opt);
   if(chip.sym&&TR_ROLE[chip.sym]&&/^SOIC/.test(chip.pk||"")&&!DRAW[chip.id])DRAW[chip.id]=mosSO8(chip);
-  if(chip.c==="vreg"&&/^(TO-220|TO-220-5|TO-92|SOT-223)$/.test(chip.pk||""))return drawReg(chip,opt);
+  if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223)$/.test(chip.pk||""))return drawReg(chip,opt);
   if(ROWPK.test(chip.pk||""))return drawRow(chip,opt);
   const names=pinNames(chip),n=names.length,rows=n/2;
   const isW=wired(chip,n);
@@ -5850,9 +5852,9 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   B.querySelectorAll(".ld-tab tr[data-i]").forEach(t=>t.classList.toggle("on",+t.dataset.i===col));
   // LED in Seitenansicht: Linse, Kragen mit Abflachung auf der Kathodenseite, langes Anodenbein, Amboss (Kathode) und Pfosten (Anode)
   pic.innerHTML=`<defs><radialGradient id="ldGlow"><stop offset="0" style="stop-color:var(--ld${col});stop-opacity:${(.9*br).toFixed(2)}"/><stop offset=".5" style="stop-color:var(--ld${col});stop-opacity:${(.35*br).toFixed(2)}"/><stop offset="1" style="stop-color:var(--ld${col});stop-opacity:0"/></radialGradient></defs>
-   ${lit&&col?`<circle cx="120" cy="62" r="70" fill="url(#ldGlow)"/>`:""}
+   ${lit&&col?`<circle cx="120" cy="62" r="${(34+56*br).toFixed(0)}" fill="url(#ldGlow)"/>`:""}
    <line class="ld-leg" x1="106" y1="128" x2="106" y2="196"/><line class="ld-leg" x1="134" y1="128" x2="134" y2="176"/>
-   <path class="ld-lens" d="M96,128 V62 A24,24 0 0 1 144,62 V128 Z" style="fill:var(--ld${col})"/>
+   <path class="ld-lens" d="M96,128 V62 A24,24 0 0 1 144,62 V128 Z" style="fill:var(--ld${col});fill-opacity:${(col&&lit?.22+.7*br:.2).toFixed(2)}"/>
    <path class="ld-in" d="M106,128 V92 h6 v-6 M134,128 V100 h-10 l-4,-10 h14 z"/>
    <path class="ld-rim" d="M91,122 h55 v6 h-55 z"/><line class="ld-flat" x1="146" y1="120" x2="146" y2="130"/>
    ${lit?`<path class="ld-shine" d="M103,58 a18,18 0 0 1 12,-16"/>`:""}
@@ -5882,12 +5884,13 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   if(lit)h+=`<line class="ld-op" x1="${X(Uf)}" y1="${Y(mA)}" x2="${X(Uf)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(mA)}" x2="${X(Uf)}" y2="${Y(mA)}"/><circle class="ld-pt" cx="${X(Uf)}" cy="${Math.max(20,Y(mA))}" r="4.5"/>`;
   iv.innerHTML=h;
   B.querySelector(".ld-uv").textContent=f(U,1,l)+" V";B.querySelector(".ld-rv").textContent=fr(R,l);
-  // Hinweise: über 20 mA im orangen, über 30 mA im roten Kasten (wie „Keine Simulation“), sonst schlichter Text
-  const wbox=(cls,de0,en0,de,en)=>`<div class="nosim ${cls}" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two(de0,en0)}</b> ${two(de,en)}</div></div>`;
-  msg.innerHTML=mA<.05?two("Die Spannung reicht nicht über die Durchlassspannung – die LED bleibt dunkel.","The voltage does not exceed the forward voltage – the LED stays dark."):
+  // Hinweis immer im Kasten: grün = passt, gelb = wenig Strom oder knapp über 20 mA, rot = LED dunkel oder überlastet
+  const wbox=(cls,de0,en0,de,en)=>`<div class="nosim ${cls}" role="note"><span class="ico" aria-hidden="true">${cls==="ok"?"✓":"!"}</span><div><b>${two(de0,en0)}</b> ${two(de,en)}</div></div>`;
+  msg.innerHTML=mA<.05?wbox("err","LED bleibt dunkel","LED stays dark","Die Spannung reicht nicht über die Durchlassspannung.","The voltage does not exceed the forward voltage."):
    mA>30?wbox("err","Zu viel Strom","Too much current","Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","The LED is overloaded and will age quickly or fail. Choose a larger resistor."):
-   mA>20?wbox("","Über 20 mA","Above 20 mA","Mehr als der übliche Dauerstrom – Datenblatt prüfen.","More than the usual continuous current – check the datasheet."):
-   mA<1?two("Sehr wenig Strom: Die LED glimmt nur schwach.","Very little current: the LED only glows faintly."):two("Im üblichen Bereich.","Within the usual range.");
+   mA>20?wbox("cau","Etwas zu viel Strom","Slightly too much current","Mehr als der übliche Dauerstrom von 20 mA – Datenblatt prüfen oder größeren Widerstand wählen.","More than the usual 20 mA continuous current – check the datasheet or choose a larger resistor."):
+   mA<1?wbox("cau","Wenig Strom","Low current","Die LED glimmt nur schwach. Kleineren Widerstand wählen, wenn sie heller sein soll.","The LED only glows faintly. Choose a smaller resistor for more brightness."):
+   wbox("ok","Passt","Fine","Strom im üblichen Bereich bis 20 mA.","Current within the usual range up to 20 mA.");
   // Empfehlung: Widerstand für den Wunschstrom, nächster größerer E12-Wert
   const it=It/1000,uf=vd(c,it),rq=(U-uf)/it;B.querySelector(".ld-iv2").textContent=It+" mA";
   if(rq<=0){rr.innerHTML=two(`Bei ${f(U,1,"de")} V lassen sich ${It} mA nicht erreichen (U<sub>F</sub> ≈ ${f(uf,2,"de")} V).`,`${It} mA cannot be reached at ${f(U,1,"en")} V (V<sub>F</sub> ≈ ${f(uf,2,"en")} V).`).replace(/&lt;(\/?)sub&gt;/g,"<$1sub>");return}

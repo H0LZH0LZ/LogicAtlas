@@ -101,7 +101,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .rc-tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--acc)}
 .rc-wrap{max-width:560px;margin:8px auto 0}
 .rc-ser{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:13px;color:var(--mute);margin:8px 0 0}.rc-ser select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}
-.rc-res .rc-es{display:block;margin-top:10px;font-size:14px;color:var(--fg)}.rc-res .rc-e{display:inline;font-size:18px}
+.rc-res>.rc-es{font-size:14px;color:var(--fg)}.rc-res .rc-e{display:inline;font-size:18px}
 .rc-svg{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
 .rc-svg .rc-lead{stroke:var(--mute);stroke-width:5;stroke-linecap:round;opacity:.6}
 .rc-svg .rc-body{fill:var(--rbody)}.rc-svg .rc-edge{fill:none;stroke:var(--fg);stroke-width:1.2;opacity:.55}
@@ -117,7 +117,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .rc-in{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;background:var(--card)}
 .rc-val{min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:0;background:none;color:var(--fg)}
 .rc-unit{font:inherit;font-size:16px;padding:0 10px;border:0;border-left:1px solid var(--line);background:var(--card2);color:var(--fg)}
-.rc-res{text-align:center;margin:14px 0 4px}.rc-res b{font-size:22px;font-weight:700;display:block}.rc-res span{color:var(--mute);font-size:13px}
+.rc-res{text-align:center;margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;gap:6px}.rc-res b{font-size:22px;font-weight:700;display:block}.rc-res>span{color:var(--mute);font-size:13px}
 
 /* LEDs */
 .xcalc{margin:4px 0 18px}
@@ -5429,7 +5429,7 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   const cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)).flatMap(k=>s.sep&&k==="diode"?[k,"@led"]:[k]);if(s.sep)cats.unshift("@rcalc");const sub=cats.length>1;
-  const XS={"@rcalc":[["Widerstandsrechner","Resistor calculator"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
+  const XS={"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
   navH+=`<a href="#kap${s.n}"${s.sep?' class="navsep"':''}><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></a>`;
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
@@ -5651,7 +5651,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
     <span class="rn">${n===6&&k==="mul"?two("Multipl.","Multipl."):two(NAME[k][0],NAME[k][1])}</span><span class="rn">${two(C[c][0],C[c][1])}</span></div>`}).join("");
   const v=value(),t=tol(),tc=n===6?` · ${C[st.tcr][5]} ppm/K`:"";
   sel.querySelectorAll("option").forEach(o=>{o.textContent=o.dataset[l==="en"?"en":"de"]});sel.value=ser;
-  res.innerHTML=`<b>${two(fmtR(v,"de")+" ± "+fmtN(t,"de")+" %",fmtR(v,"en")+" ± "+fmtN(t,"en")+" %")}</b><span>${two(fmtR(v*(1-t/100),"de")+" … "+fmtR(v*(1+t/100),"de")+tc,fmtR(v*(1-t/100),"en")+" … "+fmtR(v*(1+t/100),"en")+tc)}</span>${ser?`<span class="rc-es">${(()=>{const e=snap(v,ES[ser]),d=(e/v-1)*100,ds=(l)=>(d>0?"+":"−")+fmtN(Math.abs(d),l)+" %";return Math.abs(d)<1e-7?two(`ist ein ${ser}-Wert`,`is an ${ser} value`):two(`nächster ${ser}-Wert: `,`nearest ${ser} value: `)+`<b class="rc-e">${two(fmtR(e,"de"),fmtR(e,"en"))}</b>`+two(` (${ds("de")})`,` (${ds("en")})`)})()}</span>`:""}`;
+  res.innerHTML=`<b>${two(fmtR(v,"de")+" ± "+fmtN(t,"de")+" %",fmtR(v,"en")+" ± "+fmtN(t,"en")+" %")}</b><span>${two(fmtR(v*(1-t/100),"de")+" … "+fmtR(v*(1+t/100),"de")+tc,fmtR(v*(1-t/100),"en")+" … "+fmtR(v*(1+t/100),"en")+tc)}</span>${ser?`<span class="rc-es">${(()=>{const e=snap(v,ES[ser]),d=(e/v-1)*100,ds=(l)=>(d>0?"+":"−")+fmtN(Math.round(Math.abs(d)*10)/10,l)+" %";return Math.abs(d)<1e-7?two(`ist ein ${ser}-Wert`,`is an ${ser} value`):two(`nächster ${ser}-Wert: `,`nearest ${ser} value: `)+`<b class="rc-e">${two(fmtR(e,"de"),fmtR(e,"en"))}</b>`+two(` (${ds("de")})`,` (${ds("en")})`)})()}</span>`:""}`;
   R.querySelectorAll(".rc-tabs button").forEach(b=>b.setAttribute("aria-selected",String(+b.dataset.n===n)));
   if(document.activeElement!==inp&&document.activeElement!==uni){const [d]=unitOf(v);uni.value=d;inp.value=fmtN(v/d,l)}}
  const step=(k,d)=>{const o=opts(k),i=o.indexOf(st[k]);st[k]=o[(i+d+o.length)%o.length];draw()};

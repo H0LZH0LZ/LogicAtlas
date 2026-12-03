@@ -194,6 +194,8 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .inp{cursor:pointer}
 .chipsvg.live .w.hi{stroke:var(--hi);stroke-width:2}
 .chipsvg.live .pin.hi{fill:var(--hi);opacity:1}
+.chipsvg.live .pin.pwr:not(.an){fill:var(--hi);opacity:1}
+.chipsvg.live .pin.gnd:not(.an){fill:var(--fg);opacity:1}
 .chipsvg.live .w.z{stroke-dasharray:2 2;stroke:var(--mute)}
 /* Analogpins: Farbe zwischen Grundfarbe (0) und --hi (Maximum) nach Spannung */
 .chipsvg.live .w.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--fg));stroke-width:calc(1.1px + var(--lv)*1.4px)}
@@ -2865,6 +2867,8 @@ const PIN_LEN=14, MONO=0.6;            // Pinlänge, Zeichenbreite Monospace (em
 let P=24;                              // Rasterabstand der Pins, je Chip angepasst
 function el(tag,a={},parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
 const pinNames=c=>c.p.split("|");
+// Versorgungspins: in bedienbaren Schaltbildern VCC grün (liegt an), Masse schwarz
+const supCls=nm=>/^(VCC|VDD|V\+|VCCA|VCCB)$/.test(nm)?" pwr":/^(GND|VSS)$/.test(nm)?" gnd":"";
 // Präfixe nur am Anfang: ">" = Takt, "!" = Negation; ">" im Namen (A>Bin) bleibt Text
 const pre=s=>(/^[!>]*/.exec(s)||[""])[0],plain=s=>s.slice(pre(s).length).replace(/~/g,"");
 // Text mit Überstrich für low-aktive Signale ("~CLR", "SH/~LD"), Monospace für exakte Breite
@@ -3267,7 +3271,7 @@ function drawRow(chip,opt={}){
   for(let i=0;i<n;i++){const x=xs(i),inp=io.has(i+1);
     label(g,names[i],x,bb-5,"middle",7.5,"ep");
     el("line",{x1:x,y1:bb,x2:x,y2:yb,class:"w","data-n":i+1},g);
-    el("rect",{x:x-3.5,y:yb,width:7,height:plen,class:"pin"+(inp?" inp":""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
+    el("rect",{x:x-3.5,y:yb,width:7,height:plen,class:"pin"+(inp?" inp":"")+supCls(names[i]),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
     el("text",{x,y:yb+plen+13,"text-anchor":"middle",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1;
     if(inp)el("rect",{x:x-pitch/2+2,y:bb-14,width:pitch-4,height:Hh-bb+14,class:"hit","data-p":i+1},g)}
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
@@ -3374,7 +3378,7 @@ function drawChip(chip,opt={}){
   const ana=!!chip.an,io=isW&&!ana?ioPins(chip):simInputs(chip);   // Chips mit Analogpins (an) laufen über SIM
   // Pins und Nummern
   for(let i=0;i<n;i++){const {side,row}=pinPos(i+1,n),y=yRow(row),px=side==="L"?x0-PIN_LEN:x1,inp=io.has(i+1);
-    el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":""),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
+    el("rect",{x:px,y:y-3.5,width:PIN_LEN,height:7,class:"pin"+(inp?" inp":"")+supCls(names[i]),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
     el("text",{x:side==="L"?px-4:px+PIN_LEN+4,y:y+3,"text-anchor":side==="L"?"end":"start",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1}
   // Gehäuse mit Kerbe und Pin-1-Punkt
   const nr=9,cx=(x0+x1)/2;

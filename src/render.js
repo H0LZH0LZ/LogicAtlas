@@ -1216,7 +1216,9 @@ function gateBox(g,type,x,y,w,h,o,dirR){
   const xo=dirR?x+w-6:x+6;
   if(o.oc||type==="darl")el("path",{d:`M${xo},${y+2.5} l3,3 l-3,3 l-3,-3 Z M${xo-3},${y+8.5} h6`,class:"mark"},de);
   if(o.oc||type==="darl")el("path",{d:`M${x+w*.35},${cy-9} l2.5,2.5 l-2.5,2.5 l-2.5,-2.5 Z`,class:"mark"},m);
-  if(o.tri||type==="tri")el("path",{d:`M${xo-3},${y+3} h6 l-3,5 Z`,class:"mark"},de)}
+  if(o.tri||type==="tri")el("path",{d:`M${xo-3},${y+3} h6 l-3,5 Z`,class:"mark"},de);
+  // ANSI/IEEE 91: Tri-State-Kennzeichen ▽ im Dreieck (Freigabe-Leitung kommt von oben an die Schräge, siehe Legende)
+  if(o.tri||type==="tri")el("path",{d:`M${x+w*.22-3},${cy-2.5} h6 l-3,5 Z`,class:"mark"},m)}
 
 // ── Interaktiv: Eingänge antippen, Pegel werden berechnet und eingefärbt
 function evalGate(t,v,en){

@@ -90,7 +90,11 @@ f.prepend(svg);
    el("circle",{cx:17.5,cy:25,r:2.5,class:"bub"},g);el("path",{d:"M20,21 l6,4 l-6,4",class:"clk"},g);el("line",{x1:6,y1:25,x2:15,y2:25,class:"w"},g)}
   else{const t=k==="o"?"nand":k==="st"?"buf":k==="oc"?"buf":k==="tri"?"tri":k==="1"?"buf":k==="&"?"and":k==="≥1"?"or":"xor";
    const o={st:k==="st",oc:k==="oc"};el("line",{x1:4,y1:12,x2:20,y2:12,class:"w"},g);if(!["1","st","oc","tri"].includes(k))el("line",{x1:4,y1:24,x2:20,y2:24,class:"w"},g);
-   gateBox(g,t,20,4,30,26,o,true);if(k==="o")el("circle",{cx:52.5,cy:17,r:2.5,class:"bub"},g);el("line",{x1:k==="o"?55:50,y1:17,x2:62,y2:17,class:"w"},g)}
+   gateBox(g,t,20,4,30,26,o,true);
+   // Tri-State: Freigabe EN – IEC als beschrifteter Eingang im Rechteck, ANSI von oben an die Schräge des Dreiecks
+   if(k==="tri"){if(nn==="de"){el("line",{x1:4,y1:24,x2:20,y2:24,class:"w"},g);el("text",{x:22,y:26.5,class:"ep","font-size":6},g).textContent="EN"}
+     else{const t2=Math.max(0,(26-30*1.1)/2),yy=4+t2+(17-4-t2)/2;el("line",{x1:35,y1:0,x2:35,y2:yy,class:"w"},g)}}
+   if(k==="o")el("circle",{cx:52.5,cy:17,r:2.5,class:"bub"},g);el("line",{x1:k==="o"?55:50,y1:17,x2:62,y2:17,class:"w"},g)}
   s.querySelectorAll(`[data-l="${nn==="de"?"en":"de"}"]`).forEach(e=>e.remove());s.querySelectorAll("[data-l]").forEach(e=>e.removeAttribute("data-l"));
   td.append(s)})}
 

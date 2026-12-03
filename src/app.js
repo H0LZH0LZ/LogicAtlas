@@ -95,7 +95,9 @@ f.prepend(svg);
   td.append(s)})}
 
 // Kennzahlen und Suchliste
-$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("Simulationen","simulations")}</div>`;
+// Bausteine = Kapitel 1–6 (ICs), Bauelemente = Kapitel 7 und 8 (Bauteile und Boards)
+{const bauel=c=>c.s==="mod"||c.s==="brd",nb=CHIPS.filter(c=>!bauel(c)).length,ne=CHIPS.length-nb;
+ $("stats").innerHTML=`<div><b>${nb}</b>${two("Bausteine (Kap. 1–6)","devices (ch. 1–6)")}</div><div><b>${ne}</b>${two("Bauelemente (Kap. 7–8)","components (ch. 7–8)")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("Simulationen","simulations")}</div>`}
 $("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}" label="${esc(c.t[0])}">`).join("");
 
 // Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –

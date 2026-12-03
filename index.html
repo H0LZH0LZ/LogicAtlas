@@ -2894,7 +2894,8 @@ function wired(chip,n){if(!chip.g)return false;
 // Gatter ohne Verdrahtung werden zu Funktionsblöcken
 function gatesAsBlocks(chip){const nm=pinNames(chip);
   // Open Collector (◇) und Tri-State (▽) als IEC-Zeichen im Titel
-  return chip.g.map(([t,ins,out,o={}])=>[SYM[t]+(o.oc?" ◇":"")+(o.tri?" ▽":""),ins.map(p=>nm[p-1]),[(NEG[t]?"!":"")+nm[out-1]]])}
+  // Kennzeichen gate: Anschlüsse ohne Namen, nur das Gattersymbol wie bei den verdrahteten Gattern
+  return chip.g.map(([t,ins,out,o={}])=>{const sy=SYM[t]+(o.oc?" ◇":"")+(o.tri?" ▽":"");return [sy+"§"+sy,ins.map(p=>nm[p-1]),[(NEG[t]?"!":"")+nm[out-1]],[],{gate:1}]})}
 
 // ── Funktionsblöcke: Anschlüsse liegen auf der Seite ihres Pins und werden verdrahtet
 const EF=7.5, ECW=EF*MONO, EPITCH=11, ETITLE=14, EGAP=10;
@@ -2914,17 +2915,17 @@ function pinMatcher(names){
     return []}}
 function prepBlocks(es,names,n){
   const match=pinMatcher(names);
-  const B=es.map(([t,ins,outs,lines=[]],ord)=>{
+  const B=es.map(([t,ins,outs,lines=[],opt={}],ord)=>{
     const ports=[];
     [...ins.map(r=>({r,def:"L"})),...outs.map(r=>({r,def:"R"}))].forEach(p=>{
-      const m=match(p.r),base={...p,txt:portText(p.r),clk:pre(p.r).includes(">"),neg:pre(p.r).includes("!")};
+      const m=match(p.r),base={...p,txt:opt.gate?"":portText(p.r),clk:pre(p.r).includes(">"),neg:pre(p.r).includes("!")};
       if(m.length===1)ports.push({...base,pin:m[0],side:pinPos(m[0],n).side,row:pinPos(m[0],n).row});
       else if(m.length>1){// Bus: je Gehäuseseite ein Anschluss
         for(const sd of ["L","R"]){const ps=m.filter(q=>pinPos(q,n).side===sd);if(!ps.length)continue;
           const rs=ps.map(q=>pinPos(q,n).row);ports.push({...base,bus:ps,pin:ps[0],side:sd,row:rs.reduce((a,b)=>a+b,0)/rs.length})}}
       else ports.push({...base,pin:null,side:p.def,row:null})});
     const rows=ports.filter(p=>p.pin).map(p=>p.row);
-    return {t,lines,ord,ports,key:rows.length?rows.reduce((a,b)=>a+b,0)/rows.length:null}});
+    return {t,lines,ord,ports,gate:!!opt.gate,key:rows.length?rows.reduce((a,b)=>a+b,0)/rows.length:null}});
   // Blöcke nach der Lage ihrer Pins sortieren; Blöcke ohne Pins behalten ihren Platz
   let last=-1;B.forEach(b=>{if(b.key==null)b.key=last+.01;last=b.key});
   B.sort((a,b)=>a.key-b.key||a.ord-b.ord);
@@ -2933,7 +2934,7 @@ function prepBlocks(es,names,n){
     b.L=side("L");b.R=side("R");
     const ml=Math.max(0,...b.L.map(p=>plain(p.txt).length)),mr=Math.max(0,...b.R.map(p=>plain(p.txt).length));
     const ll=Math.max(0,...b.lines.map(titleLen));
-    b.w=Math.max(titleLen(b.t)*8*.62+14,(ml+mr)*ECW+(ml&&mr?16:10)+(b.ports.some(p=>p.clk)?7:0),ll*ECW+14,44);
+    b.w=b.gate?Math.max(titleLen(b.t)*8*.62+14,30):Math.max(titleLen(b.t)*8*.62+14,(ml+mr)*ECW+(ml&&mr?16:10)+(b.ports.some(p=>p.clk)?7:0),ll*ECW+14,44);
     b.n=Math.max(b.L.length,b.R.length,b.lines.length);
     b.h=ETITLE+b.n*EPITCH+(b.n?4:3)}
   return B}
@@ -3010,7 +3011,7 @@ function drawBlocks(g,B,x0,x1,lw,rw,yRow,y0,bh,cL,cR,s,n){
           ps.forEach((q,j)=>q.yy=pos[j]);b.h=Math.max(b.h,pos[pos.length-1]+3);return}})}});
   B.forEach(b=>{const gg=el("g",{transform:`translate(${ex},${b.y}) scale(${s})`},g),w=EW/s;
     el("rect",{x:0,y:0,width:w,height:b.h,class:"eb"},gg);
-    bi(gg,b.t,{x:w/2,y:10.5,"text-anchor":"middle",class:"et"});
+    bi(gg,b.t,b.gate?{x:w/2,y:13,"text-anchor":"middle",class:"gsym","font-size":11}:{x:w/2,y:10.5,"text-anchor":"middle",class:"et"});
     for(const sd of ["L","R"])b[sd].forEach(p=>{const yy=p.yy,L=sd==="L";
       let x=L?4:w-4;
       if(p.neg)el("circle",{cx:L?-2.2:w+2.2,cy:yy-2.6,r:2.2,class:"bub"},gg);
@@ -4202,7 +4203,7 @@ function makeSim(svg,chip,n,d){
   prev=Object.fromEntries(d.i.map(k=>[k,k in A?val[k]:lv[pin[k]]]));
   svg.classList.add("live");
   // Regler unter dem Schaltbild (app.js hängt svg._panel an): je Analogeingang ein Schieberegler, Analogausgänge als Anzeige
-  if(Object.keys(A).length){const P=document.createElement("details");P.className="anpanel";P.open=true;const rows={};   // einklappbar, beim Laden offen
+  if(Object.keys(A).length){const P=document.createElement("details");P.className="anpanel";const rows={};   // einklappbar, beim Laden zu (Pin antippen öffnet)
     // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt),
     // nach Funktionseinheiten gruppiert: Versorgung, dann je Einheit (Präfix 1, 2 … bzw. a/b/c beim 4053) erst Eingänge, dann Ausgänge;
     // Gruppen breit nebeneinander, schmal untereinander über die ganze Breite (CSS .ancols)

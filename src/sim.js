@@ -721,7 +721,7 @@ function makeSim(svg,chip,n,d){
   prev=Object.fromEntries(d.i.map(k=>[k,k in A?val[k]:lv[pin[k]]]));
   svg.classList.add("live");
   // Regler unter dem Schaltbild (app.js hängt svg._panel an): je Analogeingang ein Schieberegler, Analogausgänge als Anzeige
-  if(Object.keys(A).length){const P=document.createElement("details");P.className="anpanel";P.open=true;const rows={};   // einklappbar, beim Laden offen
+  if(Object.keys(A).length){const P=document.createElement("details");P.className="anpanel";const rows={};   // einklappbar, beim Laden zu (Pin antippen öffnet)
     // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt),
     // nach Funktionseinheiten gruppiert: Versorgung, dann je Einheit (Präfix 1, 2 … bzw. a/b/c beim 4053) erst Eingänge, dann Ausgänge;
     // Gruppen breit nebeneinander, schmal untereinander über die ganze Breite (CSS .ancols)

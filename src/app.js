@@ -330,7 +330,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   <div class="ld-msg"></div>
   <details class="ldd ldk" open><summary>${two("Kennlinienfeld","Characteristic curves")}</summary><div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></details>
   </div>
-  <details class="ldd" open><summary>${two("Vorwiderstand berechnen","Calculate the series resistor")}</summary>
+  <details class="ldd"><summary>${two("Vorwiderstand berechnen","Calculate the series resistor")}</summary>
   <div class="ld-rec"><label class="ld-sl"><span>${two("Normreihe","E series")}</span><select class="ld-ser"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}"${k==="E12"?" selected":""}>${k}</option>`).join("")}</select></label><label><span>${two("Gewünschter Strom","Desired current")}</span><b class="ld-iv2"></b><input type="range" class="ld-i" min="1" max="30" step="1"></label><div class="ld-rr"></div></div></details>
   <details class="ldd"><summary>${two("Farben und Kennwerte","Colours and characteristics")}</summary>
   <table class="ld-tab"><thead><tr><th>${two("Farbe","Colour")}</th><th>${two("Wellenlänge","Wavelength")}</th><th>${two("U<sub>F</sub> typ.","V<sub>F</sub> typ.").replace(/&lt;(\/?)sub&gt;/g,"<$1sub>")}</th><th>${two("Material","Material")}</th></tr></thead>

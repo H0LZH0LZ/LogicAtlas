@@ -269,9 +269,9 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
   <select id="sTheme"><option value="auto">Automatisch</option><option value="light">Hell</option><option value="dark">Dunkel</option></select></div>
  <h3><span data-l="de">Abschnitte</span><span data-l="en">Sections</span></h3>
  <a href="#projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span></a>
+ <a href="#links-h"><span data-l="de">Weitere Informationen</span><span data-l="en">More information</span></a>
  <a href="#kap1"><span data-l="de">1 Lesen und Ausprobieren</span><span data-l="en">1 Reading and trying out</span></a>
-  <a href="#links-h"><span data-l="de">Weitere Informationen</span><span data-l="en">More information</span></a>
-</nav>
+ </nav>
 <div id="shade"></div>
 
 <main>
@@ -297,6 +297,22 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <div id="findres"></div>
 </section></div>
 
+<div class="grp"><h2 id="links-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Weitere Informationen</span><span data-l="en">More information</span></h2>
+<div class="stats" id="stats"></div>
+<section class="tiles">
+ <a class="row" href="https://github.com/H0LZH0LZ/LogicAtlas" target="_blank" rel="noopener"><span>GitHub<span class="note"><span data-l="de">Quelltext dieser Seite</span><span data-l="en">Source of this page</span></span></span><span>↗</span></a>
+ <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Galerie, die zu dieser Seite angeregt hat</span><span data-l="en">Gallery that inspired this page</span></span></span><span>↗</span></a>
+</section>
+<section class="doc">
+ <h3 data-l="de">Herkunft und Hinweise</h3><h3 data-l="en">Origin and notes</h3>
+ <p data-l="de">Alle Schaltbilder sind selbst gezeichnet und entstehen im Browser als SVG – es werden keine Datenblatt-Scans verwendet. Herstellernamen und Marken gehören ihren Inhabern.</p>
+ <p data-l="en">All diagrams are original drawings generated in the browser as SVG – no datasheet scans are used. Manufacturer names and trademarks belong to their owners.</p>
+ <p class="warn" data-l="de">Angaben ohne Gewähr. Pinbelegungen können je nach Hersteller und Gehäuse abweichen – maßgeblich ist immer das Datenblatt.</p>
+ <p class="warn" data-l="en">No warranty. Pinouts may differ between manufacturers and packages – the datasheet always takes precedence.</p>
+ <p class="small" data-l="de">Schrift: Raleway (SIL Open Font License) über Google Fonts.</p>
+ <p class="small" data-l="en">Typeface: Raleway (SIL Open Font License) via Google Fonts.</p>
+</section></div>
+
 <div class="grp"><h2 id="kap1" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">1 Lesen und Ausprobieren</span><span data-l="en">1 Reading and trying out</span></h2>
 <section class="doc">
  <h3 data-l="de">Ansicht und Bauform</h3><h3 data-l="en">View and package</h3>
@@ -317,21 +333,6 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 </section></div>
 
 
-<div class="grp"><h2 id="links-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Weitere Informationen</span><span data-l="en">More information</span></h2>
-<div class="stats" id="stats"></div>
-<section class="tiles">
- <a class="row" href="https://github.com/H0LZH0LZ/LogicAtlas" target="_blank" rel="noopener"><span>GitHub<span class="note"><span data-l="de">Quelltext dieser Seite</span><span data-l="en">Source of this page</span></span></span><span>↗</span></a>
- <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Galerie, die zu dieser Seite angeregt hat</span><span data-l="en">Gallery that inspired this page</span></span></span><span>↗</span></a>
-</section>
-<section class="doc">
- <h3 data-l="de">Herkunft und Hinweise</h3><h3 data-l="en">Origin and notes</h3>
- <p data-l="de">Alle Schaltbilder sind selbst gezeichnet und entstehen im Browser als SVG – es werden keine Datenblatt-Scans verwendet. Herstellernamen und Marken gehören ihren Inhabern.</p>
- <p data-l="en">All diagrams are original drawings generated in the browser as SVG – no datasheet scans are used. Manufacturer names and trademarks belong to their owners.</p>
- <p class="warn" data-l="de">Angaben ohne Gewähr. Pinbelegungen können je nach Hersteller und Gehäuse abweichen – maßgeblich ist immer das Datenblatt.</p>
- <p class="warn" data-l="en">No warranty. Pinouts may differ between manufacturers and packages – the datasheet always takes precedence.</p>
- <p class="small" data-l="de">Schrift: Raleway (SIL Open Font License) über Google Fonts.</p>
- <p class="small" data-l="en">Typeface: Raleway (SIL Open Font License) via Google Fonts.</p>
-</section></div>
 
 </main>
 <footer class="copy">© Christian Holz</footer>
@@ -3780,7 +3781,7 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
    for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
- $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("beforebegin",navH);
+ $("nav").querySelector('a[href="#kap1"]').insertAdjacentHTML("afterend",navH);
  $("kap1").parentNode.insertAdjacentHTML("afterend",secH)}
 
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c);

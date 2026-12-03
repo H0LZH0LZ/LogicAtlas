@@ -7,7 +7,7 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | Datei | Inhalt |
 |---|---|
 | `index.html` | **Erzeugt** – nie direkt bearbeiten. Eine Datei, CSS und JS inline |
-| `src/shell.html` | Seitengerüst, CSS, statische Abschnitte (Projekt, 1 Lesen und Ausprobieren, am Ende „Weitere Informationen“ mit Kennzahlen, Links, Herkunft) |
+| `src/shell.html` | Seitengerüst, CSS, statische Abschnitte (Projekt, „Weitere Informationen“ mit Kennzahlen, Links, Herkunft, 1 Lesen und Ausprobieren) |
 | `src/data.js` | `SERIES`, `CATS`, `CHIPS` – alle Chipdaten (Format steht oben in der Datei) |
 | `src/render.js` | SVG-Zeichner: verdrahtete Gatter (`g`), Funktionsblöcke (`e`) mit Leitungen zu den Pins, Busse; `DRAW[id]` = eigene Innenschaltung nach Datenblatt (z. B. 555 mit Spannungsteiler, Komparatoren, Flipflop, Entladetransistor; 74121 mit ODER, UND mit Schmitt-Trigger, Monoflop, Rint), wenn Blöcke die Schaltung nicht treffen. Hilfen: `sch.gate` (Gatter DE/EN an beliebiger Stelle), `sch.bus` (Sammelleitung mit Abzweigpunkten), `sch.res`, `sch.tri`, `hLines()` (freie Höhe für waagrechte Leitungen); Maße je Chip über `Object.assign(fn,{P, extra, bw})` |
 | `src/pins.js` | Spalte „Funktion“ der Pinbelegung: Gatter automatisch, sonst Regeln je Funktionsgruppe, Wörterbuch und Sonderfälle `PF_CHIP` |

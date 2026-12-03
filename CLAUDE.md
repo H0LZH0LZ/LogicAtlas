@@ -29,7 +29,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit co
 - `t/d/u`: Titel, Beschreibung, Einsatz als `[de, en]`. Fakten nur, wenn sicher belegt.
 - `v`: Prüfvermerk `{n: "Hersteller Typ (Dokumentnummer)", q: "URL", d: "JJJJ-MM-TT"}` – **nur setzen, wenn alle
   Pins (Nummer, Name, Funktion) und die Gatter-/Blockzuordnung mit dem Datenblatt übereinstimmen.** Der Vermerk wird auf der Seite nicht angezeigt
-  (kein Prüfhinweis, kein Datenblatt-Link), nur die Anzahl geprüfter Chips in der Übersicht.
+  (kein Prüfhinweis, kein Datenblatt-Link) und nicht gezählt.
 - `k`: Vorabgleich mit dem Buch ECA „CMOS 7400 ICs Data & Comparison Tables“ (1992) `{s: PDF-Seite, d: "JJJJ-MM-TT"}`.
   Das Buch liegt als `TP - CMOS 7400 ICs - 1992.pdf` im Repo (Scan mit OCR; Seiten immer als Bild rendern, das Anschlussbild
   steht oft auf der rechten Hälfte oder der Vorseite). Sekundärquelle mit Fehlern: ersetzt `v` nicht, Korrekturen nur nach

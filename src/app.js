@@ -73,7 +73,7 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
   td.append(s)})}
 
 // Kennzahlen und Suchliste
-$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(c=>c.v).length}</b>${two("mit Datenblatt geprüft","checked against datasheet")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
+$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
 $("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}" label="${esc(c.t[0])}">`).join("");
 
 // Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –

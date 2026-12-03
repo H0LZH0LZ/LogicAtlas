@@ -74,7 +74,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .intro .cap{font-size:12.5px;color:var(--mute);text-align:center;margin:4px 0 0}
 .intro b.lead{display:block;font-size:22px;line-height:1.2;margin:16px 0 8px}
 .intro p{margin:0 0 10px;font-size:14px;color:var(--mute)}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:14px 0 4px}
 .stats div{background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px;font-size:12.5px;color:var(--mute)}
 .stats b{display:block;font-size:20px;font-weight:700;color:var(--fg)}
 /* Suche */
@@ -3355,7 +3355,7 @@ document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x
   td.append(s)})}
 
 // Kennzahlen und Suchliste
-$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(c=>c.v).length}</b>${two("mit Datenblatt geprüft","checked against datasheet")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
+$("stats").innerHTML=`<div><b>${CHIPS.length}</b>${two("Bausteine","devices")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("zum Ausprobieren","interactive")}</div>`;
 $("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}" label="${esc(c.t[0])}">`).join("");
 
 // Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –

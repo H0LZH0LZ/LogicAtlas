@@ -502,6 +502,53 @@ const mosSO8=chip=>Object.assign((g,x0,x1,yRow)=>{const k=chip.sym,R=TR_ROLE[k],
   D.forEach(i=>W([[x1,yRow(8-1-i)],[xd,yRow(8-1-i)]],i+1));sch.bus(g,xd,D.map(i=>yRow(7-i)),5);
   W([T.D,[T.D[0],yRow(3)],[xd,yRow(3)]],5)},{P:56,extra:0,bw:330});
 
+// ── Transistoren: links das Gehäuse (Beinchen mit Nummer und Kurzname), rechts das Schaltzeichen im Kreis mit
+//    Pinnummer und Anschlussname – wie in den Herstellerdatenblättern (Basis links, Kollektor/Drain oben, Emitter/Source unten)
+const ROLE_NAME={B:["Basis","Base"],C:["Kollektor","Collector"],E:["Emitter","Emitter"],G:["Gate","Gate"],D:["Drain","Drain"],S:["Source","Source"]};
+function drawTransistor(chip,opt={}){
+  const names=pinNames(chip),n=names.length,rl=names.map(role),pk=chip.pk,k=chip.sym,R=TR_ROLE[k];
+  const W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const pinsOf=r=>rl.map((x,i)=>x===r?i+1:0).filter(Boolean);
+  const leg=(x1,y1,x2,y2,i)=>el("line",{x1,y1,x2,y2,class:"leg","data-n":i+1},g);
+  const lab=(x,y,i,an="middle")=>{el("text",{x,y,"text-anchor":an,class:"pnum"},g).textContent=i+1;el("text",{x,y:y+13,"text-anchor":an,class:"trl"},g).textContent=rl[i]};
+  const name=(x,y,sz=11)=>{const t=chip.id,parts=t.length>7?[t.slice(0,t.length>9?4:3),t.slice(t.length>9?4:3)]:[t];
+    parts.forEach((s,j)=>el("text",{x,y:y+(j-(parts.length-1)/2)*(sz+2),"text-anchor":"middle",class:"pkt","font-size":sz},g).textContent=s)};
+  // Gehäuse (Vorderansicht, Beinchen unten, Pin 1 links)
+  if(pk==="TO-92"){el("path",{d:"M58,112 V46 Q58,30 74,30 H146 Q162,30 162,46 V112 Z",class:"pkb"},g);el("line",{x1:58,y1:40,x2:162,y2:40,class:"pke"},g);name(110,72);
+    [[80,52],[110,110],[140,168]].forEach(([a,b],i)=>{el("polyline",{points:`${a},112 ${a},130 ${b},150 ${b},188`,class:"leg","data-n":i+1},g);lab(b,204,i)})}
+  else if(pk==="TO-220"||pk==="SOT-223"){const big=pk==="TO-220",bx0=big?52:64,bx1=big?168:156,bt=big?62:70,bb=big?124:112;
+    if(big){el("rect",{x:bx0+4,y:12,width:bx1-bx0-8,height:bt-12+4,class:"tab"},g);el("circle",{cx:110,cy:32,r:8,class:"hole"},g)}
+    else el("rect",{x:84,y:48,width:52,height:bt-48+2,class:"tab"},g);
+    el("rect",{x:bx0,y:bt,width:bx1-bx0,height:bb-bt,rx:2,class:"pkb"},g);name(110,(bt+bb)/2+4);
+    if(chip.tab)bi(g,`Fahne = ${chip.tab}§Tab = ${chip.tab}`,{x:110,y:big?56:44,class:"tabt","text-anchor":"middle"});
+    [[80,48],[110,110],[140,172]].forEach(([a,b],i)=>{el("polyline",{points:big?`${a},${bb} ${a},${bb+16} ${b},${bb+36} ${b},188`:`${a},${bb} ${a},${bb+14} ${b},${bb+34} ${b},176`,class:"leg","data-n":i+1},g);lab(b,big?204:192,i)})}
+  else if(pk==="SOT-23"){el("rect",{x:66,y:74,width:88,height:52,rx:3,class:"pkb"},g);name(110,104,10);el("circle",{cx:76,cy:116,r:2.6,class:"pkd"},g);
+    [[84,126,84,146],[136,126,136,146],[110,74,110,54]].forEach(([a,b,c,d],i)=>{el("rect",{x:a-5,y:Math.min(b,d),width:10,height:20,class:"pin","data-n":i+1},g);
+      lab(a,i<2?164:44-13,i)})}
+  else if(pk==="TO-3"){const cx=110,cy=104;el("path",{d:`M${cx-100},${cy} C${cx-100},${cy-28} ${cx-60},${cy-44} ${cx},${cy-56} C${cx+60},${cy-44} ${cx+100},${cy-28} ${cx+100},${cy} C${cx+100},${cy+28} ${cx+60},${cy+44} ${cx},${cy+56} C${cx-60},${cy+44} ${cx-100},${cy+28} ${cx-100},${cy} Z`,class:"tab"},g);
+    el("circle",{cx:cx-78,cy,r:7,class:"hole"},g);el("circle",{cx:cx+78,cy,r:7,class:"hole"},g);el("circle",{cx,cy,r:42,class:"pkb"},g);
+    [[cx-16,cy+14],[cx+16,cy+14]].forEach(([x,y],i)=>{el("circle",{cx:x,cy:y,r:5,class:"pin","data-n":i+1},g);
+      el("text",{x,y:y-10,"text-anchor":"middle",class:"pkt","font-size":10},g).textContent=(i+1)+" "+rl[i]});
+    bi(g,"Gehäuse = C (Kollektor)§Case = C (collector)",{x:cx,y:186,class:"tabt","text-anchor":"middle"});
+    bi(g,"Ansicht von unten§Bottom view",{x:cx,y:202,class:"tabt","text-anchor":"middle"})}
+  else{// SOIC-8 (Draufsicht): Pin 1–4 links von oben, 5–8 rechts von unten
+    el("rect",{x:74,y:40,width:72,height:132,rx:3,class:"pkb"},g);el("circle",{cx:86,cy:52,r:3,class:"pkd"},g);name(110,108,10);
+    for(let i=0;i<n;i++){const L=i<n/2,r=L?i:n-1-i,y=58+r*32,x=L?74:146;el("rect",{x:L?x-14:x,y:y-4,width:14,height:8,class:"pin","data-n":i+1},g);
+      el("text",{x:L?x-18:x+18,y:y+4,"text-anchor":L?"end":"start",class:"pnum"},g).textContent=i+1;
+      el("text",{x:L?x-34:x+34,y:y+4,"text-anchor":L?"end":"start",class:"trl"},g).textContent=rl[i]}}
+  // Schaltzeichen im Kreis mit verlängerten Anschlüssen und Beschriftung „Pin Name“
+  const cx=322,cy=112,s=1.6,G2=el("g",{transform:`translate(${cx} ${cy}) scale(${s})`},g);
+  const my=1,nets={[R.ctl]:pinsOf(R.ctl)[0],[R.top]:pinsOf(R.top)[0],[R.bot]:pinsOf(R.bot)[0]};
+  const T=trSym(G2,k,0,0,{my},nets),wp=([x,y])=>[cx+s*x,cy+s*y];
+  el("circle",{cx:cx+s*3,cy,r:s*24,class:"trc"},g);
+  const tc=wp(T[R.ctl]),tt=wp(T[R.top]),tb=wp(T[R.bot]),W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn},g);
+  W2([tc,[cx-92,tc[1]]],nets[R.ctl]);W2([tt,[tt[0],cy-82]],nets[R.top]);W2([tb,[tb[0],cy+82]],nets[R.bot]);
+  const txt=(r,x,y,an)=>{const ps=pinsOf(r).join(", "),[de,en]=ROLE_NAME[r];bi(g,ps?`${ps} ${de}§${ps} ${en}`:`Gehäuse = ${de}§Case = ${en}`,{x,y,"text-anchor":an,class:"trn"})};
+  txt(R.ctl,cx-92,tc[1]-7,"start");txt(R.top,tt[0]+7,cy-70,"start");txt(R.bot,tb[0]+7,cy+80,"start");
+  el("text",{x:cx-56,y:cy-58,"text-anchor":"middle",class:"trk"},g).textContent=k.toUpperCase();
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
 // ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
 //    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
 const ROWPK=/^(TO-220|TO-92|SOT-223)/;
@@ -625,6 +672,7 @@ function drawBoard(chip){
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
   if(chip.hd)return drawBoard(chip);
+  if(chip.sym&&TR_ROLE[chip.sym])return drawTransistor(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
   if(chip.pk==="TO-3")return drawTO3(chip,opt);

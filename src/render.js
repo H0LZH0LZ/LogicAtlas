@@ -460,6 +460,25 @@ function drawSot(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
+// ── RGB-LED (5 mm, gemeinsame Kathode): links Gehäuse mit vier Beinen (Kathode am längsten), rechts drei LED-Zeichen in den Farben
+function drawRgb(chip,opt={}){
+  const names=pinNames(chip),W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const col={R:1,G:5,B:6},xs=[83,101,119,137],kk=names.findIndex(n=>/^K/.test(n));
+  xs.forEach((x,i)=>{const y2=i===kk?200:i===1||i===2?188:180;el("line",{x1:x,y1:118,x2:x,y2,class:"leg","data-n":i+1},g);
+    el("text",{x,y:y2+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,y2+27,"middle",10,"trl")});
+  el("path",{d:"M76,118 V62 A34,34 0 0 1 144,62 V118 Z",class:"rgbl"},g);el("rect",{x:70,y:112,width:80,height:8,class:"rgbr"},g);
+  bi(g,"längstes Bein = Kathode§longest leg = cathode",{x:110,y:24,class:"tabt","text-anchor":"middle"});
+  const xk=420,yk=[56,104,152];el("line",{x1:xk,y1:yk[0],x2:xk,y2:200,class:"w","data-n":kk+1},g);
+  ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.6)`},g);
+    el("line",{x1:236,y1:y,x2:330-6*1.6,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.6,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
+    diodeSym(gs,-6,0,6,0,"diode",i+1,kk+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());
+    gs.querySelector(".gate")?.setAttribute("style",`fill:var(--ld${col[c]})`);
+    el("path",{d:`M${336},${y-16} l8,-10 M${344},${y-14} l8,-10`,class:"w"},g);sch.dot(g,xk,y);
+    bi(g,`${i+1} ${({R:"Rot",G:"Grün",B:"Blau"})[c]}§${i+1} ${({R:"Red",G:"Green",B:"Blue"})[c]}`,{x:236,y:y-7,"text-anchor":"start",class:"trn"})});
+  bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-6,y:216,"text-anchor":"end",class:"trn"});
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
+  return svg}
+
 // ── Dioden wie die Transistoren: links das Gehäuse (axial mit Kathodenring, SMA bzw. SOT-23) mit Beinchen, Nummer und Kurzname,
 //    rechts das Schaltzeichen mit Leitungen und Beschriftung „Pin Name“ (BAV99: zwei Dioden in Reihe mit Mittelanschluss)
 const DIODE_ROLE=n=>/^A/.test(n)?["Anode","Anode"]:/^K\d?A/.test(n)?["Mitte (K1/A2)","Centre (K1/A2)"]:/^K/.test(n)?["Kathode","Cathode"]:["nicht belegt","not connected"];
@@ -555,6 +574,10 @@ function drawTransistor(chip,opt={}){
   // Maße wie im Original: TO-92 etwa so breit wie hoch (4,6 × 4,6 mm, Teilung 1,27 mm), TO-220 10 mm breit mit 2,54 mm Teilung
   if(pk==="TO-92"){el("path",{d:"M78,112 V54 Q78,44 88,44 H132 Q142,44 142,54 V112 Z",class:"pkb"},g);el("line",{x1:78,y1:52,x2:142,y2:52,class:"pke"},g);name(110,84,10);
     [[92,52],[110,110],[128,168]].forEach(([a,b],i)=>{el("polyline",{points:`${a},112 ${a},130 ${b},150 ${b},188`,class:"leg","data-n":i+1},g);lab(b,204,i)})}
+  else if(pk==="TO-126"){// TO-126: Kunststoffkörper mit Befestigungsloch, Beinchen 2,28 mm Teilung
+    el("rect",{x:80,y:30,width:60,height:90,rx:3,class:"pkb"},g);el("circle",{cx:110,cy:48,r:7,class:"hole"},g);name(110,92,10);
+    if(chip.tab)bi(g,`Rückseite = ${chip.tab}§Back = ${chip.tab}`,{x:110,y:24,class:"tabt","text-anchor":"middle"});
+    [[94,52],[110,110],[126,168]].forEach(([a,b],i)=>{el("polyline",{points:`${a},120 ${a},136 ${b},156 ${b},188`,class:"leg","data-n":i+1},g);lab(b,204,i)})}
   else if(pk==="TO-220"||pk==="SOT-223"){const big=pk==="TO-220",bx0=big?73:64,bx1=big?147:156,bt=big?60:70,bb=big?124:112;
     if(big){el("rect",{x:bx0+2,y:14,width:bx1-bx0-4,height:bt-14+4,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g)}
     else el("rect",{x:84,y:48,width:52,height:bt-48+2,class:"tab"},g);
@@ -694,10 +717,10 @@ function pfLegend(g,names,W,y0){const used=[...new Set(names.map(nm=>pfOf(nm)))]
   used.forEach(c=>{const w=lgW(c);if(x&&x+w>W-8){x=0;r++}if(g){const y=y0+6+r*16;el("rect",{x:x+6,y,width:8,height:8,class:"pad "+c[0]},g);bi(g,c[2].join("§"),{x:x+18,y:y+7.5,class:"lgt "+c[0]})}x+=w});
   return used.length?(r+1)*16+10:0}
 // ── Pinout-Kästchen wie in gängigen Board-Pinouts: jede Funktion eines Pins als farbiges Kästchen
-const TAGS=[["gnd",/^A?GND$/,["Masse","GND"]],["pwr",/^(5V|3V3|3\.3V|VIN|VCC|VDD|VBUS|VSYS|VBAT|RAW|IOREF|AREF|ADC_VREF|AVCC)$/,["Versorgung","Power"]],
+const TAGS=[["gnd",/^(A?GND|CK)$/,["Masse","GND"]],["pwr",/^(5V|3V3|3\.3V|VIN|VCC|VDD|VBUS|VSYS|VBAT|RAW|IOREF|AREF|ADC_VREF|AVCC|CA)$/,["Versorgung","Power"]],["seg",/^([A-G]|DP)$/,["Segment","Segment"]],
   ["ctl",/^(RST|RESET|RUN|EN|3V3_EN|CE|BOOT|FLASH|DTR|WAKE)$/,["Steuerung","Control"]],["uart",/^(TXD?\d?|RXD?\d?|RXI|TXO)$/,["UART","UART"]],
-  ["i2c",/^(SDA|SCL)\d?$/,["I²C","I²C"]],["spi",/^((MOSI|MISO|SCK|SS|CS)\d?|CSN|CE\d|CLK|CMD|SD\d|SCLK)$/,["SPI","SPI"]],
-  ["adc",/^(A\d+|ADC\d*|AIN\d*|DAC\d*|VP|VN)$/,["Analog","Analogue"]],["int",/^(INT\d+|IRQ)$/,["Interrupt","Interrupt"]],
+  ["i2c",/^(SDA|SCL)\d?$/,["I²C","I²C"]],["spi",/^((MOSI|MISO|SCK|SS|CS)\d?|CSN|CE\d|CLK|CMD|SD\d|SCLK|FSPI\w+)$/,["SPI","SPI"]],
+  ["adc",/^(A\d+|ADC\d*|ADC\d_CH\d+|AIN\d*|DAC\d*|VP|VN)$/,["Analog","Analogue"]],["int",/^(INT\d+|IRQ)$/,["Interrupt","Interrupt"]],
   ["gpio",/^(D\d+|GPIO\d+|GP\d+|P[A-H]\d+|IO\d+|P\d\.\d+)$/,["GPIO","GPIO"]],["nc",/^(NC|RSV)$/,["nicht belegt","not connected"]],["oth",/./,["Sonstige","Other"]]];
 const TAG_DARK=new Set(["ctl","int","nc","adc"]);   // helle Kästchen: dunkle Schrift
 const tagOf=t=>TAGS.find(([,re])=>re.test(plain(t)))[0];
@@ -710,7 +733,7 @@ function tagRow(g,toks,d,s,net,jy=0){el(jy?"path":"line",jy?{d:`M0,0V${jy}H${d*(
     el("rect",{x:x0,y:jy-6.5,width:w,height:13,rx:3,class:"tg tg-"+c},tw);label(tw,t,x0+w/2,jy+3,"middle",8,"tgt");x+=d*(w+3)})}
 const rowLen=toks=>toks.reduce((a,t)=>a+tagW(t)+3,0);
 // Legende: feste Reihenfolge (Versorgung, Masse, Steuerung, GPIO, Analog, Schnittstellen …) im Raster gleich breiter Spalten
-const TAG_ORD=["pwr","gnd","ctl","gpio","adc","int","uart","i2c","spi","nc","oth"];
+const TAG_ORD=["pwr","gnd","seg","ctl","gpio","adc","int","uart","i2c","spi","nc","oth"];
 const tagLegendItems=names=>TAGS.filter(([c])=>names.some(nm=>tokens(nm).some(t=>tagOf(t)===c))).sort((a,b)=>TAG_ORD.indexOf(a[0])-TAG_ORD.indexOf(b[0])).map(([c,,lab])=>[`--tg-${c}`,lab]);
 const PF_VAR={pfp:"--pf-pwr",pfg:"--fg",pfa:"--pf-ana",pfc:"--pf-com",pfr:"--pf-ctl",pfd:"--mute"};
 function tagLegend(g,names,W,y0){const used=TAGS.filter(([c])=>names.some(nm=>tokens(nm).some(t=>tagOf(t)===c))).sort((a,b)=>TAG_ORD.indexOf(a[0])-TAG_ORD.indexOf(b[0]));
@@ -888,6 +911,7 @@ function drawBoard(chip){
 function drawChip(chip,opt={}){
   if(chip.hd)return drawBoard(chip);
   if(chip.sym&&TR_ROLE[chip.sym])return drawTransistor(chip,opt);
+  if(chip.sym==="rgb")return drawRgb(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23)$/.test(chip.pk||""))return drawReg(chip,opt);

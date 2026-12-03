@@ -19,14 +19,15 @@ const noSimWhy=c=>c.c==="mono"?["Das Zeitverhalten hängt von der externen RC-Be
 {let navH="",secH="";
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
-  const cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)).flatMap(k=>s.sep&&k==="diode"?[k,"@led"]:[k]);if(s.sep)cats.unshift("@rcalc");const sub=cats.length>1;
-  const XS={"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
+  // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
+  const cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(s.sep&&k==="led")).flatMap(k=>s.sep&&k==="diode"?[k,"@led"]:[k]);if(s.sep)cats.unshift("@rcalc","@ccalc");const sub=cats.length>1;
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["LEDs","LEDs"],"ledcalc"]};
   navH+=`<a href="#kap${s.n}"${s.sep?' class="navsep"':''}><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></a>`;
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){navH+=`<a class="subnav" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="subnav" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${s.n}.${i+1} ${esc(en)}</h3><div class="subb">`}
-   if(XS[k])body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
+   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;if(k==="@led")for(const c of list.filter(c=>c.c==="led"))body+=chipHTML(c)}else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
@@ -384,3 +385,38 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  B.querySelector(".ld-ser").onchange=e=>{const R0=RS[ri];ser=e.target.value;RS=list();rI.max=RS.length-1;ri=RS.reduce((b,v,j)=>Math.abs(Math.log(v/R0))<Math.abs(Math.log(RS[b]/R0))?j:b,0);rI.value=ri;draw()};
  new MutationObserver(draw).observe(root,{attributes:true,attributeFilter:["lang"]});
  draw()}
+
+// ───────────── Kondensatoren: Aufdruck (EIA-Zahlencode, z. B. 104 = 10·10⁴ pF = 100 nF, oder Kurzform 4n7) ↔ Wert, Toleranzbuchstabe nach IEC 60062 ─────────────
+{const B=$("ccalc");if(B){
+ const TOL={B:["±0,1 pF","±0.1 pF"],C:["±0,25 pF","±0.25 pF"],D:["±0,5 pF","±0.5 pF"],F:["±1 %","±1 %"],G:["±2 %","±2 %"],J:["±5 %","±5 %"],K:["±10 %","±10 %"],M:["±20 %","±20 %"],Z:["−20 … +80 %","−20 … +80 %"]};
+ const f=(v,l)=>(+v.toPrecision(3)).toString().replace(".",l==="de"?",":".");
+ const show=(pf,l)=>pf>=1e6?f(pf/1e6,l)+" µF":pf>=1e3?f(pf/1e3,l)+" nF":f(pf,l)+" pF";
+ // Aufdruck lesen: drei Ziffern (dritte = Zehnerpotenz, 8 = ×0,01, 9 = ×0,1), zwei Ziffern = pF, Kurzform 4p7/4n7/4u7/R47, dahinter Toleranzbuchstabe
+ const parse=t=>{t=t.trim().toUpperCase().replace(/\s/g,"").replace(",",".");let tol=null,m=/^(.*?)([BCDFGJKMZ])$/.exec(t);if(m&&!/[PNU]$/.test(m[1]+"")){t=m[1];tol=m[2]}
+   if((m=/^(\d)(\d)(\d)$/.exec(t))){const e=+m[3];return {pf:(+m[1]*10+ +m[2])*(e===8?0.01:e===9?0.1:10**e),tol}}
+   if((m=/^(\d{1,2})$/.exec(t)))return {pf:+m[1],tol};
+   if((m=/^(\d*)([PNUR])(\d*)$/.exec(t))&&(m[1]||m[3])){const v=parseFloat((m[1]||"0")+"."+(m[3]||"0"));return {pf:v*({P:1,R:1,N:1e3,U:1e6})[m[2]],tol}}
+   if((m=/^(\d+\.\d+)$/.exec(t)))return {pf:+m[1],tol};return null};
+ // Wert → Aufdruck: unter 10 pF als Kurzform (4R7), sonst zwei Ziffern und Zehnerpotenz
+ const code=pf=>{if(!(pf>0))return "";if(pf<10)return (+pf.toPrecision(2)).toString().replace(".","R")+(Number.isInteger(+pf.toPrecision(2))?"R":"").replace(/R(?=R)/,"");
+   let e=Math.floor(Math.log10(pf))-1,m=Math.round(pf/10**e);if(m>=100){m=Math.round(m/10);e++}return e>6?"":String(m)+e};
+ B.innerHTML=`<p data-l="de">Keramik- und Folienkondensatoren tragen meist einen dreistelligen Zahlencode: zwei Ziffern und die Anzahl der Nullen, Ergebnis in Pikofarad (104 = 10 · 10⁴ pF = 100 nF). Kleine Werte stehen als Kurzform mit dem Einheitenbuchstaben an der Kommastelle (4p7 = 4,7 pF, 4n7 = 4,7 nF); ein Buchstabe dahinter gibt die Toleranz an.</p>
+  <p data-l="en">Ceramic and film capacitors usually carry a three-digit code: two digits and the number of zeros, result in picofarads (104 = 10 · 10⁴ pF = 100 nF). Small values use the short form with the unit letter at the decimal point (4p7 = 4.7 pF, 4n7 = 4.7 nF); a trailing letter gives the tolerance.</p>
+  <div class="cc-wrap"><svg class="cc-svg" viewBox="0 0 200 150" role="img" aria-label="Kondensator / capacitor"></svg>
+   <div class="cc-f"><label><span>${two("Aufdruck","Marking")}</span><input class="cc-code rc-val" type="text" autocomplete="off" value="104J" aria-label="Aufdruck / marking"></label>
+    <label><span>${two("Kapazität","Capacitance")}</span><div class="rc-in"><input class="cc-val rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="cc-unit rc-unit" aria-label="Einheit / unit"><option value="1">pF</option><option value="1000" selected>nF</option><option value="1000000">µF</option></select></div></label>
+    <label><span>${two("Toleranz","Tolerance")}</span><select class="cc-tol rc-unit">${Object.keys(TOL).map(k=>`<option value="${k}">${k}</option>`).join("")}</select></label></div></div>
+  <div class="cc-res rc-res"></div>`;
+ const svg=B.querySelector("svg"),ci=B.querySelector(".cc-code"),vi=B.querySelector(".cc-val"),ui=B.querySelector(".cc-unit"),ti=B.querySelector(".cc-tol"),res=B.querySelector(".cc-res");
+ let pf=1e5,tol="J";
+ function draw(src){const l=root.lang,c=code(pf)+(tol||"");
+  svg.innerHTML=`<line class="cc-leg" x1="80" y1="96" x2="74" y2="146"/><line class="cc-leg" x1="120" y1="96" x2="126" y2="146"/><ellipse class="cc-body" cx="100" cy="58" rx="58" ry="50"/><ellipse class="cc-hl" cx="80" cy="36" rx="22" ry="10"/><text class="cc-txt" x="100" y="68" text-anchor="middle">${c||"?"}</text>`;
+  ti.querySelectorAll("option").forEach(o=>o.textContent=o.value+" ("+TOL[o.value][l==="en"?1:0]+")");ti.value=tol||"J";
+  if(src!=="code")ci.value=c;
+  if(src!=="val"){const u=pf>=1e6?1e6:pf>=1e3?1e3:1;ui.value=String(u);vi.value=f(pf/u,l)}
+  res.innerHTML=pf>0?`<b>${two(show(pf,"de"),show(pf,"en"))}${tol?" "+two(TOL[tol][0],TOL[tol][1]):""}</b><span>${two(`= ${f(pf,"de")} pF = ${f(pf/1e3,"de")} nF = ${f(pf/1e6,"de")} µF`,`= ${f(pf,"en")} pF = ${f(pf/1e3,"en")} nF = ${f(pf/1e6,"en")} µF`)}</span><span>${two("Aufdruck: ","Marking: ")}<b class="rc-e">${c}</b></span>`:`<span>${two("Aufdruck nicht erkannt","Marking not recognised")}</span>`}
+ ci.addEventListener("input",()=>{const r=parse(ci.value);if(r){pf=r.pf;if(r.tol)tol=r.tol}else pf=0;draw("code")});
+ const fromVal=()=>{const v=parseFloat(vi.value.replace(",","."));if(v>0){pf=v*+ui.value;draw("val")}};
+ vi.addEventListener("input",fromVal);ui.addEventListener("change",fromVal);ti.addEventListener("change",()=>{tol=ti.value;draw("tol")});
+ new MutationObserver(()=>draw()).observe(root,{attributes:true,attributeFilter:["lang"]});
+ draw()}}

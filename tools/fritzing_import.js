@@ -24,6 +24,7 @@ const B={
   "STM32 Blue Pill":{fzp:"core/STM32F103C8T6 blue mini board.fzp",svg:"STM32F103C8T6_blue_mini_2.svg",rot:90,pt:100,
     cid:i=>i<20?i:i<40?59-i:i,side:"L".repeat(20)+"R".repeat(20)+"BBBB"},
   "nRF24L01+":{fzp:"core/NRF24L01+_breakout.fzp",svg:"NRF24L01+_breakout_breadboard.svg",rot:0,side:"B",cid:i=>i+8},
+  "SA56-11":{fzp:"core/7-segment_display.fzp",svg:"7-segment display.svg",rot:0,cid:i=>i},
   "HC-SR04":{fzp:"core/hc-sr04_bf8299a_002.fzp",svg:"hc-sr04_bf8299a_002.svg",rot:0,pt:100,side:"B",cid:i=>i}};
 const norm=s=>s.toUpperCase().replace(/N\/C/,"NC").replace(/^G$/,"GND").replace(/RESET2?/,"RST").replace(/\s*PWM/,"").split(/[\/\s]+/).filter(Boolean);
 (async()=>{

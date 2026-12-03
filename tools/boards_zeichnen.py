@@ -227,6 +227,31 @@ for x in (w/2-2.54*MM, w/2, w/2+2.54*MM): hole(s, x, h-1.9*MM, 1.1)
 s.text(w/2, h-11.0, "DEBUG", 1.8)
 put("Raspberry Pi Pico", s, w, h, pins)
 
+# ── Waveshare ESP32-C5-WIFI6-KIT (61,4 × 25,4 mm): Modul ESP32-C5-WROOM-1 oben (Antenne am Rand), zwei USB-C unten (USB, UART),
+#    Lötreihen 2 × 16 im Abstand 22,86 mm, erster Pin 8,76 mm unter der Antennenkante
+w, h = 25.4*MM, 61.4*MM+8
+s = S(); s.rect(0, 0, w, 61.4*MM, "#1E1E1E", 3.0)
+mx, mw = w/2-9*MM, 18*MM
+s.rect(mx, 0, mw, 25.5*MM, "#1A1A1A", 0.6); meander(s, mx+3.0, 2.0, mw-6.0, 14.0, 7)
+for i in range(13): s.circ(mx+0.9, 22+i*3.6, 0.7, "#9A916C"); s.circ(mx+mw-0.9, 22+i*3.6, 0.7, "#9A916C")
+shield(s, mx+2.4, 19.0, mw-4.8, 25.5*MM-21.4, ["ESP32-C5-WROOM-1", "Wi-Fi 6 · 2,4/5 GHz"], 2.2)
+xl, xr = 1.27*MM, 24.13*MM; ys = [8.76*MM+7.2*i for i in range(16)]
+pins = [(xl, y) for y in ys]+[(xr, y) for y in ys]
+for x, y in pins: hole(s, x, y, 1.3)
+for y, t in zip(ys, ["3V3", "RST", "2", "3", "0", "1", "6", "7", "8", "9", "10", "26", "25", "5V", "G", "VBAT"]):
+    if y > 25.5*MM: s.text(xl+3.0, y+0.8, t, 2.1, anchor="start")
+for y, t in zip(ys, ["G", "TX", "RX", "24", "23", "N/15", "27", "4", "5", "NC", "28", "G", "14", "13", "G", "VBAT"]):
+    if y > 25.5*MM: s.text(xr-3.0, y+0.8, t, 2.1, anchor="end")
+qfn(s, w/2+4, 92.0, 11.0, 0); sot23(s, w/2-10, 86.0); sot23(s, w/2-10, 98.0, 90); xtal(s, w/2+4, 106.0, 4.0, 3.0)
+for (a_, b_, r_, c_) in [(w/2-2, 116, 0, 1), (w/2+8, 116, 0, 0), (w/2-12, 112, 90, 1), (w/2+14, 84, 90, 0), (w/2-4, 80, 0, 1), (w/2+10, 124, 0, 1)]: (cap if c_ else res)(s, a_, b_, r_)
+button(s, 13.0, 141.0, 7.2, 5.6); button(s, w-13.0, 141.0, 7.2, 5.6); s.text(13.0, 148.4, "RST", 2.0); s.text(w-13.0, 148.4, "BOOT", 2.0)
+s.rect(w/2-7, 128.0, 14, 7.0, "#EFEFEF", 0.8, "#BBBBBB", 0.4); s.text(w/2, 126.4, "BAT", 1.8)
+led(s, w/2-9, 152.0, "#FF3B30", 90); led(s, w/2+9, 152.0, "#30D158", 90); led(s, w/2, 144.0, "#FFFFFF", 0)
+s.text(w/2-9, 157.6, "PWR", 1.6); s.text(w/2+9, 157.6, "CHG", 1.6); s.text(w/2, 140.6, "IO27", 1.6)
+for cx, t in ((w/2-6.375*MM, "USB"), (w/2+6.375*MM, "UART")):
+    u = S(); usbc(u, cx, 61.4*MM-12.0); s.g(f"rotate(180 {f(cx)} {f(61.4*MM-2.0)})", u)
+put("ESP32-C5-WIFI6-KIT", s, w, h, pins)
+
 lcdboard("ESP32-C6-LCD-1.47", "C", "ESP32-C6")
 lcdboard("ESP32-S3-LCD-1.47", "A", "ESP32-S3")
 

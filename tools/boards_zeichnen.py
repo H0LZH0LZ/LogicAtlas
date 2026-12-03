@@ -201,6 +201,32 @@ for (a_, b_, r_, c_) in [(20, 117, 0, 1), (28, 117, 0, 0), (44, 117, 0, 0), (52,
 t = S(); usbc(t, w/2, h-20.6); s.g(f"rotate(180 {f(w/2)} {f(h-10.6)})", t)
 put("LILYGO T-Display", s, w, h, pins)
 
+# ── Raspberry Pi Pico (Rev3, 51 × 21 mm, Maße nach pico-datasheet Bild 3): Micro-USB oben (1,3 mm Überstand), 2 × 20 Pins im Raster
+#    2,54 mm, Reihenabstand 17,78 mm, zugleich Castellated-Pads an der Kante; Pin 1 oben links, Pin 21–40 rechts von unten nach oben
+o = 1.3*MM+1.0
+w, h = 21*MM, 51*MM+o
+s = S(); s.rect(0, o, w, h-o, "#1E7B3C", 1.2)
+xl, xr = 1.61*MM, w-1.61*MM; ys = [o+1.37*MM+2.54*MM*i for i in range(20)]
+pins = [(xl, y) for y in ys]+[(xr, ys[19-i]) for i in range(20)]
+for x, y in pins:   # Castellated-Pad: vergoldete Fläche bis zur Kante, halbe Bohrung an der Kante, Lötauge mit Bohrung 1 mm
+    e = 0 if x < w/2 else w
+    s.rect(min(e, x)-(0.3 if e else 0), y-0.85*MM, abs(x-e)+0.3, 1.7*MM, "#9A916C"); s.circ(e, y, 0.5*MM, "#FFFFFF"); hole(s, x, y, 0.5*MM)
+for x in (4.8*MM, w-4.8*MM):
+    for y in (o+2.0*MM, h-2.0*MM): s.circ(x, y, 1.05*MM+0.8, "#9A916C"); s.circ(x, y, 1.05*MM, "#FFFFFF")
+t = S(); usbmicro(t, w/2, 15.0); s.g(f"translate(0 {f(o-1.3*MM)}) rotate(180 {f(w/2)} 7.5)", t)   # Öffnung oben
+led(s, 18.0, o+9.0, "#2BD94A", 90); s.text(18.0, o+15.0, "LED", 1.8)
+button(s, 21.0, o+23.0, 6.4, 7.6); s.text(13.6, o+23.0, "BOOTSEL", 1.8, rot=-90)
+qfn(s, w/2+1.0, o+62.0, 19.8, 0, "RP2040", 2.6)
+soic(s, w/2+1.0, o+86.0, 5.6, 14.0, "W25Q16", vert=False)
+xtal(s, w/2-6.0, o+100.0, 5.6, 3.6)
+sot23(s, 41.0, o+30.0, 0); s.rect(34.0, o+16.0, 9.0, 9.0, "#333333", 0.6); s.rect(35.2, o+17.2, 6.6, 6.6, "#555555", 0.4)   # Schaltregler RT6150 mit Spule
+for (a_, b_, r_, c_) in [(30.0, o+30.0, 90, 1), (24.0, o+44.0, 0, 1), (35.0, o+44.0, 0, 0), (19.0, o+62.0, 90, 1), (41.0, o+62.0, 90, 1),
+                         (22.0, o+76.0, 0, 0), (38.0, o+76.0, 0, 1), (38.0, o+100.0, 90, 1), (26.0, o+114.0, 0, 0), (34.0, o+114.0, 0, 1)]:
+    (cap if c_ else res)(s, a_, b_, r_)
+for x in (w/2-2.54*MM, w/2, w/2+2.54*MM): hole(s, x, h-1.9*MM, 1.1)
+s.text(w/2, h-11.0, "DEBUG", 1.8)
+put("Raspberry Pi Pico", s, w, h, pins)
+
 lcdboard("ESP32-C6-LCD-1.47", "C", "ESP32-C6")
 lcdboard("ESP32-S3-LCD-1.47", "A", "ESP32-S3")
 

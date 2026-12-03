@@ -142,6 +142,12 @@ def("74595",{i:L("SER,SRCLK,~SRCLR,RCLK,~OE"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0
   if(Re("RCLK"))S.l=S.r.slice();          // Übernahme vor dem Schieben (wie beim echten Chip bei gleichzeitigem Takt)
   if(!I["~SRCLR"])S.r.fill(0);else if(Re("SRCLK"))S.r=[I.SER,...S.r.slice(0,7)];
   const o={"QH'":S.r[7]};"ABCDEFGH".split("").forEach((c,k)=>o["Q"+c]=I["~OE"]?"z":S.l[k]);return o}});
+// TPIC6B595 (TI SLIS032D, Bild 7-1): wie 74595, Ausgänge DMOS-Open-Drain: Bit 1 und ~G = L → Drain zieht nach Masse (0), sonst aus ("z");
+// ~SRCLR löscht nur das Schieberegister, SER OUT = letzte Stufe des Schieberegisters
+def("TPIC6B595",{i:L("SER IN,SRCK,~SRCLR,RCK,~G"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
+  if(Re("RCK"))S.l=S.r.slice();
+  if(!I["~SRCLR"])S.r.fill(0);else if(Re("SRCK"))S.r=[I["SER IN"],...S.r.slice(0,7)];
+  const o={"SER OUT":S.r[7]};for(let k=0;k<8;k++)o["DRAIN"+k]=!I["~G"]&&S.l[k]?0:"z";return o}});
 // 74597: Eingangsregister (RCK) → Schieberegister; SRLOAD low lädt direkt, SRCLR hat Vorrang
 def("74597",{i:L("A,B,C,D,E,F,G,H,RCK,SER,SRCK,~SRLOAD,~SRCLR"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0,0,0,0,0];S.l=S.l||[0,0,0,0,0,0,0,0];
   if(Re("RCK"))S.l="ABCDEFGH".split("").map(c=>I[c]);
@@ -440,6 +446,19 @@ SIM["LM324"]=opOL(["1","2","3","4"],1e5,()=>0.005,(m,p)=>p-1.5);  // TI SLOS066A
 SIM["TL072"]=opOL(["1","2"],2e5,m=>m+1.5,(m,p)=>p-1.5,true);   // TI SLOS080W: ±13,5 V bei ±15 V, 10 kΩ; 200 V/mV
 SIM["TL074"]=opOL(["1","2","3","4"],2e5,m=>m+1.5,(m,p)=>p-1.5,true);
 SIM["NE5532"]=opOL(["1","2"],1e5,m=>m+1.5,(m,p)=>p-1.5,true);  // onsemi NE5532/D: ±13,5 V bei ±15 V, 2 kΩ; TI 100 V/mV
+// MCP6002 (Microchip DS20001733L): Leerlauf, AOL typ. 112 dB (≈ 4·10⁵), Ausgang VSS + 25 mV … VDD − 25 mV (VDD = 5,5 V, RL = 10 kΩ)
+def("MCP6002",{i:["VDD","VINA+","VINA−","VINB+","VINB−"],f:I=>{const o={};
+  for(const u of ["A","B"])o["VOUT"+u]=clamp(4e5*(I[`VIN${u}+`]-I[`VIN${u}−`]),0.025,I.VDD-0.025);return o}});
+// LM331 (TI SNOSBI2C, Bild 14): fOUT = (VIN / 2,09 V) · (RS / RL) · 1/(Rt·Ct); IREF hält 1,90 V, i = 1,90 V / RS
+def("LM331",{i:["VS","COMPIN","RS","RL","Rt","Ct"],f:I=>({IREF:1.9,I:1.9/I.RS*1e3,f:I.COMPIN/2.09*(I.RS/I.RL)/(I.Rt*I.Ct)})});
+// XR-2206 (Exar Rev. 1.03, S. 10–12): f = 1/(R·C), R1 an Pin 7 aktiv bei FSKI ≥ 2 V (oder offen), R2 an Pin 8 bei FSKI ≤ 1 V (dazwischen bleibt die Wahl);
+// Sinus-Amplitude ≈ 60 mV Spitze je kΩ von R3 (Pin 3)
+def("XR2206",{i:["VCC","FSKI","R1","R2","C","R3"],f:(I,S)=>{if(I.FSKI>=2)S.r=1;else if(I.FSKI<=1)S.r=2;else if(!S.r)S.r=1;
+  return {f:1/((S.r===1?I.R1:I.R2)*I.C),A:0.06*I.R3/1e3}}});
+// ICL7660 (Renesas FN3072 Rev.7.00): VOUT = −V+ im Leerlauf, Ausgangswiderstand ROUT typ. 55 Ω (V+ = 5 V) → VOUT = −V+ · RL/(RL + 55 Ω)
+def("ICL7660",{i:["V+","RL"],f:I=>({VOUT:-I["V+"]*I.RL/(I.RL+55)})});
+// LM35 (TI SNIS159H): VOUT = 10 mV/°C · T (Grundschaltung mit positiver Versorgung, 2–150 °C; darunter 0 V angenommen)
+def("LM35",{i:["+VS","T"],f:I=>({VOUT:Math.max(0,0.01*I.T)})});
 // LM386 (TI SNAS545D): Verstärkung 20 (GAIN offen), Ausgang ruht bei VS/2; Aussteuerung ≈ VS − 2 V Spitze-Spitze (Näherung aus Fig. 6-3)
 def("LM386",{i:["VS","IN+","IN−"],f:I=>{const h=I.VS/2,s=(I.VS-2)/2;return {VOUT:clamp(h+20*(I["IN+"]-I["IN−"]),h-s,h+s)}}});
 // LM339 (TI SLCS006Z): Open Collector (Pull-up angenommen): high = V+, low = VOL typ. 0,15 V
@@ -464,6 +483,13 @@ def("NE567",{i:["V+","R1","C1","C2","FIN","VI"],f:I=>{const f0=1/(1.1*I.R1*I.C1)
   const bw=vi<=0.2?Math.min(14,1070*Math.sqrt(vi/(f0*c2))):(BW567.find(([x])=>f0*c2/1000>=x)||[0,14])[1];
   const lock=I.VI>=25&&Math.abs(I.FIN-100)<=bw/2;return {f0,FI:f0*I.FIN/100,BW:bw,OUTPUT:lock?0:1}}});
 def("556",{i:["VCC","1TRIG","1THR","~1RESET","2TRIG","2THR","~2RESET"],f:(I,S)=>({...t555(I,S,"1"),...t555(I,S,"2")})});
+// ICM7555 (Renesas FN2867 Rev.10.01, Truth Table S. 4): RESET vor TRIGGER vor THRESHOLD; Schwellen CTRL = ⅔ VDD (offen) und CTRL/2;
+// OUT high = VDD − (0,85 − 0,03·VDD) V (VOH typ. 4,3 V bei 5 V, 14,6 V bei 15 V, 0,8 mA), low 0,2 V; DIS (n-MOS) 0,2 V bei OUT low.
+// Astabil (EQ. 2, 3) f = 1,44/((RA + 2RB)·C), D = (RA + RB)/(RA + 2RB), daraus tH = D/f, tL = (1 − D)/f; monostabil tw = 1,1·RA·C
+def("ICM7555",{i:["VDD","~TRIG","THR","~RESET","RA","RB","C"],f:(I,S)=>{const c=2/3*I.VDD;
+  if(!I["~RESET"])S.q=0;else if(I["~TRIG"]<c/2)S.q=1;else if(I.THR>c)S.q=0;
+  const f=1.44/((I.RA+2*I.RB)*I.C),D=(I.RA+I.RB)/(I.RA+2*I.RB);
+  return {OUT:S.q?I.VDD-Math.max(0.3,0.85-0.03*I.VDD):0.2,DIS:S.q?"z":0.2,CTRL:c,f,D:D*100,tH:D/f,tL:(1-D)/f,tw:1.1*I.RA*I.C}}});
 // LM3914 (TI SNVS761B): 10 × 1 kΩ zwischen RHI und RLO, Stufe k aktiv bei SIG > RLO + k·(RHI − RLO)/10;
 // MODE high (an V+) = Balken, sonst Punkt (nur höchste aktive Stufe); LED-Ausgang zieht Strom = low; REF OUT 1,25 V über REF ADJ (an Masse)
 def("LM3914",{i:["V+","SIG","RLO","RHI","MODE"],f:I=>{const o={"REF OUT":1.25};let top=0;
@@ -474,6 +500,19 @@ def("PC817",{i:["A","CTR"],f:I=>({C:Math.min(50,I.CTR/100*I.A)})});
 def("4N35",{i:["A"],f:I=>({C:Math.min(50,I.A)})});
 // 6N137 (Vishay 84732): Ausgang low (0,2 V) bei IF ≥ ITH (typ. 2,4 mA) und VE ≥ 2 V; sonst high über Pull-up an VCC
 def("6N137",{i:["VCC","A","VE"],f:I=>({VO:I.A>=2.4&&I.VE>=2?0.2:I.VCC,"@L":I.A>=2.4?1:0})});
+// 6N138 (Broadcom AV02-1359EN): IO = CTR · IF (CTR min. 300 %, typ. 1600 % bei IF = 1,6 mA), IO höchstens 60 mA;
+// VO = VCC − IO · RL, nicht unter VOL 0,1 V typ. (Sättigung); LED aus → VO = VCC über den Pull-up
+def("6N138",{i:["VCC","A","CTR","RL"],f:I=>{const io=Math.min(60,I.CTR/100*I.A);return {VO:Math.max(0.1,I.VCC-io*I.RL/1000)}}});
+// MAX485 (Maxim 19-0122): DE = 1 → A = DI, B = ¬DI; DE = 0 → A/B hochohmig (Buspegel per Klick);
+// ~RE = 0 → RO = 1 bei A > B, 0 bei A < B (A = B: unbestimmt, letzter Wert bleibt), ~RE = 1 → RO hochohmig
+def("MAX485",{i:L("DI,DE,~RE,A,B"),f:(I,S)=>{const o={};let a=I.A,b=I.B;
+  if(I.DE){a=I.DI;b=+!I.DI;o.A=a;o.B=b}
+  if(a!==b)S.ro=a?1:0;o.RO=I["~RE"]?"z":(S.ro??1);return o}});
+// TJA1050 (Philips/NXP 2003 Oct 22, Table 1): TXD = 0 und S = 0 → dominant (CANH high, CANL low, RXD low);
+// sonst rezessiv (beide auf 0,5 VCC über 25 kΩ, hier „z“), RXD high
+def("TJA1050",{i:L("TXD,S"),f:I=>{const dom=!I.TXD&&!I.S;return dom?{CANH:1,CANL:0,RXD:0}:{CANH:"z",CANL:"z",RXD:1}}});
+// MCP4725 (Microchip DS22039D, Gl. 5-1): VOUT = VREF · Dn / 4096 mit VREF = VDD; Regler D in % von 4096, auf 12 Bit gerundet (0…4095)
+def("MCP4725",{i:["VDD","D"],f:I=>({VOUT:I.VDD*Math.min(4095,Math.round(I.D/100*4096))/4096})});
 def("LM358",{i:["V+","1IN+","1IN−","2IN+","2IN−"],f:I=>{const o={},top=I["V+"]-1.4;
   for(const u of ["1","2"])o[u+"OUT"]=Math.max(0,Math.min(top,1e5*(I[u+"IN+"]-I[u+"IN−"])));return o}});
 def("4016 4066",{i:L("VDD,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
@@ -609,6 +648,30 @@ def("4556",{i:L("~1E,1A,1B,~2E,2A,2B"),f:I=>{const o={};
   for(const u of["1","2"]){const a=bin(I,[u+"A",u+"B"]);for(let k=0;k<4;k++)o[`~${u}Q${k}`]=!I[`~${u}E`]&&a===k?0:1}return o}});
 def("4063",{i:L("A0,A1,A2,A3,B0,B1,B2,B3,A<Bin,A=Bin,A>Bin"),f:I=>{const a=bin(I,L("A0,A1,A2,A3")),b=bin(I,L("B0,B1,B2,B3"));
   return {"A<Bout":+(a<b||a===b&&!!I["A<Bin"]),"A=Bout":+(a===b&&!!I["A=Bin"]),"A>Bout":+(a>b||a===b&&!!I["A>Bin"])}}});
+// 4008 (Philips HEF4008B Fig. 1/3): S = A + B + CIN, COUT = Übertrag aus Bit 3 (Parallelübertrag)
+def("4008",{i:L("A0,A1,A2,A3,B0,B1,B2,B3,CIN"),f:I=>{const s=bin(I,L("A0,A1,A2,A3"))+bin(I,L("B0,B1,B2,B3"))+(I.CIN?1:0);
+  return put({COUT:(s>>4)&1},L("S0,S1,S2,S3"),s)}});
+// 4019 (TI CD4019B Fig. 1, Truth Table): Dn = An·Ka + Bn·Kb
+def("4019",{i:L("Ka,Kb,A1,B1,A2,B2,A3,B3,A4,B4"),f:I=>{const o={};
+  for(let n=1;n<=4;n++)o["D"+n]=(I["A"+n]&&I.Ka)||(I["B"+n]&&I.Kb)?1:0;return o}});
+// 40103 (TI CD40103B Truth Table): C̅L̅R̅ low → 255 (asynchron), A̅P̅E̅ low → J (asynchron), sonst bei steigender CLK-Flanke:
+// S̅P̅E̅ low → J, sonst bei C̅I̅/C̅E̅ low abwärts (0 → 255); C̅O̅/Z̅D̅ low bei Zählerstand 0 und C̅I̅/C̅E̅ low
+def("40103",{i:L("CLK,~CLR,~CI/CE,~APE,~SPE,J0,J1,J2,J3,J4,J5,J6,J7"),f:(I,S,Re)=>{if(S.c===undefined)S.c=255;const J=bin(I,L("J0,J1,J2,J3,J4,J5,J6,J7"));
+  if(!I["~CLR"])S.c=255;else if(!I["~APE"])S.c=J;else if(Re("CLK")){if(!I["~SPE"])S.c=J;else if(!I["~CI/CE"])S.c=(S.c+255)&255}
+  return {"~CO/ZD":S.c===0&&!I["~CI/CE"]?0:1}}});
+// 4521 (TI CD4521B Fig. 1): OUT1 = IN1 + RESET, OUT2 = ¬IN2; Zählertakt = IN2·R̅E̅S̅E̅T̅, fallende Flanke an IN2 zählt;
+// RC-Oszillator (Fig. 10): f ≈ 1/(2,3·RT·CT), Q24 = f/2^24
+def("4521",{i:L("IN1,IN2,RESET,RT,CT"),f:(I,S,Re,F)=>{S.c=S.c||0;
+  if(I.RESET)S.c=0;else if(F("IN2"))S.c=(S.c+1)%(1<<24);
+  const o={OUT1:I.IN1||I.RESET?1:0,OUT2:I.IN2?0:1},f=I.RESET?0:1/(2.3*I.RT*I.CT);
+  for(let k=18;k<=24;k++)o["Q"+k]=(S.c>>(k-1))&1;return {...o,fosc:f,f24:f/16777216}}});
+// 40110 (TI CD40110B Truth Table): steigende Flanke an CLK UP/CLK DN zählt bei T̅E̅ low; RESET high → 0;
+// LE low: Anzeige folgt dem Zähler, LE high: Anzeige gehalten; Segmente high = an.
+// CARRY/BORROW: im Datenblatt kurzer Low-Impuls bei 9 → 0 bzw. 0 → 9; hier low, bis der auslösende Takteingang wieder low wird
+def("40110",{i:L("CLK UP,CLK DN,~TE,RESET,LE"),f:(I,S,Re,F)=>{S.c=S.c||0;S.d=S.d||0;
+  if(F("CLK UP"))S.cy=0;if(F("CLK DN"))S.bw=0;
+  if(I.RESET)S.c=0;else if(!I["~TE"]){if(Re("CLK UP")){S.cy=S.c===9;S.c=(S.c+1)%10}if(Re("CLK DN")){S.bw=S.c===0;S.c=(S.c+9)%10}}
+  if(!I.LE)S.d=S.c;return seg({CARRY:S.cy?0:1,BORROW:S.bw?0:1},L("a,b,c,d,e,f,g"),S.d,1,false)}});
 // 7425 (TI SN7425 SDLS082): Y = ¬(G·(A+B+C+D))
 def("7425",{i:L("1A,1B,1G,1C,1D,2A,2B,2G,2C,2D"),f:I=>{const o={};
   for(const u of["1","2"])o[u+"Y"]=I[u+"G"]&&(I[u+"A"]||I[u+"B"]||I[u+"C"]||I[u+"D"])?0:1;return o}});
@@ -653,6 +716,19 @@ def("74HC4514",{i:L("A0,A1,A2,A3,LE,~E"),f:(I,S)=>{if(I.LE)S.v=bin(I,L("A0,A1,A2
 // 74HC4543 (TI CD74HC4543 SCHS217B): wie 4543, Eingänge D0–D3
 def("74HC4543",{i:L("D0,D1,D2,D3,LD,BI,PH"),f:(I,S)=>SIM["4543"].f({A:I.D0,B:I.D1,C:I.D2,D:I.D3,LD:I.LD,BI:I.BI,PH:I.PH},S)});
 
+// ── Motortreiber (H-Brücken): Ausgänge 1 = oberer Schalter an, 0 = unterer an, "z" = beide aus (Freilauf)
+// L298 (ST DS0218, Tab. „Bidirectional DC motor control“): EN = H → OUTn folgt INn (gleiche IN = schneller Stopp), EN = L → alle aus (Auslaufen)
+def("L298N",{i:L("IN1,ENA,IN2,IN3,ENB,IN4"),f:I=>({OUT1:I.ENA?I.IN1:"z",OUT2:I.ENA?I.IN2:"z",OUT3:I.ENB?I.IN3:"z",OUT4:I.ENB?I.IN4:"z"})});
+// TB6612FNG (Toshiba, „H-SW Control Function“): STBY = L → aus; IN1 = IN2 = H → Kurzschlussbremse (L/L); IN1 = IN2 = L → Stopp (aus);
+// sonst PWM = H → OUT1/OUT2 = IN1/IN2 (CW/CCW), PWM = L → Kurzschlussbremse (L/L)
+const tb66=(a,b,p,s)=>!s||(!a&&!b)?["z","z"]:a&&b||!p?[0,0]:[a,b];
+def("TB6612FNG",{i:L("AIN1,AIN2,PWMA,STBY,BIN1,BIN2,PWMB"),f:I=>{const [a1,a2]=tb66(I.AIN1,I.AIN2,I.PWMA,I.STBY),[b1,b2]=tb66(I.BIN1,I.BIN2,I.PWMB,I.STBY);
+  return {AO1:a1,AO2:a2,BO1:b1,BO2:b2}}});
+// DRV8833 (TI SLVSAR1E, Tab. 1): 00 → Freilauf (Z/Z), 01 → rückwärts (L/H), 10 → vorwärts (H/L), 11 → Bremse (L/L); ~SLEEP = L → aus.
+// ~FAULT (Open Drain) meldet nur Überstrom/Übertemperatur/Unterspannung → in der Simulation nie aktiv ("z")
+const drv88=(a,b,s)=>!s||(!a&&!b)?["z","z"]:a&&b?[0,0]:[a,b];
+def("DRV8833",{i:L("~SLEEP,AIN1,AIN2,BIN1,BIN2"),f:I=>{const [a1,a2]=drv88(I.AIN1,I.AIN2,I["~SLEEP"]),[b1,b2]=drv88(I.BIN1,I.BIN2,I["~SLEEP"]);
+  return {AOUT1:a1,AOUT2:a2,BOUT1:b1,BOUT2:b2,"~FAULT":"z"}}});
 // ── Jellybean-Ergänzung: Operationsverstärker, Komparatoren, Referenzen
 SIM["TL071"]=opOL([""],2e5,m=>m+1.5,(m,p)=>p-1.5,true);          // ST TL071 (Doc 2296 Rev 3): ±13,5 V bei ±15 V, 10 kΩ; AVD 200 V/mV
 SIM["LMV358"]=opOL(["1","2"],5.6e5,()=>0.02,(m,p)=>p-0.02);       // TI SBOS923I: Ausgang 20 mV an die Schienen (10 kΩ); AOL 115 dB
@@ -717,6 +793,20 @@ def("LM2596",{i:["VIN","~ON/OFF","R1","R2"],f:I=>{if(I["~ON/OFF"]>1.3)return {VO
   return {VOUT:v,FEEDBACK:v*I.R1/(I.R1+I.R2),D:Math.min(100,(v+0.5)/(I.VIN-1.16+0.5)*100)}}});
 // TL431 (onsemi TL431/D, Kennwerte S. 2–3): VKA = Vref·(1 + R1/R2) + Iref·R1, Vref 2,495 V, Iref 1,8 µA typ.; VKA bis 36 V;
 // Speisung über Vorwiderstand aus V+: liegt V+ unter dem Sollwert, sperrt der TL431 (VKA ≈ V+, Teilerstrom vernachlässigt)
+// LM78L05 (TI SNVS754O, 5.6): VO 5 V typ.; VIN(MIN) für Regelung 6,7 V typ. (ΔVO = 2 %) → darunter VOUT ≈ VIN − 1,7 V
+def("78L05",{i:["INPUT"],f:I=>({OUTPUT:I.INPUT>=6.7?5:Math.max(0,I.INPUT-1.7)})});
+// MC7905 (onsemi MC7900/D, Kennwerte MC7905): VO −5 V typ.; Dropout VI − VO typ. 1,3 V (IO = 1 A, 25 °C) → über VIN = −6,3 V folgt VOUT ≈ VIN + 1,3 V
+def("7905",{i:["INPUT"],f:I=>({OUTPUT:I.INPUT<=-6.3?-5:Math.min(0,I.INPUT+1.3)})});
+// LM337 (TI SLVS047L, Gl. 1 und 7.5): VOUT = −1,25 V·(1 + R2/R1) − IADJ·R2, IADJ typ. 65 µA; |VI − VO| mindestens 2,5 V (Empf. Betriebsbedingungen);
+// ADJUST = VOUT + 1,25 V (in Regelung), sonst Teiler VOUT·R2/(R1 + R2)
+def("LM337",{i:["INPUT","R1","R2"],f:I=>{const v=-Math.max(0,Math.min(1.25*(1+I.R2/I.R1)+65e-6*I.R2,-I.INPUT-2.5));
+  return {OUTPUT:v,ADJUST:Math.min(0,v+Math.min(1.25,-v*I.R1/(I.R1+I.R2)))}}});
+// MC34063A als Abwärtswandler (TI SLLS636N, Bild 11 und 9.2.3.2): VOUT = 1,25 V·(1 + R2/R1); ton/toff = (VOUT + VF)/(VIN − Vsat − VOUT)
+// → Tastgrad D = (VOUT + VF)/(VIN − Vsat + VF), Vsat 1 V typ. (Darlington, 1 A, 7.6), VF 0,4 V (1N5819, Annahme);
+// D höchstens Idischg/(Ichg + Idischg) = 220/(35 + 220) ≈ 86 % (7.5, typ.) → sonst VOUT = Dmax·(VIN − Vsat + VF) − VF; CII = VOUT·R1/(R1 + R2)
+def("MC34063A",{i:["VCC","R1","R2"],f:I=>{const vs=1,vf=0.4,dm=220/255,vin=I.VCC-vs+vf;
+  const v=Math.max(0,Math.min(1.25*(1+I.R2/I.R1),dm*vin-vf));
+  return {VOUT:v,CII:v*I.R1/(I.R1+I.R2),D:Math.min(100,(v+vf)/vin*100)}}});
 def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=Math.min(s,I["V+"]);
   return {CATHODE:k,REF:s>I["V+"]?k*I.R2/(I.R1+I.R2):2.495}}});
 
@@ -737,6 +827,25 @@ CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,
     c.ao={ID:[0,A(t.id)*1000,"mA",0,lab("ID","ID")],VDS:[0,vmax,"V",0,lab("UDS","VDS")]};
     SIM[c.id]={i:["VDD","UGS","RL"],f:I=>{const vth=A(t.vth);if(I.UGS<=vth)return {ID:0,VDS:I.VDD};
       const r=A(t.rds)*Math.max(1,(vg-vth)/(I.UGS-vth)),id=Math.min(I.VDD/(I.RL+r),A(t.id));return {ID:id*1000,VDS:I.VDD-id*I.RL}}}}
+  // Z-Diode (tr.vz): Betrieb in Sperrrichtung über Vorwiderstand RS; Kennlinie als Gerade ab der Knickspannung V0 = VZ − ZZ·IZT
+  // mit dem dynamischen Widerstand ZZ (Datenblatt-Höchstwert), IZ = (U − V0)/(RS + ZZ), UZ = V0 + ZZ·IZ, IZ höchstens IZM (= Ptot/VZ)
+  else if(c.sym==="zener"&&t.vz){const vz=t.vz,zz=t.zz||10,izt=t.izt||0.005,im=A(t.izm||t.ifmax||0.1),v0=vz-zz*izt,u0=Math.round(2*vz);
+    c.an={U:[0,Math.max(24,Math.ceil(vz*3)),u0,"V",0,lab("Speisespannung (über RS)","Supply (via RS)")],RS:[10,1e5,Math.round((u0-vz)/izt),"Ω",1,lab("RS (Vorwiderstand)","RS (series)")]};
+    c.ao={IZ:[0,im*1000,"mA",0,lab("IZ","IZ")],UZ:[0,Math.ceil(vz*1.5),"V",0,lab("UZ","VZ")]};
+    const uz=i=>i>0?v0+zz*i:0;
+    SIM[c.id]={i:["U","RS"],chartTitle:["Z-Kennlinie (Sperrbereich) mit Arbeitsgerade","Zener characteristic (reverse region) with load line"],f:I=>{const i=Math.min(Math.max(0,(I.U-v0)/(I.RS+zz)),im);return {IZ:i*1000,UZ:i>0?uz(i):I.U}},
+      // Z-Kennlinie IZ(UZ) bis IZM mit Arbeitsgerade des Vorwiderstands und Arbeitspunkt
+      chart:(el,val,out)=>{const vm=Math.ceil((vz*1.4)/2)*2,X=u=>40+u/vm*250,Y=i=>200-i/im*180,T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,cid="dc"+c.id.replace(/\W/g,"");
+        let h=`<defs><clipPath id="${cid}"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
+        for(let k=0;k<=4;k++){const u=vm*k/4,i=im*k/4,fu=(+u.toFixed(2)),fi=+(i*1000).toPrecision(3);
+          h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="213" text-anchor="middle">${T(String(fu).replace(".",","),String(fu))}</text>`;
+          h+=`<line class="ld-grid" x1="40" y1="${Y(i)}" x2="290" y2="${Y(i)}"/><text class="ld-ax" x="34" y="${Y(i)+3}" text-anchor="end">${T(String(fi).replace(".",","),String(fi))}</text>`}
+        const d=`M${X(0)},${Y(0)} L${X(v0)},${Y(0)} L${X(uz(im))},${Y(im)}`;
+        const U=val.U,R=val.RS,ip=(out.IZ||0)/1000,up=out.UZ||0;
+        h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${T("UZ in V","VZ in V")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">IZ in mA</text>
+          <g clip-path="url(#${cid})"><path class="ld-crv on dcrv" d="${d}"/><path class="ld-load" d="M${X(U)},${Y(0)} L${X(0)},${Y(U/R)}"/></g>`;
+        if(ip>0)h+=`<line class="ld-op" x1="${X(up)}" y1="${Y(ip)}" x2="${X(up)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(ip)}" x2="${X(up)}" y2="${Y(ip)}"/><circle class="ld-pt" cx="${X(up)}" cy="${Math.max(20,Y(ip))}" r="4.5"/>`;
+        el.innerHTML=h}}}
   else if(c.sym){const vr=Math.min(A(t.vr||50),50);
     c.an={U:[0,Math.min(24,vr),5,"V",0,lab("Spannung über RS","Voltage across RS")],RS:[10,1e5,1e3,"Ω",1,lab("RS (Vorwiderstand)","RS (series)")]};
     c.ao={IF:[0,A(t.ifmax||t.if||1)*1000,"mA",0,lab("IF","IF")],UF:[0,1.5,"V",0,lab("UF","VF")]};
@@ -785,7 +894,7 @@ function makeSim(svg,chip,n,d){
     const I={};d.i.forEach(k=>I[k]=k in A?val[k]:lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
     const o=d.f(I,S,Re,Fe,chip.id)||{};
-    for(const k in o)if(pin[k])lv[pin[k]]=o[k];else if(k[0]==="@")net[k]=o[k];else if(k in AO)outv[k]=o[k];
+    for(const k in o)if(pin[k])names.forEach((s,i)=>{if(s===k)lv[i+1]=o[k]});else if(k[0]==="@")net[k]=o[k];else if(k in AO)outv[k]=o[k];
     prev=I;
     svg.querySelectorAll("[data-n]").forEach(e=>{const d=e.dataset.n,nm=d[0]==="@"?null:names[+d-1],an=nm&&(nm in A||nm in AO);
       let v=d[0]==="@"?net[d]:nm in A?val[nm]:lv[+d];
@@ -830,7 +939,7 @@ function makeSim(svg,chip,n,d){
       s[0].textContent=t==null?"offen":anFmt(t,"de",sp.u);s[1].textContent=t==null?"open":anFmt(t,"en",sp.u);
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
-      const box=document.createElement("div");box.className="dbox";box.innerHTML=`<p class="anh"><span data-l="de">Kennlinie (Durchlassbereich) mit Arbeitsgerade</span><span data-l="en">Characteristic (forward region) with load line</span></p>`;box.append(ch);P.append(box);
+      const box=document.createElement("div");box.className="dbox";const ct=d.chartTitle||["Kennlinie (Durchlassbereich) mit Arbeitsgerade","Characteristic (forward region) with load line"];box.innerHTML=`<p class="anh"><span data-l="de">${ct[0]}</span><span data-l="en">${ct[1]}</span></p>`;box.append(ch);P.append(box);
       const u0=ui;ui=()=>{u0();d.chart(ch,val,outv)}}
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];

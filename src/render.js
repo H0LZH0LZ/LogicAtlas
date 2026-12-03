@@ -47,7 +47,7 @@ const portText=s=>s.replace(/^([~!>]*)\d(?=[A-Za-zΣ~])/,"$1");
 function pinMatcher(names){
   const nm=names.map(plain),tok=nm.map(s=>s.split(" "));
   const all=f=>nm.map((s,i)=>f(s,tok[i])?i+1:0).filter(Boolean);
-  return x=>{const raw=x.slice(pre(x).length),ex=names.map((s,i)=>s===raw?i+1:0).filter(Boolean);if(ex.length===1)return ex;
+  return x=>{const raw=x.slice(pre(x).length),ex=names.map((s,i)=>s===raw?i+1:0).filter(Boolean);if(ex.length)return ex;   // mehrfach herausgeführter Anschluss (TB6612FNG: AO1 an Pin 1 und 2) = eine Leitung
     x=plain(x);if(!x)return [];
     let m=all(s=>s===x);if(m.length)return m.length===1?m:[];  // gleichnamig (Q und ~Q): oben schon exakt aufgelöst
     m=all((s,t)=>t.includes(x));if(m.length===1)return m;
@@ -247,14 +247,15 @@ function hLines(){const H=[];return {H,
   add:(y,a,b,n)=>H.push({y,a:Math.min(a,b),b:Math.max(a,b),n}),
   free:(y,a,b,n)=>!H.some(s=>s.n!==n&&Math.abs(s.y-y)<3&&Math.min(Math.max(a,b),s.b)-Math.max(Math.min(a,b),s.a)>-1)}}
 
-DRAW["555"]=(g,x0,x1,yRow,yb)=>{
+// T555(vs, mos): vs = Name der Versorgung in den Teiler-Beschriftungen; mos = Entladetransistor als n-Kanal-MOSFET (CMOS-Timer ICM7555)
+const T555=(vs,mos)=>(g,x0,x1,yRow,yb)=>{
   // Wie „Simplified Schematic“ im TI-Datenblatt NE555 (SLFS022), gespiegelt, weil VCC/THRES/CONT im DIP-Gehäuse rechts liegen:
   // Spannungsteiler aus drei gleichen Widerständen (Werte nicht im TI-Bild, daher ohne Beschriftung), Komparatoren, Latch R1/R/S, Ausgang über invertierenden Treiber, Entladetransistor
   const [y1,y2,y3,y4]=[0,1,2,3].map(yRow),W=x1-x0,X=r=>x0+r,w=sch.w;
   const xd=X(W-62),xb=X(W-110),xa=X(W-158),B=5;          // Teiler, Komparator-Eingänge, -Ausgänge, Platz für Kreis
   const n1=y4,n2=y4+37;                                   // Abgriffe ⅔ VCC (= CONT) und ⅓ VCC
   w(g,[[x1,y1],[xd,y1]],8);sch.res(g,xd,y1,y4,"",8,5);sch.res(g,xd,n1,n2,"",5,"n2");sch.res(g,xd,n2,yb-16,"","n2","gnd");sch.gnd(g,xd,yb-16);
-  sch.dot(g,xd,n1);sch.dot(g,xd,n2);sch.txt(g,xd-9,n1-5,"2/3 VCC","end",6.5);sch.txt(g,xd-9,n2-5,"1/3 VCC","end",6.5);
+  sch.dot(g,xd,n1);sch.dot(g,xd,n2);sch.txt(g,xd-9,n1-5,"2/3 "+vs,"end",6.5);sch.txt(g,xd-9,n2-5,"1/3 "+vs,"end",6.5);
   w(g,[[x1,y4],[xd,y4]],5);
   // Zwei gleich große Komparatoren (Operationsverstärker-Dreieck mit + und −), Eingänge 20 px auseinander
   const opa=(yp,ym)=>{const yc=(yp+ym)/2;sch.tri(g,xb,xa,yc-24,yc+24);
@@ -274,13 +275,17 @@ DRAW["555"]=(g,x0,x1,yRow,yb)=>{
   // Ausgangstreiber mit invertierendem Eingang → OUT
   const xq=X(112);w(g,[[f1-5,y3],[X(84)+B,y3]],"qn");sch.dot(g,xq,y3);
   sch.tri(g,X(84),X(52),y3-12,y3+12,[y3]);w(g,[[X(52),y3],[x0,y3]],3);
-  // Entladetransistor (NPN): Basis an Q̄, Kollektor an DISCH, Emitter an Masse
-  const by=y1+30,bx=X(126),kx=bx+13;w(g,[[xq,y3],[xq,by],[bx,by]],"qn");
-  el("line",{x1:bx,y1:by-9,x2:bx,y2:by+9,class:"w","stroke-width":2,"data-n":"qn"},g);
-  w(g,[[bx,by-4],[kx,by-12]],7);w(g,[[bx,by+4],[kx,by+12]],"gnd");
-  el("path",{d:`M${kx},${by+12} l-5.5,-0.6 l2.6,-3.6 Z`,class:"dot"},g);sch.gnd(g,kx,by+12);
-  w(g,[[kx,by-12],[X(W-120),by-12],[X(W-120),y2],[x1,y2]],7);
+  // Entladetransistor: NPN (NE555) bzw. n-Kanal-MOSFET (ICM7555), Steuerung an Q̄, Kollektor/Drain an DISCH, Emitter/Source an Masse
+  const by=y1+30,bx=X(126);w(g,[[xq,y3],[xq,by],[bx,by]],"qn");
+  if(mos){const t=trSym(g,"nmos",bx+16,by,{},{G:"qn",D:7,S:"gnd"});sch.gnd(g,t.S[0],t.S[1]);
+    w(g,[t.D,[X(W-120),t.D[1]],[X(W-120),y2],[x1,y2]],7)}
+  else{const kx=bx+13;el("line",{x1:bx,y1:by-9,x2:bx,y2:by+9,class:"w","stroke-width":2,"data-n":"qn"},g);
+    w(g,[[bx,by-4],[kx,by-12]],7);w(g,[[bx,by+4],[kx,by+12]],"gnd");
+    el("path",{d:`M${kx},${by+12} l-5.5,-0.6 l2.6,-3.6 Z`,class:"dot"},g);sch.gnd(g,kx,by+12);
+    w(g,[[kx,by-12],[X(W-120),by-12],[X(W-120),y2],[x1,y2]],7)}
   w(g,[[x0,y1],[X(52),y1]],1);sch.gnd(g,X(52),y1)};
+DRAW["555"]=T555("VCC");
+DRAW["ICM7555"]=T555("VDD",true);   // Renesas FN2867 Figure 1: gleiche Struktur, Entladung über n-Kanal-MOSFET
 
 // 74121 wie „logic diagram (positive logic)“ im TI-Datenblatt SN74121 (SDLS042A):
 // A1, A2 negiert auf ODER, mit B auf UND mit Schmitt-Trigger, Monoflop; Rint (2 kΩ) zwischen Pin 9 und dem Knoten Rext/Cext
@@ -637,18 +642,18 @@ function drawReg(chip,opt={}){
 
 // ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
 //    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
-const ROWPK=/^(TO-220|TO-92|SOT-223)/;
+const ROWPK=/^(TO-220|TO-92|SOT-223|Multiwatt15)/;
 function drawRow(chip,opt={}){
   const names=pinNames(chip),n=names.length,pk=chip.pk,fs=8;
   // Proportionen wie im Original: TO-220 10 mm breit (Teilung 2,54 mm, TO-220-5 1,7 mm), TO-92 etwa quadratisch
-  const pitch=pk==="TO-220-5"?46:pk==="TO-220"?40:pk==="TO-92"?40:n>3?46:56,tw=(n-1)*pitch,bodyW=pk==="SOT-223"?Math.max(tw+64,180):pk==="TO-220-5"?tw+64:Math.max(tw+34,pk==="TO-92"?148:144),M=26,x0=M;
-  const top=pk.startsWith("TO-220")?54:pk==="SOT-223"?34:14,bh=116,plen=30;
+  const mw=pk==="Multiwatt15",pitch=mw?28:pk==="TO-220-5"?46:pk==="TO-220"?40:pk==="TO-92"?40:n>3?46:56,tw=(n-1)*pitch,bodyW=pk==="SOT-223"?Math.max(tw+64,180):pk==="TO-220-5"||mw?tw+(mw?84:64):Math.max(tw+34,pk==="TO-92"?148:144),M=26,x0=M;
+  const top=pk.startsWith("TO-220")||mw?54:pk==="SOT-223"?34:14,bh=116,plen=30;
   const W=bodyW+2*M,Hh=top+bh+plen+22,xs=i=>x0+(bodyW-tw)/2+i*pitch,yb=top+bh;
   const svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const ana=!!chip.an,io=simInputs(chip);
   // Kühlfahne (TO-220) bzw. Tab (SOT-223)
   if(chip.tab||pk.startsWith("TO-220")||pk==="SOT-223"){const tl=chip.tab?`Kühlfahne: ${chip.tab}§Tab: ${chip.tab}`:"";
-    if(pk.startsWith("TO-220")){el("rect",{x:x0+10,y:6,width:bodyW-20,height:top,class:"tab"},g);el("circle",{cx:x0+bodyW/2,cy:22,r:9,class:"hole"},g);
+    if(pk.startsWith("TO-220")||mw){el("rect",{x:x0+10,y:6,width:bodyW-20,height:top,class:"tab"},g);el("circle",{cx:x0+bodyW/2,cy:22,r:9,class:"hole"},g);
       if(tl)bi(g,tl,{x:x0+bodyW/2,y:top-3,class:"tabt","text-anchor":"middle"})}
     else{const w=Math.min(bodyW-40,tw+40);el("rect",{x:x0+(bodyW-w)/2,y:6,width:w,height:top,class:"tab"},g);if(tl)bi(g,tl,{x:x0+bodyW/2,y:6+(top-6)/2+3,class:"tabt","text-anchor":"middle"})}}
   // Gehäuse
@@ -665,7 +670,7 @@ function drawRow(chip,opt={}){
   const e=(chip.e||[])[0]||[chip.id];bi(g,e[0],{x:bx+bw/2,y:by+14,class:"et","text-anchor":"middle"});
   (e[3]||[]).forEach((t,i)=>bi(g,t,{x:bx+bw/2,y:by+28+i*11,class:"ep","font-size":7.5,"text-anchor":"middle"}));
   for(let i=0;i<n;i++){const x=xs(i),inp=io.has(i+1);
-    label(g,names[i],x,bb-5,"middle",7.5,"ep");
+    label(g,names[i],x,bb-5-(mw&&i%2?12:0),"middle",7.5,"ep");   // Multiwatt: enge Teilung, Namen versetzt in zwei Reihen
     el("line",{x1:x,y1:bb,x2:x,y2:yb,class:"w","data-n":i+1},g);
     el("rect",{x:x-3.5,y:yb,width:7,height:plen,class:"pin"+(inp?" inp":"")+supCls(names[i]),"data-n":i+1,...(inp?{"data-p":i+1}:{})},g);
     el("text",{x,y:yb+plen+13,"text-anchor":"middle",class:"pnum"+(inp?" inp":""),...(inp?{"data-p":i+1}:{})},g).textContent=i+1;
@@ -689,11 +694,11 @@ function pfLegend(g,names,W,y0){const used=[...new Set(names.map(nm=>pfOf(nm)))]
   used.forEach(c=>{const w=lgW(c);if(x&&x+w>W-8){x=0;r++}if(g){const y=y0+6+r*16;el("rect",{x:x+6,y,width:8,height:8,class:"pad "+c[0]},g);bi(g,c[2].join("§"),{x:x+18,y:y+7.5,class:"lgt "+c[0]})}x+=w});
   return used.length?(r+1)*16+10:0}
 // ── Pinout-Kästchen wie in gängigen Board-Pinouts: jede Funktion eines Pins als farbiges Kästchen
-const TAGS=[["gnd",/^GND$/,["Masse","GND"]],["pwr",/^(5V|3V3|3\.3V|VIN|VCC|VDD|VBUS|RAW|IOREF|AREF|AVCC)$/,["Versorgung","Power"]],
-  ["ctl",/^(RST|RESET|EN|BOOT|FLASH|DTR|WAKE)$/,["Steuerung","Control"]],["uart",/^(TXD?\d?|RXD?\d?|RXI|TXO)$/,["UART","UART"]],
-  ["i2c",/^(SDA|SCL)$/,["I²C","I²C"]],["spi",/^(MOSI|MISO|SCK|SS|CS|CLK|CMD|SD\d|SCLK)$/,["SPI","SPI"]],
-  ["adc",/^(A\d+|ADC\d*|AIN\d*|DAC\d*|VP|VN)$/,["Analog","Analogue"]],["int",/^INT\d+$/,["Interrupt","Interrupt"]],
-  ["gpio",/^(D\d+|GPIO\d+|P[A-H]\d+|IO\d+|P\d\.\d+)$/,["GPIO","GPIO"]],["nc",/^(NC|RSV)$/,["nicht belegt","not connected"]],["oth",/./,["Sonstige","Other"]]];
+const TAGS=[["gnd",/^A?GND$/,["Masse","GND"]],["pwr",/^(5V|3V3|3\.3V|VIN|VCC|VDD|VBUS|VSYS|VBAT|RAW|IOREF|AREF|ADC_VREF|AVCC)$/,["Versorgung","Power"]],
+  ["ctl",/^(RST|RESET|RUN|EN|3V3_EN|CE|BOOT|FLASH|DTR|WAKE)$/,["Steuerung","Control"]],["uart",/^(TXD?\d?|RXD?\d?|RXI|TXO)$/,["UART","UART"]],
+  ["i2c",/^(SDA|SCL)\d?$/,["I²C","I²C"]],["spi",/^((MOSI|MISO|SCK|SS|CS)\d?|CSN|CE\d|CLK|CMD|SD\d|SCLK)$/,["SPI","SPI"]],
+  ["adc",/^(A\d+|ADC\d*|AIN\d*|DAC\d*|VP|VN)$/,["Analog","Analogue"]],["int",/^(INT\d+|IRQ)$/,["Interrupt","Interrupt"]],
+  ["gpio",/^(D\d+|GPIO\d+|GP\d+|P[A-H]\d+|IO\d+|P\d\.\d+)$/,["GPIO","GPIO"]],["nc",/^(NC|RSV)$/,["nicht belegt","not connected"]],["oth",/./,["Sonstige","Other"]]];
 const TAG_DARK=new Set(["ctl","int","nc","adc"]);   // helle Kästchen: dunkle Schrift
 const tagOf=t=>TAGS.find(([,re])=>re.test(plain(t)))[0];
 const tokens=nm=>nm.split(" ").filter(Boolean);
@@ -760,13 +765,13 @@ const ART={
 // ── Boards mit Fritzing-Grafik (src/fz.js): Grafik im Maßstab der Stiftleisten (0,1″ = P), bei rot = 90 ins Hochformat gedreht;
 //    jeder Pin bekommt seine Kästchenreihe zur nächstgelegenen Platinenkante hin, Leitung vom Pin bis über die Kante
 function drawFz(chip){
-  const z=FZ[chip.id],names=pinNames(chip),s=z.k||19/7.2,[vw,vh]=z.vb,rot=z.rot===90,bw=(rot?vh:vw)*s,bh=(rot?vw:vh)*s;
+  const z=FZ[chip.id],names=pinNames(chip),pt=z.pt||7.2,s=z.k||19/pt,[vw,vh]=z.vb,rot=z.rot===90,bw=(rot?vh:vw)*s,bh=(rot?vw:vh)*s;
   const pos=z.pins.map(([x,y])=>rot?[(vh-y)*s,x*s]:[x*s,y*s]);
   const side=([x,y])=>{const d={L:x,R:bw-x,T:y+3,B:bh-y+3};return Object.keys(d).reduce((a,k)=>d[k]<d[a]?k:a,"L")};   // bei Gleichstand seitlich
-  const sd=pos.map(p=>z.side||side(p)),ts=z.ts||1;
+  const sd=pos.map((p,i)=>(z.side&&z.side.length>1?z.side[i]:z.side)||side(p)),ts=z.ts||1;   // side: eine Kante für alle oder je Pin
   // innere Reihe einer Doppelleiste (gleiche Lage entlang der Kante, weiter innen): Leitung um eine halbe Teilung versetzt zwischen den
   // äußeren Kästchenreihen hindurch, Kästchen in einer zweiten Stufe hinter den längsten Kästchen der äußeren Reihe
-  const Q=7.2*s,along=i=>"LR".includes(sd[i])?pos[i][1]:pos[i][0],depth=i=>({L:pos[i][0],R:bw-pos[i][0],T:pos[i][1],B:bh-pos[i][1]})[sd[i]];
+  const Q=pt*s,along=i=>"LR".includes(sd[i])?pos[i][1]:pos[i][0],depth=i=>({L:pos[i][0],R:bw-pos[i][0],T:pos[i][1],B:bh-pos[i][1]})[sd[i]];
   const inner=pos.map((_,i)=>pos.some((_,j)=>j!==i&&sd[j]===sd[i]&&Math.abs(along(j)-along(i))<Q/4&&depth(j)<depth(i)-Q/2));
   const outMax={L:0,R:0,T:0,B:0};names.forEach((nm,i)=>{if(!inner[i])outMax[sd[i]]=Math.max(outMax[sd[i]],rowLen(tokens(nm))*ts)});
   const need={L:8,R:8,T:8,B:8};names.forEach((nm,i)=>need[sd[i]]=Math.max(need[sd[i]],rowLen(tokens(nm))*ts+(inner[i]?outMax[sd[i]]+8:0)+14));

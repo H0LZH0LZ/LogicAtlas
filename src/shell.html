@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>LogicAtlas v1.0</title>
+<title>LogicAtlas+</title>
 <meta name="description" content="Anschlussbilder mit Innenschaltung klassischer Logik-ICs – 7400er- und 4000er-Logik, Analog, Treiber, Speicher, Prozessoren, Pegelwandler, Regler und Boards. Pinout diagrams with internal logic of classic ICs.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='26' rx='1' fill='%231c1c1e' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3C/svg%3E">
 <!-- Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen -->
@@ -42,7 +42,7 @@ main{max-width:640px;margin:0 auto;padding:calc(80px + env(safe-area-inset-top))
 h1{position:fixed;inset:0 0 auto;top:env(safe-area-inset-top);z-index:22;height:64px;margin:0;display:flex;align-items:center;
  padding:0 16px 0 calc(env(safe-area-inset-left) + 68px);background:var(--card);border-bottom:1px solid var(--line);font-size:17px;font-weight:600;letter-spacing:.01em}
 h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
-h1 .ver{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:var(--rad);background:var(--acc);color:var(--accfg);font-size:12px;font-weight:600;letter-spacing:.02em;vertical-align:2px}
+
 /* Globaler Takt in der Kopfleiste: treibt alle Takteingänge der Schaltbilder */
 #clkbar{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
 #clkbar .cl{color:var(--mute)}
@@ -122,6 +122,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 /* Legende der Pinfunktionen unter Board- und Mikrocontroller-Bildern */
 .lgd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;max-width:520px;margin:10px auto 2px;font-size:12px;color:var(--fg)}
 .lgd span{display:flex;align-items:center;gap:7px;min-width:0}.lgd i{flex:none;width:16px;height:11px;border-radius:2px}
+.plus{color:var(--mute);font-weight:400;margin-left:1px}
 /* LEDs */
 .dbox{max-width:420px;margin:10px auto 0}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
@@ -397,7 +398,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 <div id="shade"></div>
 
 <main>
-<h1><span>LogicAtlas<span class="ver">v1.0</span></span>
+<h1><span>LogicAtlas<span class="plus">+</span></span>
  <span id="clkbar" role="group"><i id="clkLed" aria-hidden="true"></i><span class="cl" data-l="de">Takt</span><span class="cl" data-l="en">Clock</span>
   <button type="button" id="clkBtn" aria-pressed="false"></button>
   <select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></h1>

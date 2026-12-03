@@ -1,6 +1,6 @@
-# CLAUDE.md – LogicAtlas
+# CLAUDE.md – LogicAtlas+
 
-Nachschlagewerk für klassische Chips: Anschlussbild (Draufsicht) mit Innenschaltung, zweisprachig DE/EN,
+Nachschlagewerk für klassische Chips und Bauelemente (Name auf der Seite: „LogicAtlas+“, ohne Versionsnummer): Anschlussbild (Draufsicht) mit Innenschaltung, zweisprachig DE/EN,
 mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages über `.github/workflows/pages.yml`).
 
 ## Aufbau

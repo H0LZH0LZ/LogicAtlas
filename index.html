@@ -146,6 +146,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .bc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:10px}
 .bc-card{border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);padding:12px}.bc-card h4{margin:0 0 8px;font-size:15px;font-weight:600}
 .bc-card label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-bottom:8px}.bc-card .rc-in{border:1px solid var(--line);border-radius:var(--rad);background:var(--card)}
+.mr{border:1px solid var(--line);border-left:3px solid var(--acc);border-radius:var(--rad);background:var(--card);padding:12px 14px;font-size:14px}.mr h4{margin:0 0 6px;font-size:15px;font-weight:600}.mr p{margin:4px 0}.mr ol{margin:6px 0;padding-left:20px}.mr li{margin:3px 0}.mr-r{margin-top:8px!important}
 .bc-u{align-self:center;padding:0 10px;color:var(--mute);font-size:14px}.bc-res{margin:8px 0 0;align-items:flex-start;text-align:left}
 details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
 .chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}
@@ -541,6 +542,9 @@ const SERIES = [
  {id:"brd", n:8, de:"Mikrocontroller-Boards", en:"Microcontroller boards",
   ide:"Arduino-, ESP8266-, ESP32-, Raspberry-Pi- und STM32-Boards in Draufsicht mit allen Stiftleisten und ihren Pinfunktionen.",
   ien:"Arduino, ESP8266, ESP32, Raspberry Pi and STM32 boards in top view with all headers and their pin functions."},
+ {id:"calc", n:9, sep:true, de:"Grundschaltungen und Berechnungen", en:"Basic circuits and calculations",
+  ide:"Rechner und Musterrechnungen für die Werkbank: Ohmsches Gesetz, Reihen- und Parallelschaltung, unbelasteter und belasteter Spannungsteiler, RC-Glied und NE555. Werte lassen sich wie auf Bauteilen eingeben (4k7, 100n, 2,2µ).",
+  ien:"Calculators and worked examples for the bench: Ohm’s law, series and parallel circuits, unloaded and loaded voltage dividers, RC networks and the NE555. Values can be entered as printed on parts (4k7, 100n, 2.2µ)."},
 ];
 const CATS = {
  gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],
@@ -7239,11 +7243,11 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
 
 // Inhalte: Abschnitte je Baureihe, Unterabschnitte je Funktionsgruppe
 {let navH="",secH="";
- for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
+ for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length&&s.id!=="calc")continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
-  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc","@bcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
-  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@bcalc":[["Grundschaltungen","Basic circuits"],"bcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc"]};
+  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */if(s.id==="calc")cats.push("@ohm","@rpar","@div","@ldiv","@rcg","@n555");const sub=cats.length>1;
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@ohm":[["Ohmsches Gesetz und Leistung","Ohm’s law and power"],"bc-ohm"],"@rpar":[["Reihen- und Parallelschaltung","Series and parallel"],"bc-rpar"],"@div":[["Unbelasteter Spannungsteiler","Unloaded voltage divider"],"bc-div"],"@ldiv":[["Belasteter Spannungsteiler","Loaded voltage divider"],"bc-ldiv"],"@rcg":[["RC-Glied","RC network"],"bc-rc"],"@n555":[["NE555: astabil und monostabil","NE555: astable and monostable"],"bc-555"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc"]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${s.n} ${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${s.n} ${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
@@ -7770,7 +7774,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="2b5ba33a073f",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="366059bbb061",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -7801,30 +7805,72 @@ document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)r
 document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
  sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});
 
-// ── Grundschaltungen: Ohmsches Gesetz und Leistung, Spannungsteiler, RC-Glied und NE555
-{const B=$("bcalc");if(B){
- const P={p:1e-12,n:1e-9,u:1e-6,"µ":1e-6,m:1e-3,k:1e3,K:1e3,M:1e6,G:1e9};
+// ── Kapitel 9 Grundschaltungen und Berechnungen: je Unterkapitel ein Rechner und eine Musterrechnung (Zahlen nachgerechnet)
+{const P={p:1e-12,n:1e-9,u:1e-6,"µ":1e-6,m:1e-3,k:1e3,K:1e3,M:1e6,G:1e9};
  // Eingabe wie auf Bauteilen: 4k7, 4,7k, 100n, 2.2µ, 1M5
  const pv=t=>{t=String(t).trim().replace(",",".").replace(/\s*(Ω|ohm|V|A|F|s|Hz)$/i,"");const m=/^(\d*\.?\d*)\s*([pnuµmkKMG])?(\d*)$/.exec(t);if(!m||(!m[1]&&!m[3]))return NaN;
    const x=m[3]&&!m[1].includes(".")?parseFloat((m[1]||"0")+"."+m[3]):parseFloat(m[1]);return x*(m[2]?P[m[2]]:1)};
  const SIP=[[1e9,"G"],[1e6,"M"],[1e3,"k"],[1,""],[1e-3,"m"],[1e-6,"µ"],[1e-9,"n"],[1e-12,"p"]];
  const fs=(v,u,l)=>{if(!isFinite(v))return "–";if(v===0)return "0 "+u;const [d,pfx]=SIP.find(([d])=>Math.abs(v)>=d*0.9995)||SIP[7];return (+(v/d).toPrecision(3)).toString().replace(".",l==="de"?",":".")+" "+pfx+u};
- const inp=(id,de,en,val,unit)=>`<label><span>${two(de,en)}</span><div class="rc-in"><input class="rc-val bc-${id}" type="text" inputmode="decimal" autocomplete="off" value="${val}"><span class="bc-u">${unit}</span></div></label>`;
- const card=(id,de,en,body)=>`<div class="bc-card" id="bc-${id}"><h4>${two(de,en)}</h4>${body}<div class="rc-res bc-res"></div></div>`;
- B.innerHTML=`<p data-l="de">Drei Grundrechnungen für die Werkbank. Werte lassen sich wie auf Bauteilen eingeben: 4k7, 100n, 2,2µ, 1M5.</p><p data-l="en">Three everyday calculations for the bench. Values can be entered as printed on parts: 4k7, 100n, 2.2µ, 1M5.</p><div class="bc-grid">`+
-  card("ohm","Ohmsches Gesetz und Leistung","Ohm’s law and power",inp("u","Spannung U","Voltage V","5","V")+inp("r","Widerstand R","Resistance R","220","Ω"))+
-  card("div","Spannungsteiler","Voltage divider",inp("ue","Eingangsspannung","Input voltage","12","V")+inp("r1","R1 (oben)","R1 (top)","10k","Ω")+inp("r2","R2 (unten)","R2 (bottom)","4k7","Ω")+inp("rl","Last an R2 (leer = keine)","Load across R2 (empty = none)","","Ω"))+
-  card("rc","RC-Glied und NE555","RC network and NE555",inp("ra","R bzw. RA","R or RA","10k","Ω")+inp("rb","RB (astabil)","RB (astable)","47k","Ω")+inp("c","C","C","10n","F"))+`</div>`;
- const g=k=>pv(B.querySelector(".bc-"+k).value);
  const tH=(de,en)=>`<span data-l="de">${de}</span><span data-l="en">${en}</span>`,line=(de,en)=>`<span>${tH(de,en)}</span>`;
- function calc(){const l=root.lang,o=B.querySelector("#bc-ohm .bc-res"),d=B.querySelector("#bc-div .bc-res"),r=B.querySelector("#bc-rc .bc-res");
-  {const U=g("u"),R=g("r"),I=U/R,Pw=U*I,std=[0.125,0.25,0.5,0.6,1,2,3,5,10].find(x=>x>=2*Pw);
-   o.innerHTML=R>0&&isFinite(U)?`<b>${tH("I = "+fs(I,"A","de"),"I = "+fs(I,"A","en"))}</b>${line("P = U · I = "+fs(Pw,"W","de"),"P = V · I = "+fs(Pw,"W","en"))}${std?line(`Bauform mindestens ${fs(std,"W","de")} (Faustregel: doppelte Reserve)`,`Rating at least ${fs(std,"W","en")} (rule of thumb: twice the power)`):""}`:line("Werte eingeben","Enter values")}
-  {const U=g("ue"),R1=g("r1"),R2=g("r2"),RL=g("rl"),R2e=RL>0?R2*RL/(R2+RL):R2,Ua=U*R2e/(R1+R2e),I=U/(R1+R2e);
-   d.innerHTML=R1>0&&R2>0&&isFinite(U)?`<b>${tH("U<sub>aus</sub> = "+fs(Ua,"V","de"),"V<sub>out</sub> = "+fs(Ua,"V","en"))}</b>${line("U · R2 / (R1 + R2)"+(RL>0?" mit R2 ∥ Last = "+fs(R2e,"Ω","de"):""),"V · R2 / (R1 + R2)"+(RL>0?" with R2 ∥ load = "+fs(R2e,"Ω","en"):""))}${line("Querstrom I = "+fs(I,"A","de")+", Verlust P = "+fs(U*I,"W","de"),"Divider current I = "+fs(I,"A","en")+", power P = "+fs(U*I,"W","en"))}`:line("Werte eingeben","Enter values")}
-  {const R=g("ra"),RB=g("rb"),C=g("c"),tau=R*C,fg=1/(2*Math.PI*R*C),f5=1.44/((R+2*RB)*C),D=(R+RB)/(R+2*RB)*100;
-   r.innerHTML=R>0&&C>0?`<b>${tH("τ = R · C = "+fs(tau,"s","de"),"τ = R · C = "+fs(tau,"s","en"))}</b>${line("Grenzfrequenz f<sub>g</sub> = 1 / (2π · R · C) = "+fs(fg,"Hz","de"),"Cut-off frequency f<sub>c</sub> = 1 / (2π · R · C) = "+fs(fg,"Hz","en"))}${line("NE555 monostabil: t = 1,1 · R · C = "+fs(1.1*tau,"s","de"),"NE555 monostable: t = 1.1 · R · C = "+fs(1.1*tau,"s","en"))}${RB>0?line("NE555 astabil: f = 1,44 / ((RA + 2 RB) · C) = "+fs(f5,"Hz","de")+", Tastgrad "+(D.toFixed(0))+" %","NE555 astable: f = 1.44 / ((RA + 2 RB) · C) = "+fs(f5,"Hz","en")+", duty cycle "+D.toFixed(0)+" %"):""}`:line("Werte eingeben","Enter values")}}
- B.addEventListener("input",calc);calc()}}
+ const both=(f)=>tH(f("de"),f("en"));   // gleiche Formel, Zahlen je Sprache
+ const inp=(id,de,en,val,unit)=>`<label><span>${two(de,en)}</span><div class="rc-in"><input class="rc-val" data-k="${id}" type="text" inputmode="decimal" autocomplete="off" value="${val}"><span class="bc-u">${unit}</span></div></label>`;
+ // Musterrechnung: Gegeben, Gesucht, Rechenschritte, Ergebnis (je [de, en])
+ const MR=(g,q,steps,res)=>`<div class="mr"><h4>${two("Musterrechnung","Worked example")}</h4><p><b>${two("Gegeben:","Given:")}</b> ${tH(...g)}</p><p><b>${two("Gesucht:","Wanted:")}</b> ${tH(...q)}</p><ol>${steps.map(x=>`<li>${tH(...x)}</li>`).join("")}</ol><p class="mr-r"><b>${two("Ergebnis:","Result:")}</b> ${tH(...res)}</p></div>`;
+ const setup=(id,intro,fields,calc,mr)=>{const B=$(id);if(!B)return;
+  B.innerHTML=`<p>${tH(...intro)}</p><div class="bc-grid"><div class="bc-card">${fields}<div class="rc-res bc-res"></div></div>${mr}</div>`;
+  const out=B.querySelector(".bc-res"),g=k=>pv(B.querySelector(`[data-k="${k}"]`).value),run=()=>{out.innerHTML=calc(g,B)};B.addEventListener("input",run);run()};
+ const need=line("Werte eingeben","Enter values");
+
+ setup("bc-ohm",["Strom und Leistung an einem Widerstand: I = U / R, P = U · I = I² · R = U² / R. Für die Bauform rechnet man mit doppelter Reserve.","Current and power in a resistor: I = V / R, P = V · I = I² · R = V² / R. Choose the rating with twice the power as a margin."],
+  inp("u","Spannung U","Voltage V","12","V")+inp("r","Widerstand R","Resistance R","470","Ω"),
+  g=>{const U=g("u"),R=g("r");if(!(R>0)||!isFinite(U))return need;const I=U/R,Pw=U*I,std=[0.125,0.25,0.5,0.6,1,2,3,5,10].find(x=>x>=2*Pw);
+   return `<b>${both(l=>"I = "+fs(I,"A",l))}</b>${line("P = U · I = "+fs(Pw,"W","de"),"P = V · I = "+fs(Pw,"W","en"))}${std?line("Bauform mindestens "+fs(std,"W","de"),"Rating at least "+fs(std,"W","en")):line("mehr als 10 W: Leistungswiderstand","over 10 W: power resistor")}`},
+  MR(["U = 12 V, R = 470 Ω","V = 12 V, R = 470 Ω"],["Strom I, Leistung P, Bauform","current I, power P, rating"],
+   [["I = U / R = 12 V / 470 Ω = 25,5 mA","I = V / R = 12 V / 470 Ω = 25.5 mA"],["P = U · I = 12 V · 25,5 mA = 0,31 W","P = V · I = 12 V · 25.5 mA = 0.31 W"],["doppelte Reserve: 2 · 0,31 W = 0,61 W","twice the power: 2 · 0.31 W = 0.61 W"]],
+   ["25,5 mA, 0,31 W – ein 1-W-Widerstand (0,6 W wäre knapp zu klein)","25.5 mA, 0.31 W – a 1 W resistor (0.6 W would be just too small)"]));
+
+ setup("bc-rpar",["Reihenschaltung: Widerstände addieren sich (R = R1 + R2 + …). Parallelschaltung: die Kehrwerte addieren sich (1/R = 1/R1 + 1/R2 + …), für zwei Widerstände R = R1 · R2 / (R1 + R2). Bei Kondensatoren ist es umgekehrt: parallel addieren, in Reihe die Kehrwerte.","Series: resistances add up (R = R1 + R2 + …). Parallel: the reciprocals add up (1/R = 1/R1 + 1/R2 + …), for two resistors R = R1 · R2 / (R1 + R2). For capacitors it is the other way round: parallel values add, in series the reciprocals."],
+  `<label><span>${two("Werte, durch Leerzeichen oder Semikolon getrennt","Values separated by spaces or semicolons")}</span><div class="rc-in"><input class="rc-val" data-k="list" type="text" autocomplete="off" value="1k 2k2 4k7"></div></label>`,
+  (g,B)=>{const v=B.querySelector('[data-k="list"]').value.split(/[\s;]+/).filter(Boolean).map(pv);if(!v.length||v.some(x=>!(x>0)))return need;
+   const se=v.reduce((a,b)=>a+b,0),pa=1/v.reduce((a,b)=>a+1/b,0);
+   return `<b>${both(l=>(l==="de"?"Reihe: ":"Series: ")+fs(se,"Ω",l)+" · "+(l==="de"?"parallel: ":"parallel: ")+fs(pa,"Ω",l))}</b>`},
+  MR(["R1 = 1 kΩ, R2 = 2,2 kΩ, R3 = 4,7 kΩ","R1 = 1 kΩ, R2 = 2.2 kΩ, R3 = 4.7 kΩ"],["Ersatzwiderstand in Reihe und parallel","equivalent resistance in series and in parallel"],
+   [["Reihe: 1 kΩ + 2,2 kΩ + 4,7 kΩ = 7,9 kΩ","series: 1 kΩ + 2.2 kΩ + 4.7 kΩ = 7.9 kΩ"],["parallel: 1/R = 1/1 kΩ + 1/2,2 kΩ + 1/4,7 kΩ = 1,667 mS","parallel: 1/R = 1/1 kΩ + 1/2.2 kΩ + 1/4.7 kΩ = 1.667 mS"],["R = 1 / 1,667 mS = 600 Ω","R = 1 / 1.667 mS = 600 Ω"]],
+   ["7,9 kΩ in Reihe, 600 Ω parallel – parallel ist immer kleiner als der kleinste Einzelwert","7.9 kΩ in series, 600 Ω in parallel – the parallel value is always below the smallest single value"]));
+
+ setup("bc-div",["Ohne Last teilt sich die Spannung im Verhältnis der Widerstände: U2 = U · R2 / (R1 + R2). Durch beide fließt derselbe Querstrom I = U / (R1 + R2).","Without a load the voltage divides in the ratio of the resistors: V2 = V · R2 / (R1 + R2). The same current I = V / (R1 + R2) flows through both."],
+  inp("u","Eingangsspannung U","Input voltage V","12","V")+inp("r1","R1 (oben)","R1 (top)","10k","Ω")+inp("r2","R2 (unten)","R2 (bottom)","4k7","Ω"),
+  g=>{const U=g("u"),R1=g("r1"),R2=g("r2");if(!(R1>0&&R2>0)||!isFinite(U))return need;const U2=U*R2/(R1+R2),I=U/(R1+R2);
+   return `<b>${both(l=>(l==="de"?"U2 = ":"V2 = ")+fs(U2,"V",l))}</b>${line("Querstrom I = "+fs(I,"A","de")+", Verlust P = "+fs(U*I,"W","de"),"Divider current I = "+fs(I,"A","en")+", power P = "+fs(U*I,"W","en"))}`},
+  MR(["U = 12 V, R1 = 10 kΩ, R2 = 4,7 kΩ","V = 12 V, R1 = 10 kΩ, R2 = 4.7 kΩ"],["Ausgangsspannung U2, Querstrom I","output voltage V2, divider current I"],
+   [["U2 = 12 V · 4,7 kΩ / (10 kΩ + 4,7 kΩ) = 12 V · 0,320 = 3,84 V","V2 = 12 V · 4.7 kΩ / (10 kΩ + 4.7 kΩ) = 12 V · 0.320 = 3.84 V"],["I = 12 V / 14,7 kΩ = 0,816 mA","I = 12 V / 14.7 kΩ = 0.816 mA"]],
+   ["3,84 V bei 0,82 mA Querstrom","3.84 V with 0.82 mA divider current"]));
+
+ setup("bc-ldiv",["Eine Last RL liegt parallel zu R2 und senkt die Ausgangsspannung: R2' = R2 · RL / (R2 + RL), U2 = U · R2' / (R1 + R2'). Faustregel: Der Querstrom durch R2 sollte mindestens zehnmal so groß sein wie der Laststrom, dann bleibt die Abweichung unter etwa 10 %.","A load RL sits in parallel with R2 and lowers the output: R2' = R2 · RL / (R2 + RL), V2 = V · R2' / (R1 + R2'). Rule of thumb: the current through R2 should be at least ten times the load current; the error then stays below about 10 %."],
+  inp("u","Eingangsspannung U","Input voltage V","12","V")+inp("r1","R1 (oben)","R1 (top)","10k","Ω")+inp("r2","R2 (unten)","R2 (bottom)","10k","Ω")+inp("rl","Last RL","Load RL","10k","Ω"),
+  g=>{const U=g("u"),R1=g("r1"),R2=g("r2"),RL=g("rl");if(!(R1>0&&R2>0&&RL>0)||!isFinite(U))return need;const Rp=R2*RL/(R2+RL),U2=U*Rp/(R1+Rp),U0=U*R2/(R1+R2),dev=(U2/U0-1)*100,q=(U2/R2)/(U2/RL);
+   return `<b>${both(l=>(l==="de"?"U2 = ":"V2 = ")+fs(U2,"V",l))}</b>${line("ohne Last "+fs(U0,"V","de")+", Abweichung "+dev.toFixed(1).replace(".",",")+" %","unloaded "+fs(U0,"V","en")+", error "+dev.toFixed(1)+" %")}${line("R2 ∥ RL = "+fs(Rp,"Ω","de")+"; Querstrom / Laststrom = "+q.toFixed(1).replace(".",","),"R2 ∥ RL = "+fs(Rp,"Ω","en")+"; divider / load current = "+q.toFixed(1))}`},
+  MR(["U = 12 V, R1 = R2 = 10 kΩ, Last RL = 10 kΩ bzw. 100 kΩ","V = 12 V, R1 = R2 = 10 kΩ, load RL = 10 kΩ or 100 kΩ"],["Ausgangsspannung mit Last","output voltage under load"],
+   [["ohne Last: U2 = 12 V · 10 kΩ / 20 kΩ = 6,00 V","unloaded: V2 = 12 V · 10 kΩ / 20 kΩ = 6.00 V"],["RL = 10 kΩ: R2' = 10 kΩ ∥ 10 kΩ = 5 kΩ, U2 = 12 V · 5 kΩ / 15 kΩ = 4,00 V (−33 %)","RL = 10 kΩ: R2' = 10 kΩ ∥ 10 kΩ = 5 kΩ, V2 = 12 V · 5 kΩ / 15 kΩ = 4.00 V (−33 %)"],["RL = 100 kΩ: R2' = 9,09 kΩ, U2 = 12 V · 9,09 kΩ / 19,09 kΩ = 5,71 V (−4,8 %)","RL = 100 kΩ: R2' = 9.09 kΩ, V2 = 12 V · 9.09 kΩ / 19.09 kΩ = 5.71 V (−4.8 %)"]],
+   ["Bei RL = 10 · R2 ist der Querstrom zehnmal so groß wie der Laststrom, die Spannung sinkt nur um knapp 5 %.","With RL = 10 · R2 the divider current is ten times the load current, and the voltage drops by just under 5 %."]));
+
+ setup("bc-rc",["Ein Kondensator lädt sich über einen Widerstand mit der Zeitkonstante τ = R · C auf: U_C(t) = U · (1 − e^(−t/τ)). Nach τ sind 63 % erreicht, nach 5 τ mehr als 99 %. Als Tiefpass hat das RC-Glied die Grenzfrequenz f_g = 1 / (2π · R · C).","A capacitor charges through a resistor with the time constant τ = R · C: V_C(t) = V · (1 − e^(−t/τ)). After τ it reaches 63 %, after 5 τ more than 99 %. As a low-pass filter the RC network has the cut-off frequency f_c = 1 / (2π · R · C)."].map(x=>x.replace(/_([A-Za-z]+)/g,"<sub>$1</sub>")),
+  inp("r","Widerstand R","Resistance R","1k","Ω")+inp("c","Kondensator C","Capacitor C","100n","F")+inp("u","Spannung U","Voltage V","5","V")+inp("t","Zeit t","Time t","100µ","s"),
+  g=>{const R=g("r"),C=g("c"),U=g("u"),t=g("t");if(!(R>0&&C>0))return need;const tau=R*C,fg=1/(2*Math.PI*tau),uc=U*(1-Math.exp(-t/tau));
+   return `<b>${both(l=>"τ = "+fs(tau,"s",l))}</b>${line("Grenzfrequenz f<sub>g</sub> = "+fs(fg,"Hz","de"),"Cut-off frequency f<sub>c</sub> = "+fs(fg,"Hz","en"))}${isFinite(uc)&&t>=0?line("U<sub>C</sub> nach t: "+fs(uc,"V","de")+" ("+(uc/U*100).toFixed(1).replace(".",",")+" %)","V<sub>C</sub> after t: "+fs(uc,"V","en")+" ("+(uc/U*100).toFixed(1)+" %)"):""}`},
+  MR(["R = 1 kΩ, C = 100 nF, U = 5 V","R = 1 kΩ, C = 100 nF, V = 5 V"],["Zeitkonstante, Spannung nach τ und 5 τ, Grenzfrequenz","time constant, voltage after τ and 5 τ, cut-off frequency"],
+   [["τ = 1 kΩ · 100 nF = 100 µs","τ = 1 kΩ · 100 nF = 100 µs"],["nach 100 µs: 5 V · (1 − e<sup>−1</sup>) = 3,16 V (63 %)","after 100 µs: 5 V · (1 − e<sup>−1</sup>) = 3.16 V (63 %)"],["nach 500 µs: 5 V · (1 − e<sup>−5</sup>) = 4,97 V (99,3 %)","after 500 µs: 5 V · (1 − e<sup>−5</sup>) = 4.97 V (99.3 %)"],["f<sub>g</sub> = 1 / (2π · 100 µs) = 1,59 kHz","f<sub>c</sub> = 1 / (2π · 100 µs) = 1.59 kHz"]],
+   ["τ = 100 µs, nach 0,5 ms praktisch voll geladen, f<sub>g</sub> = 1,59 kHz","τ = 100 µs, practically fully charged after 0.5 ms, f<sub>c</sub> = 1.59 kHz"]));
+
+ setup("bc-555",["Astabil (Blinker, Taktgeber): Der Kondensator lädt über RA + RB und entlädt über RB. f = 1,44 / ((RA + 2 RB) · C), High-Zeit t<sub>H</sub> = 0,693 · (RA + RB) · C, Low-Zeit t<sub>L</sub> = 0,693 · RB · C. Monostabil (Zeitschalter): ein Impuls der Dauer t = 1,1 · R · C.","Astable (flasher, clock): the capacitor charges through RA + RB and discharges through RB. f = 1.44 / ((RA + 2 RB) · C), high time t<sub>H</sub> = 0.693 · (RA + RB) · C, low time t<sub>L</sub> = 0.693 · RB · C. Monostable (timer): one pulse of length t = 1.1 · R · C."],
+  inp("ra","RA (monostabil: R)","RA (monostable: R)","1k","Ω")+inp("rb","RB","RB","10k","Ω")+inp("c","C","C","100n","F"),
+  g=>{const RA=g("ra"),RB=g("rb"),C=g("c");if(!(RA>0&&C>0))return need;const f=1.44/((RA+2*RB)*C),th=0.693*(RA+RB)*C,tl=0.693*RB*C,D=(RA+RB)/(RA+2*RB)*100;
+   return `<b>${both(l=>(l==="de"?"astabil: f = ":"astable: f = ")+fs(f,"Hz",l))}</b>${RB>0?line("t<sub>H</sub> = "+fs(th,"s","de")+", t<sub>L</sub> = "+fs(tl,"s","de")+", Tastgrad "+D.toFixed(0)+" %","t<sub>H</sub> = "+fs(th,"s","en")+", t<sub>L</sub> = "+fs(tl,"s","en")+", duty cycle "+D.toFixed(0)+" %"):""}${line("monostabil mit R = RA: t = "+fs(1.1*RA*C,"s","de"),"monostable with R = RA: t = "+fs(1.1*RA*C,"s","en"))}`},
+  MR(["astabil: RA = 1 kΩ, RB = 10 kΩ, C = 100 nF","astable: RA = 1 kΩ, RB = 10 kΩ, C = 100 nF"],["Frequenz, High- und Low-Zeit, Tastgrad","frequency, high and low time, duty cycle"],
+   [["f = 1,44 / ((1 kΩ + 2 · 10 kΩ) · 100 nF) = 1,44 / 2,1 ms = 686 Hz","f = 1.44 / ((1 kΩ + 2 · 10 kΩ) · 100 nF) = 1.44 / 2.1 ms = 686 Hz"],["t<sub>H</sub> = 0,693 · 11 kΩ · 100 nF = 0,762 ms, t<sub>L</sub> = 0,693 · 10 kΩ · 100 nF = 0,693 ms","t<sub>H</sub> = 0.693 · 11 kΩ · 100 nF = 0.762 ms, t<sub>L</sub> = 0.693 · 10 kΩ · 100 nF = 0.693 ms"],["Tastgrad = 11 kΩ / 21 kΩ = 52 %","duty cycle = 11 kΩ / 21 kΩ = 52 %"]],
+   ["686 Hz mit 52 % Tastgrad; mit RB ≫ RA nähert sich der Tastgrad 50 %","686 Hz at 52 % duty cycle; with RB ≫ RA the duty cycle approaches 50 %"]));
+}
 // Offline-Nutzung: Service Worker (sw.js) speichert die Seite und die Schrift; nur über http(s), nicht als Datei
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 // Druckersymbol auch in den Rechnern (oben rechts im Rechnerbereich)

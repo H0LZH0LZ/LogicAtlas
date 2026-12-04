@@ -125,8 +125,10 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .lgd span{display:flex;align-items:center;gap:7px;min-width:0}.lgd i{flex:none;width:16px;height:11px;border-radius:2px}
 .plus{color:var(--mute);font-weight:400;margin-left:1px}
 /* Kondensator-Rechner */
-.sym{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px auto 0;max-width:220px}.sym svg{width:100%;height:auto;display:block;overflow:visible}.sym span{font-size:11px;color:var(--mute)}.sym .sy{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round}.sym .sy.w3{stroke-width:3}.sym .syf{fill:var(--fg)}.sym .syt{font:700 12px var(--sans);fill:var(--fg)}.sym .syl{font:600 9px var(--sans);fill:var(--mute)}
-.cc-wrap{display:grid;grid-template-columns:minmax(120px,200px) 1fr;gap:16px;align-items:center;max-width:560px;margin:10px auto 0}
+.sym{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px auto 0;max-width:220px}.sym svg{width:100%;height:auto;display:block;overflow:visible}.sym span{font:600 9px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:center}.sym .sy{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round}.sym .sy.w3{stroke-width:3}.sym .syf{fill:var(--fg)}.sym .syt{font:700 12px var(--sans);fill:var(--fg)}.sym .syl{font:600 9px var(--sans);fill:var(--mute)}
+.cc-wrap{max-width:560px;margin:10px auto 0}.cc-wrap .cc-f{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:16px;margin-top:12px}.cc-svg{flex:0 1 200px;min-width:0}.cc-sym{flex:0 1 180px;min-width:110px;display:flex}
+.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym{flex:0 1 180px;min-width:110px;margin:0}.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:1 1 auto;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 200px;min-width:0;margin:0}
+@media (max-width:520px){.rc-wrap .pic-row>.sym{flex-basis:110px;min-width:90px}}
 .cc-svg{width:100%;height:auto;display:block}.cc-svg .cc-body{fill:var(--capc);stroke:var(--mute);stroke-width:1.4}.cc-svg .cc-hl{fill:var(--card);opacity:.25}
 .cc-svg .cc-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}.cc-svg .cc-txt{font:700 22px var(--sans);fill:var(--fg)}.cc-svg .cc-bead{stroke:var(--mute);stroke-width:1.2;opacity:.6}
 .cc-svg .cc-film{fill:var(--film);stroke:var(--mute);stroke-width:1.2}.cc-svg .cc-elko{fill:var(--elko);stroke:var(--mute);stroke-width:1.2}.cc-svg .cc-elstr{fill:var(--elstr)}
@@ -136,7 +138,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .lc-svg .lc-pad{fill:var(--usbc)}.lc-svg .lc-txt{font:700 20px var(--sans);fill:var(--silk)}.lc-svg .lc-cap{font:400 10px var(--sans);fill:var(--mute)}
 .cc-f{display:grid;gap:8px}.cc-f label{display:grid;gap:4px;font-size:13px;color:var(--mute)}.cc-f .rc-val{border:1px solid var(--line);border-radius:var(--rad);background:var(--card)}
 .cc-f .rc-in .rc-val{border:0}.cc-f>label>.rc-unit{border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px}
-@media (max-width:420px){.cc-wrap{grid-template-columns:1fr}.cc-svg{max-width:170px;margin:0 auto}}
+
 /* LEDs */
 .dbox{max-width:420px;margin:10px auto 0}.dbox svg[data-xk]{cursor:ew-resize}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
@@ -4759,13 +4761,14 @@ function drawPot(chip,opt={}){
   if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else el("line",{x1:kx,y1:ky-kr+4,x2:kx,y2:ky+kr-4,class:"potsl"},ind);
   const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
-  el("rect",{x:cx-9,y:cy-44,width:18,height:88,class:"gate","data-l":"de"},g);
-  {let d=`M${cx},${cy-44}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-9:9)},${cy-44+88*(k+.5)/8}`;d+=` L${cx},${cy+44}`;el("path",{d,class:"w","data-l":"en"},g)}
-  W2([[cx,cy-44],[cx,cy-96]],pin("CW"));W2([[cx,cy+44],[cx,cy+96]],pin("CCW"));
+  // DIN-Widerstand 26 × 72 (etwa 1 : 2,8), Schleiferpfeil senkrecht auf die Bahn, verschiebbar über ±28
+  el("rect",{x:cx-13,y:cy-36,width:26,height:72,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${cy-36}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-11:11)},${cy-36+72*(k+.5)/8}`;d+=` L${cx},${cy+36}`;el("path",{d,class:"w","data-l":"en"},g)}
+  W2([[cx,cy-36],[cx,cy-96]],pin("CW"));W2([[cx,cy+36],[cx,cy+96]],pin("CCW"));
   txt("CW","Ende (CW)","End (CW)",cx+8,cy-86,"start");txt("CCW","Anfang (CCW)","Start (CCW)",cx+8,cy+94,"start");
-  const gw=el("g",{class:"potw","data-span":70},g);W2([[cx-120,cy],[cx-14,cy]],pin("W")).remove();
-  el("polyline",{points:`${cx-120},${cy} ${cx-14},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
-  el("path",{d:`M${cx-12},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
+  const gw=el("g",{class:"potw","data-span":56},g);
+  el("polyline",{points:`${cx-120},${cy} ${cx-20},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
+  el("path",{d:`M${cx-13},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -6950,7 +6953,7 @@ function symSVG(k,la="",lb=""){const L='<line class="sy" x1="30" y1="24" x2="X1"
  else if(k==="led")b=ln(70,90)+`<path class="sy" d="M70,12 L90,24 L70,36 Z"/><line class="sy w3" x1="90" y1="11" x2="90" y2="37"/>`+
    [0,8].map(o=>`<line class="sy" x1="${82+o}" y1="9" x2="${90+o}" y2="1"/><path class="syf" d="M${92+o},-1 l-6,2 l4,4 Z"/>`).join("");
  const t=(x,s,a)=>s?`<text class="syl" x="${x}" y="16" text-anchor="${a}">${s}</text>`:"";
- return `<div class="sym"><svg viewBox="24 -6 112 50" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(30,la,"start")}${t(130,lb,"end")}</svg><span>${two("Schaltzeichen (DIN EN 60617)","Schematic symbol (IEEE 315)")}</span></div>`}
+ return `<div class="sym"><svg viewBox="24 -6 112 50" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(30,la,"start")}${t(130,lb,"end")}</svg><span>${two("DIN EN 60617","IEEE 315")}</span></div>`}
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.hd||c.c==="mcu";   // Boards/Mikrocontroller: Funktionskästchen
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)
  const half=n/2,side=(list,de,en)=>`<table class="pins"><caption>${two(de,en)}</caption><tr><th class="n">Pin</th><th>Name</th>${two("Funktion","Function","th")}</tr>`
@@ -7156,7 +7159,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   <p data-l="en">Swipe a ring up or down on the resistor or on its value box (on a computer: mouse wheel or arrow keys), tap a value box and type a number – or enter the total value below. Colours, digits, multipliers, tolerances and temperature coefficients per IEC 60062; three rings mean ±20 %.</p>
   <div class="rc-tabs" role="tablist">${[3,4,5,6].map(k=>`<button type="button" role="tab" data-n="${k}">${k} ${two("Ringe","rings")}</button>`).join("")}</div>
   <div class="rc-ser"><label for="rcSer">${two("Normreihe","E series")}</label><select id="rcSer"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}" data-de="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)" data-en="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)"></option>`).join("")}</select></div>
-  <div class="rc-wrap"><svg class="rc-svg" viewBox="0 0 460 112" role="img" aria-label="Widerstand / resistor"></svg><div class="rc-chips"></div>${symSVG("res")}</div>
+  <div class="rc-wrap"><div class="pic-row"><svg class="rc-svg" viewBox="0 0 460 112" role="img" aria-label="Widerstand / resistor"></svg>${symSVG("res")}</div><div class="rc-chips"></div></div>
   <label class="rc-lab"><span data-l="de">Widerstandswert</span><span data-l="en">Resistance</span></label>
   <div class="rc-in"><input class="rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="rc-unit" aria-label="Einheit / unit">${UNITS.slice().reverse().map(([d,u])=>`<option value="${d}">${u}</option>`).join("")}</select></div>
   <div class="rc-res"></div>`;
@@ -7234,9 +7237,9 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  B.innerHTML=`<p data-l="de">Eine Leuchtdiode leitet nur in Durchlassrichtung (Anode an +) und braucht immer eine Strombegrenzung, meist einen Vorwiderstand: Oberhalb der Durchlassspannung U<sub>F</sub> steigt der Strom sehr steil an. U<sub>F</sub> hängt vom Halbleitermaterial und damit von der Farbe ab. Die Sperrspannung ist klein (typisch 5 V). Übliche 3- und 5-mm-LEDs sind für 20 mA Dauerstrom ausgelegt, für Anzeigen reichen oft 2–10 mA.</p>
   <p data-l="en">A light-emitting diode conducts only in the forward direction (anode to +) and always needs current limiting, usually a series resistor: above the forward voltage V<sub>F</sub> the current rises very steeply. V<sub>F</sub> depends on the semiconductor material and therefore on the colour. The reverse voltage rating is low (typically 5 V). Common 3 and 5 mm LEDs are rated for 20 mA continuous; 2–10 mA is often enough for indicators.</p>
   <div class="ldd ldsim">
-  <div class="ld-grid"><div class="ld-pane"><svg class="ld-svg ld-pic" viewBox="0 -30 240 230" role="img" aria-label="LED" tabindex="0"></svg>
+  <div class="ld-grid"><div class="ld-pane"><div class="pic-row"><svg class="ld-svg ld-pic" viewBox="0 -30 240 230" role="img" aria-label="LED" tabindex="0"></svg>${symSVG("led","A (+)","K (−)")}</div>
    <div class="ld-sw"><button type="button" class="ld-prev" aria-label="Vorige Farbe / previous colour">‹</button><span class="ld-cn"></span><button type="button" class="ld-next" aria-label="Nächste Farbe / next colour">›</button></div>
-   ${symSVG("led","A (+)","K (−)")}<p class="ld-hint">${two("Über die LED wischen oder die Pfeile antippen, um die Farbe zu wechseln.","Swipe across the LED or tap the arrows to change the colour.")}</p><svg class="ld-svg ld-sch" viewBox="0 0 300 92" role="img" aria-label="Schaltung / circuit"></svg></div>
+   <p class="ld-hint">${two("Über die LED wischen oder die Pfeile antippen, um die Farbe zu wechseln.","Swipe across the LED or tap the arrows to change the colour.")}</p><svg class="ld-svg ld-sch" viewBox="0 0 300 92" role="img" aria-label="Schaltung / circuit"></svg></div>
 </div>
   <div class="ld-ctl"><label><span>${two("Versorgungsspannung","Supply voltage")}</span><b class="ld-uv"></b><input type="range" class="ld-u" min="0" max="12" step="0.1"></label>
    <label><span>${two("Vorwiderstand","Series resistor")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
@@ -7338,7 +7341,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    let e=Math.floor(Math.log10(pf))-1,m=Math.round(pf/10**e);if(m>=100){m=Math.round(m/10);e++}return e>6?"":String(m)+e};
  B.innerHTML=`<p data-l="de">Keramik- und Folienkondensatoren tragen meist einen dreistelligen Zahlencode: zwei Ziffern und die Anzahl der Nullen, Ergebnis in Pikofarad (104 = 10 · 10⁴ pF = 100 nF). Kleine Werte stehen als Kurzform mit dem Einheitenbuchstaben an der Kommastelle (4p7 = 4,7 pF, 4n7 = 4,7 nF); ein Buchstabe dahinter gibt die Toleranz an. Elektrolytkondensatoren (Elkos) tragen Wert und Spannung im Klartext (100 µF 25 V); der helle Streifen mit „−“ markiert den Minuspol, das längere Bein ist Plus. Tantalkondensatoren nutzen wieder den Zahlencode in pF (106 = 10 µF), hier markiert der Streifen bzw. „+“ den Pluspol.</p>
   <p data-l="en">Ceramic and film capacitors usually carry a three-digit code: two digits and the number of zeros, result in picofarads (104 = 10 · 10⁴ pF = 100 nF). Small values use the short form with the unit letter at the decimal point (4p7 = 4.7 pF, 4n7 = 4.7 nF); a trailing letter gives the tolerance. Electrolytic capacitors carry value and voltage in plain text (100 µF 25 V); the light stripe with “−” marks the negative terminal, the longer leg is positive. Tantalum capacitors use the pF code again (106 = 10 µF), but here the stripe or “+” marks the positive terminal.</p>
-  <div class="cc-wrap"><div class="cc-pic"><svg class="cc-svg" viewBox="0 0 200 150" role="img" aria-label="Kondensator / capacitor"></svg><div class="cc-sym"></div></div>
+  <div class="cc-wrap"><div class="cc-pic pic-row"><svg class="cc-svg" viewBox="0 0 200 150" role="img" aria-label="Kondensator / capacitor"></svg><div class="cc-sym"></div></div>
    <div class="cc-f"><label><span>${two("Bauform","Type")}</span><select class="cc-type rc-unit"><option value="ker" data-de="Keramik" data-en="Ceramic"></option><option value="fol" data-de="Folie" data-en="Film"></option><option value="elko" data-de="Elko (Aluminium)" data-en="Electrolytic (aluminium)"></option><option value="tan" data-de="Tantal" data-en="Tantalum"></option></select></label>
     <label><span>${two("Aufdruck","Marking")}</span><input class="cc-code rc-val" type="text" autocomplete="off" value="104J" aria-label="Aufdruck / marking"></label>
     <label><span>${two("Kapazität","Capacitance")}</span><div class="rc-in"><input class="cc-val rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="cc-unit rc-unit" aria-label="Einheit / unit"><option value="1">pF</option><option value="1000" selected>nF</option><option value="1000000">µF</option></select></div></label>
@@ -7389,7 +7392,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const code=uh=>{if(!(uh>0))return "";const [m,e]=dig(uh);if(e<0)return e===-1?`${Math.floor(m/10)}R${m%10}`:`R${m}`;return e>6?"":`${m}${e}`};
  B.innerHTML=`<p data-l="de">Festinduktivitäten tragen ihren Wert in Mikrohenry. SMD-Speicherdrosseln nutzen den dreistelligen Zahlencode wie Kondensatoren (101 = 10 · 10¹ µH = 100 µH), kleine Werte mit R an der Kommastelle (4R7 = 4,7 µH, R47 = 0,47 µH). Axiale Bauformen tragen Farbringe wie Widerstände: zwei Ziffern, Multiplikator (Gold ×0,1, Silber ×0,01) und Toleranz.</p>
   <p data-l="en">Fixed inductors carry their value in microhenries. SMD power inductors use the three-digit code like capacitors (101 = 10 · 10¹ µH = 100 µH), small values with R at the decimal point (4R7 = 4.7 µH, R47 = 0.47 µH). Axial types carry colour bands like resistors: two digits, multiplier (gold ×0.1, silver ×0.01) and tolerance.</p>
-  <div class="cc-wrap"><div class="cc-pic"><svg class="cc-svg lc-svg" viewBox="0 0 200 150" role="img" aria-label="Spule / inductor"></svg>${symSVG("ind")}</div>
+  <div class="cc-wrap"><div class="cc-pic pic-row"><svg class="cc-svg lc-svg" viewBox="0 0 200 150" role="img" aria-label="Spule / inductor"></svg>${symSVG("ind")}</div>
    <div class="cc-f"><label><span>${two("Aufdruck","Marking")}</span><input class="lc-code rc-val" type="text" autocomplete="off" value="101K" aria-label="Aufdruck / marking"></label>
     <label><span>${two("Induktivität","Inductance")}</span><div class="rc-in"><input class="lc-val rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="lc-unit rc-unit" aria-label="Einheit / unit"><option value="0.001">nH</option><option value="1" selected>µH</option><option value="1000">mH</option></select></div></label>
     <label><span>${two("Toleranz","Tolerance")}</span><select class="lc-tol rc-unit">${Object.keys(TOL).map(k=>`<option value="${k}">${k}</option>`).join("")}</select></label>
@@ -7422,7 +7425,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="589db3d2bd8f",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="1d8d9d0e43fd",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

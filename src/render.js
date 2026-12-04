@@ -522,13 +522,14 @@ function drawPot(chip,opt={}){
   if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else el("line",{x1:kx,y1:ky-kr+4,x2:kx,y2:ky+kr-4,class:"potsl"},ind);
   const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
-  el("rect",{x:cx-9,y:cy-44,width:18,height:88,class:"gate","data-l":"de"},g);
-  {let d=`M${cx},${cy-44}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-9:9)},${cy-44+88*(k+.5)/8}`;d+=` L${cx},${cy+44}`;el("path",{d,class:"w","data-l":"en"},g)}
-  W2([[cx,cy-44],[cx,cy-96]],pin("CW"));W2([[cx,cy+44],[cx,cy+96]],pin("CCW"));
+  // DIN-Widerstand 26 × 72 (etwa 1 : 2,8), Schleiferpfeil senkrecht auf die Bahn, verschiebbar über ±28
+  el("rect",{x:cx-13,y:cy-36,width:26,height:72,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${cy-36}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-11:11)},${cy-36+72*(k+.5)/8}`;d+=` L${cx},${cy+36}`;el("path",{d,class:"w","data-l":"en"},g)}
+  W2([[cx,cy-36],[cx,cy-96]],pin("CW"));W2([[cx,cy+36],[cx,cy+96]],pin("CCW"));
   txt("CW","Ende (CW)","End (CW)",cx+8,cy-86,"start");txt("CCW","Anfang (CCW)","Start (CCW)",cx+8,cy+94,"start");
-  const gw=el("g",{class:"potw","data-span":70},g);W2([[cx-120,cy],[cx-14,cy]],pin("W")).remove();
-  el("polyline",{points:`${cx-120},${cy} ${cx-14},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
-  el("path",{d:`M${cx-12},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
+  const gw=el("g",{class:"potw","data-span":56},g);
+  el("polyline",{points:`${cx-120},${cy} ${cx-20},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
+  el("path",{d:`M${cx-13},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 

@@ -551,16 +551,22 @@ function drawVar(chip,opt={}){
   else{el("circle",{cx:110,cy:76,r:24,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
     d="";for(let j=0;j<7;j++){const y=61+j*5;d+=(j?` L`:`M`)+`${j%2?124:96},${y} L${j%2?96:124},${y}`}el("path",{d,class:"ldrt"},g)}
   // Spannungsteiler: Sensor oben (A an U), Knoten B, Festwiderstand RV mit Farbringen nach Masse (Werte aus der Simulation, siehe SIM.paint)
-  const cx=330,cy=64,h2=28,yb=118,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
-  el("rect",{x:cx-9,y:cy-h2,width:18,height:2*h2,class:"gate","data-l":"de"},g);
+  const cx=330,cy=64,h2=26,yb=118,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  el("rect",{x:cx-11,y:cy-h2,width:22,height:2*h2,class:"gate","data-l":"de"},g);   // DIN-Widerstand etwa 1 : 2,4
   {let d=`M${cx},${cy-h2}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-h2+2*h2*(j+.5)/6}`;d+=` L${cx},${cy+h2}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-h2],[cx,16]],1);W2([[cx,cy+h2],[cx,yb]],2);el("circle",{cx,cy:12,r:4,class:"term"},g);   // Anschlussklemme der Versorgung U
   el("text",{x:cx-10,y:16,"text-anchor":"end",class:"trn vU",style:"font-weight:400"},g);
   bi(g,"1 Anschluss A§1 Terminal A",{x:cx+10,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
   sch.dot(g,cx,yb);el("text",{x:cx+12,y:yb+12,class:"ep vub",style:"font-size:9px"},g);
   if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-46,x2:cx-30+dx,y2:cy-16,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-11} l-11,-2 l6,-8 z`,class:"arr"},g)})}
-  else{el("path",{d:`M${cx-38},${cy+26} H${cx-26} L${cx+26},${cy-26}`,class:"w"},g);
-    el("text",{x:cx-40,y:cy+44,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
+  else{// Schrägstrich über den Körper hinaus; nichtlinear (NTC, PTC) mit waagrechtem Fuß, linear (Pt100) ohne.
+    // DE: ϑ und Pfeile (gleichsinnig ↑↑ = PTC, gegensinnig ↓↑ = NTC) wie DIN EN 60617; EN: +t° / −t° wie IEEE 315
+    const lin=k==="rtd";el("path",{d:`M${cx-(lin?22:32)},${cy+20} ${lin?"":`H${cx-22}`} L${cx+22},${cy-20}`,class:"w"},g);
+    bi(g,"ϑ§"+(k==="ntc"?"−t°":"+t°"),{x:cx-18,y:cy-12,"text-anchor":"end",class:"trn"});
+    const ar=(x,up)=>{const y1=cy-4,y2=cy+18;el("line",{x1:x,y1:up?y2:y1,x2:x,y2:up?y1+5:y2-5,class:"w","data-l":"de"},g);
+      el("path",{d:up?`M${x},${y1} l-3,7 h6 z`:`M${x},${y2} l-3,-7 h6 z`,class:"arr","data-l":"de"},g)};
+    ar(cx+22,k!=="ntc");ar(cx+30,true)}
+
   // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
   // Körper wie im Widerstandsrechner (Kappen an den Enden, fünf Ringe an denselben Stellen), um 90° gedreht und verkleinert
   const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;

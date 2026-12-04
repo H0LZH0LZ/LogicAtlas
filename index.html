@@ -144,7 +144,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .dbox{max-width:420px;margin:10px auto 0}.dbox svg[data-xk]{cursor:ew-resize}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
 details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
-.chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}
+.chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}h3.coll>.prbtn{margin:0 6px 0 auto;width:32px;height:32px}h3.coll>.prbtn svg{width:18px;height:18px}body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
 .prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 @media print{body.printone #menuBtn,body.printone #nav,body.printone #shade,body.printone #prog,body.printone h1{display:none!important}
@@ -156,6 +156,9 @@ details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t t
  html[lang="de"] body.printone .sub:has(.printme)>h3[data-l="de"],html[lang="en"] body.printone .sub:has(.printme)>h3[data-l="en"]{display:block!important;border-left:0;padding-left:0;margin:0 0 8px!important;font-size:18px}
  body.printone .sub:has(.printme)>h3::after{display:none!important}
  body.printone .printme,body.printone .printme *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ body.printone .printme .pinwrap{display:block!important}body.printone .printme table.pins{width:100%!important;margin:0 0 10px}
+ body.printone .printme details>summary{display:block!important;width:auto!important;min-width:0!important;border:0!important;background:none!important;padding:0!important;margin:12px 0 4px!important;font-weight:600;font-size:15px}
+ body.printone .printme details>summary::before{display:none!important}
  @page{margin:14mm}}
 
 .ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin:10px 0 0}
@@ -7387,7 +7390,7 @@ document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parent
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
 // Unterabschnitte (Funktionsgruppen) ebenso, beide Sprachüberschriften schalten denselben Bereich
 function openSub(u,o){u.classList.toggle('closed',!o);u.querySelectorAll(':scope>h3.coll').forEach(h=>h.setAttribute('aria-expanded',String(o)))}
-document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=()=>{openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
+document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=e=>{if(e&&e.target.closest('.prbtn'))return;openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
 const openFor=t=>{const g=t&&t.closest('.grp');if(g&&g.classList.contains('closed'))openSec(g,true);
  const u=t&&t.closest('.sub');if(u&&u.classList.contains('closed'))openSub(u,true)};
@@ -7769,7 +7772,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="3f4806744030",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="a143b87d5b58",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -7791,7 +7794,7 @@ document.addEventListener("click",e=>{const th=e.target.closest(".cmp-t th");if(
  const v=r=>r.cells[i].dataset.v,nu=rows.every(r=>!isNaN(parseFloat(v(r))));
  rows.sort((a,b)=>dir*(nu?parseFloat(v(a))-parseFloat(v(b)):v(a).localeCompare(v(b),undefined,{numeric:true}))).forEach(r=>t.appendChild(r))});
 // Druckansicht je Bauteil: nur dieser Artikel mit Bild, Beschreibung und Pinbelegung (aufgeklappt)
-document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc");
+document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc")||b.closest(".sub")?.querySelector(".xcalc");
  const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
  a.classList.add("printme");document.body.classList.add("printone");
  const done=()=>{a.classList.remove("printme");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);removeEventListener("afterprint",done)};
@@ -7803,7 +7806,7 @@ document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find
 // Offline-Nutzung: Service Worker (sw.js) speichert die Seite und die Schrift; nur über http(s), nicht als Datei
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 // Druckersymbol auch in den Rechnern (oben rechts im Rechnerbereich)
-document.querySelectorAll(".xcalc").forEach(x=>x.insertAdjacentHTML("afterbegin",PRB));
+document.querySelectorAll(".xcalc").forEach(x=>{const hs=x.closest(".sub")?.querySelectorAll(":scope>h3.coll");if(hs&&hs.length)hs.forEach(h=>h.insertAdjacentHTML("beforeend",PRB));else x.insertAdjacentHTML("afterbegin",PRB)});   // Rechner: Druckersymbol in der Überschriftszeile links neben dem Pfeil
 </script>
 </body>
 </html>

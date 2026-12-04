@@ -168,7 +168,7 @@ document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parent
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
 // Unterabschnitte (Funktionsgruppen) ebenso, beide Sprachüberschriften schalten denselben Bereich
 function openSub(u,o){u.classList.toggle('closed',!o);u.querySelectorAll(':scope>h3.coll').forEach(h=>h.setAttribute('aria-expanded',String(o)))}
-document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=()=>{openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
+document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=e=>{if(e&&e.target.closest('.prbtn'))return;openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
 const openFor=t=>{const g=t&&t.closest('.grp');if(g&&g.classList.contains('closed'))openSec(g,true);
  const u=t&&t.closest('.sub');if(u&&u.classList.contains('closed'))openSub(u,true)};
@@ -572,7 +572,7 @@ document.addEventListener("click",e=>{const th=e.target.closest(".cmp-t th");if(
  const v=r=>r.cells[i].dataset.v,nu=rows.every(r=>!isNaN(parseFloat(v(r))));
  rows.sort((a,b)=>dir*(nu?parseFloat(v(a))-parseFloat(v(b)):v(a).localeCompare(v(b),undefined,{numeric:true}))).forEach(r=>t.appendChild(r))});
 // Druckansicht je Bauteil: nur dieser Artikel mit Bild, Beschreibung und Pinbelegung (aufgeklappt)
-document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc");
+document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc")||b.closest(".sub")?.querySelector(".xcalc");
  const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
  a.classList.add("printme");document.body.classList.add("printone");
  const done=()=>{a.classList.remove("printme");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);removeEventListener("afterprint",done)};
@@ -584,4 +584,4 @@ document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find
 // Offline-Nutzung: Service Worker (sw.js) speichert die Seite und die Schrift; nur über http(s), nicht als Datei
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 // Druckersymbol auch in den Rechnern (oben rechts im Rechnerbereich)
-document.querySelectorAll(".xcalc").forEach(x=>x.insertAdjacentHTML("afterbegin",PRB));
+document.querySelectorAll(".xcalc").forEach(x=>{const hs=x.closest(".sub")?.querySelectorAll(":scope>h3.coll");if(hs&&hs.length)hs.forEach(h=>h.insertAdjacentHTML("beforeend",PRB));else x.insertAdjacentHTML("afterbegin",PRB)});   // Rechner: Druckersymbol in der Überschriftszeile links neben dem Pfeil

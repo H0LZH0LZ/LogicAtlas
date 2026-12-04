@@ -67,11 +67,11 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
   :side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
- return `<article class="chip" id="c-${esc(cid(c))}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
+ return `<article class="chip" id="c-${esc(cid(c))}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span><button type="button" class="prbtn" data-id="${esc(c.id)}" title="Steckbrief drucken / Print fact sheet" aria-label="Steckbrief drucken / Print fact sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg></button></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details><button type="button" class="prbtn" data-id="${esc(c.id)}">${two("Steckbrief drucken","Print fact sheet")}</button></article>`}
+ ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
 // Gegenstück (NPN↔PNP, N↔P-Kanal): Link, wenn das Bauteil im Atlas steht
 function chipLink(id){return CHIPS.some(x=>x.id===id)?`<a href="#c-${cid({id})}" class="clink" data-id="${esc(id)}">${esc(id)}</a>`:esc(id)}
 function pairHTML(c){const P=typeof PAIR!=="undefined"&&PAIR[c.id];if(!P)return "";const o=CHIPS.find(x=>x.id===P[0]),pol=c.sym,

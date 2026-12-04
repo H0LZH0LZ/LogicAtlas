@@ -148,9 +148,8 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .bc-card label{display:grid;gap:4px;font-size:13px;color:var(--mute);margin-bottom:8px}.bc-card .rc-in{border:1px solid var(--line);border-radius:var(--rad);background:var(--card)}
 .bc-u{align-self:center;padding:0 10px;color:var(--mute);font-size:14px}.bc-res{margin:8px 0 0;align-items:flex-start;text-align:left}
 details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
-.prbtn{display:inline-flex;align-items:center;gap:8px;min-height:34px;min-width:260px;box-sizing:border-box;margin:8px 0 0;padding:0 14px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:inherit;font-size:14px;cursor:pointer}
-.prbtn::before{content:"⎙";font-size:15px}
-@media (max-width:600px){.prbtn{display:flex;width:100%;min-width:0}}
+.prbtn{margin-left:auto;align-self:center;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
+.prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 @media print{body.printone #menuBtn,body.printone #nav,body.printone #shade,body.printone #prog,body.printone h1{display:none!important}
  body.printone main *:not(:has(.printme)):not(.printme):not(.printme *){display:none!important}
  body.printone .printme .prbtn,body.printone .printme .anpanel,body.printone .printme .hint{display:none!important}
@@ -7287,11 +7286,11 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
   :side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
- return `<article class="chip" id="c-${esc(cid(c))}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
+ return `<article class="chip" id="c-${esc(cid(c))}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span><button type="button" class="prbtn" data-id="${esc(c.id)}" title="Steckbrief drucken / Print fact sheet" aria-label="Steckbrief drucken / Print fact sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg></button></div>
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details><button type="button" class="prbtn" data-id="${esc(c.id)}">${two("Steckbrief drucken","Print fact sheet")}</button></article>`}
+ ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
 // Gegenstück (NPN↔PNP, N↔P-Kanal): Link, wenn das Bauteil im Atlas steht
 function chipLink(id){return CHIPS.some(x=>x.id===id)?`<a href="#c-${cid({id})}" class="clink" data-id="${esc(id)}">${esc(id)}</a>`:esc(id)}
 function pairHTML(c){const P=typeof PAIR!=="undefined"&&PAIR[c.id];if(!P)return "";const o=CHIPS.find(x=>x.id===P[0]),pol=c.sym,
@@ -7769,7 +7768,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="3eeedddb86bf",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="194cfc486b07",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

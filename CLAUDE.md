@@ -51,7 +51,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` und `v
 - `f` (optional): Pinfunktion aus dem Datenblatt `{Pinnummer: "de§en"}` – hat Vorrang vor dem automatischen Text aus `src/pins.js`.
 - Am Ende von `data.js`: `FAM` (Baureihen-Tabelle je Bauteil, einklappbar, Werte nur nach Datenblatt), `PAIR` (Komplementärtyp NPN↔PNP bzw. N↔P-Kanal,
   0 = laut Datenblatt, 1 = gängige Paarung), `SEE` („Siehe auch“, nur Typen im Atlas). Kapitel 7.5 „Grundschaltungen“ (`#bcalc`: Ohm/Leistung, Spannungsteiler,
-  RC/NE555); Transistor- und MOSFET-Kapitel haben eine sortierbare Vergleichstabelle aus `tr`; jedes Bauteil hat „Steckbrief drucken“.
+  RC/NE555); Transistor- und MOSFET-Kapitel haben eine sortierbare Vergleichstabelle aus `tr`; jedes Bauteil hat oben rechts ein Druckersymbol („Steckbrief drucken“).
 - `b`: Innenschaltung mit dem Logik-/Blockschaltbild des Herstellerdatenblatts abgeglichen `{d: "JJJJ-MM-TT", s: "draw"|"block"}` –
   `draw` = eigene Zeichnung `DRAW[id]` nach Datenblatt, `block` = Blockdarstellung (`g`/`e`) trifft die Funktion und bleibt.
   Wird auf der Seite nicht angezeigt.

@@ -40,7 +40,7 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
 
 // Schaltzeichen für die Rechner im Maßstab und mit den Klassen der Bauteil-Schaltbilder (Strichstärke, Schrift, Norm-Unterschrift):
 // deutsch nach DIN EN 60617, englisch nach IEEE 315 (ANSI); Anschlüsse links und rechts, Beschriftung darüber
-function symSVG(k,la="",lb=""){const y=30,ln=(a,b)=>`<line class="w" x1="10" y1="${y}" x2="${a}" y2="${y}"/><line class="w" x1="${b}" y1="${y}" x2="190" y2="${y}"/>`;
+function symSVG(k,la="",lb=""){const y=30,ln=(a,b)=>`<line class="w" x1="40" y1="${y}" x2="${a}" y2="${y}"/><line class="w" x1="${b}" y1="${y}" x2="160" y2="${y}"/>`;
  const both=(de,en)=>de===en?de:`<g data-l="de">${de}</g><g data-l="en">${en}</g>`;
  const zz=()=>{let d=`M74,${y}`;for(let i=0;i<6;i++)d+=` L${78.33+i*8.67},${y+(i%2?9:-9)}`;return d+` L126,${y}`};
  const plate=x=>`<line class="w" style="stroke-width:2.6" x1="${x}" y1="${y-14}" x2="${x}" y2="${y+14}"/>`,curv=x=>`<path class="w" style="stroke-width:2.6" d="M${x+5},${y-14} Q${x-3},${y} ${x+5},${y+14}"/>`;
@@ -52,7 +52,7 @@ function symSVG(k,la="",lb=""){const y=30,ln=(a,b)=>`<line class="w" x1="10" y1=
  else if(k==="led")b=ln(89,111)+`<path class="gate" d="M89,${y-11} L111,${y} L89,${y+11} Z"/><line class="w" style="stroke-width:1.8" x1="111" y1="${y-12}" x2="111" y2="${y+12}"/>`+
    [0,9].map(o=>`<line class="w" x1="${103+o}" y1="${y-14}" x2="${110+o}" y2="${y-21}"/><path class="arr" d="M${113+o},${y-24} l-6,2 l4,4 Z"/>`).join("");
  const t=(x,s,a)=>s?`<text class="trn" x="${x}" y="${y-8}" text-anchor="${a}">${s}</text>`:"";
- return `<div class="sym"><svg class="chipsvg" viewBox="0 0 200 64" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(10,la,"start")}${t(190,lb,"end")}`+
+ return `<div class="sym"><svg class="chipsvg" viewBox="34 0 132 72" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(40,la,"start")}${t(160,lb,"end")}`+
   `<text class="trk" x="100" y="${y+34}" text-anchor="middle"><tspan data-l="de">DIN EN 60617</tspan><tspan data-l="en">IEEE 315</tspan></text></svg></div>`}
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.hd||c.c==="mcu";   // Boards/Mikrocontroller: Funktionskästchen
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)

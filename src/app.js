@@ -558,7 +558,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const check=async()=>{if(BUILD.startsWith("__")||document.hidden)return;
    try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;
      // neu laden mit ?v=…, damit der Browser nicht die zwischengespeicherte alte Seite nimmt; je Version höchstens einmal versuchen
-     if(v&&v!==BUILD&&sessionStorage.getItem(RKEY+"v")!==v){sessionStorage.setItem(RKEY+"v",v);save();location.replace(location.pathname+"?v="+v+location.hash)}}catch(e){}};
+     if(v&&v!==BUILD&&sessionStorage.getItem(RKEY+"v")!==v){sessionStorage.setItem(RKEY+"v",v);save();const t=document.createElement("div");t.className="reloadmsg";t.setAttribute("role","status");t.innerHTML=root.lang==="en"?"<b>New version</b> – reloading the page …":"<b>Neue Version</b> – Seite wird neu geladen …";document.body.appendChild(t);setTimeout(()=>location.replace(location.pathname+"?v="+v+location.hash),700)}}catch(e){}};
  // Position nach dem Neuladen wiederherstellen (Abschnitte dorthin aufklappen)
  try{const st=JSON.parse(sessionStorage.getItem(RKEY)||"null");sessionStorage.removeItem(RKEY);
    if(st){const go=()=>{const t=st.a&&document.getElementById(st.a.id);if(t){openFor(t);const se=scroller();se.scrollTop+=t.getBoundingClientRect().top-st.a.off}else scroller().scrollTop=st.y};

@@ -144,19 +144,20 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .dbox{max-width:420px;margin:10px auto 0}.dbox svg[data-xk]{cursor:ew-resize}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
 details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
-.chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}h3.coll>.prbtn{margin:0 6px 0 auto;width:32px;height:32px}h3.coll>.prbtn svg{width:18px;height:18px}body.printone h3.coll>.prbtn{display:none!important}
+.chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
+.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}h3.coll>.prbtn{margin:0 6px 0 auto;width:32px;height:32px}h3.coll>.prbtn svg{width:18px;height:18px}body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
 .prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 @media print{body.printone #menuBtn,body.printone #nav,body.printone #shade,body.printone #prog,body.printone h1{display:none!important}
  body.printone main *:not(:has(.printme)):not(.printme):not(.printme *){display:none!important}
- body.printone .printme .prbtn,body.printone .printme .anpanel,body.printone .printme .hint{display:none!important}
- body.printone .printme{break-inside:avoid}
+ body.printone .printme .prbtn,body.printone .printme .anpanel,body.printone .printme .hint,body.printone .printme .nosim{display:none!important}
+ body.printone .printme .fig svg{max-height:85mm;width:auto!important;max-width:100%;margin:0 auto}body.printone .printme table.pins tr{break-inside:avoid}
  body.printone,body.printone main,body.printone :has(.printme),body.printone .printme{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:none!important;min-height:0!important;height:auto!important}
  body.printone .printme .fig{margin:8px 0!important}body.printone footer{display:none!important}
- html[lang="de"] body.printone .sub:has(.printme)>h3[data-l="de"],html[lang="en"] body.printone .sub:has(.printme)>h3[data-l="en"]{display:block!important;border-left:0;padding-left:0;margin:0 0 8px!important;font-size:18px}
+ html[lang="de"] body.printone .sub:has(.xcalc.printme)>h3[data-l="de"],html[lang="en"] body.printone .sub:has(.xcalc.printme)>h3[data-l="en"]{display:block!important;border-left:0;padding-left:0;margin:0 0 8px!important;font-size:18px}
  body.printone .sub:has(.printme)>h3::after{display:none!important}
  body.printone .printme,body.printone .printme *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body.printone .printme .pinwrap{display:block!important}body.printone .printme table.pins{width:100%!important;margin:0 0 10px}
+ body.printone .printme .pinwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}body.printone .printme .pinwrap>table:only-child{grid-column:1/-1}body.printone .printme table.pins{width:100%!important;margin:0 0 10px}
  body.printone .printme details>summary{display:block!important;width:auto!important;min-width:0!important;border:0!important;background:none!important;padding:0!important;margin:12px 0 4px!important;font-weight:600;font-size:15px}
  body.printone .printme details>summary::before{display:none!important}
  @page{margin:14mm}}

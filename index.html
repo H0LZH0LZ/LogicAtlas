@@ -306,7 +306,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .pn.pfp,.chipsvg .lgt.pfp{fill:var(--pf-pwr)}.chipsvg .pn.pfa,.chipsvg .lgt.pfa{fill:var(--pf-ana)}.chipsvg .pn.pfc,.chipsvg .lgt.pfc{fill:var(--pf-com)}.chipsvg .pn.pfr,.chipsvg .lgt.pfr{fill:var(--pf-ctl)}
 .chipsvg .lgt{font:400 8px var(--sans);fill:var(--fg)}
 .chipsvg .band{fill:var(--fg)}
-.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potkn{fill:#2b2b2b;stroke:var(--mute);stroke-width:1.2}.chipsvg .potpt{stroke:#f4f4f4;stroke-width:4;stroke-linecap:round}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .rgbi{stroke:var(--mute);stroke-width:2.2;opacity:.75}.chipsvg .rgbc{fill:var(--mute);opacity:.75}.chipsvg .rgbw{fill:none;stroke:var(--mute);stroke-width:.7}.chipsvg .term{fill:var(--card);stroke:var(--fg);stroke-width:1.6}.chipsvg .rvb{fill:var(--rbody)}.chipsvg .rve{fill:none;stroke:var(--fg);stroke-width:1.1;opacity:.55}.chipsvg .segoff{fill:var(--segoff)!important}.chipsvg .segl{font:700 3.2px var(--mono);fill:#1a1a1a;pointer-events:none}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
+.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potkn{fill:#2b2b2b;stroke:var(--mute);stroke-width:1.2}.chipsvg .potpt{stroke:#f4f4f4;stroke-width:4;stroke-linecap:round}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .rgbi{stroke:var(--mute);stroke-width:2.2;opacity:.75}.chipsvg .rgbc{fill:var(--mute);opacity:.75}.chipsvg .rgbw{fill:none;stroke:var(--mute);stroke-width:.7}.chipsvg .term{fill:var(--card);stroke:var(--fg);stroke-width:1.6}.chipsvg .rvb{fill:var(--rbody)}.chipsvg .rve{fill:none;stroke:var(--fg);stroke-width:1.1;opacity:.55}.chipsvg .segoff{fill:var(--segoff)!important}.chipsvg .segl{font:700 3.2px var(--mono);fill:#1a1a1a;pointer-events:none}.chipsvg .rtdb{fill:#eeeae0;stroke:var(--mute);stroke-width:1.2}.chipsvg .rtdm{fill:#d9cfa8;opacity:.6}.chipsvg .rtdt{fill:none;stroke:#b08d3a;stroke-width:1.4}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
 .chipsvg .pkt{font:600 11px var(--sans);fill:var(--card)}.chipsvg .pkd{fill:var(--card)}
 .chipsvg .leg{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .chipsvg.live .leg.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
@@ -3243,6 +3243,26 @@ const CHIPS = [
  d:["Kaltleiter aus Silizium: Der Widerstand steigt mit der Temperatur, R25 = 1980–2020 Ω, Temperaturkoeffizient 0,79 %/K bei 25 °C, Messbereich −55 bis +150 °C, Messstrom bis 10 mA (empfohlen 1 mA). Fast linear, daher leicht auszuwerten. Gehäuse SOD70 mit zwei Anschlüssen.",
     "Silicon PTC sensor: resistance rises with temperature, R25 = 1980–2020 Ω, temperature coefficient 0.79 %/K at 25 °C, range −55 to +150 °C, sensor current up to 10 mA (1 mA recommended). Nearly linear and easy to evaluate. SOD70 two-lead package."],
  u:["Temperaturmessung in Motoren, Heizungen und Geräten.","Temperature sensing in motors, heaters and appliances."]},
+{id:"PT100",s:"mod",c:"pot",pk:"M222",sym:"rtd",
+ v:{n:"YAGEO Nexensos M222 Pb-free (Pt-Temperatursensor nach DIN EN 60751)",q:"https://www.heraeus.com/media/media/hne/datasheets/m_sensors/en_10/YAGEO_Nexensos_M222_Pb-free_Datasheet_EN.pdf",d:"2026-12-04"},
+ p:"A|B",
+ an:{U:[0,24,3.3,"V",0,"Spannung an A§Voltage at A"],X:[-70,500,25,"°C",0,"Temperatur§Temperature"],RV:[100,1e6,3300,"Ω",1,"Festwiderstand B–Masse§Fixed resistor B–ground"]},
+ ao:{A:[0,"U","V",0,"",1],B:[0,"U","V",0,"",1],R:[10,1e4,"Ω",1,"Widerstand des Sensors§Sensor resistance"],UB:[0,"U","V",0,"Spannung an B (Teiler)§Voltage at B (divider)"],I:[0,5,"mA",0,"Strom§Current"]},
+ f:{1:"Anschluss (ungepolt, Pt-ummantelter Ni-Draht)§Terminal (non-polarised, Pt-clad Ni wire)",2:"Anschluss (ungepolt, Pt-ummantelter Ni-Draht)§Terminal (non-polarised, Pt-clad Ni wire)"},
+ t:["Platin-Messwiderstand Pt100","Pt100 platinum resistance thermometer"],
+ d:["Platin-Dünnschichtsensor nach DIN EN 60751 (hier YAGEO Nexensos M222, Chip 2,3 × 2,1 mm): 100 Ω bei 0 °C, Temperaturkoeffizient 3850 ppm/K (≈ 0,385 Ω/K), Einsatz von −70 bis +500 °C, Toleranzklassen F 0.1, F 0.15 und F 0.3. Messstrom 0,3 bis 1 mA, Eigenerwärmung 0,4 K/mW. Die Kennlinie folgt der Callendar-Van-Dusen-Gleichung und ist fast linear; wegen des kleinen Widerstands misst man oft in Drei- oder Vierleitertechnik.",
+    "Platinum thin-film sensor to DIN EN 60751 (here YAGEO Nexensos M222, chip 2.3 × 2.1 mm): 100 Ω at 0 °C, temperature coefficient 3850 ppm/K (≈ 0.385 Ω/K), use from −70 to +500 °C, tolerance classes F 0.1, F 0.15 and F 0.3. Measuring current 0.3 to 1 mA, self-heating 0.4 K/mW. The curve follows the Callendar–Van Dusen equation and is nearly linear; because of the low resistance, three- or four-wire connections are common."],
+ u:["Genaue Temperaturmessung in Industrie, Heizungs- und Labortechnik.","Accurate temperature measurement in industry, heating and laboratory equipment."]},
+{id:"PT1000",s:"mod",c:"pot",pk:"M222",sym:"rtd",
+ v:{n:"YAGEO Nexensos M222 Pb-free (Pt-Temperatursensor nach DIN EN 60751)",q:"https://www.heraeus.com/media/media/hne/datasheets/m_sensors/en_10/YAGEO_Nexensos_M222_Pb-free_Datasheet_EN.pdf",d:"2026-12-04"},
+ p:"A|B",
+ an:{U:[0,24,3.3,"V",0,"Spannung an A§Voltage at A"],X:[-70,500,25,"°C",0,"Temperatur§Temperature"],RV:[100,1e6,10000,"Ω",1,"Festwiderstand B–Masse§Fixed resistor B–ground"]},
+ ao:{A:[0,"U","V",0,"",1],B:[0,"U","V",0,"",1],R:[10,1e4,"Ω",1,"Widerstand des Sensors§Sensor resistance"],UB:[0,"U","V",0,"Spannung an B (Teiler)§Voltage at B (divider)"],I:[0,5,"mA",0,"Strom§Current"]},
+ f:{1:"Anschluss (ungepolt, Pt-ummantelter Ni-Draht)§Terminal (non-polarised, Pt-clad Ni wire)",2:"Anschluss (ungepolt, Pt-ummantelter Ni-Draht)§Terminal (non-polarised, Pt-clad Ni wire)"},
+ t:["Platin-Messwiderstand Pt1000","Pt1000 platinum resistance thermometer"],
+ d:["Wie der Pt100, aber mit 1000 Ω bei 0 °C (≈ 3,85 Ω/K): Bei gleichem Messstrom (hier 0,1 bis 0,3 mA) liefert er zehnmal so viel Spannung, und Leitungswiderstände fallen weniger ins Gewicht – daher beliebt an Mikrocontrollern mit einfachem Spannungsteiler. Gleiche Norm (DIN EN 60751), gleicher Temperaturbereich −70 bis +500 °C.",
+    "Like the Pt100 but with 1000 Ω at 0 °C (≈ 3.85 Ω/K): at the same measuring current (here 0.1 to 0.3 mA) it gives ten times the voltage, and lead resistance matters less – hence popular with microcontrollers and a simple divider. Same standard (DIN EN 60751), same range −70 to +500 °C."],
+ u:["Temperaturmessung mit Mikrocontrollern, Heizungs- und Solarregler.","Temperature measurement with microcontrollers, heating and solar controllers."]},
 {id:"PDV-P8001",s:"mod",c:"pot",pk:"5 mm",sym:"ldr",
  v:{n:"Advanced Photonix PDV-P8001 (DS Rev. B)",q:"https://www.advancedphotonix.com/wp-content/uploads/2015/07/DS-PDV-P8001.pdf",d:"2026-12-03"},
  p:"A|B",
@@ -4239,15 +4259,17 @@ function label(g,name,x,y,anchor,fs,cls="pn",extra={}){
 // Grafiken: Zahl und Einheit ohne Leerzeichen (5V, 1,5A, 150kHz, 100nF, 25°C, ±5%)
 const tightU=t=>t.replace(/(\d) (?=(?:[pnµmkM]?(?:V|A|Ω|Hz|W|F|s)|°C|%|ppm|nm|mm)(?![A-Za-z]))/g,"$1");
 // zweisprachiger Text ("de§en")
-// Widerstandskörper wie ein echter Kohleschichtwiderstand (Länge : Durchmesser ≈ 2,9 : 1, verdickte Kappen an beiden Enden, schmale Mitte);
+// Widerstandskörper wie ein echter Kohleschichtwiderstand (Länge : Durchmesser ≈ 2,7 : 1, verdickte Kappen an beiden Enden, schmale Mitte);
 // waagrecht von x bis x+L, Mitte y. ringF(n) = Ringmitten als Anteil der Länge: erster Ring auf der linken Kappe, die Wertringe dicht
 // dahinter am Anfang der Mitte, Toleranz (und Temperaturkoeffizient) auf der rechten Kappe. RING_W = Ringbreite als Anteil der Länge.
-function resBody(x,y,L){const h=L/2.9,t=y-h/2,b=y+h/2,i=h*0.15,c1=x+0.22*L,c2=x+0.78*L,r=h*0.3,f=v=>+v.toFixed(2);
+function resBody(x,y,L){const h=L/2.7,t=y-h/2,b=y+h/2,i=h*0.15,c1=x+0.28*L,c2=x+0.72*L,r=h*0.3,f=v=>+v.toFixed(2);
   return `M${f(x)},${f(t+r)} C${f(x)},${f(t+0.06*h)} ${f(x+0.05*L)},${f(t)} ${f(x+0.1*L)},${f(t)} L${f(c1-0.05*L)},${f(t)} C${f(c1)},${f(t)} ${f(c1+0.01*L)},${f(t+i)} ${f(c1+0.06*L)},${f(t+i)} `+
     `L${f(c2-0.06*L)},${f(t+i)} C${f(c2-0.01*L)},${f(t+i)} ${f(c2)},${f(t)} ${f(c2+0.05*L)},${f(t)} L${f(x+0.9*L)},${f(t)} C${f(x+0.95*L)},${f(t)} ${f(x+L)},${f(t+0.06*h)} ${f(x+L)},${f(t+r)} `+
     `L${f(x+L)},${f(b-r)} C${f(x+L)},${f(b-0.06*h)} ${f(x+0.95*L)},${f(b)} ${f(x+0.9*L)},${f(b)} L${f(c2+0.05*L)},${f(b)} C${f(c2)},${f(b)} ${f(c2-0.01*L)},${f(b-i)} ${f(c2-0.06*L)},${f(b-i)} `+
     `L${f(c1+0.06*L)},${f(b-i)} C${f(c1+0.01*L)},${f(b-i)} ${f(c1)},${f(b)} ${f(c1-0.05*L)},${f(b)} L${f(x+0.1*L)},${f(b)} C${f(x+0.05*L)},${f(b)} ${f(x)},${f(b-0.06*h)} ${f(x)},${f(b-r)} Z`}
-const RING_W=0.06,ringF=n=>({3:[0.12,0.31,0.41],4:[0.12,0.31,0.41,0.88],5:[0.12,0.30,0.39,0.48,0.88],6:[0.12,0.30,0.39,0.48,0.83,0.93]})[n];
+// Ringlagen nach Fotos echter Widerstände: 1. Ring am inneren Rand der linken Kappe, weitere Ringe in gleichen, deutlichen Abständen
+// über die linke Hälfte, Toleranz (und TK) auf der rechten Kappe
+const RING_W=0.08,ringF=n=>({3:[0.19,0.38,0.55],4:[0.19,0.38,0.55,0.86],5:[0.16,0.33,0.45,0.57,0.86],6:[0.15,0.32,0.43,0.54,0.78,0.89]})[n];
 function bi(g,t,attrs){let [de,en]=t.includes("§")?t.split("§"):[t,EN_SYM[t]||t];de=tightU(de);en=tightU(en);
   if(de===en){el("text",attrs,g).textContent=de;return Math.max(de.length,0)}
   el("text",{...attrs,"data-l":"de"},g).textContent=de;el("text",{...attrs,"data-l":"en"},g).textContent=en;
@@ -4751,19 +4773,25 @@ function drawPot(chip,opt={}){
 function drawVar(chip,opt={}){
   const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg),k=chip.sym;
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an;
-  [98,122].forEach((x,i)=>{el("line",{x1:x,y1:100,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+  // Maßstab wie im Datenblatt, 9,45 px/mm (Rastermaß 2,54 mm = 24 px): NTC Ø 3,3 mm, SOD70 5,0 × 5,2 mm, LDR Ø 5,1 mm mit 3,4 mm Abstand;
+  // der Platin-Chip (2,3 × 2,1 mm) ist dreifach vergrößert
+  const lx=k==="ldr"?[94,126]:k==="rtd"?[102,118]:[98,122],ly=k==="ntc"?96:k==="ptc"?112:k==="ldr"?100:118;
+  if(k==="rtd")lx.forEach(x=>el("line",{x1:x,y1:ly,x2:x,y2:188,class:"leg thin"},g));
+  lx.forEach((x,i)=>{el("line",{x1:x,y1:ly,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{}),...(k==="rtd"?{style:"stroke-width:2"}:{})},g);
     el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
-  if(k==="ntc"){el("ellipse",{cx:110,cy:76,rx:28,ry:34,class:"pkb"},g);el("text",{x:110,y:80,"text-anchor":"middle",class:"pkt",style:"font-size:9px"},g).textContent="10k"}
-  else if(k==="ptc"){el("path",{d:"M84,112 V58 Q84,48 94,48 H126 Q136,48 136,58 V112 Z",class:"pkb"},g);el("line",{x1:84,y1:56,x2:136,y2:56,class:"pke"},g);
-    el("text",{x:110,y:88,"text-anchor":"middle",class:"pkt",style:"font-size:8.5px"},g).textContent="KTY81"}
-  else{el("circle",{cx:110,cy:70,r:40,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
-    d="";for(let j=0;j<8;j++){const y=48+j*6;d+=(j?` L`:`M`)+`${j%2?136:84},${y} L${j%2?84:136},${y}`}el("path",{d,class:"ldrt"},g)}
+  if(k==="ntc"){el("ellipse",{cx:110,cy:80,rx:16,ry:19,class:"pkb"},g)}
+  else if(k==="ptc"){el("path",{d:"M86,112 V70 Q86,63 93,63 H127 Q134,63 134,70 V112 Z",class:"pkb"},g);el("line",{x1:86,y1:69,x2:134,y2:69,class:"pke"},g)}
+  else if(k==="rtd"){el("rect",{x:80,y:56,width:60,height:62,rx:2,class:"rtdb"},g);el("rect",{x:88,y:64,width:44,height:40,class:"rtdm"},g);
+    let d="M92,68";for(let j=0;j<6;j++)d+=` H128 v${j%2?-0:0}`;d="";for(let j=0;j<7;j++){const y=68+j*5.5;d+=(j?" L":"M")+`${j%2?128:92},${y} L${j%2?92:128},${y}`}el("path",{d,class:"rtdt"},g);
+    bi(g,"3× vergrößert§enlarged 3×",{x:110,y:44,class:"tabt","text-anchor":"middle"})}
+  else{el("circle",{cx:110,cy:76,r:24,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
+    d="";for(let j=0;j<7;j++){const y=61+j*5;d+=(j?` L`:`M`)+`${j%2?124:96},${y} L${j%2?96:124},${y}`}el("path",{d,class:"ldrt"},g)}
   // Spannungsteiler: Sensor oben (A an U), Knoten B, Festwiderstand RV mit Farbringen nach Masse (Werte aus der Simulation, siehe SIM.paint)
   const cx=330,cy=64,h2=28,yb=118,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   el("rect",{x:cx-9,y:cy-h2,width:18,height:2*h2,class:"gate","data-l":"de"},g);
   {let d=`M${cx},${cy-h2}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-h2+2*h2*(j+.5)/6}`;d+=` L${cx},${cy+h2}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-h2],[cx,16]],1);W2([[cx,cy+h2],[cx,yb]],2);el("circle",{cx,cy:12,r:4,class:"term"},g);   // Anschlussklemme der Versorgung U
-  el("text",{x:cx-10,y:16,"text-anchor":"end",class:"trn vU"},g);
+  el("text",{x:cx-10,y:16,"text-anchor":"end",class:"trn vU",style:"font-weight:400"},g);
   bi(g,"1 Anschluss A§1 Terminal A",{x:cx+10,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
   sch.dot(g,cx,yb);el("text",{x:cx+12,y:yb+12,class:"ep vub",style:"font-size:9px"},g);
   if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-46,x2:cx-30+dx,y2:cy-16,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-11} l-11,-2 l6,-8 z`,class:"arr"},g)})}
@@ -4771,7 +4799,7 @@ function drawVar(chip,opt={}){
     el("text",{x:cx-40,y:cy+44,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
   // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
   // Körper wie im Widerstandsrechner (Kappen an den Enden, fünf Ringe an denselben Stellen), um 90° gedreht und verkleinert
-  const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.9;
+  const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
   el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+L,x2:cx,y2:214,class:"w"},g);
   const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90)`},g);
   rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
@@ -5272,7 +5300,7 @@ function drawChip(chip,opt={}){
   if(chip.sym==="rgb")return drawRgb(chip,opt);
   if(chip.pk==="5050")return drawWs(chip,opt);
   if(chip.sym==="pot")return drawPot(chip,opt);
-  if(/^(ntc|ptc|ldr)$/.test(chip.sym||""))return drawVar(chip,opt);
+  if(/^(ntc|ptc|ldr|rtd)$/.test(chip.sym||""))return drawVar(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);
@@ -6538,23 +6566,29 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
 // NTC (Vishay NTCLE100E3103): R = R25 · exp(B · (1/T − 1/298,15 K)), B25/85 = 3977 K
 // KTY81/210 (NXP): R = R25 · (1 + 7,88·10⁻³ · ΔT + 1,937·10⁻⁵ · ΔT²), ΔT = T − 25 °C (Näherung, stimmt mit der Datenblatt-Tabelle von −40 bis 100 °C auf etwa 1 % überein)
 // LDR (Advanced Photonix PDV-P8001): R = R10 · (E/10 lx)^−0,6 mit R10 ≈ 6 kΩ (Datenblatt 3–11 kΩ), Dunkelwiderstand ≥ 0,2 MΩ
-{const RS={"NTCLE100E3103":t=>1e4*Math.exp(3977*(1/(t+273.15)-1/298.15)),"KTY81-210":t=>2000*(1+7.88e-3*(t-25)+1.937e-5*(t-25)**2),"PDV-P8001":e=>6e3*Math.pow(e/10,-0.6)};
+// PT100/PT1000 (Platin nach DIN EN 60751, z. B. YAGEO Nexensos M222, TCR 3850 ppm/K): Callendar-Van-Dusen-Gleichung
+// R = R0 · (1 + A·T + B·T² + C·(T − 100)·T³), C nur unter 0 °C; A = 3,9083·10⁻³, B = −5,775·10⁻⁷, C = −4,183·10⁻¹²
+{const cvd=r0=>t=>r0*(1+3.9083e-3*t-5.775e-7*t*t+(t<0?-4.183e-12*(t-100)*t**3:0));
+ const RS={"NTCLE100E3103":t=>1e4*Math.exp(3977*(1/(t+273.15)-1/298.15)),"KTY81-210":t=>2000*(1+7.88e-3*(t-25)+1.937e-5*(t-25)**2),"PDV-P8001":e=>6e3*Math.pow(e/10,-0.6),
+   PT100:cvd(100),PT1000:cvd(1000)};
+ // Achsen je Sensor: [x von, x bis, Teilstriche, lineare Widerstandsachse]
+ const AX={"NTCLE100E3103":[-40,125,[-25,0,25,50,75,100,125],0],"KTY81-210":[-55,150,[-50,0,50,100,150],1],"PDV-P8001":[0.1,1e4,[0.1,1,10,100,1e3,1e4],0],
+   PT100:[-70,500,[0,100,200,300,400,500],1],PT1000:[-70,500,[0,100,200,300,400,500],1]};
  // Kennlinie R(T) bzw. R(E): Widerstand logarithmisch (Dekaden), Temperatur linear, Beleuchtungsstärke logarithmisch; Punkt = Arbeitspunkt
  const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,fm=v=>v>=1e6?+(v/1e6).toPrecision(2)+"M":v>=1e3?+(v/1e3).toPrecision(2)+"k":String(+v.toPrecision(2));
- const chart=id=>(el,val,out)=>{const ldr=id==="PDV-P8001",x0=ldr?0.1:id==="KTY81-210"?-55:-40,x1=ldr?1e4:id==="KTY81-210"?150:125,L=Math.log10;
+ const chart=id=>(el,val,out)=>{const ldr=id==="PDV-P8001",[x0,x1,tk,lin]=AX[id],L=Math.log10;
    const xs=[...Array(81)].map((_,k)=>ldr?10**(L(x0)+(L(x1)-L(x0))*k/80):x0+(x1-x0)*k/80),rs=xs.map(RS[id]);
-   // KTY81 (fast linear) mit linearer Widerstandsachse, NTC und LDR logarithmisch
-   const lin=id==="KTY81-210",lo=lin?0:Math.floor(L(Math.min(...rs))),hi=lin?5000:Math.ceil(L(Math.max(...rs)));
+   // KTY81 und Platin (fast linear) mit linearer Widerstandsachse ab 0, NTC und LDR logarithmisch
+   const mx=Math.max(...rs),st=10**Math.floor(L(mx)),lo=lin?0:Math.floor(L(Math.min(...rs))),hi=lin?Math.ceil(mx/st)*st:Math.ceil(L(Math.max(...rs)));
    const X=v=>40+250*(ldr?(L(v)-L(x0))/(L(x1)-L(x0)):(v-x0)/(x1-x0)),Y=r=>200-180*(lin?r/hi:(L(r)-lo)/(hi-lo||1));
-   let h="";for(const r of lin?[0,1000,2000,3000,4000,5000]:[...Array(hi-lo+1)].map((_,k)=>10**(lo+k)))h+=`<line class="ld-grid" x1="40" y1="${Y(r)}" x2="290" y2="${Y(r)}"/><text class="ld-ax" x="34" y="${Y(r)+3}" text-anchor="end">${fm(r)}</text>`;
-   const tk=ldr?[0.1,1,10,100,1e3,1e4]:lin?[-50,0,50,100,150]:[-25,0,25,50,75,100,125];
+   let h="";for(const r of lin?[...Array(Math.round(hi/st)+1)].map((_,k)=>k*st):[...Array(hi-lo+1)].map((_,k)=>10**(lo+k)))h+=`<line class="ld-grid" x1="40" y1="${Y(r)}" x2="290" y2="${Y(r)}"/><text class="ld-ax" x="34" y="${Y(r)+3}" text-anchor="end">${fm(r)}</text>`;
    for(const v of tk)h+=`<line class="ld-grid" x1="${X(v)}" y1="20" x2="${X(v)}" y2="200"/><text class="ld-ax" x="${X(v)}" y="213" text-anchor="middle">${T((v>=1e3?fm(v):String(v)).replace(".",","),v>=1e3?fm(v):String(v))}</text>`;
    h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${ldr?T("E in lx","E in lx"):T("ϑ in °C","ϑ in °C")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">R in Ω</text>`;
    h+=`<path class="ld-crv on dcrv" d="${xs.map((v,k)=>(k?"L":"M")+X(v).toFixed(1)+","+Y(rs[k]).toFixed(1)).join(" ")}"/>`;
    el.dataset.xk="X";el._inv=px=>{const q=Math.min(1,Math.max(0,(px-40)/250));return ldr?10**(L(x0)+q*(L(x1)-L(x0))):x0+q*(x1-x0)};
    const xp=val.X,rp=out.R;if(rp>0)h+=`<line class="ld-op" x1="${X(xp)}" y1="${Y(rp)}" x2="${X(xp)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(rp)}" x2="${X(xp)}" y2="${Y(rp)}"/><circle class="ld-pt" cx="${X(xp)}" cy="${Y(rp)}" r="4.5"/>`;
    el.innerHTML=h;};
- for(const id of ["NTCLE100E3103","KTY81-210","PDV-P8001"])def(id,{i:["U","X","RV"],chartTitle:id==="PDV-P8001"?["Kennlinie R(E)","Characteristic R(E)"]:["Kennlinie R(ϑ)","Characteristic R(ϑ)"],chart:chart(id),
+ for(const id of ["NTCLE100E3103","KTY81-210","PDV-P8001","PT100","PT1000"])def(id,{i:["U","X","RV"],chartTitle:id==="PDV-P8001"?["Kennlinie R(E)","Characteristic R(E)"]:["Kennlinie R(ϑ)","Characteristic R(ϑ)"],chart:chart(id),
    f:I=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}},
    // Festwiderstand im Schaltbild: Wert und Farbringe (3 Ziffern, Multiplikator, Toleranz braun ±1 %), Spannung am Knoten B
    paint:(svg,val,out)=>{const v=val.RV,e=Math.floor(Math.log10(v))-2,m=Math.round(v/10**e),dg=String(Math.min(m,999)).padStart(3,"0").split("").map(Number);
@@ -7336,7 +7370,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="de4781a7f669",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="4e93c840de31",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

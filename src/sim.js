@@ -1049,23 +1049,29 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
 // NTC (Vishay NTCLE100E3103): R = R25 · exp(B · (1/T − 1/298,15 K)), B25/85 = 3977 K
 // KTY81/210 (NXP): R = R25 · (1 + 7,88·10⁻³ · ΔT + 1,937·10⁻⁵ · ΔT²), ΔT = T − 25 °C (Näherung, stimmt mit der Datenblatt-Tabelle von −40 bis 100 °C auf etwa 1 % überein)
 // LDR (Advanced Photonix PDV-P8001): R = R10 · (E/10 lx)^−0,6 mit R10 ≈ 6 kΩ (Datenblatt 3–11 kΩ), Dunkelwiderstand ≥ 0,2 MΩ
-{const RS={"NTCLE100E3103":t=>1e4*Math.exp(3977*(1/(t+273.15)-1/298.15)),"KTY81-210":t=>2000*(1+7.88e-3*(t-25)+1.937e-5*(t-25)**2),"PDV-P8001":e=>6e3*Math.pow(e/10,-0.6)};
+// PT100/PT1000 (Platin nach DIN EN 60751, z. B. YAGEO Nexensos M222, TCR 3850 ppm/K): Callendar-Van-Dusen-Gleichung
+// R = R0 · (1 + A·T + B·T² + C·(T − 100)·T³), C nur unter 0 °C; A = 3,9083·10⁻³, B = −5,775·10⁻⁷, C = −4,183·10⁻¹²
+{const cvd=r0=>t=>r0*(1+3.9083e-3*t-5.775e-7*t*t+(t<0?-4.183e-12*(t-100)*t**3:0));
+ const RS={"NTCLE100E3103":t=>1e4*Math.exp(3977*(1/(t+273.15)-1/298.15)),"KTY81-210":t=>2000*(1+7.88e-3*(t-25)+1.937e-5*(t-25)**2),"PDV-P8001":e=>6e3*Math.pow(e/10,-0.6),
+   PT100:cvd(100),PT1000:cvd(1000)};
+ // Achsen je Sensor: [x von, x bis, Teilstriche, lineare Widerstandsachse]
+ const AX={"NTCLE100E3103":[-40,125,[-25,0,25,50,75,100,125],0],"KTY81-210":[-55,150,[-50,0,50,100,150],1],"PDV-P8001":[0.1,1e4,[0.1,1,10,100,1e3,1e4],0],
+   PT100:[-70,500,[0,100,200,300,400,500],1],PT1000:[-70,500,[0,100,200,300,400,500],1]};
  // Kennlinie R(T) bzw. R(E): Widerstand logarithmisch (Dekaden), Temperatur linear, Beleuchtungsstärke logarithmisch; Punkt = Arbeitspunkt
  const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,fm=v=>v>=1e6?+(v/1e6).toPrecision(2)+"M":v>=1e3?+(v/1e3).toPrecision(2)+"k":String(+v.toPrecision(2));
- const chart=id=>(el,val,out)=>{const ldr=id==="PDV-P8001",x0=ldr?0.1:id==="KTY81-210"?-55:-40,x1=ldr?1e4:id==="KTY81-210"?150:125,L=Math.log10;
+ const chart=id=>(el,val,out)=>{const ldr=id==="PDV-P8001",[x0,x1,tk,lin]=AX[id],L=Math.log10;
    const xs=[...Array(81)].map((_,k)=>ldr?10**(L(x0)+(L(x1)-L(x0))*k/80):x0+(x1-x0)*k/80),rs=xs.map(RS[id]);
-   // KTY81 (fast linear) mit linearer Widerstandsachse, NTC und LDR logarithmisch
-   const lin=id==="KTY81-210",lo=lin?0:Math.floor(L(Math.min(...rs))),hi=lin?5000:Math.ceil(L(Math.max(...rs)));
+   // KTY81 und Platin (fast linear) mit linearer Widerstandsachse ab 0, NTC und LDR logarithmisch
+   const mx=Math.max(...rs),st=10**Math.floor(L(mx)),lo=lin?0:Math.floor(L(Math.min(...rs))),hi=lin?Math.ceil(mx/st)*st:Math.ceil(L(Math.max(...rs)));
    const X=v=>40+250*(ldr?(L(v)-L(x0))/(L(x1)-L(x0)):(v-x0)/(x1-x0)),Y=r=>200-180*(lin?r/hi:(L(r)-lo)/(hi-lo||1));
-   let h="";for(const r of lin?[0,1000,2000,3000,4000,5000]:[...Array(hi-lo+1)].map((_,k)=>10**(lo+k)))h+=`<line class="ld-grid" x1="40" y1="${Y(r)}" x2="290" y2="${Y(r)}"/><text class="ld-ax" x="34" y="${Y(r)+3}" text-anchor="end">${fm(r)}</text>`;
-   const tk=ldr?[0.1,1,10,100,1e3,1e4]:lin?[-50,0,50,100,150]:[-25,0,25,50,75,100,125];
+   let h="";for(const r of lin?[...Array(Math.round(hi/st)+1)].map((_,k)=>k*st):[...Array(hi-lo+1)].map((_,k)=>10**(lo+k)))h+=`<line class="ld-grid" x1="40" y1="${Y(r)}" x2="290" y2="${Y(r)}"/><text class="ld-ax" x="34" y="${Y(r)+3}" text-anchor="end">${fm(r)}</text>`;
    for(const v of tk)h+=`<line class="ld-grid" x1="${X(v)}" y1="20" x2="${X(v)}" y2="200"/><text class="ld-ax" x="${X(v)}" y="213" text-anchor="middle">${T((v>=1e3?fm(v):String(v)).replace(".",","),v>=1e3?fm(v):String(v))}</text>`;
    h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${ldr?T("E in lx","E in lx"):T("ϑ in °C","ϑ in °C")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">R in Ω</text>`;
    h+=`<path class="ld-crv on dcrv" d="${xs.map((v,k)=>(k?"L":"M")+X(v).toFixed(1)+","+Y(rs[k]).toFixed(1)).join(" ")}"/>`;
    el.dataset.xk="X";el._inv=px=>{const q=Math.min(1,Math.max(0,(px-40)/250));return ldr?10**(L(x0)+q*(L(x1)-L(x0))):x0+q*(x1-x0)};
    const xp=val.X,rp=out.R;if(rp>0)h+=`<line class="ld-op" x1="${X(xp)}" y1="${Y(rp)}" x2="${X(xp)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(rp)}" x2="${X(xp)}" y2="${Y(rp)}"/><circle class="ld-pt" cx="${X(xp)}" cy="${Y(rp)}" r="4.5"/>`;
    el.innerHTML=h;};
- for(const id of ["NTCLE100E3103","KTY81-210","PDV-P8001"])def(id,{i:["U","X","RV"],chartTitle:id==="PDV-P8001"?["Kennlinie R(E)","Characteristic R(E)"]:["Kennlinie R(ϑ)","Characteristic R(ϑ)"],chart:chart(id),
+ for(const id of ["NTCLE100E3103","KTY81-210","PDV-P8001","PT100","PT1000"])def(id,{i:["U","X","RV"],chartTitle:id==="PDV-P8001"?["Kennlinie R(E)","Characteristic R(E)"]:["Kennlinie R(ϑ)","Characteristic R(ϑ)"],chart:chart(id),
    f:I=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}},
    // Festwiderstand im Schaltbild: Wert und Farbringe (3 Ziffern, Multiplikator, Toleranz braun ±1 %), Spannung am Knoten B
    paint:(svg,val,out)=>{const v=val.RV,e=Math.floor(Math.log10(v))-2,m=Math.round(v/10**e),dg=String(Math.min(m,999)).padStart(3,"0").split("").map(Number);

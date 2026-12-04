@@ -23,15 +23,17 @@ function label(g,name,x,y,anchor,fs,cls="pn",extra={}){
 // Grafiken: Zahl und Einheit ohne Leerzeichen (5V, 1,5A, 150kHz, 100nF, 25°C, ±5%)
 const tightU=t=>t.replace(/(\d) (?=(?:[pnµmkM]?(?:V|A|Ω|Hz|W|F|s)|°C|%|ppm|nm|mm)(?![A-Za-z]))/g,"$1");
 // zweisprachiger Text ("de§en")
-// Widerstandskörper wie ein echter Kohleschichtwiderstand (Länge : Durchmesser ≈ 2,9 : 1, verdickte Kappen an beiden Enden, schmale Mitte);
+// Widerstandskörper wie ein echter Kohleschichtwiderstand (Länge : Durchmesser ≈ 2,7 : 1, verdickte Kappen an beiden Enden, schmale Mitte);
 // waagrecht von x bis x+L, Mitte y. ringF(n) = Ringmitten als Anteil der Länge: erster Ring auf der linken Kappe, die Wertringe dicht
 // dahinter am Anfang der Mitte, Toleranz (und Temperaturkoeffizient) auf der rechten Kappe. RING_W = Ringbreite als Anteil der Länge.
-function resBody(x,y,L){const h=L/2.9,t=y-h/2,b=y+h/2,i=h*0.15,c1=x+0.22*L,c2=x+0.78*L,r=h*0.3,f=v=>+v.toFixed(2);
+function resBody(x,y,L){const h=L/2.7,t=y-h/2,b=y+h/2,i=h*0.15,c1=x+0.28*L,c2=x+0.72*L,r=h*0.3,f=v=>+v.toFixed(2);
   return `M${f(x)},${f(t+r)} C${f(x)},${f(t+0.06*h)} ${f(x+0.05*L)},${f(t)} ${f(x+0.1*L)},${f(t)} L${f(c1-0.05*L)},${f(t)} C${f(c1)},${f(t)} ${f(c1+0.01*L)},${f(t+i)} ${f(c1+0.06*L)},${f(t+i)} `+
     `L${f(c2-0.06*L)},${f(t+i)} C${f(c2-0.01*L)},${f(t+i)} ${f(c2)},${f(t)} ${f(c2+0.05*L)},${f(t)} L${f(x+0.9*L)},${f(t)} C${f(x+0.95*L)},${f(t)} ${f(x+L)},${f(t+0.06*h)} ${f(x+L)},${f(t+r)} `+
     `L${f(x+L)},${f(b-r)} C${f(x+L)},${f(b-0.06*h)} ${f(x+0.95*L)},${f(b)} ${f(x+0.9*L)},${f(b)} L${f(c2+0.05*L)},${f(b)} C${f(c2)},${f(b)} ${f(c2-0.01*L)},${f(b-i)} ${f(c2-0.06*L)},${f(b-i)} `+
     `L${f(c1+0.06*L)},${f(b-i)} C${f(c1+0.01*L)},${f(b-i)} ${f(c1)},${f(b)} ${f(c1-0.05*L)},${f(b)} L${f(x+0.1*L)},${f(b)} C${f(x+0.05*L)},${f(b)} ${f(x)},${f(b-0.06*h)} ${f(x)},${f(b-r)} Z`}
-const RING_W=0.06,ringF=n=>({3:[0.12,0.31,0.41],4:[0.12,0.31,0.41,0.88],5:[0.12,0.30,0.39,0.48,0.88],6:[0.12,0.30,0.39,0.48,0.83,0.93]})[n];
+// Ringlagen nach Fotos echter Widerstände: 1. Ring am inneren Rand der linken Kappe, weitere Ringe in gleichen, deutlichen Abständen
+// über die linke Hälfte, Toleranz (und TK) auf der rechten Kappe
+const RING_W=0.08,ringF=n=>({3:[0.19,0.38,0.55],4:[0.19,0.38,0.55,0.86],5:[0.16,0.33,0.45,0.57,0.86],6:[0.15,0.32,0.43,0.54,0.78,0.89]})[n];
 function bi(g,t,attrs){let [de,en]=t.includes("§")?t.split("§"):[t,EN_SYM[t]||t];de=tightU(de);en=tightU(en);
   if(de===en){el("text",attrs,g).textContent=de;return Math.max(de.length,0)}
   el("text",{...attrs,"data-l":"de"},g).textContent=de;el("text",{...attrs,"data-l":"en"},g).textContent=en;
@@ -535,19 +537,25 @@ function drawPot(chip,opt={}){
 function drawVar(chip,opt={}){
   const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg),k=chip.sym;
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an;
-  [98,122].forEach((x,i)=>{el("line",{x1:x,y1:100,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+  // Maßstab wie im Datenblatt, 9,45 px/mm (Rastermaß 2,54 mm = 24 px): NTC Ø 3,3 mm, SOD70 5,0 × 5,2 mm, LDR Ø 5,1 mm mit 3,4 mm Abstand;
+  // der Platin-Chip (2,3 × 2,1 mm) ist dreifach vergrößert
+  const lx=k==="ldr"?[94,126]:k==="rtd"?[102,118]:[98,122],ly=k==="ntc"?96:k==="ptc"?112:k==="ldr"?100:118;
+  if(k==="rtd")lx.forEach(x=>el("line",{x1:x,y1:ly,x2:x,y2:188,class:"leg thin"},g));
+  lx.forEach((x,i)=>{el("line",{x1:x,y1:ly,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{}),...(k==="rtd"?{style:"stroke-width:2"}:{})},g);
     el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
-  if(k==="ntc"){el("ellipse",{cx:110,cy:76,rx:28,ry:34,class:"pkb"},g);el("text",{x:110,y:80,"text-anchor":"middle",class:"pkt",style:"font-size:9px"},g).textContent="10k"}
-  else if(k==="ptc"){el("path",{d:"M84,112 V58 Q84,48 94,48 H126 Q136,48 136,58 V112 Z",class:"pkb"},g);el("line",{x1:84,y1:56,x2:136,y2:56,class:"pke"},g);
-    el("text",{x:110,y:88,"text-anchor":"middle",class:"pkt",style:"font-size:8.5px"},g).textContent="KTY81"}
-  else{el("circle",{cx:110,cy:70,r:40,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
-    d="";for(let j=0;j<8;j++){const y=48+j*6;d+=(j?` L`:`M`)+`${j%2?136:84},${y} L${j%2?84:136},${y}`}el("path",{d,class:"ldrt"},g)}
+  if(k==="ntc"){el("ellipse",{cx:110,cy:80,rx:16,ry:19,class:"pkb"},g)}
+  else if(k==="ptc"){el("path",{d:"M86,112 V70 Q86,63 93,63 H127 Q134,63 134,70 V112 Z",class:"pkb"},g);el("line",{x1:86,y1:69,x2:134,y2:69,class:"pke"},g)}
+  else if(k==="rtd"){el("rect",{x:80,y:56,width:60,height:62,rx:2,class:"rtdb"},g);el("rect",{x:88,y:64,width:44,height:40,class:"rtdm"},g);
+    let d="M92,68";for(let j=0;j<6;j++)d+=` H128 v${j%2?-0:0}`;d="";for(let j=0;j<7;j++){const y=68+j*5.5;d+=(j?" L":"M")+`${j%2?128:92},${y} L${j%2?92:128},${y}`}el("path",{d,class:"rtdt"},g);
+    bi(g,"3× vergrößert§enlarged 3×",{x:110,y:44,class:"tabt","text-anchor":"middle"})}
+  else{el("circle",{cx:110,cy:76,r:24,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
+    d="";for(let j=0;j<7;j++){const y=61+j*5;d+=(j?` L`:`M`)+`${j%2?124:96},${y} L${j%2?96:124},${y}`}el("path",{d,class:"ldrt"},g)}
   // Spannungsteiler: Sensor oben (A an U), Knoten B, Festwiderstand RV mit Farbringen nach Masse (Werte aus der Simulation, siehe SIM.paint)
   const cx=330,cy=64,h2=28,yb=118,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   el("rect",{x:cx-9,y:cy-h2,width:18,height:2*h2,class:"gate","data-l":"de"},g);
   {let d=`M${cx},${cy-h2}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-h2+2*h2*(j+.5)/6}`;d+=` L${cx},${cy+h2}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-h2],[cx,16]],1);W2([[cx,cy+h2],[cx,yb]],2);el("circle",{cx,cy:12,r:4,class:"term"},g);   // Anschlussklemme der Versorgung U
-  el("text",{x:cx-10,y:16,"text-anchor":"end",class:"trn vU"},g);
+  el("text",{x:cx-10,y:16,"text-anchor":"end",class:"trn vU",style:"font-weight:400"},g);
   bi(g,"1 Anschluss A§1 Terminal A",{x:cx+10,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
   sch.dot(g,cx,yb);el("text",{x:cx+12,y:yb+12,class:"ep vub",style:"font-size:9px"},g);
   if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-46,x2:cx-30+dx,y2:cy-16,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-11} l-11,-2 l6,-8 z`,class:"arr"},g)})}
@@ -555,7 +563,7 @@ function drawVar(chip,opt={}){
     el("text",{x:cx-40,y:cy+44,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
   // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
   // Körper wie im Widerstandsrechner (Kappen an den Enden, fünf Ringe an denselben Stellen), um 90° gedreht und verkleinert
-  const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.9;
+  const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
   el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+L,x2:cx,y2:214,class:"w"},g);
   const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90)`},g);
   rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
@@ -1056,7 +1064,7 @@ function drawChip(chip,opt={}){
   if(chip.sym==="rgb")return drawRgb(chip,opt);
   if(chip.pk==="5050")return drawWs(chip,opt);
   if(chip.sym==="pot")return drawPot(chip,opt);
-  if(/^(ntc|ptc|ldr)$/.test(chip.sym||""))return drawVar(chip,opt);
+  if(/^(ntc|ptc|ldr|rtd)$/.test(chip.sym||""))return drawVar(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
   if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);

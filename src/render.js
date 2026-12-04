@@ -527,14 +527,21 @@ function drawVar(chip,opt={}){
     el("text",{x:110,y:88,"text-anchor":"middle",class:"pkt",style:"font-size:8.5px"},g).textContent="KTY81"}
   else{el("circle",{cx:110,cy:70,r:40,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
     d="";for(let j=0;j<8;j++){const y=48+j*6;d+=(j?` L`:`M`)+`${j%2?136:84},${y} L${j%2?84:136},${y}`}el("path",{d,class:"ldrt"},g)}
-  const cx=330,cy=110,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
-  el("rect",{x:cx-9,y:cy-34,width:18,height:68,class:"gate","data-l":"de"},g);
-  {let d=`M${cx},${cy-34}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-34+68*(j+.5)/6}`;d+=` L${cx},${cy+34}`;el("path",{d,class:"w","data-l":"en"},g)}
-  W2([[cx,cy-34],[cx,cy-92]],1);W2([[cx,cy+34],[cx,cy+92]],2);
-  bi(g,"1 Anschluss A§1 Terminal A",{x:cx+8,y:cy-82,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+8,y:cy+90,"text-anchor":"start",class:"trn"});
-  if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-52,x2:cx-30+dx,y2:cy-22,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-17} l-11,-2 l6,-8 z`,class:"arr"},g)})}
-  else{el("path",{d:`M${cx-38},${cy+32} H${cx-26} L${cx+26},${cy-32}`,class:"w"},g);
-    el("text",{x:cx-40,y:cy+50,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
+  // Spannungsteiler: Sensor oben (A an U), Knoten B, Festwiderstand RV mit Farbringen nach Masse (Werte aus der Simulation, siehe SIM.paint)
+  const cx=330,cy=64,h2=28,yb=118,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  el("rect",{x:cx-9,y:cy-h2,width:18,height:2*h2,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${cy-h2}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-h2+2*h2*(j+.5)/6}`;d+=` L${cx},${cy+h2}`;el("path",{d,class:"w","data-l":"en"},g)}
+  W2([[cx,cy-h2],[cx,10]],1);W2([[cx,cy+h2],[cx,yb]],2);
+  bi(g,"1 Anschluss A (U)§1 Terminal A (U)",{x:cx+8,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
+  sch.dot(g,cx,yb);el("text",{x:cx+12,y:yb+12,class:"ep vub",style:"font-size:9px"},g);
+  if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-46,x2:cx-30+dx,y2:cy-16,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-11} l-11,-2 l6,-8 z`,class:"arr"},g)})}
+  else{el("path",{d:`M${cx-38},${cy+26} H${cx-26} L${cx+26},${cy-26}`,class:"w"},g);
+    el("text",{x:cx-40,y:cy+44,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
+  // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
+  el("line",{x1:cx,y1:yb,x2:cx,y2:138,class:"w","data-n":2},g);el("line",{x1:cx,y1:190,x2:cx,y2:206,class:"w"},g);
+  el("rect",{x:cx-9,y:138,width:18,height:52,rx:7,class:"rvb"},g);[0,1,2,3,4].forEach(j=>el("rect",{x:cx-9,y:[146,154,162,170,181][j],width:18,height:5,class:"rvr","data-r":j},g));
+  el("line",{x1:cx-11,y1:206,x2:cx+11,y2:206,class:"w"},g);el("line",{x1:cx-7,y1:210,x2:cx+7,y2:210,class:"w"},g);el("line",{x1:cx-3,y1:214,x2:cx+3,y2:214,class:"w"},g);
+  bi(g,"RV§RV",{x:cx-16,y:160,"text-anchor":"end",class:"trn"});el("text",{x:cx-16,y:173,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 

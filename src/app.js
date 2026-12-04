@@ -1,3 +1,4 @@
+const PRB=`<button type="button" class="prbtn" title="Drucken / Print" aria-label="Drucken / Print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg></button>`;   // Druckersymbol (Bauteil-Steckbrief bzw. Rechner)
 // ───────────── Seite aufbauen und bedienen ─────────────
 const $=id=>document.getElementById(id),root=document.documentElement;
 const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -67,8 +68,8 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
   :side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
- return `<article class="chip" id="c-${esc(cid(c))}"><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span><button type="button" class="prbtn" data-id="${esc(c.id)}" title="Steckbrief drucken / Print fact sheet" aria-label="Steckbrief drucken / Print fact sheet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg></button></div>
- ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
+ return `<article class="chip" id="c-${esc(cid(c))}"><div class="chh"><div><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
+ ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}</div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
@@ -571,7 +572,7 @@ document.addEventListener("click",e=>{const th=e.target.closest(".cmp-t th");if(
  const v=r=>r.cells[i].dataset.v,nu=rows.every(r=>!isNaN(parseFloat(v(r))));
  rows.sort((a,b)=>dir*(nu?parseFloat(v(a))-parseFloat(v(b)):v(a).localeCompare(v(b),undefined,{numeric:true}))).forEach(r=>t.appendChild(r))});
 // Druckansicht je Bauteil: nur dieser Artikel mit Bild, Beschreibung und Pinbelegung (aufgeklappt)
-document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip");
+document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc");
  const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
  a.classList.add("printme");document.body.classList.add("printone");
  const done=()=>{a.classList.remove("printme");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);removeEventListener("afterprint",done)};
@@ -606,3 +607,5 @@ document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find
  B.addEventListener("input",calc);calc()}}
 // Offline-Nutzung: Service Worker (sw.js) speichert die Seite und die Schrift; nur über http(s), nicht als Datei
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+// Druckersymbol auch in den Rechnern (oben rechts im Rechnerbereich)
+document.querySelectorAll(".xcalc").forEach(x=>x.insertAdjacentHTML("afterbegin",PRB));

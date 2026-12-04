@@ -1076,8 +1076,8 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
    // Festwiderstand im Schaltbild: Wert und Farbringe (3 Ziffern, Multiplikator, Toleranz braun ±1 %), Spannung am Knoten B
    paint:(svg,val,out)=>{const v=val.RV,e=Math.floor(Math.log10(v))-2,m=Math.round(v/10**e),dg=String(Math.min(m,999)).padStart(3,"0").split("").map(Number);
      const cols=[...dg,e===-1?10:e===-2?11:e,1];svg.querySelectorAll(".rvr").forEach(r=>r.style.fill=`var(--rc${cols[+r.dataset.r]})`);
-     const l=document.documentElement.lang==="en"?"en":"de",d=x=>l==="de"?x.replace(".",","):x,t=svg.querySelector(".rvv"),u=svg.querySelector(".vub");
-     if(t)t.textContent=d(v>=1e6?+(v/1e6).toPrecision(3)+"MΩ":v>=1e3?+(v/1e3).toPrecision(3)+"kΩ":+v.toPrecision(3)+"Ω");
+     const l=document.documentElement.lang==="en"?"en":"de",d=x=>l==="de"?x.replace(".",","):x,u=svg.querySelector(".vub");
+     svg.querySelectorAll(".rvv").forEach(t=>t.textContent=d(v>=1e6?+(v/1e6).toPrecision(3)+"MΩ":v>=1e3?+(v/1e3).toPrecision(3)+"kΩ":+v.toPrecision(3)+"Ω"));
      if(u)u.textContent="UB = "+d((out.UB||0).toFixed(2))+"V";const uu=svg.querySelector(".vU");if(uu)uu.textContent="+"+d(val.U.toFixed(1))+"V"}})}
 
 // Kennlinien durch Abtasten der Simulation: x = Eingang (an), y = Ausgang; übrige Regler wie eingestellt. Regler: U_aus(U_ein) mit Dropout,

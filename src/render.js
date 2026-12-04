@@ -527,6 +527,7 @@ function drawPot(chip,opt={}){
   {let d=`M${cx},${cy-36}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-11:11)},${cy-36+72*(k+.5)/8}`;d+=` L${cx},${cy+36}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-36],[cx,cy-96]],pin("CW"));W2([[cx,cy+36],[cx,cy+96]],pin("CCW"));
   txt("CW","Ende (CW)","End (CW)",cx+8,cy-86,"start");txt("CCW","Anfang (CCW)","Start (CCW)",cx+8,cy+94,"start");
+  bi(g,"DIN EN 60617§IEEE 315",{x:W-6,y:Hh-6,"text-anchor":"end",class:"trk"});
   const gw=el("g",{class:"potw","data-span":56},g);
   el("polyline",{points:`${cx-120},${cy} ${cx-20},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
   el("path",{d:`M${cx-13},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
@@ -568,16 +569,22 @@ function drawVar(chip,opt={}){
       el("path",{d:up?`M${x},${y1} l-3,7 h6 z`:`M${x},${y2} l-3,-7 h6 z`,class:"arr","data-l":"de"},g)};
     ar(cx+22,k!=="ntc");ar(cx+30,true)}
 
-  // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
-  // Körper wie im Widerstandsrechner (Kappen an den Enden, fünf Ringe an denselben Stellen), um 90° gedreht und verkleinert
-  const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
-  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+L,x2:cx,y2:214,class:"w"},g);
-  const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90)`},g);
-  rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
-    `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+
-    `<path d="${RB}" fill="url(#${rid}s)"/></g><path class="rve" d="${RB}"/>`;
+  // Festwiderstand RV: rechts als Schaltzeichen (DE Rechteck 22 × 52, EN Zickzack), darunter Masse und die Norm;
+  // links daneben als Bauteil mit Farbringen (0,25 W, 6,3 mm lang, gleicher Maßstab wie der Sensor), Werte aus der Simulation (SIM.paint)
+  const top=140,rb=top+52;
+  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:rb,x2:cx,y2:214,class:"w"},g);
+  el("rect",{x:cx-11,y:top,width:22,height:52,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${top}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${top+52*(j+.5)/6}`;d+=` L${cx},${rb}`;el("path",{d,class:"w","data-l":"en"},g)}
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
-  bi(g,"RV§RV",{x:cx-14,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-14,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
+  bi(g,"RV§RV",{x:cx-18,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-18,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
+  bi(g,"DIN EN 60617§IEEE 315",{x:W-6,y:Hh-6,"text-anchor":"end",class:"trk"});
+  {const L=60,rx=190,ry=70,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
+    el("line",{x1:rx,y1:ry-14,x2:rx,y2:188,class:"leg rvl"},g);
+    const rg=el("g",{transform:`translate(${rx} ${ry}) rotate(90)`},g);
+    rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
+      `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+
+      `<path d="${RB}" fill="url(#${rid}s)"/></g><path class="rve" d="${RB}"/>`;
+    bi(g,"RV§RV",{x:rx,y:204,"text-anchor":"middle",class:"pnum"});el("text",{x:rx,y:217,"text-anchor":"middle",class:"trl rvv"},g)}
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -670,6 +677,7 @@ function drawDiode(chip,opt={}){
   else{const ia=names.findIndex(s=>/^A/.test(s)),ik=names.findIndex(s=>/^K/.test(s)),c=(x0+x1)/2;wl(x0,c-6*sc,ia+1);big(c,ia+1,ik+1);wl(c+6*sc,x1,ik+1);
     txt(ia,x0,y-8,"start");txt(ik,x1,y-8,"end");const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:c,y:y+74,"text-anchor":"middle",class:"trn"})}
   el("text",{x:(x0+x1)/2,y:y+46,"text-anchor":"middle",class:"trk"},g).textContent={diode:"DIODE",schottky:"SCHOTTKY",zener:"Z-DIODE"}[k]||"";
+  bi(g,"DIN EN 60617§IEEE 315",{x:(x0+x1)/2,y:y+60,"text-anchor":"middle",class:"trk",style:"font-weight:400"});
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 

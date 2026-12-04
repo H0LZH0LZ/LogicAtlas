@@ -4787,6 +4787,7 @@ function drawPot(chip,opt={}){
   {let d=`M${cx},${cy-36}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-11:11)},${cy-36+72*(k+.5)/8}`;d+=` L${cx},${cy+36}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-36],[cx,cy-96]],pin("CW"));W2([[cx,cy+36],[cx,cy+96]],pin("CCW"));
   txt("CW","Ende (CW)","End (CW)",cx+8,cy-86,"start");txt("CCW","Anfang (CCW)","Start (CCW)",cx+8,cy+94,"start");
+  bi(g,"DIN EN 60617§IEEE 315",{x:W-6,y:Hh-6,"text-anchor":"end",class:"trk"});
   const gw=el("g",{class:"potw","data-span":56},g);
   el("polyline",{points:`${cx-120},${cy} ${cx-20},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
   el("path",{d:`M${cx-13},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
@@ -4828,16 +4829,22 @@ function drawVar(chip,opt={}){
       el("path",{d:up?`M${x},${y1} l-3,7 h6 z`:`M${x},${y2} l-3,-7 h6 z`,class:"arr","data-l":"de"},g)};
     ar(cx+22,k!=="ntc");ar(cx+30,true)}
 
-  // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
-  // Körper wie im Widerstandsrechner (Kappen an den Enden, fünf Ringe an denselben Stellen), um 90° gedreht und verkleinert
-  const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
-  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+L,x2:cx,y2:214,class:"w"},g);
-  const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90)`},g);
-  rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
-    `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+
-    `<path d="${RB}" fill="url(#${rid}s)"/></g><path class="rve" d="${RB}"/>`;
+  // Festwiderstand RV: rechts als Schaltzeichen (DE Rechteck 22 × 52, EN Zickzack), darunter Masse und die Norm;
+  // links daneben als Bauteil mit Farbringen (0,25 W, 6,3 mm lang, gleicher Maßstab wie der Sensor), Werte aus der Simulation (SIM.paint)
+  const top=140,rb=top+52;
+  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:rb,x2:cx,y2:214,class:"w"},g);
+  el("rect",{x:cx-11,y:top,width:22,height:52,class:"gate","data-l":"de"},g);
+  {let d=`M${cx},${top}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${top+52*(j+.5)/6}`;d+=` L${cx},${rb}`;el("path",{d,class:"w","data-l":"en"},g)}
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
-  bi(g,"RV§RV",{x:cx-14,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-14,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
+  bi(g,"RV§RV",{x:cx-18,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-18,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
+  bi(g,"DIN EN 60617§IEEE 315",{x:W-6,y:Hh-6,"text-anchor":"end",class:"trk"});
+  {const L=60,rx=190,ry=70,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
+    el("line",{x1:rx,y1:ry-14,x2:rx,y2:188,class:"leg rvl"},g);
+    const rg=el("g",{transform:`translate(${rx} ${ry}) rotate(90)`},g);
+    rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
+      `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+
+      `<path d="${RB}" fill="url(#${rid}s)"/></g><path class="rve" d="${RB}"/>`;
+    bi(g,"RV§RV",{x:rx,y:204,"text-anchor":"middle",class:"pnum"});el("text",{x:rx,y:217,"text-anchor":"middle",class:"trl rvv"},g)}
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -4930,6 +4937,7 @@ function drawDiode(chip,opt={}){
   else{const ia=names.findIndex(s=>/^A/.test(s)),ik=names.findIndex(s=>/^K/.test(s)),c=(x0+x1)/2;wl(x0,c-6*sc,ia+1);big(c,ia+1,ik+1);wl(c+6*sc,x1,ik+1);
     txt(ia,x0,y-8,"start");txt(ik,x1,y-8,"end");const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:c,y:y+74,"text-anchor":"middle",class:"trn"})}
   el("text",{x:(x0+x1)/2,y:y+46,"text-anchor":"middle",class:"trk"},g).textContent={diode:"DIODE",schottky:"SCHOTTKY",zener:"Z-DIODE"}[k]||"";
+  bi(g,"DIN EN 60617§IEEE 315",{x:(x0+x1)/2,y:y+60,"text-anchor":"middle",class:"trk",style:"font-weight:400"});
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -6653,8 +6661,8 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
    // Festwiderstand im Schaltbild: Wert und Farbringe (3 Ziffern, Multiplikator, Toleranz braun ±1 %), Spannung am Knoten B
    paint:(svg,val,out)=>{const v=val.RV,e=Math.floor(Math.log10(v))-2,m=Math.round(v/10**e),dg=String(Math.min(m,999)).padStart(3,"0").split("").map(Number);
      const cols=[...dg,e===-1?10:e===-2?11:e,1];svg.querySelectorAll(".rvr").forEach(r=>r.style.fill=`var(--rc${cols[+r.dataset.r]})`);
-     const l=document.documentElement.lang==="en"?"en":"de",d=x=>l==="de"?x.replace(".",","):x,t=svg.querySelector(".rvv"),u=svg.querySelector(".vub");
-     if(t)t.textContent=d(v>=1e6?+(v/1e6).toPrecision(3)+"MΩ":v>=1e3?+(v/1e3).toPrecision(3)+"kΩ":+v.toPrecision(3)+"Ω");
+     const l=document.documentElement.lang==="en"?"en":"de",d=x=>l==="de"?x.replace(".",","):x,u=svg.querySelector(".vub");
+     svg.querySelectorAll(".rvv").forEach(t=>t.textContent=d(v>=1e6?+(v/1e6).toPrecision(3)+"MΩ":v>=1e3?+(v/1e3).toPrecision(3)+"kΩ":+v.toPrecision(3)+"Ω"));
      if(u)u.textContent="UB = "+d((out.UB||0).toFixed(2))+"V";const uu=svg.querySelector(".vU");if(uu)uu.textContent="+"+d(val.U.toFixed(1))+"V"}})}
 
 // Kennlinien durch Abtasten der Simulation: x = Eingang (an), y = Ausgang; übrige Regler wie eingestellt. Regler: U_aus(U_ein) mit Dropout,
@@ -7451,7 +7459,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="f5ca9316214f",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="e26a22a202d0",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

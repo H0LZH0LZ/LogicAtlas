@@ -7268,7 +7268,7 @@ function symSVG(k,la="",lb=""){const y=30,ln=(a,b)=>`<line class="w" x1="40" y1=
  else if(k==="led")b=ln(89,111)+`<path class="gate" d="M89,${y-11} L111,${y} L89,${y+11} Z"/><line class="w" style="stroke-width:1.8" x1="111" y1="${y-12}" x2="111" y2="${y+12}"/>`+
    [0,9].map(o=>`<line class="w" x1="${103+o}" y1="${y-14}" x2="${110+o}" y2="${y-21}"/><path class="arr" d="M${113+o},${y-24} l-6,2 l4,4 Z"/>`).join("");
  const t=(x,s,a)=>s?`<text class="trn" x="${x}" y="${y-8}" text-anchor="${a}">${s}</text>`:"";
- return `<div class="sym"><svg class="chipsvg" viewBox="34 0 132 72" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(40,la,"start")}${t(160,lb,"end")}`+
+ return `<div class="sym"><svg class="chipsvg" viewBox="34 -12 132 84" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(40,la,"start")}${t(160,lb,"end")}`+
   `<text class="trk" x="100" y="${y+34}" text-anchor="middle"><tspan data-l="de">DIN EN 60617</tspan><tspan data-l="en">IEEE 315</tspan></text></svg></div>`}
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.hd||c.c==="mcu";   // Boards/Mikrocontroller: Funktionskästchen
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)
@@ -7499,7 +7499,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   <p data-l="en">Swipe a ring up or down on the resistor or on its value box (on a computer: mouse wheel or arrow keys), tap a value box and type a number – or enter the total value below. Colours, digits, multipliers, tolerances and temperature coefficients per IEC 60062; three rings mean ±20 %.</p>
   <div class="rc-tabs" role="tablist">${[3,4,5,6].map(k=>`<button type="button" role="tab" data-n="${k}">${k} ${two("Ringe","rings")}</button>`).join("")}</div>
   <div class="rc-ser"><label for="rcSer">${two("Normreihe","E series")}</label><select id="rcSer"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}" data-de="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)" data-en="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)"></option>`).join("")}</select></div>
-  <div class="rc-wrap"><div class="pic-row"><svg class="rc-svg" viewBox="0 0 460 112" role="img" aria-label="Widerstand / resistor"></svg>${symSVG("res")}</div><div class="rc-chips"></div></div>
+  <div class="rc-wrap"><div class="pic-row"><svg class="rc-svg" viewBox="0 4 460 112" role="img" aria-label="Widerstand / resistor"></svg>${symSVG("res")}</div><div class="rc-chips"></div></div>
   <label class="rc-lab"><span data-l="de">Widerstandswert</span><span data-l="en">Resistance</span></label>
   <div class="rc-in"><input class="rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="rc-unit" aria-label="Einheit / unit">${UNITS.slice().reverse().map(([d,u])=>`<option value="${d}">${u}</option>`).join("")}</select></div>
   <div class="rc-res"></div>`;
@@ -7765,7 +7765,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="ac4378059237",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="a190efcbdc83",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

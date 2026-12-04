@@ -154,7 +154,10 @@ details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t t
 @media print{body.printone #menuBtn,body.printone #nav,body.printone #shade,body.printone #prog,body.printone h1{display:none!important}
  body.printone main *:not(:has(.printme)):not(.printme):not(.printme *){display:none!important}
  body.printone .printme .prbtn,body.printone .printme .anpanel,body.printone .printme .hint{display:none!important}
- body.printone .printme{break-inside:avoid}}
+ body.printone .printme{break-inside:avoid}
+ body.printone,body.printone main,body.printone :has(.printme),body.printone .printme{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:none!important;min-height:0!important;height:auto!important}
+ body.printone .printme .fig{margin:8px 0!important}body.printone footer{display:none!important}
+ @page{margin:14mm}}
 
 .ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin:10px 0 0}
 .ld-cols button{display:flex;align-items:center;gap:7px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg);cursor:pointer;text-align:left}
@@ -326,7 +329,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .chipsvg .pn.pfp,.chipsvg .lgt.pfp{fill:var(--pf-pwr)}.chipsvg .pn.pfa,.chipsvg .lgt.pfa{fill:var(--pf-ana)}.chipsvg .pn.pfc,.chipsvg .lgt.pfc{fill:var(--pf-com)}.chipsvg .pn.pfr,.chipsvg .lgt.pfr{fill:var(--pf-ctl)}
 .chipsvg .lgt{font:400 8px var(--sans);fill:var(--fg)}
 .chipsvg .band{fill:var(--fg)}
-.chipsvg .pkb{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .potkn{fill:#2b2b2b;stroke:var(--mute);stroke-width:1.2}.chipsvg .potpt{stroke:#f4f4f4;stroke-width:4;stroke-linecap:round}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .rgbi{stroke:var(--mute);stroke-width:2.2;opacity:.75}.chipsvg .rgbc{fill:var(--mute);opacity:.75}.chipsvg .rgbw{fill:none;stroke:var(--mute);stroke-width:.7}.chipsvg .term{fill:var(--card);stroke:var(--fg);stroke-width:1.6}.chipsvg .rvb{fill:var(--rbody)}.chipsvg .rve{fill:none;stroke:var(--fg);stroke-width:1.1;opacity:.55}.chipsvg .segoff{fill:var(--segoff)!important}.chipsvg .segl{font:700 3.2px var(--mono);fill:#1a1a1a;pointer-events:none}.chipsvg .rtdb{fill:#eeeae0;stroke:var(--mute);stroke-width:1.2}.chipsvg .rtdm{fill:#d9cfa8;opacity:.6}.chipsvg .rtdt{fill:none;stroke:#b08d3a;stroke-width:1.4}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
+.chipsvg .pkb{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .potkn{fill:#2b2b2b;stroke:var(--mute);stroke-width:1.2}.chipsvg .potpt{stroke:#f4f4f4;stroke-width:4;stroke-linecap:round}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.potar{fill:var(--mute)}.chipsvg .arr{fill:var(--fg)}.chipsvg .rgbi{stroke:var(--mute);stroke-width:2.2;opacity:.75}.chipsvg .rgbc{fill:var(--mute);opacity:.75}.chipsvg .rgbw{fill:none;stroke:var(--mute);stroke-width:.7}.chipsvg .term{fill:var(--card);stroke:var(--fg);stroke-width:1.6}.chipsvg .rvb{fill:var(--rbody)}.chipsvg .rve{fill:none;stroke:var(--fg);stroke-width:1.1;opacity:.55}.chipsvg .segoff{fill:var(--segoff)!important}.chipsvg .segl{font:700 3.2px var(--mono);fill:#1a1a1a;pointer-events:none}.chipsvg .rtdb{fill:#eeeae0;stroke:var(--mute);stroke-width:1.2}.chipsvg .rtdm{fill:#d9cfa8;opacity:.6}.chipsvg .rtdt{fill:none;stroke:#b08d3a;stroke-width:1.4}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
 .chipsvg .pkt{font:600 11px var(--sans);fill:var(--dband)}.chipsvg .pkd{fill:var(--dband)}
 .chipsvg .leg{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .chipsvg.live .leg.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
@@ -4973,7 +4976,8 @@ function drawPot(chip,opt={}){
   el("circle",{cx:kx,cy:ky,r:kr,class:kn==="multi"?"potsc":kn==="slot"?"potr":"potkn"},gk);
   if(kn==="shaft")for(let a=0;a<360;a+=20)el("line",{x1:kx+Math.cos(a*Math.PI/180)*(kr-4),y1:ky+Math.sin(a*Math.PI/180)*(kr-4),x2:kx+Math.cos(a*Math.PI/180)*kr,y2:ky+Math.sin(a*Math.PI/180)*kr,class:"pke"},gk);
   const ind=el("g",{class:"potind"},gk);
-  if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else el("line",{x1:kx,y1:ky-kr+4,x2:kx,y2:ky+kr-4,class:"potsl"},ind);
+  if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else{el("line",{x1:kx,y1:ky-kr+(kn==="slot"?11:4),x2:kx,y2:ky+kr-4,class:"potsl"},ind);   // Schlitz mit Pfeilspitze: zeigt die Stellung
+    if(kn==="slot")el("path",{d:`M${kx},${ky-kr+3} l-5,9 h10 z`,class:"potar"},ind)}
   const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
   // DIN-Widerstand 26 × 72 (etwa 1 : 2,8), Schleiferpfeil senkrecht auf die Bahn, verschiebbar über ±28
@@ -7279,7 +7283,7 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
  // Nummer je Leiste ab 1, oder nach hd[3] = [erste, letzte] Nummer (Zählung des Boards, z. B. Pico 21–40, Steckerleiste U2 9–1)
  let k=0;const pins=c.hd?c.hd.map(([sd,cnt,lab,nr])=>{const ix=R(0,cnt-1,i=>k+i),[de,en]=(lab||sd).split("§");k+=cnt;
    return side(ix,de,en||de).replace(/<td class="n">(\d+)<\/td>/g,(m,x)=>{const j=+x-1-ix[0];return `<td class="n">${nr?nr[0]+(nr[1]>=nr[0]?j:-j):j+1}</td>`})}).join("")
-  :ROWPK.test(c.pk||"")?side(R(0,n-1,i=>i),`Pin 1–${n} von links (Vorderansicht)`,`Pins 1–${n} from the left (front view)`)
+  :ROWPK.test(c.pk||"")||n%2?side(R(0,n-1,i=>i),`Pin 1–${n} von links (Vorderansicht)`,`Pins 1–${n} from the left (front view)`)
   :side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
@@ -7765,7 +7769,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="a190efcbdc83",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="3eeedddb86bf",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

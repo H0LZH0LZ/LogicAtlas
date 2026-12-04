@@ -525,7 +525,8 @@ function drawPot(chip,opt={}){
   el("circle",{cx:kx,cy:ky,r:kr,class:kn==="multi"?"potsc":kn==="slot"?"potr":"potkn"},gk);
   if(kn==="shaft")for(let a=0;a<360;a+=20)el("line",{x1:kx+Math.cos(a*Math.PI/180)*(kr-4),y1:ky+Math.sin(a*Math.PI/180)*(kr-4),x2:kx+Math.cos(a*Math.PI/180)*kr,y2:ky+Math.sin(a*Math.PI/180)*kr,class:"pke"},gk);
   const ind=el("g",{class:"potind"},gk);
-  if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else el("line",{x1:kx,y1:ky-kr+4,x2:kx,y2:ky+kr-4,class:"potsl"},ind);
+  if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else{el("line",{x1:kx,y1:ky-kr+(kn==="slot"?11:4),x2:kx,y2:ky+kr-4,class:"potsl"},ind);   // Schlitz mit Pfeilspitze: zeigt die Stellung
+    if(kn==="slot")el("path",{d:`M${kx},${ky-kr+3} l-5,9 h10 z`,class:"potar"},ind)}
   const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
   // DIN-Widerstand 26 × 72 (etwa 1 : 2,8), Schleiferpfeil senkrecht auf die Bahn, verschiebbar über ±28

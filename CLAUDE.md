@@ -50,8 +50,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` und `v
   Gegenprüfung mit einem Herstellerdatenblatt. Neue 74er-Chips zusätzlich mit dem Buch abgleichen und `k` setzen.
 - `f` (optional): Pinfunktion aus dem Datenblatt `{Pinnummer: "de§en"}` – hat Vorrang vor dem automatischen Text aus `src/pins.js`.
 - Am Ende von `data.js`: `FAM` (Baureihen-Tabelle je Bauteil, einklappbar, Werte nur nach Datenblatt), `PAIR` (Komplementärtyp NPN↔PNP bzw. N↔P-Kanal,
-  0 = laut Datenblatt, 1 = gängige Paarung), `SEE` („Siehe auch“, nur Typen im Atlas). Abschnitt 9 „Grundschaltungen und Berechnungen“ (Baureihe `calc` ohne Chips, `app.js` setzt je Unterkapitel
-  Rechner und Musterrechnung ein: Ohm/Leistung, Reihe/parallel, unbelasteter und belasteter Spannungsteiler, RC-Glied, NE555; Zahlen der Musterrechnungen nachrechnen); Transistor- und MOSFET-Kapitel haben eine sortierbare Vergleichstabelle aus `tr`; jedes Bauteil hat oben rechts ein Druckersymbol („Steckbrief drucken“).
+  0 = laut Datenblatt, 1 = gängige Paarung), `SEE` („Siehe auch“, nur Typen im Atlas). Transistor- und MOSFET-Kapitel haben eine sortierbare Vergleichstabelle aus `tr`; jedes Bauteil hat oben rechts ein Druckersymbol („Steckbrief drucken“).
 - `b`: Innenschaltung mit dem Logik-/Blockschaltbild des Herstellerdatenblatts abgeglichen `{d: "JJJJ-MM-TT", s: "draw"|"block"}` –
   `draw` = eigene Zeichnung `DRAW[id]` nach Datenblatt, `block` = Blockdarstellung (`g`/`e`) trifft die Funktion und bleibt.
   Wird auf der Seite nicht angezeigt.

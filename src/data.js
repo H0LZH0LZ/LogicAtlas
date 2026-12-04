@@ -32,9 +32,6 @@ const SERIES = [
  {id:"brd", n:8, de:"Mikrocontroller-Boards", en:"Microcontroller boards",
   ide:"Arduino-, ESP8266-, ESP32-, Raspberry-Pi- und STM32-Boards in Draufsicht mit allen Stiftleisten und ihren Pinfunktionen.",
   ien:"Arduino, ESP8266, ESP32, Raspberry Pi and STM32 boards in top view with all headers and their pin functions."},
- {id:"calc", n:9, sep:true, de:"Grundschaltungen und Berechnungen", en:"Basic circuits and calculations",
-  ide:"Rechner und Musterrechnungen für die Werkbank: Ohmsches Gesetz, Reihen- und Parallelschaltung, unbelasteter und belasteter Spannungsteiler, RC-Glied und NE555. Werte lassen sich wie auf Bauteilen eingeben (4k7, 100n, 2,2µ).",
-  ien:"Calculators and worked examples for the bench: Ohm’s law, series and parallel circuits, unloaded and loaded voltage dividers, RC networks and the NE555. Values can be entered as printed on parts (4k7, 100n, 2.2µ)."},
 ];
 const CATS = {
  gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],

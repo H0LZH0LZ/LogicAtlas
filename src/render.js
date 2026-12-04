@@ -558,7 +558,7 @@ function drawVar(chip,opt={}){
   else{el("circle",{cx:110,cy:76,r:24,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
     d="";for(let j=0;j<7;j++){const y=61+j*5;d+=(j?` L`:`M`)+`${j%2?124:96},${y} L${j%2?96:124},${y}`}el("path",{d,class:"ldrt"},g)}
   // Spannungsteiler: Sensor oben (A an U), Knoten B, Festwiderstand RV mit Farbringen nach Masse (Werte aus der Simulation, siehe SIM.paint)
-  const cx=330,cy=64,h2=26,yb=118,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  const cx=330,cy=64,h2=26,yb=118,nx=cx+(k==="ldr"?17:39),W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   el("rect",{x:cx-11,y:cy-h2,width:22,height:2*h2,class:"gate","data-l":"de"},g);   // DIN-Widerstand etwa 1 : 2,4
   {let d=`M${cx},${cy-h2}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-h2+2*h2*(j+.5)/6}`;d+=` L${cx},${cy+h2}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-h2],[cx,16]],1);W2([[cx,cy+h2],[cx,yb]],2);el("circle",{cx,cy:12,r:4,class:"term"},g);   // Anschlussklemme der Versorgung U
@@ -582,8 +582,8 @@ function drawVar(chip,opt={}){
   el("rect",{x:cx-11,y:top,width:22,height:52,class:"gate","data-l":"de"},g);
   {let d=`M${cx},${top}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${top+52*(j+.5)/6}`;d+=` L${cx},${rb}`;el("path",{d,class:"w","data-l":"en"},g)}
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
-  bi(g,"RV§RV",{x:cx-18,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-18,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);normTag(g,cx+16,top+30,"start");   // Norm auch direkt am Festwiderstand
-  normTag(g,cx+40,cy+4,"start");   // Norm direkt am Sensor-Schaltzeichen
+  bi(g,"RV§RV",{x:cx-18,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-18,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);normTag(g,cx+17,top+30,"start");   // gleicher Abstand (6 px) zur Kante des Festwiderstands
+  normTag(g,nx,cy+4,"start");   // Norm direkt am Sensor-Schaltzeichen (rechts neben ggf. den Pfeilen)
   {const L=60,rx=190,ry=89,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
     el("line",{x1:rx,y1:50,x2:rx,y2:188,class:"leg rvl"},g);
     const rg=el("g",{transform:`translate(${rx} ${ry}) rotate(90)`},g);

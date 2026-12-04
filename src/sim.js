@@ -107,6 +107,9 @@ def("74166",{i:L("SH/~LD,CLK,CLK INH,~CLR,SER,A,B,C,D,E,F,G,H"),f:(I,S)=>{S.r=S.
   const ck=I.CLK||I["CLK INH"]?1:0,edge=ck&&!S.ck;S.ck=ck;
   if(!I["~CLR"])S.r.fill(0);else if(edge)S.r=I["SH/~LD"]?[I.SER,...S.r.slice(0,7)]:"ABCDEFGH".split("").map(c=>I[c]);
   return {QH:S.r[7]}}});
+// 74575: Takt ↑ übernimmt D, bei ~CLR = 0 synchron 0; ~OE = 1 hochohmig
+def("74575",{i:L("~CLR,~OE,CLK,1D,2D,3D,4D,5D,6D,7D,8D"),f:(I,S,Re)=>{const o={};S.q=S.q||[];const r=Re("CLK");
+  for(let k=1;k<=8;k++){if(r)S.q[k]=I["~CLR"]?I[k+"D"]:0;o[k+"Q"]=I["~OE"]?"z":S.q[k]||0}return o}});
 def("74194",{i:L("~CLR,SR SER,A,B,C,D,SL SER,S0,S1,CLK"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0];
   if(!I["~CLR"])S.r=[0,0,0,0];
   else if(Re("CLK")){const m=I.S1*2+I.S0;
@@ -196,6 +199,23 @@ function sync(mod,syncClr){return {i:L("~CLR,CLK,A,B,C,D,ENP,ENT,~LOAD"),f:(I,S,
   return put({RCO:I.ENT&&S.c===mod-1?1:0},L("QA,QB,QC,QD"),S.c)}}}
 SIM["74160"]=sync(10);SIM["74161"]=sync(16);SIM["74163"]=sync(16,true);
 SIM["74162"]=sync(10,true);
+// CD40160/CD40161: wie 74160/161, Löschen asynchron, Laden synchron, Zählen mit PE = TE = 1, CARRY OUT = TE · Endstand
+function sync40(mod){return {i:L("~CLEAR,CLOCK,P1,P2,P3,P4,PE,TE,~LOAD"),f:(I,S,Re)=>{S.c=S.c||0;
+  if(!I["~CLEAR"])S.c=0;else if(Re("CLOCK")){if(!I["~LOAD"])S.c=bin(I,L("P1,P2,P3,P4"));else if(I.PE&&I.TE)S.c=(S.c+1)%mod}
+  return put({"CARRY OUT":I.TE&&S.c===mod-1?1:0},L("Q1,Q2,Q3,Q4"),S.c)}}}
+SIM["40160"]=sync40(10);SIM["40161"]=sync40(16);
+// CD40194: wie 74194 (S1 S0: 00 halten, 01 rechts Q0→Q3, 10 links Q3→Q0, 11 laden), Rücksetzen low-aktiv asynchron
+def("40194",{i:L("~RESET,SR IN,D0,D1,D2,D3,SL IN,S0,S1,CLOCK"),f:(I,S,Re)=>{S.r=S.r||[0,0,0,0];
+  if(!I["~RESET"])S.r=[0,0,0,0];
+  else if(Re("CLOCK")){const m=I.S1*2+I.S0;
+    if(m===1)S.r=[I["SR IN"],...S.r.slice(0,3)];else if(m===2)S.r=[...S.r.slice(1),I["SL IN"]];else if(m===3)S.r=[I.D0,I.D1,I.D2,I.D3]}
+  return {Q0:S.r[0],Q1:S.r[1],Q2:S.r[2],Q3:S.r[3]}}});
+// CD40105: FIFO 16 × 4 Bit; SI ↑ schreibt D0–D3 (wenn DIR = 1, d. h. nicht voll), SO ↓ entnimmt das ausgegebene Wort,
+// DOR = 1, wenn ein Wort am Ausgang steht; MR = 1 leert; ~OE = 1 schaltet Q hochohmig
+def("40105",{i:L("~OE,SI,SO,MR,D0,D1,D2,D3"),f:(I,S,Re,Fe)=>{S.q=S.q||[];
+  if(I.MR)S.q=[];else{if(Re("SI")&&S.q.length<16)S.q.push(bin(I,L("D0,D1,D2,D3")));if(Fe&&Fe("SO")&&S.q.length)S.q.shift()}
+  const w=S.q[0]||0,o={DIR:S.q.length<16?1:0,DOR:S.q.length?1:0};["Q0","Q1","Q2","Q3"].forEach((k,j)=>o[k]=I["~OE"]?"z":(w>>j)&1);return o}});
+
 // 74168/74169: voll synchron, Laden vor Zählen, Zählen bei ENP = ENT = 0; RCO low bei Endwert und ENT low
 // 74168: Sprünge aus 10–15 laut Zustandsdiagramm (onsemi SN74LS168/D); RCO aufwärts = QA·QD (auch 11, 13, 15)
 function updn169(dec){return {i:L("U/~D,CLK,~LOAD,~ENP,~ENT,A,B,C,D"),f:(I,S,Re)=>{S.c=S.c||0;
@@ -337,7 +357,7 @@ def("74240 74244",{i:L("~1G,~2G,1A1,1A2,1A3,1A4,2A1,2A2,2A3,2A4"),f:(I,S,R,F,id)
 def("74540 74541",{i:L("~OE1,~OE2,A1,A2,A3,A4,A5,A6,A7,A8"),f:(I,S,R,F,id)=>{const o={},en=!I["~OE1"]&&!I["~OE2"];
   for(let k=1;k<=8;k++)o["Y"+k]=en?(id==="74540"?+!I["A"+k]:I["A"+k]):"z";return o}});
 // 74245/74645: nicht invertierender Transceiver, nur Richtung A → B simuliert (DIR = 0: B ist Eingang, hier hochohmig gezeigt)
-def("74245 74645",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
+def("74245 74645 74641",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
   for(let k=1;k<=8;k++)o["B"+k]=!I["~OE"]&&I.DIR?I["A"+k]:"z";return o}});
 // 74640: invertierender Transceiver, nur Richtung A → B simuliert (DIR = 0: B ist Eingang, hier hochohmig gezeigt)
 def("74640",{i:L("DIR,~OE,A1,A2,A3,A4,A5,A6,A7,A8"),f:I=>{const o={};
@@ -394,6 +414,7 @@ def("74682",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]),f:I=>{const p=bin(I,L("
   return {"~P=Q":p===q?0:1,"~P>Q":p>q?0:1}}});
 def("74688",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]).concat("~G"),f:I=>{let eq=1;for(let k=0;k<8;k++)if(I["P"+k]!==I["Q"+k])eq=0;
   return {"~P=Q":!I["~G"]&&eq?0:1}}});
+def("74520",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]).concat("~G"),f:(...a)=>SIM["74688"].f(...a)});
 def("74684",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]),f:(...a)=>SIM["74682"].f(...a)});
 def("74521",{i:[..."01234567"].flatMap(k=>["P"+k,"Q"+k]).concat("~G"),f:(...a)=>SIM["74688"].f(...a)});
 def("74280",{i:L("A,B,C,D,E,F,G,H,I"),f:I=>{const n=L("A,B,C,D,E,F,G,H,I").filter(k=>I[k]).length;return {"ΣEVEN":n%2?0:1,"ΣODD":n%2}}});
@@ -428,6 +449,8 @@ def("4512",{i:L("A,B,C,INH,DIS,D0,D1,D2,D3,D4,D5,D6,D7"),f:I=>({OUT:I.DIS?"z":I.
 def("74HC4066",{i:L("VCC,1Y,1E,2Y,2E,3Y,3E,4Y,4E"),f:I=>{const o={};for(let k=1;k<=4;k++)o[k+"Z"]=I[k+"E"]?I[k+"Y"]:"z";return o}});
 def("74HC4051",{i:L("VCC,S0,S1,S2,~E,A0,A1,A2,A3,A4,A5,A6,A7"),f:I=>({COM:I["~E"]?"z":I["A"+(I.S0+2*I.S1+4*I.S2)]})});
 def("74HC4067",{i:L("VCC,S0,S1,S2,S3,~E,I0,I1,I2,I3,I4,I5,I6,I7,I8,I9,I10,I11,I12,I13,I14,I15"),f:I=>({COM:I["~E"]?"z":I["I"+(I.S0+2*I.S1+4*I.S2+8*I.S3)]})});
+// CD4097: zwei 8-Kanal-Multiplexer, Kanal n = A + 2B + 4C, INHIBIT = 1 trennt beide
+def("4097",{i:L("VDD,A,B,C,INHIBIT,X0,X1,X2,X3,X4,X5,X6,X7,Y0,Y1,Y2,Y3,Y4,Y5,Y6,Y7"),f:I=>{const n=I.A+2*I.B+4*I.C;return I.INHIBIT?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
 def("4052",{i:L("VDD,A,B,INH,X0,X1,X2,X3,Y0,Y1,Y2,Y3"),f:I=>{const n=I.A+2*I.B;return I.INH?{X:"z",Y:"z"}:{X:I["X"+n],Y:I["Y"+n]}}});
 def("4053",{i:L("VDD,A,B,C,INH,ax,ay,bx,by,cx,cy"),f:I=>{const o={};for(const [s,k] of [["A","a"],["B","b"],["C","c"]])o[k]=I.INH?"z":I[k+(I[s]?"y":"x")];return o}});
 // LM393 (TI SLCS005AH): Komparator, Open-Collector-Ausgang mit Pull-up angenommen: high, wenn IN+ > IN−

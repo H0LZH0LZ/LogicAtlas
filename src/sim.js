@@ -957,6 +957,7 @@ function makeSim(svg,chip,n,d){
   const run=()=>{for(const k in A){const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,val[k]))}
     const I={};d.i.forEach(k=>I[k]=k in A?val[k]:lv[pin[k]]);
     const Re=k=>I[k]&&!prev[k],Fe=k=>!I[k]&&prev[k];
+    S.later=ms=>{clearTimeout(S._tm);S._tm=setTimeout(run,ms)};   // zeitabhängige Bausteine (Monoflop) fordern einen späteren Lauf an
     const o=d.f(I,S,Re,Fe,chip.id)||{};lastO=o;
     for(const k in o)if(pin[k])names.forEach((s,i)=>{if(s===k)lv[i+1]=o[k]});else if(k[0]==="@")net[k]=o[k];else if(k in AO)outv[k]=o[k];
     prev=I;
@@ -1117,3 +1118,26 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
      let ymin=Math.min(...ys),ymax=Math.max(...ys,...(xk==="W"?[val.U]:[]));if(ymax-ymin<1e-9)ymax=ymin+1;const pad=(ymax-ymin)*0.08;
      plotXY(el,{xr:[lo,hi],yr:[ymin<0?ymin-pad:0,ymax>0?ymax+pad:0],xl:[`${lb(xk)[0]} in ${un(xk)}`,`${lb(xk)[1]} in ${un(xk)}`],yl:[`${lb(yk)[0]} in ${un(yk)}`,`${lb(yk)[1]} in ${un(yk)}`],id,
        curves,pt:[val[xk],run(val[xk])[yk]||0],drag:xk})}}}
+
+// ── Monoflops: Triggerbedingung T je Einheit (Impuls bei steigender Flanke von T), Löschen über CLR/R (low-aktiv).
+// Die echte Impulsdauer hängt von R und C ab (z. B. 74121: tw ≈ 0,7·R·C, 4538: tw ≈ R·C); in der Simulation dauert der Impuls
+// zur Anschauung 1,5 s. Nachtriggerbar (74122, 74123, 74423, 4538, 4098): neuer Trigger verlängert; sonst (74121, 74221) ignoriert.
+const PULSE=1500;
+function mono(units,retrig,init){return {i:[...new Set(units.flatMap(u=>u.i))],init,f:(I,S)=>{const now=performance.now(),o={};S.t=S.t||{};S.T=S.T||{};
+  let next=Infinity;
+  units.forEach((u,j)=>{const T=u.t(I),clr=u.c?!u.c(I):false;
+    if(clr)S.t[j]=0;else if(T&&!S.T[j]&&(retrig||!(S.t[j]>now)))S.t[j]=now+PULSE;
+    S.T[j]=T;const on=S.t[j]>now;if(on)next=Math.min(next,S.t[j]-now);o[u.q]=on?1:0;o[u.nq]=on?0:1});
+  if(next<Infinity)S.later(next+20);return o}}}
+const lv1=(I,k)=>!!I[k];
+def("74121",mono([{i:["~A1","~A2","B"],t:I=>(!I["~A1"]||!I["~A2"])&&!!I.B,q:"Q",nq:"~Q"}],false));
+def("74122",mono([{i:["~A1","~A2","B1","B2","~CLR"],t:I=>(!I["~A1"]||!I["~A2"])&&!!I.B1&&!!I.B2&&!!I["~CLR"],c:I=>!!I["~CLR"],q:"Q",nq:"~Q"}],true,{B1:1,B2:1}));
+def("74123",mono([1,2].map(n=>({i:[`~${n}A`,`${n}B`,`~${n}CLR`],t:I=>!I[`~${n}A`]&&!!I[`${n}B`]&&!!I[`~${n}CLR`],c:I=>!!I[`~${n}CLR`],q:`${n}Q`,nq:`~${n}Q`})),true));
+def("74423",mono([1,2].map(n=>({i:[`~${n}A`,`${n}B`,`~${n}CLR`],t:I=>!I[`~${n}A`]&&!!I[`${n}B`],c:I=>!!I[`~${n}CLR`],q:`${n}Q`,nq:`~${n}Q`})),true));
+def("74221",mono([1,2].map(n=>({i:[`~${n}A`,`${n}B`,`~${n}CLR`],t:I=>!I[`~${n}A`]&&!!I[`${n}B`],c:I=>!!I[`~${n}CLR`],q:`${n}Q`,nq:`~${n}Q`})),false));
+// 4538/4098: Trigger bei +TR ↑ (−TR high) oder −TR ↓ (+TR low), d. h. steigende Flanke von +TR ∨ ¬−TR; ~R low löscht
+def("4538 4098",mono([1,2].map(n=>({i:[`+TR${n}`,`−TR${n}`,`~R${n}`],t:I=>!!I[`+TR${n}`]||!I[`−TR${n}`],c:I=>!!I[`~R${n}`],q:`Q${n}`,nq:`~Q${n}`})),true,{"−TR1":1,"−TR2":1}));
+def("74HC4538",mono([1,2].map(n=>({i:[`${n}A`,`~${n}B`,`~${n}R`],t:I=>!!I[`${n}A`]||!I[`~${n}B`],c:I=>!!I[`~${n}R`],q:`${n}Q`,nq:`~${n}Q`})),true));
+// L293D: je Halbbrücke Y = A, wenn die zugehörige Freigabe (EN1,2 bzw. EN3,4) high ist, sonst hochohmig
+def("L293D",{i:["EN1,2","1A","2A","EN3,4","3A","4A"],init:{"EN1,2":1,"EN3,4":1},
+  f:I=>({"1Y":I["EN1,2"]?I["1A"]:"z","2Y":I["EN1,2"]?I["2A"]:"z","3Y":I["EN3,4"]?I["3A"]:"z","4Y":I["EN3,4"]?I["4A"]:"z"})});

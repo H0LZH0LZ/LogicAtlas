@@ -21,8 +21,8 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
  for(const s of SERIES){const list=CHIPS.filter(c=>c.s===s.id);if(!list.length)continue;
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
-  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
-  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc"]};
+  const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc","@bcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@bcalc":[["Grundschaltungen","Basic circuits"],"bcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc"]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${s.n} ${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${s.n} ${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
@@ -30,7 +30,7 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${s.n}.${i+1} ${esc(en)}</h3><div class="subb">`}
-   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);
+   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{body+=cmpHTML(k,list);for(const c of list.filter(c=>c.c===k))body+=chipHTML(c)}
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
@@ -71,13 +71,26 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- ${pairHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
+ ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details><button type="button" class="prbtn" data-id="${esc(c.id)}">${two("Steckbrief drucken","Print fact sheet")}</button></article>`}
 // Gegenstück (NPN↔PNP, N↔P-Kanal): Link, wenn das Bauteil im Atlas steht
 function chipLink(id){return CHIPS.some(x=>x.id===id)?`<a href="#c-${cid({id})}" class="clink" data-id="${esc(id)}">${esc(id)}</a>`:esc(id)}
 function pairHTML(c){const P=typeof PAIR!=="undefined"&&PAIR[c.id];if(!P)return "";const o=CHIPS.find(x=>x.id===P[0]),pol=c.sym,
   kind={npn:["PNP","PNP"],pnp:["NPN","NPN"],nmos:["P-Kanal","P-channel"],pmos:["N-Kanal","N-channel"]}[pol]||["",""];
  const lab=P[1]?two("Gegenstück (gängige Paarung):","Counterpart (common pairing):"):two("Komplementärtyp laut Datenblatt:","Complementary type per datasheet:");
  return `<p class="use"><b>${lab}</b> ${chipLink(P[0])} (${two(kind[0],kind[1])})</p>`}
+// Siehe auch: verwandte Bauteile (gleiche Funktion in anderem Gehäuse, Gegenstück der Spannung, Nachfolger), data.js SEE
+function seeHTML(c){const L=typeof SEE!=="undefined"&&SEE[c.id];if(!L)return "";return `<p class="use"><b>${two("Siehe auch:","See also:")}</b> ${L.map(chipLink).join(", ")}</p>`}
+// Logic-Level-MOSFET: R_DS(on) im Datenblatt bei |U_GS| ≤ 4,5 V angegeben
+function isLL(c){return !!(c.tr&&c.tr.rds!=null&&Math.abs(c.tr.vgs)<=4.5)}
+// Vergleichstabelle je Kapitel (Transistoren, MOSFETs) aus den Datenblatt-Kennwerten tr; Spaltenköpfe sortieren
+function cmpHTML(k,list){const L=list.filter(c=>c.c===k&&c.tr);if(L.length<3||!/^(bjt|fet)$/.test(k))return "";
+ const num=(v,u,l)=>(+(+v).toPrecision(3)).toString().replace(".",l==="de"?",":".")+" "+u,both=(v,u)=>two(num(v,u,"de"),num(v,u,"en"));
+ const H=k==="bjt"?[["Typ","Type"],["Art","Kind"],["Gehäuse","Package"],["U_CEO","V_CEO"],["I_C","I_C"],["h_FE","h_FE"],["P_tot","P_tot"]]:[["Typ","Type"],["Art","Kind"],["Gehäuse","Package"],["U_DS","V_DS"],["I_D","I_D"],["U_GS(th)","V_GS(th)"],["R_DS(on)","R_DS(on)"],["Logic-Level","Logic level"]];
+ const sub=t=>esc(t).replace(/_([A-Za-z]+(?:\(\w+\))?)/,"<sub>$1</sub>");
+ const row=c=>{const t=c.tr,a=x=>Math.abs(x);return k==="bjt"?[[chipLink(c.id),c.id],[c.sym.toUpperCase(),c.sym],[esc(c.pk),c.pk],[both(a(t.vce),"V"),a(t.vce)],[both(a(t.ic),"A"),a(t.ic)],[esc(String(t.hfe)),t.hfe],[both(t.pd||0,"W"),t.pd||0]]
+   :[[chipLink(c.id),c.id],[c.sym==="nmos"?two("N-Kanal","N-ch"):two("P-Kanal","P-ch"),c.sym],[esc(c.pk),c.pk],[both(a(t.vds),"V"),a(t.vds)],[both(a(t.id),"A"),a(t.id)],[both(a(t.vth),"V"),a(t.vth)],[two(num(t.rds,"Ω","de")+" @ "+num(a(t.vgs),"V","de"),num(t.rds,"Ω","en")+" @ "+num(a(t.vgs),"V","en")),t.rds],[isLL(c)?two("ja","yes"):two("nein","no"),isLL(c)?1:0]]};
+ return `<details class="cmp"><summary>${two("Vergleichstabelle","Comparison table")}</summary><div class="tw"><table class="pins cmp-t"><tr>${H.map((h,i)=>`<th data-i="${i}" tabindex="0"><span data-l="de">${sub(h[0])}</span><span data-l="en">${sub(h[1])}</span></th>`).join("")}</tr>`+
+  L.map(c=>`<tr>${row(c).map(([h,v])=>`<td data-v="${esc(String(v))}">${h}</td>`).join("")}</tr>`).join("")+`</table></div><p class="small">${two("Werte aus den Datenblättern (Beträge bei PNP/P-Kanal), Spaltenkopf antippen sortiert.","Values from the data sheets (magnitudes for PNP/P-channel); tap a column header to sort.")}</p></details>`}
 // Baureihe: Tabelle der Geschwister (Spannungsstufen, Gegenstücke), Zeile des Bauteils hervorgehoben
 function famHTML(c){const F=typeof FAM!=="undefined"&&FAM[c.id];if(!F)return "";const cell=(x,t="td")=>Array.isArray(x)?two(x[0],x[1],t):`<${t}>${esc(x)}</${t}>`;
  const sub=x=>esc(x).replace(/_([A-Za-z]+)/,"<sub>$1</sub>"),th=h=>`<th data-l="de">${sub(h[0])}</th><th data-l="en">${sub(h[1])}</th>`;
@@ -220,7 +233,7 @@ const norm=x=>x.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const GKEY={and:"and und",nand:"nand",or:"or oder",nor:"nor",xor:"xor exor exklusiv-oder exclusive-or",xnor:"xnor",inv:"inverter not nicht",buf:"buffer puffer treiber",
  tri:"tri-state 3-state treiber buffer",darl:"darlington treiber driver",opamp:"opamp op-amp operationsverstarker operational amplifier",cmp:"komparator comparator",bidir:"transceiver bidirektional bidirectional"};
 const SIDX=CHIPS.map(c=>{const s=SERIES.find(x=>x.id===c.s);
- return {c,id:norm(c.id),t:norm(c.t.join(" ")),x:norm([...c.d,...c.u,...CATS[c.c],s.de,s.en,...(c.g||[]).map(g=>GKEY[g[0]]||g[0]),c.g&&c.g.some(g=>g[3]&&g[3].oc)?"open collector":"",c.g&&c.g.some(g=>g[3]&&g[3].st)?"schmitt-trigger":""].join(" "))}});
+ return {c,id:norm(c.id),t:norm(c.t.join(" ")),x:norm([...c.d,...c.u,...CATS[c.c],s.de,s.en,...(c.g||[]).map(g=>GKEY[g[0]]||g[0]),c.g&&c.g.some(g=>g[3]&&g[3].oc)?"open collector":"",c.g&&c.g.some(g=>g[3]&&g[3].st)?"schmitt-trigger":"",c.pk||"",pinNames(c).join(" "),c.sym||"",{npn:"npn bipolar",pnp:"pnp bipolar",nmos:"n-kanal n-channel mosfet",pmos:"p-kanal p-channel mosfet"}[c.sym]||"",isLL(c)?"logic-level logic level":"",(typeof PAIR!=="undefined"&&PAIR[c.id]?PAIR[c.id][0]:""),...((typeof SEE!=="undefined"&&SEE[c.id])||[])].join(" "))}});
 function findChips(q){q=norm(q.trim());if(!q)return [];
  const n=q.replace(/^(sn|cd|hef|mc1)(?=\d)/,"").replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74").replace(/b$/,"");
  const ex=SIDX.find(e=>e.id===n||e.id.replace(/^(lm|ne|tl)/,"")===n);if(ex)return [ex.c];
@@ -552,3 +565,44 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  setInterval(check,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});addEventListener("focus",check)}
 // Querverweise (Gegenstück, Baureihe) springen wie die Suche zum Bauteil
 document.addEventListener('click',e=>{const a=e.target.closest('a.clink');if(!a)return;e.preventDefault();goChip(CHIPS.find(c=>c.id===a.dataset.id))});
+// Vergleichstabellen sortieren (Zahlen numerisch, sonst alphabetisch; zweiter Klick kehrt um)
+document.addEventListener("click",e=>{const th=e.target.closest(".cmp-t th");if(!th)return;const t=th.closest("table"),i=+th.dataset.i,rows=[...t.rows].slice(1),dir=th.dataset.dir==="1"?-1:1;
+ t.querySelectorAll("th").forEach(x=>delete x.dataset.dir);th.dataset.dir=dir===1?"1":"-1";
+ const v=r=>r.cells[i].dataset.v,nu=rows.every(r=>!isNaN(parseFloat(v(r))));
+ rows.sort((a,b)=>dir*(nu?parseFloat(v(a))-parseFloat(v(b)):v(a).localeCompare(v(b),undefined,{numeric:true}))).forEach(r=>t.appendChild(r))});
+// Druckansicht je Bauteil: nur dieser Artikel mit Bild, Beschreibung und Pinbelegung (aufgeklappt)
+document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip");
+ const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
+ a.classList.add("printme");document.body.classList.add("printone");
+ const done=()=>{a.classList.remove("printme");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);removeEventListener("afterprint",done)};
+ addEventListener("afterprint",done);window.print()});
+// Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
+document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
+ sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});
+
+// ── Grundschaltungen: Ohmsches Gesetz und Leistung, Spannungsteiler, RC-Glied und NE555
+{const B=$("bcalc");if(B){
+ const P={p:1e-12,n:1e-9,u:1e-6,"µ":1e-6,m:1e-3,k:1e3,K:1e3,M:1e6,G:1e9};
+ // Eingabe wie auf Bauteilen: 4k7, 4,7k, 100n, 2.2µ, 1M5
+ const pv=t=>{t=String(t).trim().replace(",",".").replace(/\s*(Ω|ohm|V|A|F|s|Hz)$/i,"");const m=/^(\d*\.?\d*)\s*([pnuµmkKMG])?(\d*)$/.exec(t);if(!m||(!m[1]&&!m[3]))return NaN;
+   const x=m[3]&&!m[1].includes(".")?parseFloat((m[1]||"0")+"."+m[3]):parseFloat(m[1]);return x*(m[2]?P[m[2]]:1)};
+ const SIP=[[1e9,"G"],[1e6,"M"],[1e3,"k"],[1,""],[1e-3,"m"],[1e-6,"µ"],[1e-9,"n"],[1e-12,"p"]];
+ const fs=(v,u,l)=>{if(!isFinite(v))return "–";if(v===0)return "0 "+u;const [d,pfx]=SIP.find(([d])=>Math.abs(v)>=d*0.9995)||SIP[7];return (+(v/d).toPrecision(3)).toString().replace(".",l==="de"?",":".")+" "+pfx+u};
+ const inp=(id,de,en,val,unit)=>`<label><span>${two(de,en)}</span><div class="rc-in"><input class="rc-val bc-${id}" type="text" inputmode="decimal" autocomplete="off" value="${val}"><span class="bc-u">${unit}</span></div></label>`;
+ const card=(id,de,en,body)=>`<div class="bc-card" id="bc-${id}"><h4>${two(de,en)}</h4>${body}<div class="rc-res bc-res"></div></div>`;
+ B.innerHTML=`<p data-l="de">Drei Grundrechnungen für die Werkbank. Werte lassen sich wie auf Bauteilen eingeben: 4k7, 100n, 2,2µ, 1M5.</p><p data-l="en">Three everyday calculations for the bench. Values can be entered as printed on parts: 4k7, 100n, 2.2µ, 1M5.</p><div class="bc-grid">`+
+  card("ohm","Ohmsches Gesetz und Leistung","Ohm’s law and power",inp("u","Spannung U","Voltage V","5","V")+inp("r","Widerstand R","Resistance R","220","Ω"))+
+  card("div","Spannungsteiler","Voltage divider",inp("ue","Eingangsspannung","Input voltage","12","V")+inp("r1","R1 (oben)","R1 (top)","10k","Ω")+inp("r2","R2 (unten)","R2 (bottom)","4k7","Ω")+inp("rl","Last an R2 (leer = keine)","Load across R2 (empty = none)","","Ω"))+
+  card("rc","RC-Glied und NE555","RC network and NE555",inp("ra","R bzw. RA","R or RA","10k","Ω")+inp("rb","RB (astabil)","RB (astable)","47k","Ω")+inp("c","C","C","10n","F"))+`</div>`;
+ const g=k=>pv(B.querySelector(".bc-"+k).value);
+ const tH=(de,en)=>`<span data-l="de">${de}</span><span data-l="en">${en}</span>`,line=(de,en)=>`<span>${tH(de,en)}</span>`;
+ function calc(){const l=root.lang,o=B.querySelector("#bc-ohm .bc-res"),d=B.querySelector("#bc-div .bc-res"),r=B.querySelector("#bc-rc .bc-res");
+  {const U=g("u"),R=g("r"),I=U/R,Pw=U*I,std=[0.125,0.25,0.5,0.6,1,2,3,5,10].find(x=>x>=2*Pw);
+   o.innerHTML=R>0&&isFinite(U)?`<b>${tH("I = "+fs(I,"A","de"),"I = "+fs(I,"A","en"))}</b>${line("P = U · I = "+fs(Pw,"W","de"),"P = V · I = "+fs(Pw,"W","en"))}${std?line(`Bauform mindestens ${fs(std,"W","de")} (Faustregel: doppelte Reserve)`,`Rating at least ${fs(std,"W","en")} (rule of thumb: twice the power)`):""}`:line("Werte eingeben","Enter values")}
+  {const U=g("ue"),R1=g("r1"),R2=g("r2"),RL=g("rl"),R2e=RL>0?R2*RL/(R2+RL):R2,Ua=U*R2e/(R1+R2e),I=U/(R1+R2e);
+   d.innerHTML=R1>0&&R2>0&&isFinite(U)?`<b>${tH("U<sub>aus</sub> = "+fs(Ua,"V","de"),"V<sub>out</sub> = "+fs(Ua,"V","en"))}</b>${line("U · R2 / (R1 + R2)"+(RL>0?" mit R2 ∥ Last = "+fs(R2e,"Ω","de"):""),"V · R2 / (R1 + R2)"+(RL>0?" with R2 ∥ load = "+fs(R2e,"Ω","en"):""))}${line("Querstrom I = "+fs(I,"A","de")+", Verlust P = "+fs(U*I,"W","de"),"Divider current I = "+fs(I,"A","en")+", power P = "+fs(U*I,"W","en"))}`:line("Werte eingeben","Enter values")}
+  {const R=g("ra"),RB=g("rb"),C=g("c"),tau=R*C,fg=1/(2*Math.PI*R*C),f5=1.44/((R+2*RB)*C),D=(R+RB)/(R+2*RB)*100;
+   r.innerHTML=R>0&&C>0?`<b>${tH("τ = R · C = "+fs(tau,"s","de"),"τ = R · C = "+fs(tau,"s","en"))}</b>${line("Grenzfrequenz f<sub>g</sub> = 1 / (2π · R · C) = "+fs(fg,"Hz","de"),"Cut-off frequency f<sub>c</sub> = 1 / (2π · R · C) = "+fs(fg,"Hz","en"))}${line("NE555 monostabil: t = 1,1 · R · C = "+fs(1.1*tau,"s","de"),"NE555 monostable: t = 1.1 · R · C = "+fs(1.1*tau,"s","en"))}${RB>0?line("NE555 astabil: f = 1,44 / ((RA + 2 RB) · C) = "+fs(f5,"Hz","de")+", Tastgrad "+(D.toFixed(0))+" %","NE555 astable: f = 1.44 / ((RA + 2 RB) · C) = "+fs(f5,"Hz","en")+", duty cycle "+D.toFixed(0)+" %"):""}`:line("Werte eingeben","Enter values")}}
+ B.addEventListener("input",calc);calc()}}
+// Offline-Nutzung: Service Worker (sw.js) speichert die Seite und die Schrift; nur über http(s), nicht als Datei
+if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

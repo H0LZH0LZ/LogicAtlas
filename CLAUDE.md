@@ -15,6 +15,7 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | `src/pins.js` | Spalte „Funktion“ der Pinbelegung: Gatter automatisch, sonst Regeln je Funktionsgruppe, Wörterbuch und Sonderfälle `PF_CHIP` |
 | `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
 | `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche (Nummer und Funktion) |
+| `sw.js` | Service Worker für Offline-Nutzung (Seite netzwerk-zuerst, Schriften aus dem Speicher, `version.json` nie gecacht); der Pages-Workflow kopiert ihn mit |
 | `src/build.py` | `python3 src/build.py` → schreibt `index.html` und `version.json` (Inhalts-Hash; die Seite prüft ihn jede Minute und beim Zurückkehren in den Tab, lädt bei neuer Version selbst neu und springt an dieselbe Stelle) |
 | `tools/schaltbild_check.py` | Prüft alle Schaltbilder (DE/EN) auf Mini-Knicke, übereinanderliegende Leitungen, Leitungen durch Pinbeschriftungen und überlappende Texte |
 | `PRUEFPROTOKOLL.md` | Ein Eintrag pro Prüfung bzw. neuem Chip |
@@ -48,6 +49,9 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` und `v
   steht oft auf der rechten Hälfte oder der Vorseite). Sekundärquelle mit Fehlern: ersetzt `v` nicht, Korrekturen nur nach
   Gegenprüfung mit einem Herstellerdatenblatt. Neue 74er-Chips zusätzlich mit dem Buch abgleichen und `k` setzen.
 - `f` (optional): Pinfunktion aus dem Datenblatt `{Pinnummer: "de§en"}` – hat Vorrang vor dem automatischen Text aus `src/pins.js`.
+- Am Ende von `data.js`: `FAM` (Baureihen-Tabelle je Bauteil, einklappbar, Werte nur nach Datenblatt), `PAIR` (Komplementärtyp NPN↔PNP bzw. N↔P-Kanal,
+  0 = laut Datenblatt, 1 = gängige Paarung), `SEE` („Siehe auch“, nur Typen im Atlas). Kapitel 7.5 „Grundschaltungen“ (`#bcalc`: Ohm/Leistung, Spannungsteiler,
+  RC/NE555); Transistor- und MOSFET-Kapitel haben eine sortierbare Vergleichstabelle aus `tr`; jedes Bauteil hat „Steckbrief drucken“.
 - `b`: Innenschaltung mit dem Logik-/Blockschaltbild des Herstellerdatenblatts abgeglichen `{d: "JJJJ-MM-TT", s: "draw"|"block"}` –
   `draw` = eigene Zeichnung `DRAW[id]` nach Datenblatt, `block` = Blockdarstellung (`g`/`e`) trifft die Funktion und bleibt.
   Wird auf der Seite nicht angezeigt.

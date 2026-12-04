@@ -481,10 +481,11 @@ function drawRgb(chip,opt={}){
   const col={R:1,G:5,B:6},xs=[89,103,117,131],kk=names.findIndex(n=>/^K/.test(n));
   // Beinchen mit Nummer und ausgeschriebenem Namen (senkrecht, von oben nach unten lesbar)
   // Gehäuse 1,2-fach um die Unterkante (y 118) vergrößert; Beinchen darunter mit Nummer und farbigem Kurzbuchstaben (waagrecht)
-  const SC=1.2,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 126) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
-  xs.forEach((x,i)=>{const X=sx(x),y2=i===kk?176:i===1||i===2?168:162;el("line",{x1:X,y1:126,x2:X,y2,class:"leg","data-n":i+1,...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
-    el("text",{x:X,y:186,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
-    const t=el("text",{x:X,y:199,"text-anchor":"middle",class:"trl"},g);t.textContent=names[i][0];if(LC[names[i][0]])t.setAttribute("style",`fill:var(${LC[names[i][0]]})`)});
+  const SC=1.1,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
+  // Drähte 0,5 mm (≈ 7 px), deutlich länger als der Körper; die gemeinsame Kathode ist das längste Bein
+  xs.forEach((x,i)=>{const X=sx(x),y2=i===kk?206:196;el("line",{x1:X,y1:124,x2:X,y2,class:"leg","data-n":i+1,style:"stroke-width:6;stroke-linecap:butt",...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
+    el("text",{x:X,y:220,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
+    const t=el("text",{x:X,y:233,"text-anchor":"middle",class:"trl"},g);t.textContent=names[i][0];if(LC[names[i][0]])t.setAttribute("style",`fill:var(${LC[names[i][0]]})`)});
   // 5-mm-Gehäuse in den Proportionen des Originals (Ø 5 mm, Höhe ≈ 8,6 mm, Kragen 5,8 mm), darin das Innenleben:
   // Kathode als Träger mit Reflektorwanne und den drei Chips, Anoden als Pfosten, Bonddrähte von den Chips zu den Pfosten; der Körper zeigt die Mischfarbe (SIM.paint)
   {const g0=g;g=gb;
@@ -495,7 +496,7 @@ function drawRgb(chip,opt={}){
   ["R","G","B"].forEach((c,j)=>{const x=kx-8+j*6,i=names.indexOf(c);el("rect",{x:x-2,y:68.5,width:4,height:3.5,style:`fill:var(--ld${col[c]})`},g);
     el("path",{d:`M${x},68.5 Q${(x+xa(i))/2},${58-j*3} ${xa(i)},84`,class:"rgbw"},g)});
   g=g0}
-  bi(g,"längstes Bein = Kathode§longest leg = cathode",{x:110,y:222,class:"tabt","text-anchor":"middle"});
+  bi(g,"längstes Bein§longest leg",{x:150,y:178,class:"tabt","text-anchor":"start"});bi(g,"= Kathode§= cathode",{x:150,y:189,class:"tabt","text-anchor":"start"});
   const xk=420,yk=[56,104,152];el("line",{x1:xk,y1:yk[0],x2:xk,y2:200,class:"w","data-n":kk+1},g);
   ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.6)`},g);
     el("line",{x1:236,y1:y,x2:330-6*1.6,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.6,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
@@ -613,14 +614,14 @@ function drawWs(chip,opt={}){
   [[-10,6],[10,6],[-10,14],[10,14]].forEach(([ox,oy])=>el("line",{x1:mx+ox,y1:my+oy,x2:mx+ox*2.2,y2:my+oy,class:"rgbw"},g));
   bi(g,"Draufsicht§Top view",{x:x0+s/2,y:y0+s+30,class:"tabt","text-anchor":"middle"});
   bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:x0+s/2,y:y0+s+44,class:"tabt","text-anchor":"middle"});
-  const cx=340,cy=118,bw=130,bh=96,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  const cx=330,cy=118,bw=104,bh=96,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});
   bi(g,"24 Bit G-R-B§24-bit G-R-B",{x:cx,y:cy-bh/2+28,"text-anchor":"middle",class:"ep","font-size":9});
   [["--ld1",-18],["--ld5",0],["--ld6",18]].forEach(([v,dx])=>el("path",{d:`M${cx+dx-6},${cy-6} h12 l-6,10 z`,style:`fill:var(${v});stroke:var(--fg);stroke-width:.8`},g));
 
-  W2([[cx-bw/2,cy+20],[226,cy+20]],pin("DIN"));inl("DIN",cx-bw/2+5,cy+23,"start");txt("DIN","Daten ein","Data in",226,cy+13,"start");
-  W2([[cx+bw/2,cy+20],[W-4,cy+20]],pin("DOUT"));inl("DOUT",cx+bw/2-5,cy+23,"end");txt("DOUT","Daten aus","Data out",W-4,cy+13,"end");
+  W2([[cx-bw/2,cy+20],[226,cy+20]],pin("DIN"));inl("DIN",cx-bw/2+5,cy+23,"start");txt("DIN","Daten ein","Data in",cx-bw/2-6,cy+13,"end");
+  W2([[cx+bw/2,cy+20],[W-4,cy+20]],pin("DOUT"));inl("DOUT",cx+bw/2-5,cy+23,"end");txt("DOUT","Daten aus","Data out",cx+bw/2+6,cy+13,"start");
   W2([[cx,cy-bh/2],[cx,cy-96]],pin("VDD"));txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
   W2([[cx,cy+bh/2],[cx,cy+100]],pin("VSS"));inl("VSS",cx,cy+bh/2-6,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);

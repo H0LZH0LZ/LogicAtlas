@@ -153,6 +153,9 @@ details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t t
  body.printone .printme{break-inside:avoid}
  body.printone,body.printone main,body.printone :has(.printme),body.printone .printme{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:none!important;min-height:0!important;height:auto!important}
  body.printone .printme .fig{margin:8px 0!important}body.printone footer{display:none!important}
+ html[lang="de"] body.printone .sub:has(.printme)>h3[data-l="de"],html[lang="en"] body.printone .sub:has(.printme)>h3[data-l="en"]{display:block!important;border-left:0;padding-left:0;margin:0 0 8px!important;font-size:18px}
+ body.printone .sub:has(.printme)>h3::after{display:none!important}
+ body.printone .printme,body.printone .printme *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  @page{margin:14mm}}
 
 .ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin:10px 0 0}
@@ -7766,7 +7769,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="dd0732edfea3",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="3f4806744030",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

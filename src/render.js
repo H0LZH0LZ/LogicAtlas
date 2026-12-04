@@ -538,10 +538,16 @@ function drawVar(chip,opt={}){
   else{el("path",{d:`M${cx-38},${cy+26} H${cx-26} L${cx+26},${cy-26}`,class:"w"},g);
     el("text",{x:cx-40,y:cy+44,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
   // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
-  el("line",{x1:cx,y1:yb,x2:cx,y2:138,class:"w","data-n":2},g);el("line",{x1:cx,y1:190,x2:cx,y2:206,class:"w"},g);
-  el("rect",{x:cx-9,y:138,width:18,height:52,rx:7,class:"rvb"},g);[0,1,2,3,4].forEach(j=>el("rect",{x:cx-9,y:[146,154,162,170,181][j],width:18,height:5,class:"rvr","data-r":j},g));
-  el("line",{x1:cx-11,y1:206,x2:cx+11,y2:206,class:"w"},g);el("line",{x1:cx-7,y1:210,x2:cx+7,y2:210,class:"w"},g);el("line",{x1:cx-3,y1:214,x2:cx+3,y2:214,class:"w"},g);
-  bi(g,"RV§RV",{x:cx-16,y:160,"text-anchor":"end",class:"trn"});el("text",{x:cx-16,y:173,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
+  // Körper wie im Widerstandsrechner (Kappen an den Enden, fünf Ringe an denselben Stellen), um 90° gedreht und verkleinert
+  const RB="M62,34 C62,26 70,22 80,22 L112,22 C122,22 124,34 134,34 L326,34 C336,34 338,22 348,22 L380,22 C390,22 398,26 398,34 L398,86 C398,94 390,98 380,98 L348,98 C338,98 336,86 326,86 L134,86 C124,86 122,98 112,98 L80,98 C70,98 62,94 62,86 Z";
+  const top=136,sc=0.2,rid="rv"+chip.id.replace(/\W/g,"");
+  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+336*sc,x2:cx,y2:214,class:"w"},g);
+  const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90) scale(${sc}) translate(-62 -60)`},g);
+  rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
+    `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+[96,146,176,206,356].map((x,j)=>`<rect class="rvr" data-r="${j}" x="${x-9}" y="18" width="18" height="84"/>`).join("")+
+    `<path d="${RB}" fill="url(#${rid}s)"/></g><path class="rve" d="${RB}"/>`;
+  el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
+  bi(g,"RV§RV",{x:cx-14,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-14,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 

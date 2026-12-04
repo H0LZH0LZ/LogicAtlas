@@ -117,7 +117,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .rc-in{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;background:var(--card)}
 .rc-val{min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:0;background:none;color:var(--fg)}
 .rc-unit{font:inherit;font-size:16px;padding:0 10px;border:0;border-left:1px solid var(--line);background:var(--card2);color:var(--fg)}
-.rc-res{text-align:center;margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;gap:6px}.rc-res>b{font-size:19px;font-weight:700;display:block}.rc-res>span{color:var(--mute);font-size:16px;font-weight:400}
+.rc-res{text-align:center;margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;gap:6px}.rc-res>b{font-size:18px;font-weight:700;display:block}.rc-res>span{color:var(--mute);font-size:14px;font-weight:400}
 
 /* Legende der Pinfunktionen unter Board- und Mikrocontroller-Bildern */
 .lgd{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 14px;max-width:520px;margin:10px auto 2px;font-size:12px;color:var(--fg)}
@@ -125,10 +125,10 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .lgd span{display:flex;align-items:center;gap:7px;min-width:0}.lgd i{flex:none;width:16px;height:11px;border-radius:2px}
 .plus{color:var(--mute);font-weight:400;margin-left:1px}
 /* Kondensator-Rechner */
-.sym{display:flex;flex-direction:column;align-items:center;gap:2px;margin:8px auto 0;max-width:220px}.sym svg{width:100%;height:auto;display:block;overflow:visible}.sym span{font:600 9px var(--sans);letter-spacing:.06em;text-transform:uppercase;color:var(--mute);text-align:center}.sym .sy{fill:none;stroke:var(--fg);stroke-width:1.6;stroke-linejoin:round}.sym .sy.w3{stroke-width:3}.sym .syf{fill:var(--fg)}.sym .syt{font:700 12px var(--sans);fill:var(--fg)}.sym .syl{font:600 9px var(--sans);fill:var(--mute)}
-.cc-wrap{max-width:560px;margin:10px auto 0}.cc-wrap .cc-f{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:16px;margin-top:12px}.cc-svg{flex:0 1 200px;min-width:0}.cc-sym{flex:0 1 180px;min-width:110px;display:flex}
-.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym{flex:0 1 180px;min-width:110px;margin:0}.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:1 1 auto;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 200px;min-width:0;margin:0}
-@media (max-width:520px){.rc-wrap .pic-row>.sym{flex-basis:110px;min-width:90px}}
+.sym{margin:0}.sym svg{display:block;width:100%;height:auto}
+.cc-wrap{max-width:560px;margin:10px auto 0}.cc-wrap .cc-f{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:16px;margin-top:12px}.cc-svg{flex:0 1 200px;min-width:0}.cc-sym{display:block}
+.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym,.pic-row>.cc-sym{flex:0 0 43%;margin:0}.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:1 1 auto;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 200px;min-width:0;margin:0}
+
 .cc-svg{width:100%;height:auto;display:block}.cc-svg .cc-body{fill:var(--capc);stroke:var(--mute);stroke-width:1.4}.cc-svg .cc-hl{fill:var(--card);opacity:.25}
 .cc-svg .cc-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}.cc-svg .cc-txt{font:700 22px var(--sans);fill:var(--fg)}.cc-svg .cc-bead{stroke:var(--mute);stroke-width:1.2;opacity:.6}
 .cc-svg .cc-film{fill:var(--film);stroke:var(--mute);stroke-width:1.2}.cc-svg .cc-elko{fill:var(--elko);stroke:var(--mute);stroke-width:1.2}.cc-svg .cc-elstr{fill:var(--elstr)}

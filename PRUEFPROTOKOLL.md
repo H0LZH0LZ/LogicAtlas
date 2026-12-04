@@ -492,3 +492,9 @@ Zusätzlich gibt es den Vermerk `k` (Vorabgleich mit dem Buch „CMOS 7400 ICs D
 | 2026-12-03 | Kapitel 7 (Simulation) | – | Kennlinienfelder ergänzt: BJT IC(UCE), MOSFET ID(UDS) (quadratisches Modell, K aus RDS(on)), Regler/Referenzen Ausgang über Eingang, Potis Schleiferspannung über Stellung; Dioden in Durchlass- und Sperrrichtung | – |
 | 2026-12-04 | PT100, PT1000 | YAGEO Nexensos M222 Pb-free (Datenblatt EN, heraeus.com) + DIN EN 60751 (Callendar-Van-Dusen) | neu angelegt: 100 Ω bzw. 1000 Ω bei 0 °C, 3850 ppm/K, −70…+500 °C, Klassen F 0.1/0.15/0.3, Messstrom 0,3–1 mA bzw. 0,1–0,3 mA, Eigenerwärmung 0,4 K/mW; Chip 2,3 × 2,1 mm (dreifach vergrößert gezeichnet) | Datenblatt (Text) |
 | 2026-12-04 | NTCLE100E3103, KTY81-210, PDV-P8001 | Maßangaben der Datenblätter | Gehäuse im Maßstab 9,45 px/mm nachgezeichnet (NTC Ø 3,3 mm, SOD70 5,0 × 5,2 mm, LDR Ø 5,1 mm mit 3,4 mm Anschlussabstand) | Datenblatt (Text) |
+
+## 2026-12-04 – neue PNP-Gegenstücke
+- **BC557** – onsemi BC556B/D Rev. 3: Pin-Functions (Text) + Pinbild angesehen (1 C, 2 B, 3 E). VCEO −45 V, IC −100 mA, hFE-Gruppen A/B/C. `v` gesetzt.
+- **2N2907 (PN2907A)** – onsemi PN2907A/D Rev. 3: Text + Pinbild angesehen (1 E, 2 B, 3 C). VCEO −60 V, IC −600 mA, hFE 100–300 @ −150 mA. `v` gesetzt.
+- **TIP125** – onsemi TIP120/D Rev. 10 (gemeinsames Datenblatt): Text + Pinbild angesehen (1 B, 2 C, 3 E, Fahne C). `v` gesetzt.
+- Nicht aufgenommen: BS250P (Diodes DS33014, Pinfolge D-G-S nur aus Perspektivbild, Blickrichtung nicht eindeutig) und IRF9510 (Vishay-Datenblatt hier nicht abrufbar) – nur als Text-Verweis.

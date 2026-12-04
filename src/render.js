@@ -527,7 +527,7 @@ function drawPot(chip,opt={}){
   {let d=`M${cx},${cy-36}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-11:11)},${cy-36+72*(k+.5)/8}`;d+=` L${cx},${cy+36}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-36],[cx,cy-96]],pin("CW"));W2([[cx,cy+36],[cx,cy+96]],pin("CCW"));
   txt("CW","Ende (CW)","End (CW)",cx+8,cy-86,"start");txt("CCW","Anfang (CCW)","Start (CCW)",cx+8,cy+94,"start");
-  bi(g,"DIN EN 60617§IEEE 315",{x:W-6,y:Hh-6,"text-anchor":"end",class:"trk"});
+  bi(g,"DIN EN 60617§IEEE 315",{x:cx,y:Hh-6,"text-anchor":"middle",class:"trk"});
   const gw=el("g",{class:"potw","data-span":56},g);
   el("polyline",{points:`${cx-120},${cy} ${cx-20},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
   el("path",{d:`M${cx-13},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
@@ -558,7 +558,7 @@ function drawVar(chip,opt={}){
   {let d=`M${cx},${cy-h2}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-h2+2*h2*(j+.5)/6}`;d+=` L${cx},${cy+h2}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-h2],[cx,16]],1);W2([[cx,cy+h2],[cx,yb]],2);el("circle",{cx,cy:12,r:4,class:"term"},g);   // Anschlussklemme der Versorgung U
   el("text",{x:cx-10,y:16,"text-anchor":"end",class:"trn vU",style:"font-weight:400"},g);
-  bi(g,"1 Anschluss A§1 Terminal A",{x:cx+10,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
+  bi(g,"1 A§1 A",{x:cx+10,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 B§2 B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
   sch.dot(g,cx,yb);el("text",{x:cx+12,y:yb+12,class:"ep vub",style:"font-size:9px"},g);
   if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-46,x2:cx-30+dx,y2:cy-16,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-11} l-11,-2 l6,-8 z`,class:"arr"},g)})}
   else{// Schrägstrich über den Körper hinaus; nichtlinear (NTC, PTC) mit waagrechtem Fuß, linear (Pt100) ohne.
@@ -577,9 +577,9 @@ function drawVar(chip,opt={}){
   {let d=`M${cx},${top}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${top+52*(j+.5)/6}`;d+=` L${cx},${rb}`;el("path",{d,class:"w","data-l":"en"},g)}
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
   bi(g,"RV§RV",{x:cx-18,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-18,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
-  bi(g,"DIN EN 60617§IEEE 315",{x:W-6,y:Hh-6,"text-anchor":"end",class:"trk"});
-  {const L=60,rx=190,ry=70,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
-    el("line",{x1:rx,y1:ry-14,x2:rx,y2:188,class:"leg rvl"},g);
+  bi(g,"DIN EN 60617§IEEE 315",{x:cx,y:Hh-2,"text-anchor":"middle",class:"trk"});   // Norm direkt unter dem Schaltzeichen
+  {const L=60,rx=190,ry=89,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
+    el("line",{x1:rx,y1:50,x2:rx,y2:188,class:"leg rvl"},g);
     const rg=el("g",{transform:`translate(${rx} ${ry}) rotate(90)`},g);
     rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
       `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+

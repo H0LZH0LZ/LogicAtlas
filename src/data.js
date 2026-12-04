@@ -2410,6 +2410,14 @@ const CHIPS = [
  u:["NF-Vorverstärker, Schalten von LEDs und kleinen Relais, Sensor- und Logikschnittstellen",
     "Audio preamplifiers, switching LEDs and small relays, sensor and logic interfaces"],
  f:{1:"Kollektor§Collector",2:"Basis§Base",3:"Emitter§Emitter"}},
+{id:"BC557",v:{n:"onsemi BC556B, BC557A/B/C, BC558B (BC556B/D Rev. 3)",q:"https://www.onsemi.com/download/data-sheet/pdf/bc556b-d.pdf",d:"2026-12-04"},s:"mod",c:"bjt",pk:"TO-92",sym:"pnp",
+ p:"C|B|E",
+ tr:{hfe:290,vbe:0.62,vsat:0.075,ic:0.1,vce:45,pd:0.625},   // Beträge: hFE Gruppe B 180–460 (typ. 290) @−2 mA; VBE(on) typ. −0,62 V @−2 mA; VCE(sat) typ. −0,075 V @−10 mA; IC −100 mA; PD 625 mW
+ t:["PNP-Kleinsignaltransistor","PNP small-signal transistor"],
+ d:["PNP-Gegenstück zum BC547 im TO-92: VCEO −45 V, IC −100 mA (−200 mA Spitze), 625 mW. Verstärkungsgruppen A/B/C: hFE 120–220 / 180–460 / 420–800 bei −2 mA, fT typ. 320 MHz. Pinfolge C-B-E wie beim BC547; BC556 für −65 V, BC558 für −30 V.",
+    "PNP complement of the BC547 in TO-92: VCEO −45 V, IC −100 mA (−200 mA peak), 625 mW. Gain groups A/B/C: hFE 120–220 / 180–460 / 420–800 at −2 mA, fT typ. 320 MHz. Pinout C-B-E like the BC547; BC556 for −65 V, BC558 for −30 V."],
+ u:["High-Side-Schalter für kleine Lasten, Gegentaktstufen und Stromspiegel mit BC547, NF-Vorstufen","Low-current high-side switches, push-pull stages and current mirrors with the BC547, audio preamplifiers"],
+ f:{1:"Kollektor§Collector",2:"Basis§Base",3:"Emitter§Emitter"}},
 {id:"2N3904",v:{n:"onsemi 2N3903, 2N3904 (2N3903/D Rev. 9)",q:"https://www.onsemi.com/download/data-sheet/pdf/2n3903-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"npn",
  p:"E|B|C",
  tr:{hfe:150,vbe:0.7,vsat:0.1,ic:0.2,vce:40,pd:0.625},
@@ -2436,6 +2444,14 @@ const CHIPS = [
     "Classic medium-current NPN transistor, shown here as the plastic PN2222A in TO-92: VCEO 40 V, VCBO 75 V, IC up to 500 mA in operation (1 A absolute maximum), 625 mW, hFE 100–300 at 150 mA, fT ≥ 300 MHz. Pinout E-B-C. Note: the original 2N2222A in the TO-18 metal can has its leads in a triangle (from below: E next to the tab, then B, C) and the case is tied to the collector; onsemi's P2N2222A in TO-92 is pinned C-B-E instead. SMD version MMBT2222A (SOT-23, marking “1P”)."],
  u:["Relais, Motoren und Lampen bis einige hundert mA schalten, Treiberstufen, Hobby-Grundausstattung",
     "Switching relays, motors and lamps up to a few hundred mA, driver stages, hobby staple"],
+ f:{1:"Emitter§Emitter",2:"Basis§Base",3:"Kollektor§Collector"}},
+{id:"2N2907",v:{n:"onsemi PN2907A (PN2907A/D Rev. 3)",q:"https://www.onsemi.com/download/data-sheet/pdf/pn2907a-d.pdf",d:"2026-12-04"},s:"mod",c:"bjt",pk:"TO-92",sym:"pnp",
+ p:"E|B|C",
+ tr:{hfe:150,vbe:0.7,vsat:0.4,ic:0.6,vce:60,pd:0.625},   // Beträge: hFE 100–300 @−150 mA (kein typ., Mitte angenommen); VCE(sat) max −0,4 V @−150 mA; IC −600 mA; PD 625 mW
+ t:["PNP-Schalttransistor (PN2907A)","PNP switching transistor (PN2907A)"],
+ d:["PNP-Gegenstück zum 2N2222, hier als Plastikversion PN2907A im TO-92: VCEO −60 V, IC −600 mA, 625 mW, hFE 100–300 bei −150 mA, VCE(sat) höchstens −0,4 V bei −150 mA, fT ≥ 200 MHz. Pinfolge E-B-C wie beim PN2222A. Das Original 2N2907A steckt im Metallgehäuse TO-18.",
+    "PNP complement of the 2N2222, shown as the plastic PN2907A in TO-92: VCEO −60 V, IC −600 mA, 625 mW, hFE 100–300 at −150 mA, VCE(sat) at most −0.4 V at −150 mA, fT ≥ 200 MHz. Pinout E-B-C like the PN2222A. The original 2N2907A comes in the TO-18 metal can."],
+ u:["High-Side-Schalter für Relais und Lampen bis einige hundert mA, Gegentakt-Treiber mit 2N2222","High-side switches for relays and lamps up to a few hundred mA, push-pull drivers with the 2N2222"],
  f:{1:"Emitter§Emitter",2:"Basis§Base",3:"Kollektor§Collector"}},
 {id:"SS8050",v:{n:"onsemi SS8050 (SS8050/D Rev. 2)",q:"https://www.onsemi.com/download/data-sheet/pdf/ss8050-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"npn",
  p:"E|B|C",
@@ -2510,6 +2526,14 @@ const CHIPS = [
  d:["Zwei NPN-Transistoren in Darlington-Schaltung im TO-220 mit eingebauten Basis-Emitter-Widerständen (≈ 8 kΩ und ≈ 120 Ω) und einer Diode von Emitter nach Kollektor: VCEO 60 V, IC 5 A (8 A Spitze), 65 W mit Kühlkörper, hFE mindestens 1000 (typ. 2500 bei 4 A). Durch die zwei Basis-Emitter-Strecken braucht die Basis etwa 1,4 V, gesättigt bleiben 1 bis 2 V an Kollektor-Emitter (max. 2 V bei 3 A). Kühlfahne = Kollektor. Gegenstück pnp: TIP125; TIP121/TIP122 für 80/100 V.",
     "Two NPN transistors in a Darlington pair in TO-220 with built-in base-emitter resistors (≈ 8 kΩ and ≈ 120 Ω) and a diode from emitter to collector: VCEO 60 V, IC 5 A (8 A peak), 65 W with heat sink, hFE at least 1000 (typ. 2500 at 4 A). With two base-emitter junctions the base needs about 1.4 V, and 1 to 2 V remain across collector-emitter when saturated (max. 2 V at 3 A). Tab = collector. PNP complement: TIP125; TIP121/TIP122 for 80/100 V."],
  u:["Motoren, Magnetventile, Relais und LED-Streifen direkt am Mikrocontroller-Pin schalten (wenige mA Basisstrom); heute oft durch Logic-Level-MOSFETs ersetzt.","Switching motors, solenoids, relays and LED strips directly from a microcontroller pin (a few mA of base current); today often replaced by logic-level MOSFETs."],
+ f:{1:"Basis§Base",2:"Kollektor (auch Kühlfahne)§Collector (also the tab)",3:"Emitter§Emitter"}},
+{id:"TIP125",v:{n:"onsemi TIP120, TIP121, TIP122 (NPN); TIP125, TIP126, TIP127 (PNP) (TIP120/D Rev. 10)",q:"https://www.onsemi.com/download/data-sheet/pdf/tip120-d.pdf",d:"2026-12-04"},s:"mod",c:"bjt",pk:"TO-220",sym:"pnp",
+ p:"B|C|E",tab:"C",
+ tr:{hfe:1000,vbe:1.4,vsat:1,ic:5,vce:60,pd:65},   // Beträge wie TIP120 (gemeinsames Datenblatt): hFE min 1000; VCE(sat) max 2 V @3 A; IC 5 A; PD 65 W @TC=25 °C
+ t:["PNP-Darlington-Transistor −60 V, −5 A","PNP Darlington transistor −60 V, −5 A"],
+ d:["PNP-Gegenstück zum TIP120 im TO-220, gleiches Datenblatt: Darlington mit eingebauten Basis-Emitter-Widerständen, VCEO −60 V, IC −5 A (−8 A Spitze), 65 W mit Kühlkörper, hFE mindestens 1000, VCE(sat) höchstens −2 V bei −3 A. Kühlfahne = Kollektor. TIP126/TIP127 für −80/−100 V.",
+    "PNP complement of the TIP120 in TO-220, same data sheet: Darlington with built-in base-emitter resistors, VCEO −60 V, IC −5 A (−8 A peak), 65 W with heat sink, hFE at least 1000, VCE(sat) at most −2 V at −3 A. Tab = collector. TIP126/TIP127 for −80/−100 V."],
+ u:["High-Side-Schalter für Motoren und Lampen, komplementäre Endstufen mit TIP120","High-side switches for motors and lamps, complementary output stages with the TIP120"],
  f:{1:"Basis§Base",2:"Kollektor (auch Kühlfahne)§Collector (also the tab)",3:"Emitter§Emitter"}},
 {id:"2N3055",v:{n:"onsemi 2N3055/MJ2955 (2N3055/D Rev. 7)",q:"https://www.onsemi.com/pdf/datasheet/2n3055-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-3",sym:"npn",
  p:"B|E",tab:"C",
@@ -3761,9 +3785,10 @@ const FAM={"1N4007":{"h":[["Typ","Type"],["U_RRM (Sperrspannung)","V_RRM (revers
 "LM4040":{"h":[["Typ","Type"],["U_R","V_R"]],"r":[["LM4040-2.0",["2,0 V","2.0 V"]],["LM4040-2.5",["2,5 V","2.5 V"]],["LM4040-3.0",["3,0 V","3.0 V"]],["LM4040-4.1",["4,1 V","4.1 V"]],["LM4040-5.0",["5,0 V","5.0 V"]],["LM4040-8.2",["8,2 V","8.2 V"]],["LM4040-10.0",["10,0 V","10.0 V"]]],"n":["Genaue Werte: 2,048 / 2,500 / 3,000 / 4,096 / 5,000 / 8,192 / 10,000 V.","Exact values: 2.048 / 2.500 / 3.000 / 4.096 / 5.000 / 8.192 / 10.000 V."]},
 "LM385-2.5":{"h":[["Typ","Type"],["U_R","V_R"]],"r":[["LM385-1.2",["1,235 V","1.235 V"]],["LM385-2.5",["2,5 V","2.5 V"]],["LM385 (ADJ)",["1,24 … 5,3 V","1.24 … 5.3 V"]]]},
 "LM336-2.5":{"h":[["Typ","Type"],["U_R","V_R"]],"r":[["LM336-2.5",["2,49 V","2.49 V"]],["LM336-5.0",["4,9 V","4.9 V"]]]},
-"BC547":{"h":[["NPN","NPN"],["U_CEO","V_CEO"],["PNP-Gegenstück","PNP complement"]],"r":[["BC546","65 V","BC556"],["BC547","45 V","BC557"],["BC548","30 V","BC558"]],"n":["Stromverstärkungsgruppen (Endbuchstabe): A = 110–220, B = 200–450, C = 420–800.","Gain groups (suffix letter): A = 110–220, B = 200–450, C = 420–800."]},
+"BC547":{"h":[["NPN","NPN"],["U_CEO","V_CEO"],["PNP-Gegenstück","PNP complement"]],"r":[["BC546","65 V","BC556"],["BC547","45 V","BC557"],["BC548","30 V","BC558"]],"n":["Stromverstärkungsgruppen (Endbuchstabe) bei 2 mA: BC547 A = 110–220, B = 200–450, C = 420–800; BC557 A = 120–220, B = 180–460, C = 420–800.","Gain groups (suffix letter) at 2 mA: BC547 A = 110–220, B = 200–450, C = 420–800; BC557 A = 120–220, B = 180–460, C = 420–800."]},
 "BD139":{"h":[["NPN","NPN"],["U_CEO","V_CEO"],["PNP-Gegenstück","PNP complement"]],"r":[["BD135","45 V","BD136"],["BD137","60 V","BD138"],["BD139","80 V","BD140"]],"n":["1,5 A, TO-126.","1.5 A, TO-126."]},
 "TIP120":{"h":[["NPN-Darlington","NPN Darlington"],["U_CEO","V_CEO"],["PNP-Gegenstück","PNP complement"]],"r":[["TIP120","60 V","TIP125"],["TIP121","80 V","TIP126"],["TIP122","100 V","TIP127"]],"n":["5 A, TO-220.","5 A, TO-220."]}};
 
 // Gegenstück NPN↔PNP bzw. N↔P-Kanal: [Typ, 0 = Komplementärtyp laut Datenblatt | 1 = gängige Paarung]; Link, wenn der Typ im Atlas steht
-const PAIR={"BC547":["BC557",0],"2N3904":["2N3906",0],"2N3906":["2N3904",0],"2N2222":["2N2907",1],"SS8050":["SS8550",0],"SS8550":["SS8050",0],"FMMT617":["FMMT717",0],"FMMT717":["FMMT617",0],"FZT458":["FZT558",0],"FZT558":["FZT458",0],"BD139":["BD140",0],"BD140":["BD139",0],"TIP120":["TIP125",0],"2N3055":["MJ2955",0],"MJ2955":["2N3055",0],"2N7000":["BS250",1],"2N7002":["BSS84",1],"BSS84":["2N7002",1],"AO3400A":["AO3401",1],"AO3401":["AO3400A",1],"IRLML2502":["IRLML6401",1],"IRLML6401":["IRLML2502",1],"AO4410":["AO4407A",1],"AO4407A":["AO4410",1],"IRLZ44N":["IRF4905",1],"IRF4905":["IRLZ44N",1],"IRF510":["IRF9510",1]};
+const PAIR={"BC547":["BC557",0],"2N3904":["2N3906",0],"2N3906":["2N3904",0],"2N2222":["2N2907",1],"SS8050":["SS8550",0],"SS8550":["SS8050",0],"FMMT617":["FMMT717",0],"FMMT717":["FMMT617",0],"FZT458":["FZT558",0],"FZT558":["FZT458",0],"BD139":["BD140",0],"BD140":["BD139",0],"TIP120":["TIP125",0],"TIP125":["TIP120",0],"BC557":["BC547",0],"2N2907":["2N2222",1],"2N3055":["MJ2955",0],"MJ2955":["2N3055",0],"2N7000":["BS250",1],"2N7002":["BSS84",1],"BSS84":["2N7002",1],"AO3400A":["AO3401",1],"AO3401":["AO3400A",1],"IRLML2502":["IRLML6401",1],"IRLML6401":["IRLML2502",1],"AO4410":["AO4407A",1],"AO4407A":["AO4410",1],"IRLZ44N":["IRF4905",1],"IRF4905":["IRLZ44N",1],"IRF510":["IRF9510",1]};
+FAM.BC557=FAM.BC547;FAM.TIP125=FAM.TIP120;FAM.BD140=FAM.BD139;

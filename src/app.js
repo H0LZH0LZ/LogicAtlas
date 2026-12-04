@@ -38,20 +38,22 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
  $("nav").addEventListener("click",navTog,true);$("nav").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("navc"))navTog(e)},true);
  $("links-h").parentNode.insertAdjacentHTML("afterend",secH)}
 
-// Schaltzeichen für die Rechner: deutsch nach DIN EN 60617, englisch nach IEEE 315 (ANSI); Anschlüsse links und rechts mit Beschriftung
-function symSVG(k,la="",lb=""){const L='<line class="sy" x1="30" y1="24" x2="X1" y2="24"/><line class="sy" x1="X2" y1="24" x2="130" y2="24"/>',ln=(a,b)=>L.replace("X1",a).replace("X2",b);
- const zz=x=>{let d=`M60,24`;for(let i=0;i<6;i++)d+=` L${63.33+i*6.67},${i%2?31:17}`;return d+" L100,24"};
+// Schaltzeichen für die Rechner im Maßstab und mit den Klassen der Bauteil-Schaltbilder (Strichstärke, Schrift, Norm-Unterschrift):
+// deutsch nach DIN EN 60617, englisch nach IEEE 315 (ANSI); Anschlüsse links und rechts, Beschriftung darüber
+function symSVG(k,la="",lb=""){const y=30,ln=(a,b)=>`<line class="w" x1="10" y1="${y}" x2="${a}" y2="${y}"/><line class="w" x1="${b}" y1="${y}" x2="190" y2="${y}"/>`;
  const both=(de,en)=>de===en?de:`<g data-l="de">${de}</g><g data-l="en">${en}</g>`;
+ const zz=()=>{let d=`M74,${y}`;for(let i=0;i<6;i++)d+=` L${78.33+i*8.67},${y+(i%2?9:-9)}`;return d+` L126,${y}`};
+ const plate=x=>`<line class="w" style="stroke-width:2.6" x1="${x}" y1="${y-14}" x2="${x}" y2="${y+14}"/>`,curv=x=>`<path class="w" style="stroke-width:2.6" d="M${x+5},${y-14} Q${x-3},${y} ${x+5},${y+14}"/>`;
  let b="";
- if(k==="res")b=ln(60,100)+both(`<rect class="sy" x="60" y="17" width="40" height="14"/>`,`<path class="sy" d="${zz()}"/>`);
- else if(k==="cap")b=ln(76,84)+both(`<line class="sy w3" x1="76" y1="10" x2="76" y2="38"/><line class="sy w3" x1="84" y1="10" x2="84" y2="38"/>`,`<line class="sy w3" x1="76" y1="10" x2="76" y2="38"/><path class="sy w3" d="M89,10 Q81,24 89,38"/>`);   // IEEE 315: gebogene Platte = Außenbelag
- else if(k==="elko")b=both(ln(72,88)+`<rect class="sy" x="72" y="10" width="5" height="28"/><rect class="syf" x="83" y="10" width="5" height="28"/>`,
-   ln(76,84)+`<line class="sy w3" x1="76" y1="10" x2="76" y2="38"/><path class="sy w3" d="M89,10 Q81,24 89,38"/>`)+`<text class="syt" x="66" y="14" text-anchor="middle">+</text>`;
- else if(k==="ind"){let d="M60,24";for(let i=0;i<4;i++)d+=` a5,5 0 0 1 10,0`;b=ln(60,100)+`<path class="sy" d="${d}"/>`}
- else if(k==="led")b=ln(70,90)+`<path class="sy" d="M70,12 L90,24 L70,36 Z"/><line class="sy w3" x1="90" y1="11" x2="90" y2="37"/>`+
-   [0,8].map(o=>`<line class="sy" x1="${82+o}" y1="9" x2="${90+o}" y2="1"/><path class="syf" d="M${92+o},-1 l-6,2 l4,4 Z"/>`).join("");
- const t=(x,s,a)=>s?`<text class="syl" x="${x}" y="16" text-anchor="${a}">${s}</text>`:"";
- return `<div class="sym"><svg viewBox="24 -6 112 50" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(30,la,"start")}${t(130,lb,"end")}</svg><span>${two("DIN EN 60617","IEEE 315")}</span></div>`}
+ if(k==="res")b=ln(74,126)+both(`<rect class="gate" x="74" y="${y-11}" width="52" height="22"/>`,`<path class="w" d="${zz()}"/>`);
+ else if(k==="cap")b=ln(96,104)+plate(96)+both(plate(104),curv(104));
+ else if(k==="elko")b=both(ln(92,108)+`<rect class="gate" x="92" y="${y-14}" width="5" height="28"/><rect class="arr" x="103" y="${y-14}" width="5" height="28"/>`,ln(96,104)+plate(96)+curv(104))+`<text class="trn" x="86" y="${y-14}" text-anchor="middle">+</text>`;
+ else if(k==="ind"){let d=`M76,${y}`;for(let i=0;i<4;i++)d+=` a6,6 0 0 1 12,0`;b=ln(76,124)+`<path class="w" d="${d}"/>`}
+ else if(k==="led")b=ln(89,111)+`<path class="gate" d="M89,${y-11} L111,${y} L89,${y+11} Z"/><line class="w" style="stroke-width:1.8" x1="111" y1="${y-12}" x2="111" y2="${y+12}"/>`+
+   [0,9].map(o=>`<line class="w" x1="${103+o}" y1="${y-14}" x2="${110+o}" y2="${y-21}"/><path class="arr" d="M${113+o},${y-24} l-6,2 l4,4 Z"/>`).join("");
+ const t=(x,s,a)=>s?`<text class="trn" x="${x}" y="${y-8}" text-anchor="${a}">${s}</text>`:"";
+ return `<div class="sym"><svg class="chipsvg" viewBox="0 0 200 64" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(10,la,"start")}${t(190,lb,"end")}`+
+  `<text class="trk" x="100" y="${y+34}" text-anchor="middle"><tspan data-l="de">DIN EN 60617</tspan><tspan data-l="en">IEEE 315</tspan></text></svg></div>`}
 function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.hd||c.c==="mcu";   // Boards/Mikrocontroller: Funktionskästchen
  // zwei Spalten wie am Gehäuse: links Pin 1 … n/2, rechts Pin n … n/2+1 (auf schmalen Bildschirmen untereinander)
  const half=n/2,side=(list,de,en)=>`<table class="pins"><caption>${two(de,en)}</caption><tr><th class="n">Pin</th><th>Name</th>${two("Funktion","Function","th")}</tr>`
@@ -80,7 +82,7 @@ function pairHTML(c){const P=typeof PAIR!=="undefined"&&PAIR[c.id];if(!P)return 
 function famHTML(c){const F=typeof FAM!=="undefined"&&FAM[c.id];if(!F)return "";const cell=(x,t="td")=>Array.isArray(x)?two(x[0],x[1],t):`<${t}>${esc(x)}</${t}>`;
  const sub=x=>esc(x).replace(/_([A-Za-z]+)/,"<sub>$1</sub>"),th=h=>`<th data-l="de">${sub(h[0])}</th><th data-l="en">${sub(h[1])}</th>`;
  return `<details class="fam"><summary>${two("Baureihe","Series")}</summary><div class="tw"><table class="pins fam-t"><tr>${F.h.map(th).join("")}</tr>`+
-  F.r.map(r=>`<tr${r[0]===c.id?' class="cur"':""}>${r.map(x=>typeof x==="string"&&x!==c.id&&CHIPS.some(y=>y.id===x)?`<td>${chipLink(x)}</td>`:cell(x)).join("")}</tr>`).join("")+`</table>${F.n?two(F.n[0],F.n[1],"p","small"):""}</div></details>`}
+  F.r.map(r=>`<tr${r.includes(c.id)?' class="cur"':""}>${r.map(x=>typeof x==="string"&&x!==c.id&&CHIPS.some(y=>y.id===x)?`<td>${chipLink(x)}</td>`:cell(x)).join("")}</tr>`).join("")+`</table>${F.n?two(F.n[0],F.n[1],"p","small"):""}</div></details>`}
 
 // Schaltbilder einsetzen
 document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);

@@ -306,7 +306,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .pn.pfp,.chipsvg .lgt.pfp{fill:var(--pf-pwr)}.chipsvg .pn.pfa,.chipsvg .lgt.pfa{fill:var(--pf-ana)}.chipsvg .pn.pfc,.chipsvg .lgt.pfc{fill:var(--pf-com)}.chipsvg .pn.pfr,.chipsvg .lgt.pfr{fill:var(--pf-ctl)}
 .chipsvg .lgt{font:400 8px var(--sans);fill:var(--fg)}
 .chipsvg .band{fill:var(--fg)}
-.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .rgbi{stroke:var(--mute);stroke-width:2.2;opacity:.75}.chipsvg .rgbc{fill:var(--mute);opacity:.75}.chipsvg .rgbw{fill:none;stroke:var(--mute);stroke-width:.7}.chipsvg .rvb{fill:var(--rbody)}.chipsvg .rve{fill:none;stroke:var(--fg);stroke-width:6;opacity:.55}.chipsvg .segoff{fill:var(--segoff)!important}.chipsvg .segl{font:700 3.2px var(--mono);fill:#1a1a1a;pointer-events:none}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
+.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potkn{fill:#2b2b2b;stroke:var(--mute);stroke-width:1.2}.chipsvg .potpt{stroke:#f4f4f4;stroke-width:4;stroke-linecap:round}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .rgbi{stroke:var(--mute);stroke-width:2.2;opacity:.75}.chipsvg .rgbc{fill:var(--mute);opacity:.75}.chipsvg .rgbw{fill:none;stroke:var(--mute);stroke-width:.7}.chipsvg .term{fill:var(--card);stroke:var(--fg);stroke-width:1.6}.chipsvg .rvb{fill:var(--rbody)}.chipsvg .rve{fill:none;stroke:var(--fg);stroke-width:6;opacity:.55}.chipsvg .segoff{fill:var(--segoff)!important}.chipsvg .segl{font:700 3.2px var(--mono);fill:#1a1a1a;pointer-events:none}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
 .chipsvg .pkt{font:600 11px var(--sans);fill:var(--card)}.chipsvg .pkd{fill:var(--card)}
 .chipsvg .leg{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .chipsvg.live .leg.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
@@ -4714,11 +4714,17 @@ function drawPot(chip,opt={}){
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,kn=chip.knob;
   [85,110,135].forEach((x,i)=>{el("line",{x1:x,y1:130,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
     el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
-  if(kn==="shaft"){el("rect",{x:98,y:12,width:24,height:52,rx:2,class:"potsh"},g);for(let y=18;y<60;y+=6)el("line",{x1:100,y1:y,x2:120,y2:y,class:"pke"},g);
-    el("rect",{x:92,y:56,width:36,height:12,class:"potsh"},g);el("rect",{x:62,y:66,width:96,height:72,rx:3,class:"pkb"},g)}
-  else if(kn==="slot"){el("rect",{x:68,y:58,width:84,height:80,rx:4,class:"potb"},g);el("circle",{cx:110,cy:98,r:26,class:"potr"},g);
-    el("line",{x1:96,y1:112,x2:124,y2:84,class:"potsl"},g)}
-  else{el("rect",{x:60,y:48,width:100,height:90,rx:3,class:"potb"},g);el("circle",{cx:76,cy:64,r:10,class:"potsc"},g);el("line",{x1:69,y1:64,x2:83,y2:64,class:"potsl"},g)}
+  // Drehknopf (Achse von vorn mit Strich, Schlitz bzw. Spindelschraube) als Gruppe .potk mit Mittelpunkt; .potind dreht die Simulation mit,
+  // Ziehen im Kreis um den Mittelpunkt verstellt die Stellung (SIM.paint)
+  let kx,ky,kr;
+  if(kn==="shaft"){el("rect",{x:60,y:40,width:100,height:92,rx:3,class:"pkb"},g);[kx,ky,kr]=[110,84,32];el("circle",{cx:kx,cy:ky,r:kr+5,class:"potsh"},g)}
+  else if(kn==="slot"){el("rect",{x:68,y:58,width:84,height:74,rx:4,class:"potb"},g);[kx,ky,kr]=[110,95,26]}
+  else{el("rect",{x:60,y:48,width:100,height:84,rx:3,class:"potb"},g);[kx,ky,kr]=[78,68,14]}
+  const gk=el("g",{class:"potk","data-cx":kx,"data-cy":ky,"data-range":kn==="shaft"?280:kn==="slot"?260:9000},g);
+  el("circle",{cx:kx,cy:ky,r:kr,class:kn==="multi"?"potsc":kn==="slot"?"potr":"potkn"},gk);
+  if(kn==="shaft")for(let a=0;a<360;a+=20)el("line",{x1:kx+Math.cos(a*Math.PI/180)*(kr-4),y1:ky+Math.sin(a*Math.PI/180)*(kr-4),x2:kx+Math.cos(a*Math.PI/180)*kr,y2:ky+Math.sin(a*Math.PI/180)*kr,class:"pke"},gk);
+  const ind=el("g",{class:"potind"},gk);
+  if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else el("line",{x1:kx,y1:ky-kr+4,x2:kx,y2:ky+kr-4,class:"potsl"},ind);
   const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
   el("rect",{x:cx-9,y:cy-44,width:18,height:88,class:"gate","data-l":"de"},g);
@@ -4747,8 +4753,9 @@ function drawVar(chip,opt={}){
   const cx=330,cy=64,h2=28,yb=118,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   el("rect",{x:cx-9,y:cy-h2,width:18,height:2*h2,class:"gate","data-l":"de"},g);
   {let d=`M${cx},${cy-h2}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-h2+2*h2*(j+.5)/6}`;d+=` L${cx},${cy+h2}`;el("path",{d,class:"w","data-l":"en"},g)}
-  W2([[cx,cy-h2],[cx,10]],1);W2([[cx,cy+h2],[cx,yb]],2);
-  bi(g,"1 Anschluss A (U)§1 Terminal A (U)",{x:cx+8,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
+  W2([[cx,cy-h2],[cx,16]],1);W2([[cx,cy+h2],[cx,yb]],2);el("circle",{cx,cy:12,r:4,class:"term"},g);   // Anschlussklemme der Versorgung U
+  el("text",{x:cx-10,y:16,"text-anchor":"end",class:"trn vU"},g);
+  bi(g,"1 Anschluss A§1 Terminal A",{x:cx+10,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
   sch.dot(g,cx,yb);el("text",{x:cx+12,y:yb+12,class:"ep vub",style:"font-size:9px"},g);
   if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-46,x2:cx-30+dx,y2:cy-16,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-11} l-11,-2 l6,-8 z`,class:"arr"},g)})}
   else{el("path",{d:`M${cx-38},${cy+26} H${cx-26} L${cx+26},${cy-26}`,class:"w"},g);
@@ -6470,6 +6477,7 @@ function makeSim(svg,chip,n,d){
     lv[p]=lv[p]?0:1;run()});
   // für den globalen Takt: Takteingänge (Präfix ">" im Block oder typische Taktnamen) von außen setzen
   svg._clk=clockPins(chip,d);svg._set=(p,v)=>{if(lv[p]===v)return;lv[p]=v;run()};
+  svg._setAn=(k,v)=>{if(!(k in A))return;const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,v));run()};svg._val=val;   // Analogwert von außen setzen (z. B. Drehknopf)
   run()}
 function clockPins(chip,d){const nm=pinNames(chip),mt=pinMatcher(nm),ps=new Set();
   (chip.e||[]).forEach(([,ins])=>ins.filter(x=>/^!?>/.test(x)).forEach(x=>mt(x).forEach(p=>ps.add(p))));
@@ -6504,7 +6512,15 @@ def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung
 def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,rb=(1-a)*I.RT,rp=ra>0?ra*I.RL/(ra+I.RL):0,u2=I.U*rp/(rb+rp||1e-9),i=I.U/(rb+rp||1e-9);
   return {CCW:0,CW:I.U,UW:u2,"@w":u2,P:Math.min(I.U*i*1000,1e4)}},
-  paint:(svg,val)=>{const a=svg.querySelector(".potw");if(a)a.setAttribute("transform",`translate(0 ${(-(val.W-50)/100*a.dataset.span).toFixed(1)})`)}});
+  paint:(svg,val)=>{const a=svg.querySelector(".potw");if(a)a.setAttribute("transform",`translate(0 ${(-(val.W-50)/100*a.dataset.span).toFixed(1)})`);
+    // Drehknopf: Stellung 0–100 % über den Drehbereich (Poti 280°, Trimmer 260°, Spindel 25 Umdrehungen); im Kreis ziehen verstellt
+    const k=svg.querySelector(".potk");if(!k)return;const cx=+k.dataset.cx,cy=+k.dataset.cy,rg=+k.dataset.range,ang=rg>360?val.W/100*rg:-rg/2+val.W/100*rg;
+    k.querySelector(".potind").setAttribute("transform",`rotate(${ang.toFixed(1)} ${cx} ${cy})`);
+    if(!k._init){k._init=1;k.style.cursor="grab";k.style.touchAction="none";let last=null;
+      const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return Math.atan2(p.y-cy,p.x-cx)*180/Math.PI};
+      k.addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();k.setPointerCapture(e.pointerId);last=at(e)});
+      k.addEventListener("pointermove",e=>{if(last==null)return;const a=at(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;svg._setAn("W",svg._val.W+d/rg*100)});
+      ["pointerup","pointercancel"].forEach(t=>k.addEventListener(t,()=>last=null));k.addEventListener("click",e=>e.stopPropagation())}}});
 
 // Temperatur- und Lichtabhängige Widerstände im Spannungsteiler: U – Sensor (A–B) – B – Festwiderstand RV – Masse, U_B = U · RV/(R + RV)
 // NTC (Vishay NTCLE100E3103): R = R25 · exp(B · (1/T − 1/298,15 K)), B25/85 = 3977 K
@@ -6532,7 +6548,7 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
      const cols=[...dg,e===-1?10:e===-2?11:e,1];svg.querySelectorAll(".rvr").forEach(r=>r.style.fill=`var(--rc${cols[+r.dataset.r]})`);
      const l=document.documentElement.lang==="en"?"en":"de",d=x=>l==="de"?x.replace(".",","):x,t=svg.querySelector(".rvv"),u=svg.querySelector(".vub");
      if(t)t.textContent=d(v>=1e6?+(v/1e6).toPrecision(3)+"MΩ":v>=1e3?+(v/1e3).toPrecision(3)+"kΩ":+v.toPrecision(3)+"Ω");
-     if(u)u.textContent="UB = "+d((out.UB||0).toFixed(2))+"V"}})}
+     if(u)u.textContent="UB = "+d((out.UB||0).toFixed(2))+"V";const uu=svg.querySelector(".vU");if(uu)uu.textContent="+"+d(val.U.toFixed(1))+"V"}})}
 
 // Kennlinien durch Abtasten der Simulation: x = Eingang (an), y = Ausgang; übrige Regler wie eingestellt. Regler: U_aus(U_ein) mit Dropout,
 // Referenzen: Ausgangs- bzw. Kathodenspannung über der Speisespannung, Potis/Trimmer: Schleiferspannung über der Stellung (mit Last, gestrichelt ohne Last)
@@ -7307,7 +7323,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="d5c3b73968aa",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="ebcb75c3b800",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

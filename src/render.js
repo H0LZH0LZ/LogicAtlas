@@ -498,11 +498,17 @@ function drawPot(chip,opt={}){
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,kn=chip.knob;
   [85,110,135].forEach((x,i)=>{el("line",{x1:x,y1:130,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
     el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
-  if(kn==="shaft"){el("rect",{x:98,y:12,width:24,height:52,rx:2,class:"potsh"},g);for(let y=18;y<60;y+=6)el("line",{x1:100,y1:y,x2:120,y2:y,class:"pke"},g);
-    el("rect",{x:92,y:56,width:36,height:12,class:"potsh"},g);el("rect",{x:62,y:66,width:96,height:72,rx:3,class:"pkb"},g)}
-  else if(kn==="slot"){el("rect",{x:68,y:58,width:84,height:80,rx:4,class:"potb"},g);el("circle",{cx:110,cy:98,r:26,class:"potr"},g);
-    el("line",{x1:96,y1:112,x2:124,y2:84,class:"potsl"},g)}
-  else{el("rect",{x:60,y:48,width:100,height:90,rx:3,class:"potb"},g);el("circle",{cx:76,cy:64,r:10,class:"potsc"},g);el("line",{x1:69,y1:64,x2:83,y2:64,class:"potsl"},g)}
+  // Drehknopf (Achse von vorn mit Strich, Schlitz bzw. Spindelschraube) als Gruppe .potk mit Mittelpunkt; .potind dreht die Simulation mit,
+  // Ziehen im Kreis um den Mittelpunkt verstellt die Stellung (SIM.paint)
+  let kx,ky,kr;
+  if(kn==="shaft"){el("rect",{x:60,y:40,width:100,height:92,rx:3,class:"pkb"},g);[kx,ky,kr]=[110,84,32];el("circle",{cx:kx,cy:ky,r:kr+5,class:"potsh"},g)}
+  else if(kn==="slot"){el("rect",{x:68,y:58,width:84,height:74,rx:4,class:"potb"},g);[kx,ky,kr]=[110,95,26]}
+  else{el("rect",{x:60,y:48,width:100,height:84,rx:3,class:"potb"},g);[kx,ky,kr]=[78,68,14]}
+  const gk=el("g",{class:"potk","data-cx":kx,"data-cy":ky,"data-range":kn==="shaft"?280:kn==="slot"?260:9000},g);
+  el("circle",{cx:kx,cy:ky,r:kr,class:kn==="multi"?"potsc":kn==="slot"?"potr":"potkn"},gk);
+  if(kn==="shaft")for(let a=0;a<360;a+=20)el("line",{x1:kx+Math.cos(a*Math.PI/180)*(kr-4),y1:ky+Math.sin(a*Math.PI/180)*(kr-4),x2:kx+Math.cos(a*Math.PI/180)*kr,y2:ky+Math.sin(a*Math.PI/180)*kr,class:"pke"},gk);
+  const ind=el("g",{class:"potind"},gk);
+  if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else el("line",{x1:kx,y1:ky-kr+4,x2:kx,y2:ky+kr-4,class:"potsl"},ind);
   const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
   el("rect",{x:cx-9,y:cy-44,width:18,height:88,class:"gate","data-l":"de"},g);
@@ -531,8 +537,9 @@ function drawVar(chip,opt={}){
   const cx=330,cy=64,h2=28,yb=118,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   el("rect",{x:cx-9,y:cy-h2,width:18,height:2*h2,class:"gate","data-l":"de"},g);
   {let d=`M${cx},${cy-h2}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${cy-h2+2*h2*(j+.5)/6}`;d+=` L${cx},${cy+h2}`;el("path",{d,class:"w","data-l":"en"},g)}
-  W2([[cx,cy-h2],[cx,10]],1);W2([[cx,cy+h2],[cx,yb]],2);
-  bi(g,"1 Anschluss A (U)§1 Terminal A (U)",{x:cx+8,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
+  W2([[cx,cy-h2],[cx,16]],1);W2([[cx,cy+h2],[cx,yb]],2);el("circle",{cx,cy:12,r:4,class:"term"},g);   // Anschlussklemme der Versorgung U
+  el("text",{x:cx-10,y:16,"text-anchor":"end",class:"trn vU"},g);
+  bi(g,"1 Anschluss A§1 Terminal A",{x:cx+10,y:20,"text-anchor":"start",class:"trn"});bi(g,"2 Anschluss B§2 Terminal B",{x:cx+12,y:yb-6,"text-anchor":"start",class:"trn"});
   sch.dot(g,cx,yb);el("text",{x:cx+12,y:yb+12,class:"ep vub",style:"font-size:9px"},g);
   if(k==="ldr"){[[0,0],[16,0]].forEach(([dx])=>{el("line",{x1:cx-66+dx,y1:cy-46,x2:cx-30+dx,y2:cy-16,class:"w"},g);el("path",{d:`M${cx-24+dx},${cy-11} l-11,-2 l6,-8 z`,class:"arr"},g)})}
   else{el("path",{d:`M${cx-38},${cy+26} H${cx-26} L${cx+26},${cy-26}`,class:"w"},g);

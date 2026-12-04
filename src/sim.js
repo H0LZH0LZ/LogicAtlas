@@ -996,6 +996,7 @@ function makeSim(svg,chip,n,d){
     lv[p]=lv[p]?0:1;run()});
   // für den globalen Takt: Takteingänge (Präfix ">" im Block oder typische Taktnamen) von außen setzen
   svg._clk=clockPins(chip,d);svg._set=(p,v)=>{if(lv[p]===v)return;lv[p]=v;run()};
+  svg._setAn=(k,v)=>{if(!(k in A))return;const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,v));run()};svg._val=val;   // Analogwert von außen setzen (z. B. Drehknopf)
   run()}
 function clockPins(chip,d){const nm=pinNames(chip),mt=pinMatcher(nm),ps=new Set();
   (chip.e||[]).forEach(([,ins])=>ins.filter(x=>/^!?>/.test(x)).forEach(x=>mt(x).forEach(p=>ps.add(p))));
@@ -1030,7 +1031,15 @@ def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung
 def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,rb=(1-a)*I.RT,rp=ra>0?ra*I.RL/(ra+I.RL):0,u2=I.U*rp/(rb+rp||1e-9),i=I.U/(rb+rp||1e-9);
   return {CCW:0,CW:I.U,UW:u2,"@w":u2,P:Math.min(I.U*i*1000,1e4)}},
-  paint:(svg,val)=>{const a=svg.querySelector(".potw");if(a)a.setAttribute("transform",`translate(0 ${(-(val.W-50)/100*a.dataset.span).toFixed(1)})`)}});
+  paint:(svg,val)=>{const a=svg.querySelector(".potw");if(a)a.setAttribute("transform",`translate(0 ${(-(val.W-50)/100*a.dataset.span).toFixed(1)})`);
+    // Drehknopf: Stellung 0–100 % über den Drehbereich (Poti 280°, Trimmer 260°, Spindel 25 Umdrehungen); im Kreis ziehen verstellt
+    const k=svg.querySelector(".potk");if(!k)return;const cx=+k.dataset.cx,cy=+k.dataset.cy,rg=+k.dataset.range,ang=rg>360?val.W/100*rg:-rg/2+val.W/100*rg;
+    k.querySelector(".potind").setAttribute("transform",`rotate(${ang.toFixed(1)} ${cx} ${cy})`);
+    if(!k._init){k._init=1;k.style.cursor="grab";k.style.touchAction="none";let last=null;
+      const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return Math.atan2(p.y-cy,p.x-cx)*180/Math.PI};
+      k.addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();k.setPointerCapture(e.pointerId);last=at(e)});
+      k.addEventListener("pointermove",e=>{if(last==null)return;const a=at(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;svg._setAn("W",svg._val.W+d/rg*100)});
+      ["pointerup","pointercancel"].forEach(t=>k.addEventListener(t,()=>last=null));k.addEventListener("click",e=>e.stopPropagation())}}});
 
 // Temperatur- und Lichtabhängige Widerstände im Spannungsteiler: U – Sensor (A–B) – B – Festwiderstand RV – Masse, U_B = U · RV/(R + RV)
 // NTC (Vishay NTCLE100E3103): R = R25 · exp(B · (1/T − 1/298,15 K)), B25/85 = 3977 K
@@ -1058,7 +1067,7 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
      const cols=[...dg,e===-1?10:e===-2?11:e,1];svg.querySelectorAll(".rvr").forEach(r=>r.style.fill=`var(--rc${cols[+r.dataset.r]})`);
      const l=document.documentElement.lang==="en"?"en":"de",d=x=>l==="de"?x.replace(".",","):x,t=svg.querySelector(".rvv"),u=svg.querySelector(".vub");
      if(t)t.textContent=d(v>=1e6?+(v/1e6).toPrecision(3)+"MΩ":v>=1e3?+(v/1e3).toPrecision(3)+"kΩ":+v.toPrecision(3)+"Ω");
-     if(u)u.textContent="UB = "+d((out.UB||0).toFixed(2))+"V"}})}
+     if(u)u.textContent="UB = "+d((out.UB||0).toFixed(2))+"V";const uu=svg.querySelector(".vU");if(uu)uu.textContent="+"+d(val.U.toFixed(1))+"V"}})}
 
 // Kennlinien durch Abtasten der Simulation: x = Eingang (an), y = Ausgang; übrige Regler wie eingestellt. Regler: U_aus(U_ein) mit Dropout,
 // Referenzen: Ausgangs- bzw. Kathodenspannung über der Speisespannung, Potis/Trimmer: Schleiferspannung über der Stellung (mit Last, gestrichelt ohne Last)

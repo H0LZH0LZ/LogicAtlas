@@ -69,12 +69,18 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
  ${two(c.t[0],c.t[1],"p","ct")}<div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
- ${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
+ ${pairHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
+// Gegenstück (NPN↔PNP, N↔P-Kanal): Link, wenn das Bauteil im Atlas steht
+function chipLink(id){return CHIPS.some(x=>x.id===id)?`<a href="#c-${cid({id})}" class="clink" data-id="${esc(id)}">${esc(id)}</a>`:esc(id)}
+function pairHTML(c){const P=typeof PAIR!=="undefined"&&PAIR[c.id];if(!P)return "";const o=CHIPS.find(x=>x.id===P[0]),pol=c.sym,
+  kind={npn:["PNP","PNP"],pnp:["NPN","NPN"],nmos:["P-Kanal","P-channel"],pmos:["N-Kanal","N-channel"]}[pol]||["",""];
+ const lab=P[1]?two("Gegenstück (gängige Paarung):","Counterpart (common pairing):"):two("Komplementärtyp laut Datenblatt:","Complementary type per datasheet:");
+ return `<p class="use"><b>${lab}</b> ${chipLink(P[0])} (${two(kind[0],kind[1])})</p>`}
 // Baureihe: Tabelle der Geschwister (Spannungsstufen, Gegenstücke), Zeile des Bauteils hervorgehoben
 function famHTML(c){const F=typeof FAM!=="undefined"&&FAM[c.id];if(!F)return "";const cell=(x,t="td")=>Array.isArray(x)?two(x[0],x[1],t):`<${t}>${esc(x)}</${t}>`;
  const sub=x=>esc(x).replace(/_([A-Za-z]+)/,"<sub>$1</sub>"),th=h=>`<th data-l="de">${sub(h[0])}</th><th data-l="en">${sub(h[1])}</th>`;
  return `<details class="fam"><summary>${two("Baureihe","Series")}</summary><div class="tw"><table class="pins fam-t"><tr>${F.h.map(th).join("")}</tr>`+
-  F.r.map(r=>`<tr${r[0]===c.id?' class="cur"':""}>${r.map(x=>cell(x)).join("")}</tr>`).join("")+`</table>${F.n?two(F.n[0],F.n[1],"p","small"):""}</div></details>`}
+  F.r.map(r=>`<tr${r[0]===c.id?' class="cur"':""}>${r.map(x=>typeof x==="string"&&x!==c.id&&CHIPS.some(y=>y.id===x)?`<td>${chipLink(x)}</td>`:cell(x)).join("")}</tr>`).join("")+`</table>${F.n?two(F.n[0],F.n[1],"p","small"):""}</div></details>`}
 
 // Schaltbilder einsetzen
 document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);
@@ -542,3 +548,5 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    if(st){const go=()=>{const t=st.a&&document.getElementById(st.a.id);if(t){openFor(t);const se=scroller();se.scrollTop+=t.getBoundingClientRect().top-st.a.off}else scroller().scrollTop=st.y};
      go();requestAnimationFrame(go);setTimeout(go,300)}}catch(e){}
  setInterval(check,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});addEventListener("focus",check)}
+// Querverweise (Gegenstück, Baureihe) springen wie die Suche zum Bauteil
+document.addEventListener('click',e=>{const a=e.target.closest('a.clink');if(!a)return;e.preventDefault();goChip(CHIPS.find(c=>c.id===a.dataset.id))});

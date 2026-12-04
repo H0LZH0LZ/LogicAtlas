@@ -677,7 +677,7 @@ function drawDiode(chip,opt={}){
   else{const ia=names.findIndex(s=>/^A/.test(s)),ik=names.findIndex(s=>/^K/.test(s)),c=(x0+x1)/2;wl(x0,c-6*sc,ia+1);big(c,ia+1,ik+1);wl(c+6*sc,x1,ik+1);
     txt(ia,x0,y-8,"start");txt(ik,x1,y-8,"end");const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:c,y:y+74,"text-anchor":"middle",class:"trn"})}
   el("text",{x:(x0+x1)/2,y:y+46,"text-anchor":"middle",class:"trk"},g).textContent={diode:"DIODE",schottky:"SCHOTTKY",zener:"Z-DIODE"}[k]||"";
-  bi(g,"DIN EN 60617§IEEE 315",{x:(x0+x1)/2,y:y+60,"text-anchor":"middle",class:"trk",style:"font-weight:400"});
+  bi(g,"DIN EN 60617§IEEE 315",{x:(x0+x1)/2,y:y+60,"text-anchor":"middle",class:"trk"});
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 

@@ -9,6 +9,7 @@
 // b: Innenschaltung mit Logik-/Blockschaltbild des Datenblatts abgeglichen {d: Datum, s: "draw" (eigene Zeichnung DRAW[id]) | "block" (Blockdarstellung stimmt)}
 // FAM (am Dateiende): Baureihe je Bauteil, einklappbare Tabelle unter der Beschreibung {h: Spaltenköpfe, r: Zeilen, n: Hinweis [de, en]};
 //    Zelle = Text oder [de, en]; die Zeile des Bauteils selbst wird hervorgehoben
+// PAIR (am Dateiende): Gegenstück NPN↔PNP / N↔P-Kanal, Zeile unter „Einsatz“
 // v: Prüfvermerk {n: Datenblatt (Hersteller, Typ, Dokumentnummer), q: URL, d: Datum JJJJ-MM-TT} – nur nach Abgleich aller Pins mit dem Datenblatt
 const SERIES = [
  {id:"ttl", n:1, de:"7400er-Logik (TTL/CMOS)", en:"7400-series logic (TTL/CMOS)",
@@ -3763,3 +3764,6 @@ const FAM={"1N4007":{"h":[["Typ","Type"],["U_RRM (Sperrspannung)","V_RRM (revers
 "BC547":{"h":[["NPN","NPN"],["U_CEO","V_CEO"],["PNP-Gegenstück","PNP complement"]],"r":[["BC546","65 V","BC556"],["BC547","45 V","BC557"],["BC548","30 V","BC558"]],"n":["Stromverstärkungsgruppen (Endbuchstabe): A = 110–220, B = 200–450, C = 420–800.","Gain groups (suffix letter): A = 110–220, B = 200–450, C = 420–800."]},
 "BD139":{"h":[["NPN","NPN"],["U_CEO","V_CEO"],["PNP-Gegenstück","PNP complement"]],"r":[["BD135","45 V","BD136"],["BD137","60 V","BD138"],["BD139","80 V","BD140"]],"n":["1,5 A, TO-126.","1.5 A, TO-126."]},
 "TIP120":{"h":[["NPN-Darlington","NPN Darlington"],["U_CEO","V_CEO"],["PNP-Gegenstück","PNP complement"]],"r":[["TIP120","60 V","TIP125"],["TIP121","80 V","TIP126"],["TIP122","100 V","TIP127"]],"n":["5 A, TO-220.","5 A, TO-220."]}};
+
+// Gegenstück NPN↔PNP bzw. N↔P-Kanal: [Typ, 0 = Komplementärtyp laut Datenblatt | 1 = gängige Paarung]; Link, wenn der Typ im Atlas steht
+const PAIR={"BC547":["BC557",0],"2N3904":["2N3906",0],"2N3906":["2N3904",0],"2N2222":["2N2907",1],"SS8050":["SS8550",0],"SS8550":["SS8050",0],"FMMT617":["FMMT717",0],"FMMT717":["FMMT617",0],"FZT458":["FZT558",0],"FZT558":["FZT458",0],"BD139":["BD140",0],"BD140":["BD139",0],"TIP120":["TIP125",0],"2N3055":["MJ2955",0],"MJ2955":["2N3055",0],"2N7000":["BS250",1],"2N7002":["BSS84",1],"BSS84":["2N7002",1],"AO3400A":["AO3401",1],"AO3401":["AO3400A",1],"IRLML2502":["IRLML6401",1],"IRLML6401":["IRLML2502",1],"AO4410":["AO4407A",1],"AO4407A":["AO4410",1],"IRLZ44N":["IRF4905",1],"IRF4905":["IRLZ44N",1],"IRF510":["IRF9510",1]};

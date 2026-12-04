@@ -229,7 +229,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const OPT={dig:[0,1,2,3,4,5,6,7,8,9],dig1:[1,2,3,4,5,6,7,8,9],mul:[0,1,2,3,4,5,6,7,8,9,10,11],tol:[1,2,3,4,5,6,7,8,10,11],tcr:[0,1,2,3,4,5,6,7,8]};
  const NAME={dig1:["1. Ziffer","1st digit"],dig2:["2. Ziffer","2nd digit"],dig3:["3. Ziffer","3rd digit"],mul:["Multiplikator","Multiplier"],tol:["Toleranz","Tolerance"],tcr:["Temp.-Koeff.","Temp. coeff."]};
  const LAY={3:["dig1","dig2","mul"],4:["dig1","dig2","mul","tol"],5:["dig1","dig2","dig3","mul","tol"],6:["dig1","dig2","dig3","mul","tol","tcr"]};
- const POS={3:[96,146,180],4:[96,146,180,356],5:[96,146,176,206,356],6:[96,146,176,206,342,372]};   // Ringmitten wie bei echten Widerständen: 1. Ring auf der linken Kappe, Wertringe dicht folgend; Toleranz (und TK) an der rechten Kappe
+ const POS=Object.fromEntries([3,4,5,6].map(n=>[n,ringF(n).map(f=>120+f*220)]));   // Ringmitten wie bei echten Widerständen: 1. Ring auf der linken Kappe, Wertringe dicht folgend; Toleranz (und TK) an der rechten Kappe
  const opts=k=>k==="dig1"?OPT.dig1:k.startsWith("dig")?OPT.dig:OPT[k];
  const fmtN=(v,l)=>(+v.toPrecision(4)).toString().replace(".",l==="de"?",":".");
  const UNITS=[[1e9,"GΩ"],[1e6,"MΩ"],[1e3,"kΩ"],[1,"Ω"]],unitOf=v=>UNITS.find(([d])=>v>=d)||UNITS[3];
@@ -250,12 +250,12 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const sel=R.querySelector("#rcSer"),svg=R.querySelector("svg"),chips=R.querySelector(".rc-chips"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val"),uni=R.querySelector(".rc-unit");
  const value=()=>{const d=LAY[n].filter(k=>k.startsWith("dig")).map(k=>C[st[k]][2]).join("");return +d*C[st.mul][3]};
  const tol=()=>n===3?20:C[st.tol][4];
- const BODY="M62,34 C62,26 70,22 80,22 L112,22 C122,22 124,34 134,34 L326,34 C336,34 338,22 348,22 L380,22 C390,22 398,26 398,34 L398,86 C398,94 390,98 380,98 L348,98 C338,98 336,86 326,86 L134,86 C124,86 122,98 112,98 L80,98 C70,98 62,94 62,86 Z";
+ const BODY=resBody(120,60,220);   // Körper in realen Proportionen (render.js), Ringe nach ringF
  function draw(){const L=LAY[n],xs=POS[n],cw=440/L.length,l=root.lang;
   // Widerstand mit Ringen; die Wertefelder darunter stehen in derselben Reihenfolge
   let h=`<defs><clipPath id="rcClip"><path d="${BODY}"/></clipPath><linearGradient id="rcShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>
-   <line class="rc-lead" x1="6" y1="60" x2="62" y2="60"/><line class="rc-lead" x1="398" y1="60" x2="454" y2="60"/><path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
-  L.forEach((k,i)=>h+=`<rect x="${xs[i]-9}" y="18" width="18" height="84" style="fill:var(--rc${st[k]})"/>`);
+   <line class="rc-lead" x1="6" y1="60" x2="120" y2="60"/><line class="rc-lead" x1="340" y1="60" x2="454" y2="60"/><path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
+  L.forEach((k,i)=>h+=`<rect x="${xs[i]-RING_W*110}" y="18" width="${RING_W*220}" height="84" style="fill:var(--rc${st[k]})"/>`);
   h+=`<path d="${BODY}" fill="url(#rcShade)"/></g><path class="rc-edge" d="${BODY}"/>`;
   L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<rect class="rc-hit" data-k="${k}" x="${x-10}" y="10" width="20" height="96"/>`});
   svg.innerHTML=h;
@@ -356,10 +356,10 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <text class="ld-t" x="142" y="150">${T("Kathode (−)","Cathode (−)")}</text><text class="ld-ts" x="142" y="162">${T("kurzes Bein,","short leg,")}</text><text class="ld-ts" x="142" y="174">${T("abgeflachter Rand","flat on the rim")}</text>`;
   // Schaltung: +U – Vorwiderstand – LED – Masse; der Vorwiderstand mit seinen Farbringen (4 Ringe ±5 %, bei drei Ziffern 5 Ringe ±1 %)
   const bands=v=>{const e=Math.floor(Math.log10(v)+1e-9),m3=Math.round(v/10**(e-2)),five=m3%10!==0,ds=five?String(m3).split("").map(Number):String(Math.round(m3/10)).split("").map(Number),
-    mul=e-(five?2:1),mc=mul>=0?mul:mul===-1?10:11,cs=[...ds,mc,five?1:10],xs=five?[76,85,94,103,120]:[78,88,98,118];return cs.map((c,i)=>[xs[i],c])};
+    mul=e-(five?2:1),mc=mul>=0?mul:mul===-1?10:11,cs=[...ds,mc,five?1:10],xs=ringF(five?5:4).map(f=>70+(f-RING_W/2)*60);return cs.map((c,i)=>[xs[i],c])};
   sch.innerHTML=tightU(`<line class="ld-w" x1="22" y1="40" x2="70" y2="40"/><line class="ld-w" x1="130" y1="40" x2="170" y2="40"/><line class="ld-w" x1="196" y1="40" x2="270" y2="40"/>
    <circle class="ld-term" cx="18" cy="40" r="4"/><text class="ld-t" x="18" y="24" text-anchor="middle">+${f(U,1,l)} V</text>
-   <rect class="ld-rb" x="70" y="31" width="60" height="18" rx="6"/>${bands(R).map(([x,c])=>`<rect x="${x}" y="31" width="5" height="18" style="fill:var(--rc${c})"/>`).join("")}<rect class="ld-re" x="70" y="31" width="60" height="18" rx="6"/>
+   <defs><clipPath id="ldRc"><path d="${resBody(70,40,60)}"/></clipPath></defs><path class="ld-rb" d="${resBody(70,40,60)}"/><g clip-path="url(#ldRc)">${bands(R).map(([x,c])=>`<rect x="${x.toFixed(1)}" y="28" width="${RING_W*60}" height="24" style="fill:var(--rc${c})"/>`).join("")}</g><path class="ld-re" d="${resBody(70,40,60)}"/>
    <text class="ld-t" x="100" y="22" text-anchor="middle">${fr(R,l)}</text><text class="ld-ts" x="100" y="64" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>R</tspan>","V<tspan baseline-shift='sub' font-size='7'>R</tspan>")} = ${f(U-Uf>0?U-Uf:0,2,l)} V</text>
    <text class="ld-ts" x="100" y="77" text-anchor="middle">P = ${f(I*I*R*1000,I*I*R*1000<10?1:0,l)} mW</text>
    <path class="ld-sym" d="M170,28 L194,40 L170,52 Z" style="${lit?`fill:var(--ld${col})`:""}"/><line class="ld-w" x1="195" y1="27" x2="195" y2="53"/>

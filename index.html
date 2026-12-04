@@ -137,7 +137,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .cc-f .rc-in .rc-val{border:0}.cc-f>label>.rc-unit{border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px}
 @media (max-width:420px){.cc-wrap{grid-template-columns:1fr}.cc-svg{max-width:170px;margin:0 auto}}
 /* LEDs */
-.dbox{max-width:420px;margin:10px auto 0}.ld-svg .dcrv{stroke:var(--fg)}
+.dbox{max-width:420px;margin:10px auto 0}.dbox svg[data-xk]{cursor:ew-resize}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
 .ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin:10px 0 0}
 .ld-cols button{display:flex;align-items:center;gap:7px;font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg);cursor:pointer;text-align:left}
@@ -306,7 +306,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .chipsvg .pn.pfp,.chipsvg .lgt.pfp{fill:var(--pf-pwr)}.chipsvg .pn.pfa,.chipsvg .lgt.pfa{fill:var(--pf-ana)}.chipsvg .pn.pfc,.chipsvg .lgt.pfc{fill:var(--pf-com)}.chipsvg .pn.pfr,.chipsvg .lgt.pfr{fill:var(--pf-ctl)}
 .chipsvg .lgt{font:400 8px var(--sans);fill:var(--fg)}
 .chipsvg .band{fill:var(--fg)}
-.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potkn{fill:#2b2b2b;stroke:var(--mute);stroke-width:1.2}.chipsvg .potpt{stroke:#f4f4f4;stroke-width:4;stroke-linecap:round}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .rgbi{stroke:var(--mute);stroke-width:2.2;opacity:.75}.chipsvg .rgbc{fill:var(--mute);opacity:.75}.chipsvg .rgbw{fill:none;stroke:var(--mute);stroke-width:.7}.chipsvg .term{fill:var(--card);stroke:var(--fg);stroke-width:1.6}.chipsvg .rvb{fill:var(--rbody)}.chipsvg .rve{fill:none;stroke:var(--fg);stroke-width:6;opacity:.55}.chipsvg .segoff{fill:var(--segoff)!important}.chipsvg .segl{font:700 3.2px var(--mono);fill:#1a1a1a;pointer-events:none}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
+.chipsvg .pkb{fill:var(--fg);stroke:var(--fg);stroke-width:1.2}.chipsvg .potkn{fill:#2b2b2b;stroke:var(--mute);stroke-width:1.2}.chipsvg .potpt{stroke:#f4f4f4;stroke-width:4;stroke-linecap:round}.chipsvg .potsh{fill:var(--usbc);stroke:var(--mute);stroke-width:1}.chipsvg .potb{fill:var(--potb);stroke:var(--mute);stroke-width:1.2}.chipsvg .potr{fill:var(--card);stroke:var(--mute);stroke-width:1.2}.chipsvg .potsc{fill:var(--gold);stroke:var(--mute);stroke-width:1}.chipsvg .potsl{stroke:var(--mute);stroke-width:3;stroke-linecap:round}.chipsvg .arr{fill:var(--fg)}.chipsvg .rgbi{stroke:var(--mute);stroke-width:2.2;opacity:.75}.chipsvg .rgbc{fill:var(--mute);opacity:.75}.chipsvg .rgbw{fill:none;stroke:var(--mute);stroke-width:.7}.chipsvg .term{fill:var(--card);stroke:var(--fg);stroke-width:1.6}.chipsvg .rvb{fill:var(--rbody)}.chipsvg .rve{fill:none;stroke:var(--fg);stroke-width:1.1;opacity:.55}.chipsvg .segoff{fill:var(--segoff)!important}.chipsvg .segl{font:700 3.2px var(--mono);fill:#1a1a1a;pointer-events:none}.chipsvg .ldrb{fill:var(--cer);stroke:var(--mute);stroke-width:1.2}.chipsvg .ldrt{fill:none;stroke:var(--rc3);stroke-width:2.4;stroke-linejoin:round}.chipsvg .pke{stroke:var(--mute);stroke-width:1}
 .chipsvg .pkt{font:600 11px var(--sans);fill:var(--card)}.chipsvg .pkd{fill:var(--card)}
 .chipsvg .leg{fill:none;stroke:var(--mute);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.7}
 .chipsvg.live .leg.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
@@ -4239,6 +4239,15 @@ function label(g,name,x,y,anchor,fs,cls="pn",extra={}){
 // Grafiken: Zahl und Einheit ohne Leerzeichen (5V, 1,5A, 150kHz, 100nF, 25°C, ±5%)
 const tightU=t=>t.replace(/(\d) (?=(?:[pnµmkM]?(?:V|A|Ω|Hz|W|F|s)|°C|%|ppm|nm|mm)(?![A-Za-z]))/g,"$1");
 // zweisprachiger Text ("de§en")
+// Widerstandskörper wie ein echter Kohleschichtwiderstand (Länge : Durchmesser ≈ 2,9 : 1, verdickte Kappen an beiden Enden, schmale Mitte);
+// waagrecht von x bis x+L, Mitte y. ringF(n) = Ringmitten als Anteil der Länge: erster Ring auf der linken Kappe, die Wertringe dicht
+// dahinter am Anfang der Mitte, Toleranz (und Temperaturkoeffizient) auf der rechten Kappe. RING_W = Ringbreite als Anteil der Länge.
+function resBody(x,y,L){const h=L/2.9,t=y-h/2,b=y+h/2,i=h*0.15,c1=x+0.22*L,c2=x+0.78*L,r=h*0.3,f=v=>+v.toFixed(2);
+  return `M${f(x)},${f(t+r)} C${f(x)},${f(t+0.06*h)} ${f(x+0.05*L)},${f(t)} ${f(x+0.1*L)},${f(t)} L${f(c1-0.05*L)},${f(t)} C${f(c1)},${f(t)} ${f(c1+0.01*L)},${f(t+i)} ${f(c1+0.06*L)},${f(t+i)} `+
+    `L${f(c2-0.06*L)},${f(t+i)} C${f(c2-0.01*L)},${f(t+i)} ${f(c2)},${f(t)} ${f(c2+0.05*L)},${f(t)} L${f(x+0.9*L)},${f(t)} C${f(x+0.95*L)},${f(t)} ${f(x+L)},${f(t+0.06*h)} ${f(x+L)},${f(t+r)} `+
+    `L${f(x+L)},${f(b-r)} C${f(x+L)},${f(b-0.06*h)} ${f(x+0.95*L)},${f(b)} ${f(x+0.9*L)},${f(b)} L${f(c2+0.05*L)},${f(b)} C${f(c2)},${f(b)} ${f(c2-0.01*L)},${f(b-i)} ${f(c2-0.06*L)},${f(b-i)} `+
+    `L${f(c1+0.06*L)},${f(b-i)} C${f(c1+0.01*L)},${f(b-i)} ${f(c1)},${f(b)} ${f(c1-0.05*L)},${f(b)} L${f(x+0.1*L)},${f(b)} C${f(x+0.05*L)},${f(b)} ${f(x)},${f(b-0.06*h)} ${f(x)},${f(b-r)} Z`}
+const RING_W=0.06,ringF=n=>({3:[0.12,0.31,0.41],4:[0.12,0.31,0.41,0.88],5:[0.12,0.30,0.39,0.48,0.88],6:[0.12,0.30,0.39,0.48,0.83,0.93]})[n];
 function bi(g,t,attrs){let [de,en]=t.includes("§")?t.split("§"):[t,EN_SYM[t]||t];de=tightU(de);en=tightU(en);
   if(de===en){el("text",attrs,g).textContent=de;return Math.max(de.length,0)}
   el("text",{...attrs,"data-l":"de"},g).textContent=de;el("text",{...attrs,"data-l":"en"},g).textContent=en;
@@ -4762,12 +4771,11 @@ function drawVar(chip,opt={}){
     el("text",{x:cx-40,y:cy+44,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
   // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
   // Körper wie im Widerstandsrechner (Kappen an den Enden, fünf Ringe an denselben Stellen), um 90° gedreht und verkleinert
-  const RB="M62,34 C62,26 70,22 80,22 L112,22 C122,22 124,34 134,34 L326,34 C336,34 338,22 348,22 L380,22 C390,22 398,26 398,34 L398,86 C398,94 390,98 380,98 L348,98 C338,98 336,86 326,86 L134,86 C124,86 122,98 112,98 L80,98 C70,98 62,94 62,86 Z";
-  const top=136,sc=0.2,rid="rv"+chip.id.replace(/\W/g,"");
-  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+336*sc,x2:cx,y2:214,class:"w"},g);
-  const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90) scale(${sc}) translate(-62 -60)`},g);
+  const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.9;
+  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+L,x2:cx,y2:214,class:"w"},g);
+  const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90)`},g);
   rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
-    `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+[96,146,176,206,356].map((x,j)=>`<rect class="rvr" data-r="${j}" x="${x-9}" y="18" width="18" height="84"/>`).join("")+
+    `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+
     `<path d="${RB}" fill="url(#${rid}s)"/></g><path class="rve" d="${RB}"/>`;
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
   bi(g,"RV§RV",{x:cx-14,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-14,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);
@@ -6305,7 +6313,7 @@ def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=
 // Transistor als Schalter: Versorgung über Lastwiderstand RL, Steuerspannung über RB (BJT) bzw. direkt ans Gate (MOSFET);
 // BJT: IB = (U − VBE)/RB, IC = min(hFE·IB, (V − VCE(sat))/RL, IC max) · MOSFET: quadratisches Modell (siehe unten) · Dioden: siehe unten
 // Diagramm-Hilfe: Achsen, Gitter, Kurven (pts in Datenwerten), Arbeitsgerade und Arbeitspunkt
-const plotXY=(el,{xr,yr,xl,yl,curves=[],load=null,pt=null,id="p"})=>{const [x0,x1]=xr,[y0,y1]=yr,X=v=>40+(v-x0)/(x1-x0||1)*250,Y=v=>200-(v-y0)/(y1-y0||1)*180;
+const plotXY=(el,{xr,yr,xl,yl,curves=[],load=null,pt=null,id="p",drag=null})=>{const [x0,x1]=xr,[y0,y1]=yr,X=v=>40+(v-x0)/(x1-x0||1)*250,Y=v=>200-(v-y0)/(y1-y0||1)*180;
   const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,nf=v=>+v.toPrecision(3),tx=v=>T(String(nf(v)).replace(".",","),String(nf(v)));
   const cid="pc"+id.replace(/\W/g,"");let h=`<defs><clipPath id="${cid}"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
   for(let k=0;k<=4;k++){const u=x0+(x1-x0)*k/4,v=y0+(y1-y0)*k/4;
@@ -6318,7 +6326,7 @@ const plotXY=(el,{xr,yr,xl,yl,curves=[],load=null,pt=null,id="p"})=>{const [x0,x
     if(c.label){const [u,v]=c.pts[c.pts.length-1];let y=Math.max(28,Y(v)-4);while(ly.some(q=>Math.abs(q-y)<11))y+=12;ly.push(y);h+=`<text class="ld-ax" x="${Math.min(286,X(u))}" y="${y}" text-anchor="end">${T(...c.label)}</text>`}}
   if(load)h+=`<path class="ld-load" d="M${X(load[0][0])},${Y(load[0][1])} L${X(load[1][0])},${Y(load[1][1])}"/>`;
   h+="</g>";if(pt)h+=`<line class="ld-op" x1="${X(pt[0])}" y1="${Y(pt[1])}" x2="${X(pt[0])}" y2="200"/><line class="ld-op" x1="40" y1="${Y(pt[1])}" x2="${X(pt[0])}" y2="${Y(pt[1])}"/><circle class="ld-pt" cx="${X(pt[0])}" cy="${Math.min(200,Math.max(20,Y(pt[1])))}" r="4.5"/>`;
-  el.innerHTML=h};
+  el.innerHTML=h;if(drag){el.dataset.xk=drag;el._inv=px=>x0+(px-40)/250*(x1-x0)}};   // drag = Eingang, den Ziehen im Diagramm waagrecht verstellt
 CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,en)=>de+"§"+en;
   if(c.sym==="npn"||c.sym==="pnp"){const vmax=A(t.vce),v0=Math.min(12,vmax);
     c.an={VCC:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],U:[0,Math.max(5,v0),0,"V",0,lab("Steuerspannung","Drive voltage")],
@@ -6468,7 +6476,11 @@ function makeSim(svg,chip,n,d){
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
       const box=document.createElement("div");box.className="dbox";const ct=d.chartTitle||["Kennlinie (Durchlassbereich) mit Arbeitsgerade","Characteristic (forward region) with load line"];box.innerHTML=`<p class="anh"><span data-l="de">${ct[0]}</span><span data-l="en">${ct[1]}</span></p>`;box.append(ch);P.append(box);
-      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv},svg)}}
+      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv},svg)};
+      // Arbeitspunkt verschieben: im Diagramm waagrecht ziehen oder tippen setzt den Eingang der x-Achse (falls das Diagramm einen angibt)
+      let dr=false;const mv=e=>{if(!ch._inv||!ch.dataset.xk)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(ch.getScreenCTM().inverse());svg._setAn(ch.dataset.xk,ch._inv(p.x))};
+      ch.addEventListener("pointerdown",e=>{if(!ch.dataset.xk)return;dr=true;ch.setPointerCapture(e.pointerId);mv(e)});ch.addEventListener("pointermove",e=>{if(dr)mv(e)});
+      ["pointerup","pointercancel"].forEach(t=>ch.addEventListener(t,()=>dr=false));ch.style.touchAction="pan-y"}
     if(d.paint){const u1=ui;ui=()=>{u1();d.paint(svg,val,{...lastO,...outv})}}   // Schaltbild selbst einfärben/verändern (z. B. Mischfarbe, Schleiferstellung)   // svg: Schaltbild, z. B. zum Einfärben des Gehäuses
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
@@ -6539,8 +6551,9 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
    for(const v of tk)h+=`<line class="ld-grid" x1="${X(v)}" y1="20" x2="${X(v)}" y2="200"/><text class="ld-ax" x="${X(v)}" y="213" text-anchor="middle">${T((v>=1e3?fm(v):String(v)).replace(".",","),v>=1e3?fm(v):String(v))}</text>`;
    h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${ldr?T("E in lx","E in lx"):T("ϑ in °C","ϑ in °C")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">R in Ω</text>`;
    h+=`<path class="ld-crv on dcrv" d="${xs.map((v,k)=>(k?"L":"M")+X(v).toFixed(1)+","+Y(rs[k]).toFixed(1)).join(" ")}"/>`;
+   el.dataset.xk="X";el._inv=px=>{const q=Math.min(1,Math.max(0,(px-40)/250));return ldr?10**(L(x0)+q*(L(x1)-L(x0))):x0+q*(x1-x0)};
    const xp=val.X,rp=out.R;if(rp>0)h+=`<line class="ld-op" x1="${X(xp)}" y1="${Y(rp)}" x2="${X(xp)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(rp)}" x2="${X(xp)}" y2="${Y(rp)}"/><circle class="ld-pt" cx="${X(xp)}" cy="${Y(rp)}" r="4.5"/>`;
-   el.innerHTML=h};
+   el.innerHTML=h;};
  for(const id of ["NTCLE100E3103","KTY81-210","PDV-P8001"])def(id,{i:["U","X","RV"],chartTitle:id==="PDV-P8001"?["Kennlinie R(E)","Characteristic R(E)"]:["Kennlinie R(ϑ)","Characteristic R(ϑ)"],chart:chart(id),
    f:I=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}},
    // Festwiderstand im Schaltbild: Wert und Farbringe (3 Ziffern, Multiplikator, Toleranz braun ±1 %), Spannung am Knoten B
@@ -6563,7 +6576,7 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
      const curves=[{pts,on:true}];if(xk==="W")curves.push({pts:[[0,0],[100,val.U]],dash:true,label:["ohne Last","no load"]});
      let ymin=Math.min(...ys),ymax=Math.max(...ys,...(xk==="W"?[val.U]:[]));if(ymax-ymin<1e-9)ymax=ymin+1;const pad=(ymax-ymin)*0.08;
      plotXY(el,{xr:[lo,hi],yr:[ymin<0?ymin-pad:0,ymax>0?ymax+pad:0],xl:[`${lb(xk)[0]} in ${un(xk)}`,`${lb(xk)[1]} in ${un(xk)}`],yl:[`${lb(yk)[0]} in ${un(yk)}`,`${lb(yk)[1]} in ${un(yk)}`],id,
-       curves,pt:[val[xk],run(val[xk])[yk]||0]})}}}
+       curves,pt:[val[xk],run(val[xk])[yk]||0],drag:xk})}}}
 // ───────────── Pinfunktionen für die Tabelle „Pinbelegung“ ─────────────
 // Reihenfolge: 1. c.f {Pinnummer: "de§en"} in data.js, 2. PF_CHIP[id][Pinname] (Sonderfälle),
 // 3. Versorgung, 4. Gatter aus g, 5. Regeln je Funktionsgruppe, 6. Wörterbuch der Signalnamen.
@@ -7045,7 +7058,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const OPT={dig:[0,1,2,3,4,5,6,7,8,9],dig1:[1,2,3,4,5,6,7,8,9],mul:[0,1,2,3,4,5,6,7,8,9,10,11],tol:[1,2,3,4,5,6,7,8,10,11],tcr:[0,1,2,3,4,5,6,7,8]};
  const NAME={dig1:["1. Ziffer","1st digit"],dig2:["2. Ziffer","2nd digit"],dig3:["3. Ziffer","3rd digit"],mul:["Multiplikator","Multiplier"],tol:["Toleranz","Tolerance"],tcr:["Temp.-Koeff.","Temp. coeff."]};
  const LAY={3:["dig1","dig2","mul"],4:["dig1","dig2","mul","tol"],5:["dig1","dig2","dig3","mul","tol"],6:["dig1","dig2","dig3","mul","tol","tcr"]};
- const POS={3:[96,146,180],4:[96,146,180,356],5:[96,146,176,206,356],6:[96,146,176,206,342,372]};   // Ringmitten wie bei echten Widerständen: 1. Ring auf der linken Kappe, Wertringe dicht folgend; Toleranz (und TK) an der rechten Kappe
+ const POS=Object.fromEntries([3,4,5,6].map(n=>[n,ringF(n).map(f=>120+f*220)]));   // Ringmitten wie bei echten Widerständen: 1. Ring auf der linken Kappe, Wertringe dicht folgend; Toleranz (und TK) an der rechten Kappe
  const opts=k=>k==="dig1"?OPT.dig1:k.startsWith("dig")?OPT.dig:OPT[k];
  const fmtN=(v,l)=>(+v.toPrecision(4)).toString().replace(".",l==="de"?",":".");
  const UNITS=[[1e9,"GΩ"],[1e6,"MΩ"],[1e3,"kΩ"],[1,"Ω"]],unitOf=v=>UNITS.find(([d])=>v>=d)||UNITS[3];
@@ -7066,12 +7079,12 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  const sel=R.querySelector("#rcSer"),svg=R.querySelector("svg"),chips=R.querySelector(".rc-chips"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val"),uni=R.querySelector(".rc-unit");
  const value=()=>{const d=LAY[n].filter(k=>k.startsWith("dig")).map(k=>C[st[k]][2]).join("");return +d*C[st.mul][3]};
  const tol=()=>n===3?20:C[st.tol][4];
- const BODY="M62,34 C62,26 70,22 80,22 L112,22 C122,22 124,34 134,34 L326,34 C336,34 338,22 348,22 L380,22 C390,22 398,26 398,34 L398,86 C398,94 390,98 380,98 L348,98 C338,98 336,86 326,86 L134,86 C124,86 122,98 112,98 L80,98 C70,98 62,94 62,86 Z";
+ const BODY=resBody(120,60,220);   // Körper in realen Proportionen (render.js), Ringe nach ringF
  function draw(){const L=LAY[n],xs=POS[n],cw=440/L.length,l=root.lang;
   // Widerstand mit Ringen; die Wertefelder darunter stehen in derselben Reihenfolge
   let h=`<defs><clipPath id="rcClip"><path d="${BODY}"/></clipPath><linearGradient id="rcShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>
-   <line class="rc-lead" x1="6" y1="60" x2="62" y2="60"/><line class="rc-lead" x1="398" y1="60" x2="454" y2="60"/><path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
-  L.forEach((k,i)=>h+=`<rect x="${xs[i]-9}" y="18" width="18" height="84" style="fill:var(--rc${st[k]})"/>`);
+   <line class="rc-lead" x1="6" y1="60" x2="120" y2="60"/><line class="rc-lead" x1="340" y1="60" x2="454" y2="60"/><path class="rc-body" d="${BODY}"/><g clip-path="url(#rcClip)">`;
+  L.forEach((k,i)=>h+=`<rect x="${xs[i]-RING_W*110}" y="18" width="${RING_W*220}" height="84" style="fill:var(--rc${st[k]})"/>`);
   h+=`<path d="${BODY}" fill="url(#rcShade)"/></g><path class="rc-edge" d="${BODY}"/>`;
   L.forEach((k,i)=>{const x=xs[i],cx=10+(i+.5)*cw;h+=`<rect class="rc-hit" data-k="${k}" x="${x-10}" y="10" width="20" height="96"/>`});
   svg.innerHTML=h;
@@ -7172,10 +7185,10 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <text class="ld-t" x="142" y="150">${T("Kathode (−)","Cathode (−)")}</text><text class="ld-ts" x="142" y="162">${T("kurzes Bein,","short leg,")}</text><text class="ld-ts" x="142" y="174">${T("abgeflachter Rand","flat on the rim")}</text>`;
   // Schaltung: +U – Vorwiderstand – LED – Masse; der Vorwiderstand mit seinen Farbringen (4 Ringe ±5 %, bei drei Ziffern 5 Ringe ±1 %)
   const bands=v=>{const e=Math.floor(Math.log10(v)+1e-9),m3=Math.round(v/10**(e-2)),five=m3%10!==0,ds=five?String(m3).split("").map(Number):String(Math.round(m3/10)).split("").map(Number),
-    mul=e-(five?2:1),mc=mul>=0?mul:mul===-1?10:11,cs=[...ds,mc,five?1:10],xs=five?[76,85,94,103,120]:[78,88,98,118];return cs.map((c,i)=>[xs[i],c])};
+    mul=e-(five?2:1),mc=mul>=0?mul:mul===-1?10:11,cs=[...ds,mc,five?1:10],xs=ringF(five?5:4).map(f=>70+(f-RING_W/2)*60);return cs.map((c,i)=>[xs[i],c])};
   sch.innerHTML=tightU(`<line class="ld-w" x1="22" y1="40" x2="70" y2="40"/><line class="ld-w" x1="130" y1="40" x2="170" y2="40"/><line class="ld-w" x1="196" y1="40" x2="270" y2="40"/>
    <circle class="ld-term" cx="18" cy="40" r="4"/><text class="ld-t" x="18" y="24" text-anchor="middle">+${f(U,1,l)} V</text>
-   <rect class="ld-rb" x="70" y="31" width="60" height="18" rx="6"/>${bands(R).map(([x,c])=>`<rect x="${x}" y="31" width="5" height="18" style="fill:var(--rc${c})"/>`).join("")}<rect class="ld-re" x="70" y="31" width="60" height="18" rx="6"/>
+   <defs><clipPath id="ldRc"><path d="${resBody(70,40,60)}"/></clipPath></defs><path class="ld-rb" d="${resBody(70,40,60)}"/><g clip-path="url(#ldRc)">${bands(R).map(([x,c])=>`<rect x="${x.toFixed(1)}" y="28" width="${RING_W*60}" height="24" style="fill:var(--rc${c})"/>`).join("")}</g><path class="ld-re" d="${resBody(70,40,60)}"/>
    <text class="ld-t" x="100" y="22" text-anchor="middle">${fr(R,l)}</text><text class="ld-ts" x="100" y="64" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>R</tspan>","V<tspan baseline-shift='sub' font-size='7'>R</tspan>")} = ${f(U-Uf>0?U-Uf:0,2,l)} V</text>
    <text class="ld-ts" x="100" y="77" text-anchor="middle">P = ${f(I*I*R*1000,I*I*R*1000<10?1:0,l)} mW</text>
    <path class="ld-sym" d="M170,28 L194,40 L170,52 Z" style="${lit?`fill:var(--ld${col})`:""}"/><line class="ld-w" x1="195" y1="27" x2="195" y2="53"/>
@@ -7323,7 +7336,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="ebcb75c3b800",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="de4781a7f669",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

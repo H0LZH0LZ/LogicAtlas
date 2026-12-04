@@ -824,7 +824,7 @@ def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=
 // Transistor als Schalter: Versorgung über Lastwiderstand RL, Steuerspannung über RB (BJT) bzw. direkt ans Gate (MOSFET);
 // BJT: IB = (U − VBE)/RB, IC = min(hFE·IB, (V − VCE(sat))/RL, IC max) · MOSFET: quadratisches Modell (siehe unten) · Dioden: siehe unten
 // Diagramm-Hilfe: Achsen, Gitter, Kurven (pts in Datenwerten), Arbeitsgerade und Arbeitspunkt
-const plotXY=(el,{xr,yr,xl,yl,curves=[],load=null,pt=null,id="p"})=>{const [x0,x1]=xr,[y0,y1]=yr,X=v=>40+(v-x0)/(x1-x0||1)*250,Y=v=>200-(v-y0)/(y1-y0||1)*180;
+const plotXY=(el,{xr,yr,xl,yl,curves=[],load=null,pt=null,id="p",drag=null})=>{const [x0,x1]=xr,[y0,y1]=yr,X=v=>40+(v-x0)/(x1-x0||1)*250,Y=v=>200-(v-y0)/(y1-y0||1)*180;
   const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`,nf=v=>+v.toPrecision(3),tx=v=>T(String(nf(v)).replace(".",","),String(nf(v)));
   const cid="pc"+id.replace(/\W/g,"");let h=`<defs><clipPath id="${cid}"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
   for(let k=0;k<=4;k++){const u=x0+(x1-x0)*k/4,v=y0+(y1-y0)*k/4;
@@ -837,7 +837,7 @@ const plotXY=(el,{xr,yr,xl,yl,curves=[],load=null,pt=null,id="p"})=>{const [x0,x
     if(c.label){const [u,v]=c.pts[c.pts.length-1];let y=Math.max(28,Y(v)-4);while(ly.some(q=>Math.abs(q-y)<11))y+=12;ly.push(y);h+=`<text class="ld-ax" x="${Math.min(286,X(u))}" y="${y}" text-anchor="end">${T(...c.label)}</text>`}}
   if(load)h+=`<path class="ld-load" d="M${X(load[0][0])},${Y(load[0][1])} L${X(load[1][0])},${Y(load[1][1])}"/>`;
   h+="</g>";if(pt)h+=`<line class="ld-op" x1="${X(pt[0])}" y1="${Y(pt[1])}" x2="${X(pt[0])}" y2="200"/><line class="ld-op" x1="40" y1="${Y(pt[1])}" x2="${X(pt[0])}" y2="${Y(pt[1])}"/><circle class="ld-pt" cx="${X(pt[0])}" cy="${Math.min(200,Math.max(20,Y(pt[1])))}" r="4.5"/>`;
-  el.innerHTML=h};
+  el.innerHTML=h;if(drag){el.dataset.xk=drag;el._inv=px=>x0+(px-40)/250*(x1-x0)}};   // drag = Eingang, den Ziehen im Diagramm waagrecht verstellt
 CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,en)=>de+"§"+en;
   if(c.sym==="npn"||c.sym==="pnp"){const vmax=A(t.vce),v0=Math.min(12,vmax);
     c.an={VCC:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],U:[0,Math.max(5,v0),0,"V",0,lab("Steuerspannung","Drive voltage")],
@@ -987,7 +987,11 @@ function makeSim(svg,chip,n,d){
       r.style.setProperty("--a",Math.min(z,pc).toFixed(1)+"%");r.style.setProperty("--b",Math.max(z,pc).toFixed(1)+"%");r.classList.toggle("off",t==null)}};
     if(d.chart){const ch=document.createElementNS("http://www.w3.org/2000/svg","svg");ch.setAttribute("viewBox","0 0 300 230");ch.setAttribute("class","ld-svg dchart");
       const box=document.createElement("div");box.className="dbox";const ct=d.chartTitle||["Kennlinie (Durchlassbereich) mit Arbeitsgerade","Characteristic (forward region) with load line"];box.innerHTML=`<p class="anh"><span data-l="de">${ct[0]}</span><span data-l="en">${ct[1]}</span></p>`;box.append(ch);P.append(box);
-      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv},svg)}}
+      const u0=ui;ui=()=>{u0();d.chart(ch,val,{...lastO,...outv},svg)};
+      // Arbeitspunkt verschieben: im Diagramm waagrecht ziehen oder tippen setzt den Eingang der x-Achse (falls das Diagramm einen angibt)
+      let dr=false;const mv=e=>{if(!ch._inv||!ch.dataset.xk)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(ch.getScreenCTM().inverse());svg._setAn(ch.dataset.xk,ch._inv(p.x))};
+      ch.addEventListener("pointerdown",e=>{if(!ch.dataset.xk)return;dr=true;ch.setPointerCapture(e.pointerId);mv(e)});ch.addEventListener("pointermove",e=>{if(dr)mv(e)});
+      ["pointerup","pointercancel"].forEach(t=>ch.addEventListener(t,()=>dr=false));ch.style.touchAction="pan-y"}
     if(d.paint){const u1=ui;ui=()=>{u1();d.paint(svg,val,{...lastO,...outv})}}   // Schaltbild selbst einfärben/verändern (z. B. Mischfarbe, Schleiferstellung)   // svg: Schaltbild, z. B. zum Einfärben des Gehäuses
     svg._panel=P}
   svg.addEventListener("click",ev=>{const t=ev.target.closest("[data-p]");if(!t)return;const p=+t.dataset.p,nm=names[p-1];
@@ -1058,8 +1062,9 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
    for(const v of tk)h+=`<line class="ld-grid" x1="${X(v)}" y1="20" x2="${X(v)}" y2="200"/><text class="ld-ax" x="${X(v)}" y="213" text-anchor="middle">${T((v>=1e3?fm(v):String(v)).replace(".",","),v>=1e3?fm(v):String(v))}</text>`;
    h+=`<text class="ld-ax" x="290" y="227" text-anchor="end">${ldr?T("E in lx","E in lx"):T("ϑ in °C","ϑ in °C")}</text><text class="ld-ax" x="40" y="12" text-anchor="middle">R in Ω</text>`;
    h+=`<path class="ld-crv on dcrv" d="${xs.map((v,k)=>(k?"L":"M")+X(v).toFixed(1)+","+Y(rs[k]).toFixed(1)).join(" ")}"/>`;
+   el.dataset.xk="X";el._inv=px=>{const q=Math.min(1,Math.max(0,(px-40)/250));return ldr?10**(L(x0)+q*(L(x1)-L(x0))):x0+q*(x1-x0)};
    const xp=val.X,rp=out.R;if(rp>0)h+=`<line class="ld-op" x1="${X(xp)}" y1="${Y(rp)}" x2="${X(xp)}" y2="200"/><line class="ld-op" x1="40" y1="${Y(rp)}" x2="${X(xp)}" y2="${Y(rp)}"/><circle class="ld-pt" cx="${X(xp)}" cy="${Y(rp)}" r="4.5"/>`;
-   el.innerHTML=h};
+   el.innerHTML=h;};
  for(const id of ["NTCLE100E3103","KTY81-210","PDV-P8001"])def(id,{i:["U","X","RV"],chartTitle:id==="PDV-P8001"?["Kennlinie R(E)","Characteristic R(E)"]:["Kennlinie R(ϑ)","Characteristic R(ϑ)"],chart:chart(id),
    f:I=>{const r=RS[id](I.X),ub=I.U*I.RV/(r+I.RV);return {A:I.U,B:ub,R:r,UB:ub,I:I.U/(r+I.RV)*1000}},
    // Festwiderstand im Schaltbild: Wert und Farbringe (3 Ziffern, Multiplikator, Toleranz braun ±1 %), Spannung am Knoten B
@@ -1082,4 +1087,4 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
      const curves=[{pts,on:true}];if(xk==="W")curves.push({pts:[[0,0],[100,val.U]],dash:true,label:["ohne Last","no load"]});
      let ymin=Math.min(...ys),ymax=Math.max(...ys,...(xk==="W"?[val.U]:[]));if(ymax-ymin<1e-9)ymax=ymin+1;const pad=(ymax-ymin)*0.08;
      plotXY(el,{xr:[lo,hi],yr:[ymin<0?ymin-pad:0,ymax>0?ymax+pad:0],xl:[`${lb(xk)[0]} in ${un(xk)}`,`${lb(xk)[1]} in ${un(xk)}`],yl:[`${lb(yk)[0]} in ${un(yk)}`,`${lb(yk)[1]} in ${un(yk)}`],id,
-       curves,pt:[val[xk],run(val[xk])[yk]||0]})}}}
+       curves,pt:[val[xk],run(val[xk])[yk]||0],drag:xk})}}}

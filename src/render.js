@@ -23,6 +23,15 @@ function label(g,name,x,y,anchor,fs,cls="pn",extra={}){
 // Grafiken: Zahl und Einheit ohne Leerzeichen (5V, 1,5A, 150kHz, 100nF, 25°C, ±5%)
 const tightU=t=>t.replace(/(\d) (?=(?:[pnµmkM]?(?:V|A|Ω|Hz|W|F|s)|°C|%|ppm|nm|mm)(?![A-Za-z]))/g,"$1");
 // zweisprachiger Text ("de§en")
+// Widerstandskörper wie ein echter Kohleschichtwiderstand (Länge : Durchmesser ≈ 2,9 : 1, verdickte Kappen an beiden Enden, schmale Mitte);
+// waagrecht von x bis x+L, Mitte y. ringF(n) = Ringmitten als Anteil der Länge: erster Ring auf der linken Kappe, die Wertringe dicht
+// dahinter am Anfang der Mitte, Toleranz (und Temperaturkoeffizient) auf der rechten Kappe. RING_W = Ringbreite als Anteil der Länge.
+function resBody(x,y,L){const h=L/2.9,t=y-h/2,b=y+h/2,i=h*0.15,c1=x+0.22*L,c2=x+0.78*L,r=h*0.3,f=v=>+v.toFixed(2);
+  return `M${f(x)},${f(t+r)} C${f(x)},${f(t+0.06*h)} ${f(x+0.05*L)},${f(t)} ${f(x+0.1*L)},${f(t)} L${f(c1-0.05*L)},${f(t)} C${f(c1)},${f(t)} ${f(c1+0.01*L)},${f(t+i)} ${f(c1+0.06*L)},${f(t+i)} `+
+    `L${f(c2-0.06*L)},${f(t+i)} C${f(c2-0.01*L)},${f(t+i)} ${f(c2)},${f(t)} ${f(c2+0.05*L)},${f(t)} L${f(x+0.9*L)},${f(t)} C${f(x+0.95*L)},${f(t)} ${f(x+L)},${f(t+0.06*h)} ${f(x+L)},${f(t+r)} `+
+    `L${f(x+L)},${f(b-r)} C${f(x+L)},${f(b-0.06*h)} ${f(x+0.95*L)},${f(b)} ${f(x+0.9*L)},${f(b)} L${f(c2+0.05*L)},${f(b)} C${f(c2)},${f(b)} ${f(c2-0.01*L)},${f(b-i)} ${f(c2-0.06*L)},${f(b-i)} `+
+    `L${f(c1+0.06*L)},${f(b-i)} C${f(c1+0.01*L)},${f(b-i)} ${f(c1)},${f(b)} ${f(c1-0.05*L)},${f(b)} L${f(x+0.1*L)},${f(b)} C${f(x+0.05*L)},${f(b)} ${f(x)},${f(b-0.06*h)} ${f(x)},${f(b-r)} Z`}
+const RING_W=0.06,ringF=n=>({3:[0.12,0.31,0.41],4:[0.12,0.31,0.41,0.88],5:[0.12,0.30,0.39,0.48,0.88],6:[0.12,0.30,0.39,0.48,0.83,0.93]})[n];
 function bi(g,t,attrs){let [de,en]=t.includes("§")?t.split("§"):[t,EN_SYM[t]||t];de=tightU(de);en=tightU(en);
   if(de===en){el("text",attrs,g).textContent=de;return Math.max(de.length,0)}
   el("text",{...attrs,"data-l":"de"},g).textContent=de;el("text",{...attrs,"data-l":"en"},g).textContent=en;
@@ -546,12 +555,11 @@ function drawVar(chip,opt={}){
     el("text",{x:cx-40,y:cy+44,"text-anchor":"middle",class:"trn"},g).textContent=(k==="ntc"?"−":"+")+"ϑ"}
   // Festwiderstand RV als Bauteil mit Farbringen (senkrecht), darunter Masse
   // Körper wie im Widerstandsrechner (Kappen an den Enden, fünf Ringe an denselben Stellen), um 90° gedreht und verkleinert
-  const RB="M62,34 C62,26 70,22 80,22 L112,22 C122,22 124,34 134,34 L326,34 C336,34 338,22 348,22 L380,22 C390,22 398,26 398,34 L398,86 C398,94 390,98 380,98 L348,98 C338,98 336,86 326,86 L134,86 C124,86 122,98 112,98 L80,98 C70,98 62,94 62,86 Z";
-  const top=136,sc=0.2,rid="rv"+chip.id.replace(/\W/g,"");
-  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+336*sc,x2:cx,y2:214,class:"w"},g);
-  const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90) scale(${sc}) translate(-62 -60)`},g);
+  const L=58,top=140,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.9;
+  el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:top+L,x2:cx,y2:214,class:"w"},g);
+  const rg=el("g",{transform:`translate(${cx} ${top}) rotate(90)`},g);
   rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
-    `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+[96,146,176,206,356].map((x,j)=>`<rect class="rvr" data-r="${j}" x="${x-9}" y="18" width="18" height="84"/>`).join("")+
+    `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+
     `<path d="${RB}" fill="url(#${rid}s)"/></g><path class="rve" d="${RB}"/>`;
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
   bi(g,"RV§RV",{x:cx-14,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-14,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);

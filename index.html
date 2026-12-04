@@ -7127,9 +7127,9 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   B.querySelectorAll(".ld-tab tr[data-i]").forEach(t=>t.classList.toggle("on",+t.dataset.i===col));
   // LED in Seitenansicht: Linse, Kragen mit Abflachung auf der Kathodenseite, langes Anodenbein, Amboss (Kathode) und Pfosten (Anode)
   pic.innerHTML=`<defs><radialGradient id="ldGlow"><stop offset="0" style="stop-color:var(--ld${col});stop-opacity:${(.9*br).toFixed(2)}"/><stop offset=".5" style="stop-color:var(--ld${col});stop-opacity:${(.35*br).toFixed(2)}"/><stop offset="1" style="stop-color:var(--ld${col});stop-opacity:0"/></radialGradient></defs>
-   ${lit&&col?`<circle cx="120" cy="62" r="${(34+56*br).toFixed(0)}" fill="url(#ldGlow)"/>`:""}
+   ${lit&&col/* Infrarot (col 0) leuchtet unsichtbar: Farbe im Gehäuse und Schaltzeichen, aber kein Leuchtschein */?`<circle cx="120" cy="62" r="${(34+56*br).toFixed(0)}" fill="url(#ldGlow)"/>`:""}
    <line class="ld-leg" x1="106" y1="128" x2="106" y2="196"/><line class="ld-leg" x1="134" y1="128" x2="134" y2="176"/>
-   <path class="ld-lens" d="M96,128 V62 A24,24 0 0 1 144,62 V128 Z" style="fill:var(--ld${col});fill-opacity:${(col&&lit?.22+.7*br:.2).toFixed(2)}"/>
+   <path class="ld-lens" d="M96,128 V62 A24,24 0 0 1 144,62 V128 Z" style="fill:var(--ld${col});fill-opacity:${(lit?.22+.7*br:.2).toFixed(2)}"/>
    <path class="ld-in" d="M106,128 V92 h6 v-6 M134,128 V100 h-10 l-4,-10 h14 z"/>
    <path class="ld-rim" d="M91,122 h55 v6 h-55 z"/><line class="ld-flat" x1="146" y1="120" x2="146" y2="130"/>
    ${lit?`<path class="ld-shine" d="M103,58 a18,18 0 0 1 12,-16"/>`:""}
@@ -7143,7 +7143,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <rect class="ld-rb" x="70" y="31" width="60" height="18" rx="6"/>${bands(R).map(([x,c])=>`<rect x="${x}" y="31" width="5" height="18" style="fill:var(--rc${c})"/>`).join("")}<rect class="ld-re" x="70" y="31" width="60" height="18" rx="6"/>
    <text class="ld-t" x="100" y="22" text-anchor="middle">${fr(R,l)}</text><text class="ld-ts" x="100" y="64" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>R</tspan>","V<tspan baseline-shift='sub' font-size='7'>R</tspan>")} = ${f(U-Uf>0?U-Uf:0,2,l)} V</text>
    <text class="ld-ts" x="100" y="77" text-anchor="middle">P = ${f(I*I*R*1000,I*I*R*1000<10?1:0,l)} mW</text>
-   <path class="ld-sym" d="M170,28 L194,40 L170,52 Z" style="${lit&&col?`fill:var(--ld${col})`:""}"/><line class="ld-w" x1="195" y1="27" x2="195" y2="53"/>
+   <path class="ld-sym" d="M170,28 L194,40 L170,52 Z" style="${lit?`fill:var(--ld${col})`:""}"/><line class="ld-w" x1="195" y1="27" x2="195" y2="53"/>
    <path class="ld-w" d="M180,22 l8,-10 M187,24 l8,-10"/><path class="ld-ah" d="M188,12 l-4,1 l2,3 z M195,14 l-4,1 l2,3 z"/>
    <text class="ld-ts" x="183" y="70" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>F</tspan>","V<tspan baseline-shift='sub' font-size='7'>F</tspan>")} = ${f(Uf,2,l)} V</text>
    <line class="ld-w" x1="270" y1="40" x2="270" y2="70"/><path class="ld-w" d="M258,70 h24 M262,75 h16 M266,80 h8"/>

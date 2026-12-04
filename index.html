@@ -7303,6 +7303,24 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  fi.addEventListener("input",()=>draw("f"));fu.addEventListener("change",()=>draw("f"));
  new MutationObserver(()=>draw()).observe(root,{attributes:true,attributeFilter:["lang"]});
  draw()}}
+
+// ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
+// regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
+// Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
+{const BUILD="d5c3b73968aa",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+ const anchor=()=>{const lim=hdr()+4;let best=null;
+   for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
+     if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
+ const save=()=>{try{sessionStorage.setItem(RKEY,JSON.stringify({a:anchor(),y:scroller().scrollTop}))}catch(e){}};
+ const check=async()=>{if(BUILD.startsWith("__")||document.hidden)return;
+   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;
+     // neu laden mit ?v=…, damit der Browser nicht die zwischengespeicherte alte Seite nimmt; je Version höchstens einmal versuchen
+     if(v&&v!==BUILD&&sessionStorage.getItem(RKEY+"v")!==v){sessionStorage.setItem(RKEY+"v",v);save();location.replace(location.pathname+"?v="+v+location.hash)}}catch(e){}};
+ // Position nach dem Neuladen wiederherstellen (Abschnitte dorthin aufklappen)
+ try{const st=JSON.parse(sessionStorage.getItem(RKEY)||"null");sessionStorage.removeItem(RKEY);
+   if(st){const go=()=>{const t=st.a&&document.getElementById(st.a.id);if(t){openFor(t);const se=scroller();se.scrollTop+=t.getBoundingClientRect().top-st.a.off}else scroller().scrollTop=st.y};
+     go();requestAnimationFrame(go);setTimeout(go,300)}}catch(e){}
+ setInterval(check,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});addEventListener("focus",check)}
 </script>
 </body>
 </html>

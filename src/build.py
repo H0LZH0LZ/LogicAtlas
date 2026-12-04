@@ -10,5 +10,10 @@ for k, f in [('DATA', 'data.js'), ('RENDER', 'render.js'), ('SIM', 'sim.js'), ('
         t += '\n' + (d / 'fzx.js').read_text().strip()
     s = s.replace(f'/*{k}*/', t)
 s = s.replace('<!--NAV-->\n', '').replace('<!--SECTIONS-->\n', '')
+# Versionskennung: Hash des Inhalts (ohne die Kennung selbst) in die Seite und nach version.json – die Seite lädt eine neue Version selbst nach
+import hashlib, json
+h = hashlib.sha1(s.encode()).hexdigest()[:12]
+s = s.replace('__BUILD__', h)
+(d.parent / 'version.json').write_text(json.dumps({'v': h}) + '\n')
 (d.parent / 'index.html').write_text(s)
 print('index.html:', len(s), 'Zeichen')

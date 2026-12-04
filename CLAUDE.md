@@ -15,11 +15,11 @@ mit Live-Simulation. Live: https://h0lzh0lz.github.io/LogicAtlas/ (GitHub Pages 
 | `src/pins.js` | Spalte „Funktion“ der Pinbelegung: Gatter automatisch, sonst Regeln je Funktionsgruppe, Wörterbuch und Sonderfälle `PF_CHIP` |
 | `src/sim.js` | Verhaltenssimulation für Blöcke (`SIM[id] = {i: Eingänge, f: (I,S,R,F) => Ausgänge}`) |
 | `src/app.js` | Abschnitte erzeugen, Menü, Auf-/Zuklappen, spy(), Sprache/Darstellung, Suche (Nummer und Funktion) |
-| `src/build.py` | `python3 src/build.py` → schreibt `index.html` |
+| `src/build.py` | `python3 src/build.py` → schreibt `index.html` und `version.json` (Inhalts-Hash; die Seite prüft ihn jede Minute und beim Zurückkehren in den Tab, lädt bei neuer Version selbst neu und springt an dieselbe Stelle) |
 | `tools/schaltbild_check.py` | Prüft alle Schaltbilder (DE/EN) auf Mini-Knicke, übereinanderliegende Leitungen, Leitungen durch Pinbeschriftungen und überlappende Texte |
 | `PRUEFPROTOKOLL.md` | Ein Eintrag pro Prüfung bzw. neuem Chip |
 
-Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` mit committen.
+Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` und `version.json` mit committen.
 
 ## Chipdaten (Kurzfassung, Details in `src/data.js`)
 - `p`: Pinnamen ab Pin 1, `|`-getrennt, `~` = low-aktiv (Überstrich). Standard DIP, Draufsicht.

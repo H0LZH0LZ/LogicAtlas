@@ -539,7 +539,7 @@ function drawVar(chip,opt={}){
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an;
   // Maßstab wie im Datenblatt, 9,45 px/mm (Rastermaß 2,54 mm = 24 px): NTC Ø 3,3 mm, SOD70 5,0 × 5,2 mm, LDR Ø 5,1 mm mit 3,4 mm Abstand;
   // der Platin-Chip (2,3 × 2,1 mm) ist dreifach vergrößert
-  const lx=k==="ldr"?[94,126]:k==="rtd"?[102,118]:[98,122],ly=k==="ntc"?96:k==="ptc"?112:k==="ldr"?100:118;
+  const lx=k==="ldr"?[94,126]:k==="rtd"?[102,118]:[98,122],ly=k==="ntc"?96:k==="ptc"?112:k==="ldr"?86:118;
   if(k==="rtd")lx.forEach(x=>el("line",{x1:x,y1:ly,x2:x,y2:188,class:"leg thin"},g));
   lx.forEach((x,i)=>{el("line",{x1:x,y1:ly,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{}),...(k==="rtd"?{style:"stroke-width:2"}:{})},g);
     el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});
@@ -609,15 +609,24 @@ function drawDiode(chip,opt={}){
   const name=(x,y,sz=11,cls="pkt")=>el("text",{x,y,"text-anchor":"middle",class:cls,"font-size":sz},g).textContent=chip.id;
   if(pk==="SOT-23"){el("rect",{x:66,y:74,width:88,height:52,rx:3,class:"pkb"},g);name(110,104,10);el("circle",{cx:76,cy:116,r:2.6,class:"pkd"},g);
     [[84,126,84,146],[136,126,136,146],[110,74,110,54]].forEach(([a,b,c,d],i)=>{el("rect",{x:a-5,y:Math.min(b,d),width:10,height:20,class:"pin","data-n":i+1},g);lab(a,i<2?164:44-13,i)})}
-  else{// axial bzw. SMA: Anschlüsse waagrecht, Kathodenring rechts
-    const smd=pk==="SMA",L=smd?78:pk==="DO-35"?60:pk==="DO-201AD"?104:84,H=smd?44:pk==="DO-35"?22:pk==="DO-201AD"?40:30,cx=110,cy=100;
-    if(smd){el("rect",{x:cx-L/2-10,y:cy-10,width:14,height:20,class:"pin","data-n":1},g);el("rect",{x:cx+L/2-4,y:cy-10,width:14,height:20,class:"pin","data-n":2},g)}
-    else{el("line",{x1:22,y1:cy,x2:cx,y2:cy,class:"leg","data-n":1},g);el("line",{x1:cx,y1:cy,x2:198,y2:cy,class:"leg","data-n":2},g)}
-    el("rect",{x:cx-L/2,y:cy-H/2,width:L,height:H,rx:smd?3:H/2.4,class:pk==="DO-35"?"body glass":"pkb"},g);
-    el("rect",{x:cx+L/2-(smd?13:16),y:cy-H/2,width:smd?7:8,height:H,class:pk==="DO-35"?"band":"bandl"},g);
-    if(pk!=="DO-35")name(cx-6,cy+4,smd?10:L>90?12:10);
-    const xa=smd?cx-L/2-3:26,xk=smd?cx+L/2+3:194;lab(xa,cy+30,0);lab(xk,cy+30,1);
-    bi(g,"Ring = Kathode§Band = cathode",{x:cx,y:cy+H/2+(smd?52:56),class:"tabt","text-anchor":"middle"})}
+  else{// axial bzw. SMA: Anschlüsse waagrecht, Kathodenring rechts. Maßstäblich nach Datenblatt (16 px/mm):
+    // DO-35 Glas 4,0 × Ø 1,85 mm, Draht 0,5 mm · DO-41 4,8 × Ø 2,6 mm, Draht 0,8 mm · DO-201AD 8,5 × Ø 5,1 mm, Draht 1,25 mm · SMA 4,3 × 2,6 mm
+    const S=16,D={"DO-35":[4,1.85,.5],"DO-41":[4.8,2.6,.8],"DO-201AD":[8.5,5.1,1.25],"SMA":[4.3,2.6,0]}[pk]||[4.8,2.6,.8];
+    const smd=pk==="SMA",glass=pk==="DO-35",L=D[0]*S,H=D[1]*S,cx=110,cy=100,x0=cx-L/2,y0=cy-H/2;
+    if(smd){[[x0-7,1],[cx+L/2-1,2]].forEach(([x,i])=>el("rect",{x,y:cy-9,width:8,height:18,rx:1,class:"pin dlead","data-n":i},g))}
+    else{const sw=`stroke-width:${(D[2]*S).toFixed(1)}`;el("line",{x1:22,y1:cy,x2:cx,y2:cy,class:"leg","data-n":1,style:sw},g);el("line",{x1:cx,y1:cy,x2:198,y2:cy,class:"leg","data-n":2,style:sw},g)}
+    if(glass){// Glaskörper durchsichtig, darin der rotbraune Kern mit Chip in der Mitte, schwarzer Kathodenring außen
+      el("rect",{x:x0,y:y0,width:L,height:H,rx:H*.42,class:"dglass"},g);
+      el("rect",{x:x0+L*.1,y:y0+H*.14,width:L*.36,height:H*.72,rx:2,class:"dcore"},g);el("rect",{x:x0+L*.52,y:y0+H*.14,width:L*.38,height:H*.72,rx:2,class:"dcore"},g);
+      el("rect",{x:x0+L*.7,y:y0+.6,width:L*.2,height:H-1.2,class:"dring"},g);
+      el("line",{x1:x0+L*.14,y1:y0+H*.24,x2:x0+L*.86,y2:y0+H*.24,class:"dhl"},g)}
+    else{// Kunststoff schwarz, grauer Kathodenring, Typ aufgedruckt
+      el("rect",{x:x0,y:y0,width:L,height:H,rx:smd?2:H*.16,class:"depo"},g);
+      el("rect",{x:x0+L*(smd?.8:.78),y:y0,width:L*(smd?.08:.12),height:H,class:"dband"},g);
+      el("line",{x1:x0+L*.06,y1:y0+H*.18,x2:x0+L*.74,y2:y0+H*.18,class:"dhl dim"},g);
+      el("text",{x:x0+L*.4,y:cy+(L>90?5:3.8),"text-anchor":"middle",class:"dprn","font-size":L>90?15:smd?10:11},g).textContent=chip.id}
+    const xa=smd?x0-3:26,xk=smd?cx+L/2+3:194;lab(xa,cy+30,0);lab(xk,cy+30,1);
+    bi(g,"Ring = Kathode§Band = cathode",{x:cx,y:cy+Math.max(H/2,18)+(smd?48:44),class:"tabt","text-anchor":"middle"})}
   g.querySelectorAll(".leg").forEach(e=>g.insertBefore(e,g.firstChild));
   // Schaltzeichen, 1,8-fach wie bei den Transistoren; Leitungen außen in normaler Stärke
   const y=104,x0=248,x1=W-10,sc=1.8,txt=(i,x,yy,an)=>{const [de,en]=DIODE_ROLE(names[i]);bi(g,`${i+1} ${de}§${i+1} ${en}`,{x,y:yy,"text-anchor":an,class:"trn"})};
@@ -700,10 +709,10 @@ function drawTransistor(chip,opt={}){
     if(chip.tab)bi(g,`Rückseite = ${chip.tab}§Back = ${chip.tab}`,{x:110,y:24,class:"tabt","text-anchor":"middle"});
     [[94,52],[110,110],[126,168]].forEach(([a,b],i)=>{el("polyline",{points:`${a},120 ${a},136 ${b},156 ${b},188`,class:"leg","data-n":i+1},g);lab(b,204,i)})}
   else if(pk==="TO-220"||pk==="SOT-223"){const big=pk==="TO-220",bx0=big?73:64,bx1=big?147:156,bt=big?60:70,bb=big?124:112;
-    if(big){el("rect",{x:bx0+2,y:14,width:bx1-bx0-4,height:bt-14+4,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g)}
+    if(big){el("rect",{x:bx0,y:14,width:bx1-bx0,height:bt-14+4,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g)}
     else el("rect",{x:84,y:48,width:52,height:bt-48+2,class:"tab"},g);
     el("rect",{x:bx0,y:bt,width:bx1-bx0,height:bb-bt,rx:2,class:"pkb"},g);name(110,(bt+bb)/2+4);
-    if(chip.tab)bi(g,`Fahne = ${chip.tab}§Tab = ${chip.tab}`,{x:110,y:big?56:44,class:"tabt","text-anchor":"middle"});
+    if(chip.tab)bi(g,`Fahne = ${chip.tab}§Tab = ${chip.tab}`,{x:110,y:big?56:44,class:big?"tabt ont":"tabt","text-anchor":"middle"});
     [[big?92:80,48],[110,110],[big?128:140,172]].forEach(([a,b],i)=>{el("polyline",{points:big?`${a},${bb} ${a},${bb+16} ${b},${bb+36} ${b},188`:`${a},${bb} ${a},${bb+14} ${b},${bb+34} ${b},176`,class:"leg","data-n":i+1},g);lab(b,big?204:192,i)})}
   else if(pk==="SOT-23"){el("rect",{x:66,y:74,width:88,height:52,rx:3,class:"pkb"},g);name(110,104,10);el("circle",{cx:76,cy:116,r:2.6,class:"pkd"},g);
     [[84,126,84,146],[136,126,136,146],[110,74,110,54]].forEach(([a,b,c,d],i)=>{el("rect",{x:a-5,y:Math.min(b,d),width:10,height:20,class:"pin","data-n":i+1},g);
@@ -764,9 +773,9 @@ function drawReg(chip,opt={}){
       label(g,role(i)[0],L?x-34:x+34,y+4,L?"end":"start",10,"trl")}}
   else if(pk==="SOT-223"){el("rect",{x:94,y:48,width:32,height:24,class:"tab"},g);el("rect",{x:64,y:70,width:92,height:42,rx:2,class:"pkb"},g);name(110,96,10);bb=112;
     if(chip.tab)bi(g,`Fahne = ${role(names.indexOf(chip.tab))[0]}§Tab = ${role(names.indexOf(chip.tab))[0]}`,{x:110,y:44,class:"tabt","text-anchor":"middle"})}
-  else{el("rect",{x:75,y:14,width:70,height:50,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g);el("rect",{x:73,y:60,width:74,height:64,rx:2,class:"pkb"},g);
+  else{el("rect",{x:73,y:14,width:74,height:50,class:"tab"},g);el("circle",{cx:110,cy:32,r:9,class:"hole"},g);el("rect",{x:73,y:60,width:74,height:64,rx:2,class:"pkb"},g);
     name(110,96,pk==="TO-220-5"?10:11);bb=124;
-    if(chip.tab){const r=role(names.indexOf(chip.tab));bi(g,`Fahne = ${r[0]}§Tab = ${r[0]}`,{x:110,y:56,class:"tabt","text-anchor":"middle"})}}
+    if(chip.tab){const r=role(names.indexOf(chip.tab));bi(g,`Fahne = ${r[0]}§Tab = ${r[0]}`,{x:110,y:56,class:"tabt ont","text-anchor":"middle"})}}
   if(bb!=null)for(let i=0;i<n;i++){const a=xs(i),b=fx(i),y1=bb+16,y2=pk==="TO-220-5"?y1+30:y1+20;
     el("polyline",{points:`${a},${bb} ${a},${y1} ${b},${y2} ${b},188`,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
     el("text",{x:b,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,role(i)[0],b,217,"middle",10,"trl")}
@@ -819,9 +828,9 @@ function drawRow(chip,opt={}){
   const ana=!!chip.an,io=simInputs(chip);
   // Kühlfahne (TO-220) bzw. Tab (SOT-223)
   if(chip.tab||pk.startsWith("TO-220")||pk==="SOT-223"){const tl=chip.tab?`Kühlfahne: ${chip.tab}§Tab: ${chip.tab}`:"";
-    if(pk.startsWith("TO-220")||mw){el("rect",{x:x0+10,y:6,width:bodyW-20,height:top,class:"tab"},g);el("circle",{cx:x0+bodyW/2,cy:22,r:9,class:"hole"},g);
+    if(pk.startsWith("TO-220")||mw){el("rect",{x:x0+2,y:6,width:bodyW-4,height:top,class:"tab"},g);el("circle",{cx:x0+bodyW/2,cy:22,r:9,class:"hole"},g);
       if(tl)bi(g,tl,{x:x0+bodyW/2,y:top-3,class:"tabt","text-anchor":"middle"})}
-    else{const w=Math.min(bodyW-40,tw+40);el("rect",{x:x0+(bodyW-w)/2,y:6,width:w,height:top,class:"tab"},g);if(tl)bi(g,tl,{x:x0+bodyW/2,y:6+(top-6)/2+3,class:"tabt","text-anchor":"middle"})}}
+    else{const w=Math.min(bodyW-40,tw+40);el("rect",{x:x0+(bodyW-w)/2,y:6,width:w,height:top,class:"tab"},g);if(tl)bi(g,tl,{x:x0+bodyW/2,y:6+(top-6)/2+3,class:"tabt ont","text-anchor":"middle"})}}
   // Gehäuse
   if(pk==="TO-92")el("path",{d:`M${x0},${yb} V${top+34} A${bodyW/2},${30} 0 0 1 ${x0+bodyW},${top+34} V${yb} Z`,class:"body"},g);
   else el("rect",{x:x0,y:top,width:bodyW,height:bh,class:"body"},g);

@@ -160,6 +160,7 @@ details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t t
  body.printone .printme .pinwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}body.printone .printme .pinwrap>table:only-child{grid-column:1/-1}body.printone .printme table.pins{width:100%!important;margin:0 0 10px}
  body.printone .printme details>summary{display:block!important;width:auto!important;min-width:0!important;border:0!important;background:none!important;padding:0!important;margin:12px 0 4px!important;font-weight:600;font-size:15px}
  body.printone .printme details>summary::before{display:none!important}
+ body.printone .printme.pbreak details:has(.pinwrap){break-before:page}body.printone .printme.pbreak details:has(.pinwrap)>summary{margin-top:0!important}body.printone .printme.pbreak .fig svg{max-height:170mm}
  @page{margin:14mm}}
 
 .ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin:10px 0 0}

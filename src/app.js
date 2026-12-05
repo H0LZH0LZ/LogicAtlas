@@ -575,7 +575,9 @@ document.addEventListener("click",e=>{const th=e.target.closest(".cmp-t th");if(
 document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc")||b.closest(".sub")?.querySelector(".xcalc");
  const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
  a.classList.add("printme");document.body.classList.add("printone");
- const done=()=>{a.classList.remove("printme");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);removeEventListener("afterprint",done)};
+ // lange Pinbelegung (mehr als 11 Zeilen je Tabelle) auf eine eigene Seite, damit sie nicht über den Seitenumbruch läuft
+ a.classList.toggle("pbreak",Math.max(0,...[...a.querySelectorAll(".pinwrap table")].map(t=>t.rows.length-1))>11);
+ const done=()=>{a.classList.remove("printme","pbreak");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);removeEventListener("afterprint",done)};
  addEventListener("afterprint",done);window.print()});
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
 document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;

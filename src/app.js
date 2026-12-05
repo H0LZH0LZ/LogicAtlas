@@ -571,12 +571,15 @@ document.addEventListener("click",e=>{const th=e.target.closest(".cmp-t th");if(
  t.querySelectorAll("th").forEach(x=>delete x.dataset.dir);th.dataset.dir=dir===1?"1":"-1";
  const v=r=>r.cells[i].dataset.v,nu=rows.every(r=>!isNaN(parseFloat(v(r))));
  rows.sort((a,b)=>dir*(nu?parseFloat(v(a))-parseFloat(v(b)):v(a).localeCompare(v(b),undefined,{numeric:true}))).forEach(r=>t.appendChild(r))});
+// Umfang der Tabellen für den Druck: Pinbelegung zweispaltig (Summe der Zeilen / 2) plus Baureihe; mehr als PR_MAX Zeilen → Tabellen auf Seite 2
+const PR_MAX=13,prRows=a=>{const t=[...a.querySelectorAll(".pinwrap table")].map(t=>t.rows.length-1),f=a.querySelector(".fam-t");
+ return Math.ceil(t.reduce((x,y)=>x+y,0)/2)+(t.length===1?Math.ceil(t[0]/2):0)+(f?f.rows.length-1:0)};
 // Druckansicht je Bauteil: nur dieser Artikel mit Bild, Beschreibung und Pinbelegung (aufgeklappt)
 document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc")||b.closest(".sub")?.querySelector(".xcalc");
- const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
+ const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);if(a.matches("article.chip"))a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
  a.classList.add("printme");document.body.classList.add("printone");
  // lange Pinbelegung (mehr als 11 Zeilen je Tabelle) auf eine eigene Seite, damit sie nicht über den Seitenumbruch läuft
- a.classList.toggle("pbreak",Math.max(0,...[...a.querySelectorAll(".pinwrap table")].map(t=>t.rows.length-1))>11);
+ a.classList.toggle("pbreak",prRows(a)>PR_MAX);
  const done=()=>{a.classList.remove("printme","pbreak");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);removeEventListener("afterprint",done)};
  addEventListener("afterprint",done);window.print()});
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader

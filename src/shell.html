@@ -151,7 +151,7 @@ details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t t
 @media print{body.printone #menuBtn,body.printone #nav,body.printone #shade,body.printone #prog,body.printone h1{display:none!important}
  body.printone main *:not(:has(.printme)):not(.printme):not(.printme *){display:none!important}
  body.printone .printme .prbtn,body.printone .printme .anpanel,body.printone .printme .hint,body.printone .printme .nosim{display:none!important}
- body.printone .printme .fig svg{max-height:85mm;width:auto!important;max-width:100%;margin:0 auto}body.printone .printme table.pins tr{break-inside:avoid}
+ body.printone .printme .fig svg{max-height:72mm;width:auto!important;max-width:100%;margin:0 auto}body.printone .printme table.pins tr{break-inside:avoid}
  body.printone,body.printone main,body.printone :has(.printme),body.printone .printme{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:none!important;min-height:0!important;height:auto!important}
  body.printone .printme .fig{margin:8px 0!important}body.printone footer{display:none!important}
  html[lang="de"] body.printone .sub:has(.xcalc.printme)>h3[data-l="de"],html[lang="en"] body.printone .sub:has(.xcalc.printme)>h3[data-l="en"]{display:block!important;border-left:0;padding-left:0;margin:0 0 8px!important;font-size:18px}
@@ -160,9 +160,9 @@ details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t t
  body.printone .printme .pinwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}body.printone .printme .pinwrap>table:only-child{grid-column:1/-1}body.printone .printme table.pins{width:100%!important;margin:0 0 10px}
  body.printone .printme details>summary{display:block!important;width:auto!important;min-width:0!important;border:0!important;background:none!important;padding:0!important;margin:12px 0 4px!important;font-weight:600;font-size:15px}
  body.printone .printme details>summary::before{display:none!important}
- body.printone .printme.pbreak details:has(.pinwrap){break-before:page}body.printone .printme.pbreak details:has(.pinwrap)>summary{margin-top:0!important}body.printone .printme.pbreak .fig svg{max-height:135mm}
- body.printone .printme.pbreak table.pins{font-size:9.5px;line-height:1.25}body.printone .printme.pbreak table.pins td,body.printone .printme.pbreak table.pins th{padding:1.5px 5px!important;font-size:9.5px!important;line-height:1.25!important}
- body.printone .printme.pbreak table.pins caption{font-size:10px;padding:2px 0}body.printone .printme.pbreak .tg{font-size:8px;padding:0 3px;line-height:1.3}body.printone .printme.pbreak .pinwrap{gap:0 12px}
+ body.printone .printme.pbreak details.fam,body.printone .printme.pbreak details.fam~details:has(.pinwrap){break-before:auto}body.printone .printme.pbreak .use+details,body.printone .printme.pbreak .use+details.fam{break-before:page}body.printone .printme.pbreak details:has(.pinwrap)>summary{margin-top:0!important}body.printone .printme.pbreak .fig svg{max-height:135mm}
+ body.printone .printme table.pins{font-size:9.5px;line-height:1.25}body.printone .printme table.pins td,body.printone .printme table.pins th{padding:1.5px 5px!important;font-size:9.5px!important;line-height:1.25!important}
+ body.printone .printme table.pins caption{font-size:10px;padding:2px 0}body.printone .printme .tg{font-size:8px;padding:0 3px;line-height:1.3}body.printone .printme.pbreak .pinwrap{gap:0 12px}
  @page{margin:14mm}}
 
 .ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin:10px 0 0}

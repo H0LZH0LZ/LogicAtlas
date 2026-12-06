@@ -62,6 +62,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` und `v
 ## Gestaltung (verbindlich, wie ESP32 Mini CPU / Oscilloscope Clock, Vorlage Siemens iX)
 - Farben nur über CSS-Variablen (`--bg --card --card2 --fg --mute --line --hov --acc --accfg --hi --warn --warnbg --rad`, dazu `--pf-*`/`--tg-*` für Pinfunktionen, `--pcb --gold --icb --usbc` für Boards und `--rc0…--rc12`, `--rbody` für den Farbcode; `--warn`/`--warnbg` für den orangen Hinweis „Keine Simulation“ und LED-Warnungen, `--err`/`--errbg` für den roten Warnkasten, `--ok`/`--okbg` grün und `--cau`/`--caubg` gelb für LED-Hinweise),
   Akzent grau (#5f6368 / #a1a1aa), Darstellung standardmäßig automatisch (folgt dem System), Schrift Raleway (Google Fonts) 300/400/600/700.
+- Kapitelnummern werden nirgends angezeigt (weder im Menü noch in den Überschriften); `n` in `SERIES` dient nur der Sortierung und den Sprungmarken (`#kap7`).
 - Alle Abschnitte sind beim Laden aufgeklappt; im Menü sind alle Unterkapitel zugeklappt außer dem Kapitel der aktuellen Stelle (`spy`/`navFold`), der Pfeil `.navc` klappt von Hand; je Chip sind Pinbelegung und Simulationsbereich zugeklappt.
 - Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).
 - Schaltbilder sauber: **niemals Leitungen übereinander** (weder waagrecht noch senkrecht, auch nicht mit kleinem

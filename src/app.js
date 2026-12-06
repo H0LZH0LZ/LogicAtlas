@@ -26,14 +26,14 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc"]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
-  navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${s.n} ${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${s.n} ${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
+  navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
-   if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${s.n}.${i+1} ${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${s.n}.${i+1} ${esc(en)}</a>`;
-    body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${s.n}.${i+1} ${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${s.n}.${i+1} ${esc(en)}</h3><div class="subb">`}
+   if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${esc(en)}</a>`;
+    body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}</h3><div class="subb">`}
    if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{body+=cmpHTML(k,list);for(const c of list.filter(c=>c.c===k))body+=chipHTML(c)}
    if(sub)body+=`</div></div>`});
-  secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${s.n} ${esc(s.de)}</span><span data-l="en">${s.n} ${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
+  secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${esc(s.de)}</span><span data-l="en">${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
  const navTog=e=>{const b=e.target.closest(".navc");if(!b)return;e.preventDefault();e.stopPropagation();navMan[b.dataset.g]=b.getAttribute("aria-expanded")!=="true";navFold()};
  $("nav").addEventListener("click",navTog,true);$("nav").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("navc"))navTog(e)},true);
@@ -141,7 +141,7 @@ f.prepend(svg);
 // Kennzahlen und Suchliste
 // Bausteine = Kapitel 1–6 (ICs), Bauelemente = Kapitel 7 und 8 (Bauteile und Boards)
 {const bauel=c=>c.s==="mod"||c.s==="brd",nb=CHIPS.filter(c=>!bauel(c)).length,ne=CHIPS.length-nb;
- $("stats").innerHTML=`<div><b>${nb}</b>${two("Bausteine (Kap. 1–6)","devices (ch. 1–6)")}</div><div><b>${ne}</b>${two("Bauelemente (Kap. 7–8)","components (ch. 7–8)")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("Simulationen","simulations")}</div>`}
+ $("stats").innerHTML=`<div><b>${nb}</b>${two("Bausteine","devices")}</div><div><b>${ne}</b>${two("Bauelemente und Boards","components and boards")}</div><div><b>${CHIPS.filter(isLive).length}</b>${two("Simulationen","simulations")}</div>`}
 $("chiplist").innerHTML=CHIPS.map(c=>`<option value="${esc(c.id)}" label="${esc(c.t[0])}">`).join("");
 
 // Seitenmenü: auf dem Handy eine Schublade (.open), auf breiten Bildschirmen fest links –

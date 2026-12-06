@@ -106,7 +106,6 @@ f.prepend(svg);
  // Legende der Pinfunktionen als HTML unter dem Bild, einheitlich in drei Spalten
  if(svg._legend&&svg._legend.length){const d=document.createElement("div");d.className="lgd";d.innerHTML=svg._legend.map(([v,[de,en]])=>`<span><i style="background:var(${v})"></i>${two(de,en)}</span>`).join("");svg.after(d)}
  if(svg._panel)f.append(svg._panel)});
-{const svg=drawChip(CHIPS.find(c=>c.id==="7400"));svg.setAttribute("aria-label","7400 – interaktiv / interactive");$("hero").append(svg)}
 
 // Legende der Symbole
 {const rows=[["&",["UND (AND)","AND"],["Ausgang 1, wenn alle Eingänge 1 sind","Output 1 when all inputs are 1"]],

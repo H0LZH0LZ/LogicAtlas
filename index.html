@@ -84,9 +84,10 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 #findmsg{font-size:13px;color:var(--mute);min-height:1.2em;margin:4px 0 0}
 #findres{display:flex;flex-direction:column;gap:4px;margin:6px 0 0;max-height:320px;overflow-y:auto}
 #findres:empty{display:none}
-#findres a{display:flex;gap:10px;align-items:baseline;padding:8px 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);text-decoration:none;font-size:14px}
+#findres a{display:grid;grid-template-columns:10.5em minmax(0,1fr);column-gap:12px;align-items:baseline;padding:8px 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);text-decoration:none;font-size:14px}
 #findres a:hover{background:var(--hov)}
-#findres b{min-width:5.5em;font-weight:600}
+#findres b{font-weight:600;overflow-wrap:anywhere}
+@media (max-width:520px){#findres a{grid-template-columns:1fr;row-gap:2px}#findres a>span{color:var(--mute);font-size:13px}}   /* Handy: Typ oben, Titel darunter – keine schiefen Spalten */
 
 /* Weitere Informationen: Kennzahlen und Links als Kacheln */
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;padding:0;border:0;background:transparent}
@@ -271,6 +272,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .pins td{font:12.5px var(--mono);padding:5px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
 .pins tr:last-child td{border-bottom:0}
 .pins .n{color:var(--mute);width:2.5em;text-align:right}
+.pins{table-layout:fixed}.pins tr:first-child th:nth-child(1){width:2.6em}.pins tr:first-child th:nth-child(2){width:7.5em}.pins td.pnm{white-space:normal!important;overflow-wrap:anywhere}   /* gleiche Spaltenbreiten in linker und rechter Tabelle */
 .pins td.pnm{white-space:nowrap}
 .pins td.pnm.tgd{white-space:normal}   /* viele Kästchen umbrechen, statt die Funktionsspalte abzuschneiden */
 .pins td.pnm.tgd .tg{margin-right:0}
@@ -7771,7 +7773,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="15c11ee41bc9",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="b5b364615e91",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

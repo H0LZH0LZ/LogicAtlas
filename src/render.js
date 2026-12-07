@@ -653,8 +653,10 @@ function drawSeg(chip,opt={}){
   // Schaltbild: gemeinsame Anode oben (Pin 3 und 8), je Segment eine LED nach unten zur Kathode
   const order=["A","B","C","D","E","F","G","DP"],xs=k=>236+k*26,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1];
   // Anodenleitung in einem Zug, damit die Ecke geschlossen ist (keine Kerbe zwischen zwei Linienenden)
-  el("polyline",{points:`${xs(0)},${ya} ${xs(7)+24},${ya} ${xs(7)+24},22`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
-  bi(g,`${ca.join(", ")} CA§${ca.join(", ")} CA`,{x:W-4,y:16,"text-anchor":"end",class:"trn"});
+  el("polyline",{points:`${xs(0)},${ya} ${xs(7)+24},${ya} ${xs(7)+24},32`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
+  // Beschriftung wie an den Kathoden: Pinnummern an der Leitung, darüber der Name
+  el("text",{x:xs(7)+24,y:26,"text-anchor":"middle",class:"pnum"},g).textContent=ca.join(", ");
+  el("text",{x:xs(7)+24,y:13,"text-anchor":"middle",class:"trl"},g).textContent="CA";
   order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k);
 
     diodeSym(g,x,ya,x,yc,"diode",ca[0],i+1);

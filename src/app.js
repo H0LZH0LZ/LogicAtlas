@@ -581,13 +581,21 @@ document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)r
  // lange Pinbelegung (mehr als 11 Zeilen je Tabelle) auf eine eigene Seite, damit sie nicht über den Seitenumbruch läuft
  a.classList.toggle("pbreak",prRows(a)>PR_MAX);
  // Stelle merken: Beim Drucken ist nur dieser Teil sichtbar, die Seite springt sonst nach oben (iPad/Safari meldet afterprint nicht immer)
- const y=scrollY;let fin=false;const mq=matchMedia("print");
+ const y=scrollY;let fin=false;
  const done=()=>{if(fin)return;fin=true;a.classList.remove("printme","pbreak");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);
-  removeEventListener("afterprint",done);mq.removeEventListener?.("change",onMq);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),300)};
- const onMq=e=>{if(!e.matches)done()};
- addEventListener("afterprint",done);mq.addEventListener?.("change",onMq);window.print();
- // Rückfall: sobald die Seite wieder bedienbar ist (Fokus, Antippen), aufräumen und zurückspringen
- setTimeout(()=>{addEventListener("focus",done,{once:true});addEventListener("pointerdown",done,{once:true})},500)});
+  removeEventListener("afterprint",done);removeEventListener("pointerdown",done);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),300)};
+ addEventListener("afterprint",done);window.print();
+ // Rückfall nur über Antippen der Seite: Safari erzeugt die Vorschau verzögert und neu (Ausrichtung, Papier), Fokus- und
+ // Medienwechsel kommen dort schon vorher – ein Aufräumen dann druckt die ganze Seite
+ setTimeout(()=>addEventListener("pointerdown",done),1500)});
+// Drehen (Hoch-/Querformat) bzw. Breitenwechsel: dieselbe Stelle behalten. Gemerkt wird das Element unter der Kopfleiste
+// und sein Abstand; nach dem Umbruch wird es wieder an dieselbe Höhe gerollt (Safari hat keine eigene Scroll-Verankerung)
+{let anc=null,hold=0,w0=innerWidth,tick=0;const top=()=>(document.querySelector("h1")?.getBoundingClientRect().bottom||0)+8;
+ const mark=()=>{if(Date.now()<hold||scrollY<10){if(scrollY<10)anc=null;return}const m=document.querySelector("main");if(!m)return;
+  const r=m.getBoundingClientRect(),el=document.elementFromPoint(Math.min(r.left+40,innerWidth-10),top());if(el&&m.contains(el))anc=[el,el.getBoundingClientRect().top]};
+ addEventListener("scroll",()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;mark()})}},{passive:true});
+ addEventListener("resize",()=>{if(innerWidth===w0)return;w0=innerWidth;if(!anc||!anc[0].isConnected)return;const [el,dy]=anc;hold=Date.now()+900;
+  const go=()=>{const r=el.getBoundingClientRect();if(r.height||r.width)scrollBy(0,r.top-dy)};[0,120,350,700].forEach(t=>setTimeout(go,t))})}
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
 document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
  sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});

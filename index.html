@@ -255,7 +255,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .nosim .ico{flex:none;width:18px;height:18px;border-radius:50%;background:var(--warn);color:var(--card);font-weight:700;font-size:12px;line-height:18px;text-align:center;margin-top:1px}
 .fig .hint{font-size:12px;color:var(--mute);text-align:center;margin:2px 0 4px}
 .chip p{margin:6px 0}
-.use{font-size:14px;color:var(--mute)}
+.use{font-size:15px;color:var(--mute)}
 .chip details{margin:8px 0 0}
 .ldd{margin:12px 0 0}.ldd>.ld-grid{margin-top:10px}.ldk>.ld-pane{margin-top:8px}.ld-iv{max-width:440px;margin:0 auto}   /* Kästen volle Breite, Grafiken darin begrenzt und mittig */
 .chip summary,.ldd>summary{display:inline-flex;align-items:center;gap:8px;min-height:34px;padding:0 14px 0 12px;border:1px solid var(--line);border-radius:var(--rad);
@@ -370,7 +370,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .chip details.anpanel{margin:4px 0 10px}
 .anpanel>summary{margin:0 0 4px}
 .anpanel:not([open])>summary{margin:0}
-.chip summary,.ldd>summary{min-width:260px;box-sizing:border-box}   /* Desktop: alle Knöpfe gleich breit */
+.chip summary,.ldd>summary{min-width:260px;width:50%;box-sizing:border-box}   /* alle Aufklapp-Knöpfe enden in der Mitte */   /* Desktop: alle Knöpfe gleich breit */
 @media (max-width:600px){.chip summary,.ldd>summary{display:flex;width:100%;min-width:0}}   /* Handy: Knopf über die ganze Breite */
 .anpanel:not([open]){padding:4px 8px}
 /* Funktionseinheiten (Versorgung, Verstärker 1, …): breit nebeneinander, schmal untereinander über die ganze Breite */
@@ -7782,7 +7782,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="d8da67dda276",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="2daf8056bf3a",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

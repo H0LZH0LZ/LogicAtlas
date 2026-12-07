@@ -532,7 +532,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   svg.innerHTML=`<line class="cc-leg" x1="2" y1="35" x2="16" y2="35"/><line class="cc-leg" x1="98" y1="35" x2="112" y2="35"/><rect class="lc-body" x="16" y="18" width="82" height="34" rx="12"/>${rings}`+
    `<rect class="lc-smd" x="118" y="62" width="70" height="70" rx="8"/><circle class="lc-hl" cx="153" cy="97" r="26"/><text class="lc-txt" x="153" y="105" text-anchor="middle">${code(uh)||"?"}</text>`+
    `<rect class="lc-pad" x="114" y="80" width="6" height="34"/><rect class="lc-pad" x="186" y="80" width="6" height="34"/>`+
-   `<text class="lc-cap" x="57" y="70" text-anchor="middle">${l==="en"?"axial":"axial"}</text><text class="lc-cap" x="153" y="146" text-anchor="middle">SMD</text>`;
+   `<text class="lc-cap" x="57" y="70" text-anchor="middle">${l==="en"?"Axial":"Axial"}</text><text class="lc-cap" x="153" y="146" text-anchor="middle">SMD</text>`;
   ti.querySelectorAll("option").forEach(o=>o.textContent=o.value+" ("+TOL[o.value][l==="en"?1:0]+")");ti.value=tol||"K";
   if(src!=="code")ci.value=c;
   if(src!=="val"){const u=uh>=1e3?1e3:uh<1?0.001:1;ui.value=String(u);vi.value=f(uh/u,l)}

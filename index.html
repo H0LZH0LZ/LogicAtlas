@@ -287,7 +287,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .chipsvg .pnum{font:9px var(--mono);fill:var(--mute)}
 .chipsvg .pn,.chipsvg .ep{font-family:var(--mono);fill:var(--fg)}
 .chipsvg .ovl{stroke:var(--fg);stroke-width:.8}
-.chipsvg .w{fill:none;stroke:var(--fg);stroke-width:1.1;stroke-linejoin:round}
+.chipsvg .w{fill:none;stroke:var(--fg);stroke-width:1.4;stroke-linejoin:round}
 .chipsvg .w.bus{stroke-width:2.6}
 .chipsvg .gate,.chipsvg .eb{fill:var(--card);stroke:var(--fg);stroke-width:1.4}
 .chipsvg .gbar{fill:none;stroke:var(--fg);stroke-width:1.6}.chipsvg .bandl{fill:var(--mute)}.chipsvg .segf{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .sgs{fill:var(--ld1)}.fdot{fill:none;stroke:var(--flow);stroke-linecap:round;pointer-events:none}@media print{.fdot{display:none!important}}.chipsvg .segled{fill:var(--ld1)}.chipsvg .segled.segoff{fill:none!important}.chipsvg .sgs.segoff{fill:var(--segdim)!important}.chipsvg .segl2{font:700 7px var(--sans);fill:var(--depo);pointer-events:none}.chipsvg .segpin{cursor:default}
@@ -352,18 +352,18 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .chipsvg .hole{fill:var(--bg);stroke:var(--fg);stroke-width:1.2}
 .chipsvg .tabt{font:600 8px var(--sans);fill:var(--mute)}.tabt.ont{fill:var(--icb)}
 .chipsvg .inp{cursor:pointer}
-.chipsvg.live .w.hi{stroke:var(--hi);stroke-width:2}.chipsvg.live .ldr.hi{stroke:var(--hi);stroke-width:2}.chipsvg.live .fzp.hi{fill:var(--hi)}
+.chipsvg.live .w.hi{stroke:var(--hi)}.chipsvg.live .ldr.hi{stroke:var(--hi);stroke-width:2}.chipsvg.live .fzp.hi{fill:var(--hi)}
 .chipsvg.live .pin.hi{fill:var(--hi);opacity:1}
 .chipsvg.live .pin.pwr:not(.an){fill:var(--hi);opacity:1}
 .chipsvg.live .pin.gnd:not(.an){fill:var(--fg);opacity:1}
 .chipsvg .pwrsw{cursor:pointer}
 /* Versorgung aus: alle Pegel grau, VCC-Pin grau */
-.chipsvg.live.off .w.hi,.chipsvg.live.off .w.an{stroke:var(--fg);stroke-width:1.1}
+.chipsvg.live.off .w.hi,.chipsvg.live.off .w.an{stroke:var(--fg)}
 .chipsvg.live.off .w.z{stroke-dasharray:none;stroke:var(--fg)}
 .chipsvg.live.off .pin.hi,.chipsvg.live.off .pin.an,.chipsvg.live.off .pin.pwr{fill:var(--mute);opacity:.55}
 .chipsvg.live .w.z{stroke-dasharray:2 2;stroke:var(--mute)}
 /* Analogpins: Farbe zwischen Grundfarbe (0) und --hi (Maximum) nach Spannung */
-.chipsvg.live .w.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--fg));stroke-width:calc(1.1px + var(--lv)*1.4px)}
+.chipsvg.live .w.an{stroke:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--fg))}   /* gleiche Linienbreite wie ohne Spannung */
 .chipsvg.live .pin.an{fill:color-mix(in srgb,var(--hi) calc(var(--lv)*100%),var(--mute));opacity:1}
 .anpanel{margin:4px 0 10px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);font-size:13px}
 .anpanel .anh{margin:0 0 6px;color:var(--mute);font-size:12px}
@@ -7845,7 +7845,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="28731f773243",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="727178decc82",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

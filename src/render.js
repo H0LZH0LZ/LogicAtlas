@@ -501,7 +501,7 @@ function drawRgb(chip,opt={}){
   ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.6)`},g);
     el("line",{x1:236,y1:y,x2:330-6*1.6,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.6,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
     diodeSym(gs,-6,0,6,0,"diode",i+1,kk+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());
-    gs.querySelector(".gate")?.setAttribute("style",`fill:var(--ld${col[c]})`);
+    {const t=gs.querySelector(".gate");if(t){t.setAttribute("style",`fill:var(--ld${col[c]})`);t.classList.add("rgbd");t.dataset.c=c}}
     [0,9].forEach(o=>{el("line",{x1:334+o,y1:y-15,x2:341+o,y2:y-24,class:"w"},g);el("path",{d:`M${344+o},${y-28} l-7.5,3 l5,4.2 Z`,class:"arr"},g)});sch.dot(g,xk,y);
     bi(g,`${i+1} ${({R:"Rot",G:"Grün",B:"Blau"})[c]}§${i+1} ${({R:"Red",G:"Green",B:"Blue"})[c]}`,{x:236,y:y-7,"text-anchor":"start",class:"trn"})});
   bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-6,y:216,"text-anchor":"end",class:"trn"});normTag(g,330,yk[2]+34);

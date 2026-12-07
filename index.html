@@ -7845,20 +7845,27 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="5dd70af80e59",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="28731f773243",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
  const save=()=>{try{sessionStorage.setItem(RKEY,JSON.stringify({a:anchor(),y:scroller().scrollTop}))}catch(e){}};
+ // Neu laden mit ?v=…, damit weder Browser noch Zwischenspeicher die alte Seite liefern. Kommt trotzdem noch die alte Fassung
+ // (Verteilung im Netz noch nicht fertig), wird nach 90 s erneut versucht, höchstens dreimal je Version; danach ein Hinweis zum Antippen.
+ const msg=(de,en,btn)=>{document.querySelector(".reloadmsg")?.remove();const t=document.createElement("div");t.className="reloadmsg";t.setAttribute("role","status");
+   t.innerHTML=root.lang==="en"?`<b>New version</b><span>${en}</span>`:`<b>Neue Version</b><span>${de}</span>`;if(btn){t.style.cursor="pointer";t.addEventListener("click",()=>go(btn,true))}document.body.appendChild(t);return t};
+ const go=(v,manual)=>{save();if(!manual)msg("Die Seite wird neu geladen …","Reloading the page …");setTimeout(()=>location.replace(location.pathname+"?v="+v+"&r="+Date.now().toString(36)+location.hash),manual?0:700)};
  const check=async()=>{if(BUILD.startsWith("__")||document.hidden)return;
-   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;
-     // neu laden mit ?v=…, damit der Browser nicht die zwischengespeicherte alte Seite nimmt; je Version höchstens einmal versuchen
-     if(v&&v!==BUILD&&sessionStorage.getItem(RKEY+"v")!==v){sessionStorage.setItem(RKEY+"v",v);save();const t=document.createElement("div");t.className="reloadmsg";t.setAttribute("role","status");t.innerHTML=root.lang==="en"?"<b>New version</b><span>Reloading the page …</span>":"<b>Neue Version</b><span>Die Seite wird neu geladen …</span>";document.body.appendChild(t);setTimeout(()=>location.replace(location.pathname+"?v="+v+location.hash),700)}}catch(e){}};
+   try{const r=await fetch("version.json?t="+Date.now(),{cache:"no-store"});if(!r.ok)return;const v=(await r.json()).v;if(!v||v===BUILD)return;
+     let a={};try{a=JSON.parse(sessionStorage.getItem(RKEY+"v")||"{}")}catch(e){}if(a.v!==v)a={v,n:0,t:0};
+     if(a.n>=3){if(!document.querySelector(".reloadmsg"))msg("Antippen zum Neuladen","Tap to reload",v);return}
+     if(Date.now()-a.t<90000)return;a.n++;a.t=Date.now();sessionStorage.setItem(RKEY+"v",JSON.stringify(a));go(v)}catch(e){}};
  // Position nach dem Neuladen wiederherstellen (Abschnitte dorthin aufklappen)
  try{const st=JSON.parse(sessionStorage.getItem(RKEY)||"null");sessionStorage.removeItem(RKEY);
    if(st){const go=()=>{const t=st.a&&document.getElementById(st.a.id);if(t){openFor(t);const se=scroller();se.scrollTop+=t.getBoundingClientRect().top-st.a.off}else scroller().scrollTop=st.y};
      go();requestAnimationFrame(go);setTimeout(go,300)}}catch(e){}
- setInterval(check,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});addEventListener("focus",check)}
+ setTimeout(check,3000);setInterval(check,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});addEventListener("focus",check);
+ addEventListener("pageshow",e=>{if(e.persisted)check()});addEventListener("online",check)}   // Safari: Seite aus dem Rückwärts-Speicher, wieder online
 // Querverweise (Gegenstück, Baureihe) springen wie die Suche zum Bauteil
 document.addEventListener('click',e=>{const a=e.target.closest('a.clink');if(!a)return;e.preventDefault();goChip(CHIPS.find(c=>c.id===a.dataset.id))});
 // Vergleichstabellen sortieren (Zahlen numerisch, sonst alphabetisch; zweiter Klick kehrt um)

@@ -386,7 +386,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   B.querySelectorAll(".ld-tab tr[data-i]").forEach(t=>t.classList.toggle("on",+t.dataset.i===col));
   // LED in Seitenansicht: Linse, Kragen mit Abflachung auf der Kathodenseite, langes Anodenbein, Amboss (Kathode) und Pfosten (Anode)
   pic.innerHTML=`<defs><radialGradient id="ldGlow"><stop offset="0" style="stop-color:var(--ld${col});stop-opacity:${(.9*br).toFixed(2)}"/><stop offset=".5" style="stop-color:var(--ld${col});stop-opacity:${(.35*br).toFixed(2)}"/><stop offset="1" style="stop-color:var(--ld${col});stop-opacity:0"/></radialGradient></defs>
-   ${lit&&col/* Infrarot (col 0) leuchtet unsichtbar: Farbe im Gehäuse und Schaltzeichen, aber kein Leuchtschein */?`<circle cx="120" cy="62" r="${(34+56*br).toFixed(0)}" fill="url(#ldGlow)"/>`:""}
+   ${lit&&col/* Infrarot (col 0) leuchtet unsichtbar: Farbe im Gehäuse und Schaltzeichen, aber kein Leuchtschein */?`<circle class="ld-glow" cx="120" cy="62" r="${(34+56*br).toFixed(0)}" fill="url(#ldGlow)"/>`:""}
    <line class="ld-leg" x1="106" y1="128" x2="106" y2="196"/><line class="ld-leg" x1="134" y1="128" x2="134" y2="176"/>
    <path class="ld-lens" d="M96,128 V62 A24,24 0 0 1 144,62 V128 Z" style="fill:var(--ld${col});fill-opacity:${(lit?.22+.7*br:.2).toFixed(2)}"/>
    <path class="ld-in" d="M106,128 V92 h6 v-6 M134,128 V100 h-10 l-4,-10 h14 z"/>

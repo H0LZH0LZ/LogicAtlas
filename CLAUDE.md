@@ -56,6 +56,8 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` und `v
   Wird auf der Seite nicht angezeigt.
 - Innere Leitungen einer `DRAW`-Zeichnung tragen `data-n` mit „@“ (z. B. `"@t"`); gibt `SIM[id].f` gleichnamige Schlüssel zurück,
   werden sie in der Simulation mit eingefärbt. Leitungen an Pins tragen die Pinnummer.
+- Stromfluss als wandernde Punkte: Zeichner legen Trägerlinien mit `fcar(g, pts, key)` (`render.js`) entlang der Leitungen, positive Werte laufen in Punktreihenfolge;
+  Werte kommen aus Eingängen/Ausgängen der Simulation oder aus `SIM[id].flow(werte)` (abgeleitete Ströme in mA), Animation über `FLOW` (`sim.js`), Farbe `--flow`. Nur für Bauteile mit berechnetem Strom, nicht für Logikchips.
 - Digitale Chips bekommen nach Möglichkeit einen Eintrag in `SIM` (low-aktive Eingänge starten auf 1).
   Takteingänge mit Präfix `>` im Block (oder Namen wie CLK, CP, CKA) treibt der globale Takt in der Kopfleiste mit.
 

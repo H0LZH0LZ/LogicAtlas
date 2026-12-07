@@ -5,7 +5,7 @@ from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 JS = r"""()=>{const out={jogs:[],over:[]};
 document.querySelectorAll('.fig[data-chip] svg').forEach(svg=>{const id=svg.closest('.fig').dataset.chip;
- svg.querySelectorAll('polyline').forEach(pl=>{if(!pl.getClientRects().length)return;const pts=pl.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number));
+ svg.querySelectorAll('polyline:not(.fdot)').forEach(pl=>{if(!pl.getClientRects().length)return;const pts=pl.getAttribute('points').trim().split(/\s+/).map(s=>s.split(',').map(Number));
   for(let i=1;i<pts.length;i++){const dx=Math.abs(pts[i][0]-pts[i-1][0]),dy=Math.abs(pts[i][1]-pts[i-1][1]);
    if((dx<0.01&&dy>0.3&&dy<6)||(dy<0.01&&dx>0.3&&dx<3&&i>1&&i<pts.length-1))out.jogs.push(`${id} Pin ${pl.dataset.n}: Knick ${(dx+dy).toFixed(1)} px`)}});
  // Leitungen verschiedener Netze, die übereinander liegen (gleiche Höhe bzw. gleiche x-Lage und überlappend)

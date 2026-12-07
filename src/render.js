@@ -11,6 +11,8 @@ function ledArr(cx,cy,L,h,rot=0,cw="w",ca="arr"){const R=rot?([x,y])=>[-y,x]:p=>
 const NS="http://www.w3.org/2000/svg";
 const PIN_LEN=14, MONO=0.6;            // Pinlänge, Zeichenbreite Monospace (em)
 let P=24;                              // Rasterabstand der Pins, je Chip angepasst
+// Trägerlinie für den Stromfluss (Punkte, siehe FLOW in sim.js): pts in Flussrichtung bei positivem Wert von key
+function fcar(g,pts,key,sign=1){return el("polyline",{points:pts.map(p=>p.map(v=>+v.toFixed(2)).join(",")).join(" "),class:"fdot","data-f":key,...(sign<0?{"data-fs":-1}:{}),style:"display:none"},g)}
 function el(tag,a={},parent){const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);if(parent)parent.appendChild(e);return e}
 const pinNames=c=>c.p.split("|");
 // Versorgungspins: in bedienbaren Schaltbildern VCC grün (liegt an), Masse schwarz
@@ -377,12 +379,16 @@ const OPTO=(base)=>(g,x0,x1,yRow)=>{const Y=yRow,w=sch.w,X=d=>x0+d;
   const t=sch.npn(g,xb,yt,base?5:4,base?4:3,base?6:null);
   const yC=base?Y(1):Y(0),yE=base?Y(2):Y(1);
   w(g,[t.c,[t.c[0],yC],[x1,yC]],base?5:4);w(g,[t.e,[t.e[0],yE],[x1,yE]],base?4:3);
+  // Stromfluss: LED-Strom IF (Eingang A in mA) Anode → Kathode, Kollektorstrom (Ausgang C) Kollektor → Emitter
+  fcar(g,[[x0,Y(0)],[xd,Y(0)],[xd,yc-6]],"A");fcar(g,[[xd,yc+6],[xd,Y(1)],[x0,Y(1)]],"A");
+  fcar(g,[[x1,yC],[t.c[0],yC],t.c,[xb,yt-5]],"C");fcar(g,[[xb,yt+5],t.e,[t.e[0],yE],[x1,yE]],"C");
   if(base)w(g,[[xb,yt-12],[xb,Y(0)],[x1,Y(0)]],6)};
 DRAW["PC817"]=Object.assign(OPTO(false),{P:56,extra:0,bw:210});
 DRAW["4N35"]=Object.assign(OPTO(true),{P:56,extra:0,bw:210});
 // 6N137: LED, Trennlinie, Licht auf NAND-Gatter; zweiter Eingang VE (Pin 7), negierter Ausgang VO (Pin 6)
 DRAW["6N137"]=Object.assign((g,x0,x1,yRow)=>{const Y=yRow,w=sch.w,X=d=>x0+d;
   const xd=X(52),yc=sch.diode(g,xd,Y(1),Y(2),2,3);w(g,[[x0,Y(1)],[xd,Y(1)]],2);w(g,[[x0,Y(2)],[xd,Y(2)]],3);
+  fcar(g,[[x0,Y(1)],[xd,Y(1)],[xd,yc-6]],"A");fcar(g,[[xd,yc+6],[xd,Y(2)],[x0,Y(2)]],"A");
   const xm=(x0+x1)/2-6;el("line",{x1:xm,y1:Y(0)-6,x2:xm,y2:Y(3)+6,class:"w","stroke-dasharray":"5 4"},g);
   const xg=x1-96,o=sch.gate(g,"nand",xg,[Y(2)-6,Y(2)+6]);
   sch.light(g,xd+14,yc-4,xg-14,Y(2)+6);w(g,[[xg-12,Y(2)+6],[xg,Y(2)+6]],"@L");
@@ -511,7 +517,9 @@ function drawRgb(chip,opt={}){
     diodeSym(gs,-6,0,6,0,"diode",i+1,kk+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());g.appendChild(gs);   // Diode über den Leitungen, damit das grüne Leitungsende nicht vor dem Dreieck liegt
     {const t=gs.querySelector(".gate");if(t){t.setAttribute("style",`fill:var(--ld${col[c]})`);t.classList.add("rgbd");t.dataset.c=c}}
     g.insertAdjacentHTML("beforeend",ledArr(330,y,12*1.6,7*1.6));sch.dot(g,xk,y);
+    fcar(g,[[236,y],[330-6*1.6,y]],"I"+c);fcar(g,[[330+6*1.6,y],[xk,y]],"I"+c);
     bi(g,`${i+1} ${({R:"Rot",G:"Grün",B:"Blau"})[c]}§${i+1} ${({R:"Red",G:"Green",B:"Blue"})[c]}`,{x:236,y:y-7,"text-anchor":"start",class:"trn"})});
+  fcar(g,[[xk,yk[0]],[xk,yk[1]]],"IR");fcar(g,[[xk,yk[1]],[xk,yk[2]]],"IRG");fcar(g,[[xk,yk[2]],[xk,200]],"IK");
   bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-6,y:216,"text-anchor":"end",class:"trn"});normTag(g,330,yk[2]+34);
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
   return svg}
@@ -541,11 +549,12 @@ function drawPot(chip,opt={}){
   el("rect",{x:cx-13,y:cy-36,width:26,height:72,class:"gate","data-l":"de"},g);
   {let d=`M${cx},${cy-36}`;for(let k=0;k<8;k++)d+=` L${cx+(k%2?-11:11)},${cy-36+72*(k+.5)/8}`;d+=` L${cx},${cy+36}`;el("path",{d,class:"w","data-l":"en"},g)}
   W2([[cx,cy-36],[cx,cy-96]],pin("CW"));W2([[cx,cy+36],[cx,cy+96]],pin("CCW"));
+  fcar(g,[[cx,cy-96],[cx,cy-36]],"Ii");fcar(g,[[cx,cy+36],[cx,cy+96]],"Ic");   // Stromfluss: von CW (U) in die Bahn, über CCW nach Masse
   txt("CW","Ende (CW)","End (CW)",cx+8,cy-86,"start");txt("CCW","Anfang (CCW)","Start (CCW)",cx+8,cy+94,"start");
   normTag(g,cx+22,cy+4,"start");
   const gw=el("g",{class:"potw","data-span":56},g);
   el("polyline",{points:`${cx-120},${cy} ${cx-20},${cy}`,class:"w","data-n":pin("W"),...(inp(pin("W")-1)?{"data-p":pin("W")}:{})},gw);
-  el("path",{d:`M${cx-13},${cy} l-10,-5 v10 z`,class:"arr"},gw);txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);
+  el("path",{d:`M${cx-13},${cy} l-10,-5 v10 z`,class:"arr"},gw);fcar(gw,[[cx-24,cy],[cx-120,cy]],"Iw");txt("W","Schleifer","Wiper",cx-120,cy-7,"start",gw);   // Schleiferstrom zur Last
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -589,6 +598,7 @@ function drawVar(chip,opt={}){
   // links daneben als Bauteil mit Farbringen (0,25 W, 6,3 mm lang, gleicher Maßstab wie der Sensor), Werte aus der Simulation (SIM.paint)
   const top=140,rb=top+52;
   el("line",{x1:cx,y1:yb,x2:cx,y2:top,class:"w","data-n":2},g);el("line",{x1:cx,y1:rb,x2:cx,y2:214,class:"w"},g);
+  fcar(g,[[cx,16],[cx,cy-h2]],"I");fcar(g,[[cx,cy+h2],[cx,top]],"I");fcar(g,[[cx,rb],[cx,214]],"I");   // Stromfluss U → Sensor → RV → Masse
   el("rect",{x:cx-11,y:top,width:22,height:52,class:"gate","data-l":"de"},g);
   {let d=`M${cx},${top}`;for(let j=0;j<6;j++)d+=` L${cx+(j%2?-9:9)},${top+52*(j+.5)/6}`;d+=` L${cx},${rb}`;el("path",{d,class:"w","data-l":"en"},g)}
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
@@ -674,6 +684,9 @@ function drawSeg(chip,opt={}){
     g.insertAdjacentHTML("beforeend",ledArr(x,yl,12*ds,7*ds,90));
     el("text",{x,y:yc+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     el("text",{x,y:yc+27,"text-anchor":"middle",class:"trl"},g).textContent=lab(k)});
+  // Stromfluss: vom Anodenpin über die Sammelleitung (Abschnitt k trägt die Ströme der Segmente 0…k), je Segment zur Kathode
+  fcar(g,[[xs(7)+28,32],[xs(7)+28,ya]],"CA");order.forEach((k,j)=>{fcar(g,[[j===7?xs(7)+28:xs(j+1),ya],[xs(j),ya]],"b"+j);
+    fcar(g,[[xs(j),ya],[xs(j),yl-hl]],"s"+k);fcar(g,[[xs(j),yl+hl],[xs(j),yc]],"s"+k)});
   order.forEach((k,j)=>{if(j)sch.dot(g,xs(j),ya)});   // Abzweigpunkte zuletzt (über den Leitungen); links ist eine Ecke
   normTag(g,xs(0)-6,22,"start");
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
@@ -740,6 +753,7 @@ function drawDiode(chip,opt={}){
     el("line",{x1:xm,y1:y,x2:xm,y2:y-60,class:"w","data-n":3},g);sch.dot(g,xm,y);
     txt(0,x0,y+22,"start");txt(1,x1,y+22,"end");txt(2,xm+7,y-50,"start")}
   else{const ia=names.findIndex(s=>/^A/.test(s)),ik=names.findIndex(s=>/^K/.test(s)),c=(x0+x1)/2;wl(x0,c-6*sc,ia+1);big(c,ia+1,ik+1);wl(c+6*sc,x1,ik+1);
+    fcar(g,[[x0,y],[c-6*sc,y]],"I");fcar(g,[[c+6*sc,y],[x1,y]],"I");   // Stromfluss: positiv = Durchlass (Anode → Kathode)
     txt(ia,x0,y-8,"start");txt(ik,x1,y-8,"end");const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:c,y:y+74,"text-anchor":"middle",class:"trn"})}
   el("text",{x:(x0+x1)/2,y:y+46,"text-anchor":"middle",class:"trk"},g).textContent={diode:"DIODE",schottky:"SCHOTTKY",zener:"Z-DIODE"}[k]||"";
   normTag(g,(x0+x1)/2,y+60);
@@ -836,6 +850,9 @@ function drawTransistor(chip,opt={}){
   el("circle",{cx:cx+s*3,cy,r:s*24,class:"trc"},g);
   const tc=wp(T[R.ctl]),tt=wp(T[R.top]),tb=wp(T[R.bot]),W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn},g);
   W2([tc,[cx-92,tc[1]]],nets[R.ctl]);W2([tt,[tt[0],cy-82]],nets[R.top]);W2([tb,[tb[0],cy+82]],nets[R.bot]);
+  // Stromfluss: je Anschluss von außen bis an das Schaltzeichen innen (positiv = in das Bauteil hinein)
+  {const bj=k==="npn"||k==="pnp",ci=bj?[0,0]:[-6,0],ti=bj?[[12,-13],[0,-5]]:[[12,-9],[0,-9]],bi2=bj?[[12,13],[0,5]]:[[12,9],[0,9]];
+   fcar(g,[[cx-92,tc[1]],tc,wp(ci)],R.ctl);fcar(g,[[tt[0],cy-82],tt,...ti.map(wp)],R.top);fcar(g,[[tb[0],cy+82],tb,...bi2.map(wp)],R.bot)}
   const txt=(r,x,y,an)=>{const ps=pinsOf(r).join(", "),[de,en]=ROLE_NAME[r];bi(g,ps?`${ps} ${de}§${ps} ${en}`:`Gehäuse = ${de}§Case = ${en}`,{x,y,"text-anchor":an,class:"trn"})};
   txt(R.ctl,cx-92,tc[1]-7,"start");txt(R.top,tt[0]+7,cy-70,"start");txt(R.bot,tb[0]+7,cy+80,"start");
   el("text",{x:cx-56,y:cy-58,"text-anchor":"middle",class:"trk"},g).textContent=k.toUpperCase();normTag(g,cx-56,cy-46);
@@ -886,6 +903,7 @@ function drawReg(chip,opt={}){
     el("path",{d:`M${cx-16},${cy+14} L${cx+16},${cy+14} L${cx},${cy-12} Z`,class:"gate"},g);
     el("path",{d:`M${cx-22},${cy-18} L${cx-16},${cy-12} H${cx+16} L${cx+22},${cy-6}`,class:"gbar"},g);
     W2([[cx,cy-12],[cx,cy-82]],pin("CATHODE"));W2([[cx,cy+14],[cx,cy+82]],pin("ANODE"));
+    fcar(g,[[cx,cy-82],[cx,cy-18]],"IR");fcar(g,[[cx,cy+14],[cx,cy+82]],"IR");   // Querstrom Kathode → Anode
     txt("CATHODE",cx+8,cy-70,"start");txt("ANODE",cx+8,cy+80,"start");
     const rf=["REF","FB","ADJ"].find(k=>names.includes(k))||null;
     if(rf){W2([[cx-8,cy+2],[cx-110,cy+2]],pin(rf));txt(rf,cx-110,cy-5,"start")}

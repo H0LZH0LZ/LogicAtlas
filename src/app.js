@@ -406,7 +406,8 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    ${ledArr(182,40,24,12,0,"ld-w","ld-ah")}
    <text class="ld-ts" x="183" y="70" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>F</tspan>","V<tspan baseline-shift='sub' font-size='7'>F</tspan>")} = ${f(Uf,2,l)} V</text>
    <line class="ld-w" x1="270" y1="40" x2="270" y2="70"/><path class="ld-w" d="M258,70 h24 M262,75 h16 M266,80 h8"/>
-   <path class="ld-cur" d="M28,48 h20"/><path class="ld-ah2" d="M48,44 l7,4 l-7,4 z"/><text class="ld-ts" x="36" y="64" text-anchor="middle">${f(mA,1,l)} mA</text>`);
+   <polyline class="fdot" data-f="I" style="display:none" points="22,40 70,40"/><polyline class="fdot" data-f="I" style="display:none" points="130,40 170,40"/><polyline class="fdot" data-f="I" style="display:none" points="196,40 270,40 270,70"/><path class="ld-cur" d="M28,48 h20"/><path class="ld-ah2" d="M48,44 l7,4 l-7,4 z"/><text class="ld-ts" x="36" y="64" text-anchor="middle">${f(mA,1,l)} mA</text>`);FLOW.all(sch,{I:mA});   // Stromfluss als wandernde Punkte
+ 
   // Kennlinie I(U) aller Farben (blass), gewählte Farbe kräftig, Arbeitsgerade des Vorwiderstands und Arbeitspunkt
   const X=u=>40+u/4.2*250,Y=i=>200-i/40*180;let h=`<defs><clipPath id="ldClip"><rect x="40" y="20" width="250" height="180"/></clipPath></defs>`;
   for(let u=0;u<=4;u++)h+=`<line class="ld-grid" x1="${X(u)}" y1="20" x2="${X(u)}" y2="200"/><text class="ld-ax" x="${X(u)}" y="214" text-anchor="middle">${u}</text>`;

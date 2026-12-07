@@ -868,6 +868,8 @@ CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,
     const imax=A(t.ic)*1000;c.ao={IB:[0,imax/Math.max(10,t.hfe)*5,"mA",0,lab("IB","IB")],IC:[0,imax,"mA",0,lab("IC","IC")],VCE:[0,vmax,"V",0,lab("UCE","VCE")]};
     SIM[c.id]={i:["VCC","U","RB","RL"],f:I=>{const ib=Math.max(0,(I.U-A(t.vbe||0.7))/I.RB),ic=Math.max(0,Math.min(t.hfe*ib,(I.VCC-A(t.vsat||0.2))/I.RL,A(t.ic)));
       return {IB:ib*1000,IC:ic*1000,VCE:I.VCC-ic*I.RL}},
+      // Stromfluss je Anschluss, positiv = in den Transistor hinein (npn: B, C hinein, E heraus; pnp umgekehrt)
+      flow:o=>{const s=c.sym==="npn"?1:-1,ib=o.IB||0,ic=o.IC||0;return {B:s*ib,C:s*ic,E:-s*(ib+ic)}},
       // Ausgangskennlinienfeld IC(UCE) für drei Basisströme (vereinfacht: IC = hFE·IB, im Sättigungsbereich linear bis 2·UCE(sat), ohne Early-Effekt),
       // Arbeitsgerade des Lastwiderstands und Arbeitspunkt
       chartTitle:["Ausgangskennlinienfeld IC(UCE)","Output characteristics IC(VCE)"],
@@ -885,6 +887,8 @@ CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,
     const vth=A(t.vth),K=1/(2*A(t.rds)*Math.max(0.5,vg-vth)),idf=(u,d)=>{const o=u-vth;if(o<=0)return 0;return Math.min(d<o?K*(2*o*d-d*d):K*o*o,A(t.id))};
     SIM[c.id]={i:["VDD","UGS","RL"],f:I=>{if(I.UGS<=vth)return {ID:0,VDS:I.VDD};let a=0,b=I.VDD;
       for(let k=0;k<60;k++){const m=(a+b)/2;if(I.VDD-idf(I.UGS,m)*I.RL>m)a=m;else b=m}const d=(a+b)/2;return {ID:idf(I.UGS,d)*1000,VDS:d}},
+      // Stromfluss: n-Kanal Drain hinein, Source heraus; p-Kanal umgekehrt; Gate stromlos
+      flow:o=>{const s=c.sym==="nmos"?1:-1,id=o.ID||0;return {G:0,D:s*id,S:-s*id}},
       // Ausgangskennlinienfeld ID(UDS) nach demselben Modell (Kanal als Widerstand RDS(UGS), Strom höchstens ID max) für drei Gate-Spannungen,
       // Arbeitsgerade des Lastwiderstands und Arbeitspunkt
       chartTitle:["Ausgangskennlinienfeld ID(UDS)","Output characteristics ID(VDS)"],
@@ -946,6 +950,25 @@ const anFmt=(v,l,u="V")=>{const d=x=>x.replace(".",l==="de"?",":".");
   return d(Math.abs(v)<10?v.toFixed(2):v.toFixed(1))+" "+u};
 // Spezifikation: an[k] = [min, max, Start, Einheit, log, "Name de§en"], ao[k] = [min, max, Einheit, log, "Name de§en"]
 const anSpec=(A,AO,k)=>k in A?{u:A[k][3]||"V",log:!!A[k][4],lab:A[k][5]}:{u:AO[k][2]||"V",log:!!AO[k][3],lab:AO[k][4]};
+// ── Stromfluss als wandernde Punkte (wie EveryCircuit): Zeichner legen unsichtbare Trägerlinien .fdot mit data-f = Schlüssel
+// (Ausgang, Eingang oder Wert aus SIM.flow) entlang der Leitungen; positiver Strom läuft in Punktreihenfolge (data-fs="-1" kehrt um).
+// Punktabstand fest, Geschwindigkeit wächst logarithmisch mit dem Betrag (1 mA ≈ 20, 20 mA ≈ 38, 1 A ≈ 62 px/s), unter 0,1 µA keine Punkte.
+// Bewegt wird nur, was sichtbar ist; bei „Bewegung reduzieren“ stehen die Punkte.
+const FLOW=(()=>{const act=new Set(),red=matchMedia("(prefers-reduced-motion: reduce)");let raf=0,last=0;
+  const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.target._fvis=e.isIntersecting)):null;
+  const fit=e=>{const m=e.getCTM(),r=e.ownerSVGElement&&e.ownerSVGElement.getCTM();if(!m||!r)return false;
+    e._s=Math.hypot(m.a,m.b)/(Math.hypot(r.a,r.b)||1)||1;e._p=12/e._s;e.style.strokeWidth=(3.2/e._s).toFixed(2);e.style.strokeDasharray=`0 ${e._p.toFixed(2)}`;return true};
+  const tick=t=>{const dt=Math.min(.1,(t-(last||t))/1000);last=t;
+    for(const e of act){if(!e.isConnected){act.delete(e);continue}const sv=e.ownerSVGElement;if(sv._fvis===false||document.hidden)continue;
+      if(e._s==null&&!fit(e))continue;e._off=((e._off||0)+e._v/e._s*dt)%e._p;e.style.strokeDashoffset=(-e._off).toFixed(2)}
+    raf=act.size?requestAnimationFrame(tick):0;if(!raf)last=0};
+  const set=(e,I)=>{const a=Math.abs(+I||0);if(!(a>1e-4)){e.style.display="none";act.delete(e);return}
+    e.style.display="";if(e._s==null)fit(e);e._v=Math.sign(I)*Math.min(90,Math.max(6,20+14*Math.log10(a)));
+    const sv=e.ownerSVGElement;if(io&&sv&&!sv._fobs){sv._fobs=1;io.observe(sv)}
+    if(red.matches){act.delete(e);return}act.add(e);if(!raf)raf=requestAnimationFrame(tick)};
+  // alle Träger eines Schaltbilds aus einer Wertetabelle setzen
+  const all=(svg,fv)=>svg.querySelectorAll(".fdot[data-f]").forEach(e=>set(e,(fv[e.dataset.f]||0)*(+e.dataset.fs||1)));
+  return {set,all}})();
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
@@ -966,6 +989,8 @@ function makeSim(svg,chip,n,d){
       // Farbe nach Betrag der Spannung bezogen auf den größten Betrag des Bereichs (negative Spannungen wie positive)
       if(an&&typeof v==="number"){const [lo,hi]=rng(nm);e.style.setProperty("--lv",Math.min(1,Math.abs(v)/(Math.max(Math.abs(lo),Math.abs(hi))||1)).toFixed(3));e.classList.add("an");e.classList.remove("hi","z");return}
       e.classList.remove("an");e.classList.toggle("hi",v===1);e.classList.toggle("z",v==="z")});
+    // Stromfluss: Werte aus Eingängen, Ausgängen und ggf. SIM.flow (abgeleitete Ströme)
+    if(svg.querySelector(".fdot")){const fv={...val,...lastO,...outv};if(d.flow)Object.assign(fv,d.flow(fv,val));FLOW.all(svg,fv)}
     if(ui)ui()};
   prev=Object.fromEntries(d.i.map(k=>[k,k in A?val[k]:lv[pin[k]]]));
   svg.classList.add("live");
@@ -1037,7 +1062,7 @@ const simInputs=chip=>{const d=SIM[chip.id];if(!d)return new Set();const nm=pinN
 
 // RGB-LED (gemeinsame Kathode): je Farbe I = (U − UF)/RS, UF typisch Rot 2,0 V, Grün 3,0 V, Blau 3,1 V (vereinfacht, ohne Kennlinie);
 // PWM mit Tastgrad R/G/B in %: Mittelwert I·Tastgrad, Helligkeit ∝ mittlerer Strom; die Mischfarbe färbt das Gehäuse im Schaltbild
-def("RGB-LED",{i:["U","R","G","B"],f:I=>{const o={K:0},ch={R:[2.0,150],G:[3.0,100],B:[3.1,100]};
+def("RGB-LED",{i:["U","R","G","B"],flow:o=>({IRG:(o.IR||0)+(o.IG||0),IK:(o.IR||0)+(o.IG||0)+(o.IB||0)}),f:I=>{const o={K:0},ch={R:[2.0,150],G:[3.0,100],B:[3.1,100]};
   for(const k in ch){const [uf,rs]=ch[k],i=I[k]>0&&I.U>uf?(I.U-uf)/rs:0;o["I"+k]=i*1000*I[k]/100}return o},
   paint:(svg,val,out)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),body=svg.querySelector(".rgbl");
     // Schaltzeichen: Füllung je Farbe nach mittlerem Strom (Tastgrad), bei 0 % leer
@@ -1056,6 +1081,8 @@ def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
     if(!svg._segInit){svg._segInit=1;svg.querySelectorAll("[data-seg]").forEach(e=>{e.style.cursor="pointer";
       e.addEventListener("click",ev=>{ev.stopPropagation();const k=e.dataset.seg;svg._tog[k]=!svg._tog[k];SIM["SA56-11"].paint(svg,...svg._pv)})})}
     const lit={};svg.querySelectorAll("[data-seg]").forEach(e=>{const k=e.dataset.seg;lit[k]=(out[k]===0)!==!!svg._tog[k];e.classList.toggle("segoff",!lit[k])});
+    // Stromfluss: je leuchtendem Segment 10 mA (Annahme: Vorwiderstand für 10 mA), Sammelleitung summiert
+    {const fv={},O=["A","B","C","D","E","F","G","DP"];let sum=0;O.forEach((k,j)=>{fv["s"+k]=lit[k]?10:0;sum+=fv["s"+k];fv["b"+j]=sum});fv.CA=sum;FLOW.all(svg,fv)}
     // Pins und Leitungen einheitlich nach Spannung färben, auch nach Antippen eines Segments: Anode 5 V, Kathode 0 V = Segment leuchtet
     const P="E|D|CA|C|DP|B|A|CA|F|G".split("|");svg.querySelectorAll("[data-n]").forEach(e=>{const k=P[+e.dataset.n-1];if(!k)return;
       e.style.setProperty("--lv",k==="CA"||!lit[k]?"1":"0");e.classList.add("an");e.classList.remove("hi")})}})}
@@ -1063,7 +1090,8 @@ def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
 // Potentiometer/Trimmer: Bahn RT zwischen 1 (CCW, Masse) und 3 (CW, U), Schleifer bei Stellung W (0–100 %), Last RL am Schleifer gegen Masse:
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung
 def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,rb=(1-a)*I.RT,rp=ra>0?ra*I.RL/(ra+I.RL):0,u2=I.U*rp/(rb+rp||1e-9),i=I.U/(rb+rp||1e-9);
-  return {CCW:0,CW:I.U,UW:u2,"@w":u2,P:Math.min(I.U*i*1000,1e4)}},
+  // Ströme für den Stromfluss (mA): Bahnstrom von CW, Schleiferstrom in die Last, Rest über CCW nach Masse
+  const iw=I.RL>0?u2/I.RL:0;return {CCW:0,CW:I.U,UW:u2,"@w":u2,P:Math.min(I.U*i*1000,1e4),Ii:i*1000,Iw:iw*1000,Ic:(i-iw)*1000}},
   paint:(svg,val)=>{const a=svg.querySelector(".potw");if(a)a.setAttribute("transform",`translate(0 ${(-(val.W-50)/100*a.dataset.span).toFixed(1)})`);
     // Drehknopf: Stellung 0–100 % über den Drehbereich (Poti 280°, Trimmer 260°, Spindel 25 Umdrehungen); im Kreis ziehen verstellt
     const k=svg.querySelector(".potk");if(!k)return;const cx=+k.dataset.cx,cy=+k.dataset.cy,rg=+k.dataset.range,ang=rg>360?val.W/100*rg:-rg/2+val.W/100*rg;

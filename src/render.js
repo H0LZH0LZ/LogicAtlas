@@ -651,16 +651,19 @@ function drawSeg(chip,opt={}){
     `<circle data-seg="DP" class="sgs" cx="${w+t}" cy="${h-t2}" r="${t2+1}"/>`+
     L("a",w/2,0)+L("b",w-t2,h/4)+L("c",w-t2,3*h/4)+L("d",w/2,h)+L("e",t2,3*h/4)+L("f",t2,h/4)+L("g",w/2,h/2);
   // Schaltbild: gemeinsame Anode oben (Pin 3 und 8), je Segment eine LED nach unten zur Kathode
-  const order=["A","B","C","D","E","F","G","DP"],xs=k=>236+k*26,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1];
+  // Schaltzeichen wie bei der RGB-LED: Diode vergrößert (×1,3), rot gefüllt solange das Segment leuchtet, zwei parallele Lichtpfeile
+  // schräg nach außen rechts neben dem Dreieck, Spitzen wie dort
+  const order=["A","B","C","D","E","F","G","DP"],xs=k=>208+k*30,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1],ds=1.3,hl=6*ds;
   // Anodenleitung in einem Zug, damit die Ecke geschlossen ist (keine Kerbe zwischen zwei Linienenden)
-  el("polyline",{points:`${xs(0)},${ya} ${xs(7)+24},${ya} ${xs(7)+24},32`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
+  el("polyline",{points:`${xs(0)},${ya} ${xs(7)+28},${ya} ${xs(7)+28},32`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
   // Beschriftung wie an den Kathoden: Pinnummern an der Leitung, darüber der Name
-  el("text",{x:xs(7)+24,y:26,"text-anchor":"middle",class:"pnum"},g).textContent=ca.join(", ");
-  el("text",{x:xs(7)+24,y:13,"text-anchor":"middle",class:"trl"},g).textContent="CA";
-  order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k);
-
-    diodeSym(g,x,ya,x,yc,"diode",ca[0],i+1);
-    [-7,0].forEach(o=>{el("line",{x1:x+8,y1:yl-2+o,x2:x+13,y2:yl-7+o,class:"w"},g);el("path",{d:`M${x+16},${yl-10+o} l-6,1.8 l4,4 Z`,class:"arr"},g)});
+  el("text",{x:xs(7)+28,y:26,"text-anchor":"middle",class:"pnum"},g).textContent=ca.join(", ");
+  el("text",{x:xs(7)+28,y:13,"text-anchor":"middle",class:"trl"},g).textContent="CA";
+  order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k),gs=el("g",{transform:`translate(${x} ${yl}) scale(${ds})`},g);
+    el("line",{x1:x,y1:ya,x2:x,y2:yl-hl,class:"w","data-n":ca[0]},g);el("line",{x1:x,y1:yl+hl,x2:x,y2:yc,class:"w","data-n":i+1},g);
+    diodeSym(gs,0,-6,0,6,"diode",ca[0],i+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());
+    const tri=gs.querySelector(".gate");if(tri){tri.setAttribute("data-seg",k);tri.classList.add("segled")}
+    [0,-9].forEach(o=>{el("line",{x1:x+10,y1:yl+4+o,x2:x+15,y2:yl-3+o,class:"w"},g);el("path",{d:`M${x+18},${yl-7+o} l-6.2,2.6 l4.4,3.6 Z`,class:"arr"},g)});
     el("text",{x,y:yc+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     el("text",{x,y:yc+27,"text-anchor":"middle",class:"trl"},g).textContent=lab(k)});
   order.forEach((k,j)=>{if(j)sch.dot(g,xs(j),ya)});   // Abzweigpunkte zuletzt (über den Leitungen); links ist eine Ecke

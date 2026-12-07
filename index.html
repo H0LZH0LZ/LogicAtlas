@@ -290,7 +290,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .chipsvg .w{fill:none;stroke:var(--fg);stroke-width:1.1;stroke-linejoin:round}
 .chipsvg .w.bus{stroke-width:2.6}
 .chipsvg .gate,.chipsvg .eb{fill:var(--card);stroke:var(--fg);stroke-width:1.4}
-.chipsvg .gbar{fill:none;stroke:var(--fg);stroke-width:1.6}.chipsvg .bandl{fill:var(--mute)}.chipsvg .segf{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .sgs{fill:var(--ld1)}.chipsvg .sgs.segoff{fill:var(--segdim)!important}.chipsvg .segl2{font:700 7px var(--sans);fill:var(--depo);pointer-events:none}.chipsvg .segpin{cursor:default}
+.chipsvg .gbar{fill:none;stroke:var(--fg);stroke-width:1.6}.chipsvg .bandl{fill:var(--mute)}.chipsvg .segf{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .sgs{fill:var(--ld1)}.chipsvg .segled{fill:var(--ld1)}.chipsvg .segled.segoff{fill:none!important}.chipsvg .sgs.segoff{fill:var(--segdim)!important}.chipsvg .segl2{font:700 7px var(--sans);fill:var(--depo);pointer-events:none}.chipsvg .segpin{cursor:default}
 .wsb{fill:var(--cer);stroke:var(--mute);stroke-width:1}.wsr{fill:var(--silk);stroke:var(--mute);stroke-width:.8}.wsl{fill:var(--wsv);fill-opacity:.9;stroke:var(--mute);stroke-width:.6}.wsp{fill:var(--usbc);opacity:.8}
 .rgbl{fill:var(--card);stroke:var(--mute);stroke-width:1.4;fill-opacity:.85}.chipsvg .rgbr{fill:var(--line);stroke:var(--mute);stroke-width:1}
 .chipsvg .eb{stroke-width:1.1}
@@ -5107,16 +5107,19 @@ function drawSeg(chip,opt={}){
     `<circle data-seg="DP" class="sgs" cx="${w+t}" cy="${h-t2}" r="${t2+1}"/>`+
     L("a",w/2,0)+L("b",w-t2,h/4)+L("c",w-t2,3*h/4)+L("d",w/2,h)+L("e",t2,3*h/4)+L("f",t2,h/4)+L("g",w/2,h/2);
   // Schaltbild: gemeinsame Anode oben (Pin 3 und 8), je Segment eine LED nach unten zur Kathode
-  const order=["A","B","C","D","E","F","G","DP"],xs=k=>236+k*26,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1];
+  // Schaltzeichen wie bei der RGB-LED: Diode vergrößert (×1,3), rot gefüllt solange das Segment leuchtet, zwei parallele Lichtpfeile
+  // schräg nach außen rechts neben dem Dreieck, Spitzen wie dort
+  const order=["A","B","C","D","E","F","G","DP"],xs=k=>208+k*30,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1],ds=1.3,hl=6*ds;
   // Anodenleitung in einem Zug, damit die Ecke geschlossen ist (keine Kerbe zwischen zwei Linienenden)
-  el("polyline",{points:`${xs(0)},${ya} ${xs(7)+24},${ya} ${xs(7)+24},32`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
+  el("polyline",{points:`${xs(0)},${ya} ${xs(7)+28},${ya} ${xs(7)+28},32`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
   // Beschriftung wie an den Kathoden: Pinnummern an der Leitung, darüber der Name
-  el("text",{x:xs(7)+24,y:26,"text-anchor":"middle",class:"pnum"},g).textContent=ca.join(", ");
-  el("text",{x:xs(7)+24,y:13,"text-anchor":"middle",class:"trl"},g).textContent="CA";
-  order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k);
-
-    diodeSym(g,x,ya,x,yc,"diode",ca[0],i+1);
-    [-7,0].forEach(o=>{el("line",{x1:x+8,y1:yl-2+o,x2:x+13,y2:yl-7+o,class:"w"},g);el("path",{d:`M${x+16},${yl-10+o} l-6,1.8 l4,4 Z`,class:"arr"},g)});
+  el("text",{x:xs(7)+28,y:26,"text-anchor":"middle",class:"pnum"},g).textContent=ca.join(", ");
+  el("text",{x:xs(7)+28,y:13,"text-anchor":"middle",class:"trl"},g).textContent="CA";
+  order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k),gs=el("g",{transform:`translate(${x} ${yl}) scale(${ds})`},g);
+    el("line",{x1:x,y1:ya,x2:x,y2:yl-hl,class:"w","data-n":ca[0]},g);el("line",{x1:x,y1:yl+hl,x2:x,y2:yc,class:"w","data-n":i+1},g);
+    diodeSym(gs,0,-6,0,6,"diode",ca[0],i+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());
+    const tri=gs.querySelector(".gate");if(tri){tri.setAttribute("data-seg",k);tri.classList.add("segled")}
+    [0,-9].forEach(o=>{el("line",{x1:x+10,y1:yl+4+o,x2:x+15,y2:yl-3+o,class:"w"},g);el("path",{d:`M${x+18},${yl-7+o} l-6.2,2.6 l4.4,3.6 Z`,class:"arr"},g)});
     el("text",{x,y:yc+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     el("text",{x,y:yc+27,"text-anchor":"middle",class:"trl"},g).textContent=lab(k)});
   order.forEach((k,j)=>{if(j)sch.dot(g,xs(j),ya)});   // Abzweigpunkte zuletzt (über den Leitungen); links ist eine Ecke
@@ -7785,7 +7788,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="2d3a18318c2b",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="992aa126fe0d",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

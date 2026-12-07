@@ -50,8 +50,7 @@ function symSVG(k,la="",lb=""){const y=30,ln=(a,b)=>`<line class="w" x1="40" y1=
  else if(k==="cap")b=ln(96,104)+plate(96)+both(plate(104),curv(104));
  else if(k==="elko")b=both(ln(92,108)+`<rect class="gate" x="92" y="${y-14}" width="5" height="28"/><rect class="arr" x="103" y="${y-14}" width="5" height="28"/>`,ln(96,104)+plate(96)+curv(104))+`<text class="trn" x="86" y="${y-14}" text-anchor="middle">+</text>`;
  else if(k==="ind"){let d=`M76,${y}`;for(let i=0;i<4;i++)d+=` a6,6 0 0 1 12,0`;b=ln(76,124)+`<path class="w" d="${d}"/>`}
- else if(k==="led")b=ln(89,111)+`<path class="gate" d="M89,${y-11} L111,${y} L89,${y+11} Z"/><line class="w" style="stroke-width:1.8" x1="111" y1="${y-12}" x2="111" y2="${y+12}"/>`+
-   [0,9].map(o=>`<line class="w" x1="${103+o}" y1="${y-14}" x2="${110+o}" y2="${y-21}"/><path class="arr" d="M${113+o},${y-24} l-6,2 l4,4 Z"/>`).join("");
+ else if(k==="led")b=ln(89,111)+`<path class="gate" d="M89,${y-11} L111,${y} L89,${y+11} Z"/><line class="w" style="stroke-width:1.8" x1="111" y1="${y-12}" x2="111" y2="${y+12}"/>`+ledArr(100,y,22,11);
  const t=(x,s,a)=>s?`<text class="trn" x="${x}" y="${y-8}" text-anchor="${a}">${s}</text>`:"";
  return `<div class="sym"><svg class="chipsvg" viewBox="34 -12 132 84" role="img" aria-label="Schaltzeichen / schematic symbol">${b}${t(40,la,"start")}${t(160,lb,"end")}`+
   `<text class="trk" x="100" y="${y+34}" text-anchor="middle"><tspan data-l="de">DIN EN 60617</tspan><tspan data-l="en">IEEE 315</tspan></text></svg></div>`}
@@ -404,8 +403,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <text class="ld-t" x="100" y="22" text-anchor="middle">${fr(R,l)}</text><text class="ld-ts" x="100" y="64" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>R</tspan>","V<tspan baseline-shift='sub' font-size='7'>R</tspan>")} = ${f(U-Uf>0?U-Uf:0,2,l)} V</text>
    <text class="ld-ts" x="100" y="77" text-anchor="middle">P = ${f(I*I*R*1000,I*I*R*1000<10?1:0,l)} mW</text>
    <path class="ld-sym" d="M170,28 L194,40 L170,52 Z" style="${lit?`fill:var(--ld${col})`:""}"/><line class="ld-w" x1="195" y1="27" x2="195" y2="53"/>
-   ${[[179,24],[187,26]].map(([x,y])=>{/* Pfeil in Richtung (dx,dy), Spitze gleichschenklig zur Linie */const dx=.6,dy=-.8,L=11,H=5.5,W=2.6,bx=x+dx*L,by=y+dy*L,tx=bx+dx*H,ty=by+dy*H;
-     return `<line class="ld-w" x1="${x}" y1="${y}" x2="${bx.toFixed(1)}" y2="${by.toFixed(1)}"/><path class="ld-ah" d="M${tx.toFixed(1)},${ty.toFixed(1)} L${(bx-dy*W).toFixed(1)},${(by+dx*W).toFixed(1)} L${(bx+dy*W).toFixed(1)},${(by-dx*W).toFixed(1)} Z"/>`}).join("")}
+   ${ledArr(182,40,24,12,0,"ld-w","ld-ah")}
    <text class="ld-ts" x="183" y="70" text-anchor="middle">${T("U<tspan baseline-shift='sub' font-size='7'>F</tspan>","V<tspan baseline-shift='sub' font-size='7'>F</tspan>")} = ${f(Uf,2,l)} V</text>
    <line class="ld-w" x1="270" y1="40" x2="270" y2="70"/><path class="ld-w" d="M258,70 h24 M262,75 h16 M266,80 h8"/>
    <path class="ld-cur" d="M28,48 h20"/><path class="ld-ah2" d="M48,44 l7,4 l-7,4 z"/><text class="ld-ts" x="36" y="64" text-anchor="middle">${f(mA,1,l)} mA</text>`);

@@ -1,3 +1,11 @@
+// ── Lichtpfeile der LED, überall gleich (Lage wie im Normzeichen): zwei parallele Pfeile unter 45° über dem Dreieck, vom Dreieck weg
+//    in Durchlassrichtung. Diode mit Mitte (cx,cy), Länge L (Anode bis Kathodenstrich), halbe Höhe h; rot=90: Diode zeigt nach unten
+//    (Pfeile dann rechts, schräg nach rechts unten). Rückgabe als SVG-Text
+function ledArr(cx,cy,L,h,rot=0,cw="w",ca="arr"){const R=rot?([x,y])=>[-y,x]:p=>p,P=([x,y])=>{const [a,b]=R([x,y]);return `${(cx+a).toFixed(1)},${(cy+b).toFixed(1)}`};
+  const d=[.707,-.707],n=[.707,.707],sh=.72*L,hd=.24*L,w=.11*L;
+  return [[-.22*L,-h-.12*L],[.06*L,-h+.03*L]].map(([x,y])=>{const b=[x+d[0]*sh,y+d[1]*sh],t=[b[0]+d[0]*hd,b[1]+d[1]*hd];
+    return `<line class="${cw}" x1="${P([x,y]).split(",")[0]}" y1="${P([x,y]).split(",")[1]}" x2="${P(b).split(",")[0]}" y2="${P(b).split(",")[1]}"/>`+
+      `<path class="${ca}" d="M${P(t)} L${P([b[0]+n[0]*w,b[1]+n[1]*w])} L${P([b[0]-n[0]*w,b[1]-n[1]*w])} Z"/>`}).join("")}
 // ───────────── Zeichnen: Anschlussbild mit Innenleben (SVG) ─────────────
 // Gattersymbole nach DIN EN 60617 (Rechteck mit Funktionszeichen), Farben aus CSS-Variablen
 const NS="http://www.w3.org/2000/svg";
@@ -502,7 +510,7 @@ function drawRgb(chip,opt={}){
     el("line",{x1:236,y1:y,x2:330-6*1.6,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.6,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
     diodeSym(gs,-6,0,6,0,"diode",i+1,kk+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());
     {const t=gs.querySelector(".gate");if(t){t.setAttribute("style",`fill:var(--ld${col[c]})`);t.classList.add("rgbd");t.dataset.c=c}}
-    [0,9].forEach(o=>{el("line",{x1:334+o,y1:y-15,x2:341+o,y2:y-24,class:"w"},g);el("path",{d:`M${344+o},${y-28} l-7.5,3 l5,4.2 Z`,class:"arr"},g)});sch.dot(g,xk,y);
+    g.insertAdjacentHTML("beforeend",ledArr(330,y,12*1.6,7*1.6));sch.dot(g,xk,y);
     bi(g,`${i+1} ${({R:"Rot",G:"Grün",B:"Blau"})[c]}§${i+1} ${({R:"Red",G:"Green",B:"Blue"})[c]}`,{x:236,y:y-7,"text-anchor":"start",class:"trn"})});
   bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-6,y:216,"text-anchor":"end",class:"trn"});normTag(g,330,yk[2]+34);
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
@@ -663,9 +671,7 @@ function drawSeg(chip,opt={}){
     el("line",{x1:x,y1:ya,x2:x,y2:yl-hl,class:"w","data-n":ca[0]},g);el("line",{x1:x,y1:yl+hl,x2:x,y2:yc,class:"w","data-n":i+1},g);
     diodeSym(gs,0,-6,0,6,"diode",ca[0],i+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());
     const tri=gs.querySelector(".gate");if(tri){tri.setAttribute("data-seg",k);tri.classList.add("segled")}
-    // Lichtpfeile rechts neben dem Dreieck, in Durchlassrichtung schräg nach außen (wie bei der waagrechten RGB-LED, um 90° gedreht)
-    [-8,-1].forEach(o=>{const x1=x+10,y1=yl+o,ux=.79,uy=.61,L=6,H=4.6,W=2.2,bx=x1+ux*L,by=y1+uy*L,tx=bx+ux*H,ty=by+uy*H;
-      el("line",{x1,y1,x2:bx,y2:by,class:"w"},g);el("path",{d:`M${tx.toFixed(1)},${ty.toFixed(1)} L${(bx-uy*W).toFixed(1)},${(by+ux*W).toFixed(1)} L${(bx+uy*W).toFixed(1)},${(by-ux*W).toFixed(1)} Z`,class:"arr"},g)});
+    g.insertAdjacentHTML("beforeend",ledArr(x,yl,12*ds,7*ds,90));
     el("text",{x,y:yc+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     el("text",{x,y:yc+27,"text-anchor":"middle",class:"trl"},g).textContent=lab(k)});
   order.forEach((k,j)=>{if(j)sch.dot(g,xs(j),ya)});   // Abzweigpunkte zuletzt (über den Leitungen); links ist eine Ecke

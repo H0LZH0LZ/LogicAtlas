@@ -754,7 +754,7 @@ function drawDiode(chip,opt={}){
     txt(0,x0,y+22,"start");txt(1,x1,y+22,"end");txt(2,xm+7,y-50,"start")}
   else{const ia=names.findIndex(s=>/^A/.test(s)),ik=names.findIndex(s=>/^K/.test(s)),c=(x0+x1)/2;wl(x0,c-6*sc,ia+1);big(c,ia+1,ik+1);wl(c+6*sc,x1,ik+1);
     fcar(g,[[x0,y],[c-6*sc,y]],"I");fcar(g,[[c+6*sc,y],[x1,y]],"I");   // Stromfluss: positiv = Durchlass (Anode → Kathode)
-    txt(ia,x0,y-8,"start");txt(ik,x1,y-8,"end");const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:c,y:y+74,"text-anchor":"middle",class:"trn"})}
+    txt(ia,x0,y-8,"start");txt(ik,x1,y-8,"end")}   // nicht belegter Pin (NC) nur in Pinbelegung und Text, nicht im Schaltbild
   el("text",{x:(x0+x1)/2,y:y+46,"text-anchor":"middle",class:"trk"},g).textContent={diode:"DIODE",schottky:"SCHOTTKY",zener:"Z-DIODE"}[k]||"";
   normTag(g,(x0+x1)/2,y+60);
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
@@ -907,7 +907,7 @@ function drawReg(chip,opt={}){
     txt("CATHODE",cx+8,cy-70,"start");txt("ANODE",cx+8,cy+80,"start");
     const rf=["REF","FB","ADJ"].find(k=>names.includes(k))||null;
     if(rf){W2([[cx-8,cy+2],[cx-110,cy+2]],pin(rf));txt(rf,cx-110,cy-5,"start")}
-    else{const nc=names.indexOf("NC");if(nc>=0)bi(g,`${nc+1} nicht belegt§${nc+1} not connected`,{x:cx-130,y:cy+60,"text-anchor":"start",class:"trn"})}}
+}
   else if(gen){// Kasten: Titel und Kennwerte oben, Anschlüsse darunter – links Eingänge, rechts Ausgänge und Rückführung, unten Masse und Zeitglied
     const [ti,ins=[],outs=[],sp=[]]=chip.e[0],B=["CT","GND"].filter(k=>names.includes(k)),Rr=[...outs,...ins.filter(k=>/^(CII|FB|FEEDBACK)$/.test(k))],Ll=ins.filter(k=>!B.includes(k)&&!Rr.includes(k));
     const cx2=360,bw=110,bh=140,by=cy-66,xl=184,xr=W-4,ys=j=>by+62+j*22,inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");

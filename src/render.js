@@ -565,7 +565,7 @@ function drawVar(chip,opt={}){
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an;
   // Maßstab wie im Datenblatt, 9,45 px/mm (Rastermaß 2,54 mm = 24 px): NTC Ø 3,3 mm, SOD70 5,0 × 5,2 mm, LDR Ø 5,1 mm mit 3,4 mm Abstand;
   // der Platin-Chip (2,3 × 2,1 mm) ist dreifach vergrößert
-  const lx=k==="ldr"?[94,126]:k==="rtd"?[102,118]:[98,122],ly=k==="ntc"?96:k==="ptc"?112:k==="ldr"?86:118;
+  const lx=k==="ldr"?[94,126]:k==="rtd"?[102,118]:[98,122],ly=k==="ntc"?88:k==="ptc"?112:k==="ldr"?86:118;
   if(k==="rtd")lx.forEach(x=>el("line",{x1:x,y1:ly,x2:x,y2:188,class:"leg thin"},g));
   lx.forEach((x,i)=>{el("line",{x1:x,y1:ly,x2:x,y2:188,class:"leg","data-n":i+1,...(inp(i)?{"data-p":i+1}:{}),...(k==="rtd"?{style:"stroke-width:2"}:{})},g);
     el("text",{x,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,names[i],x,217,"middle",10,"trl")});

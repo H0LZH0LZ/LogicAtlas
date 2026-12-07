@@ -196,7 +196,7 @@ details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)
 .ld-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:10px 0 0}
 .ld-out div{border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px;background:var(--card)}.ld-out span{display:block;font-size:12px;color:var(--mute)}.ld-out b{font-size:16px;font-weight:600}
 .ld-msg{margin:10px 0 0;font-weight:600}.ld-msg>*{min-height:calc(3 * 1.45em + 26px);box-sizing:border-box}   /* immer drei Zeilen hoch, damit die Seite nicht springt */
-.ld-rec{border-top:1px solid var(--line);padding-top:12px}.ld-sl select{grid-column:1/-1;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}.ld-rr div{margin:0 0 4px}.ld-rr{grid-column:1/-1;font-size:14px;margin-top:8px}.ld-rec label{align-content:start}.ld-rec{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}.ld-rec input[type=range]{height:34px;margin:0}@media(max-width:560px){.ld-rec{grid-template-columns:1fr}}.ld-sl select{width:100%;box-sizing:border-box;min-height:34px}   /* Ergebnis immer unter Normreihe und Strom, Auswahl volle Breite (Safari) */
+.ld-sl select{grid-column:1/-1;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}.ld-rr div{margin:0 0 4px}.ld-rr{grid-column:1/-1;font-size:14px;margin-top:8px}.ld-rec label{align-content:start}.ld-rec{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}.ld-rec input[type=range]{height:34px;margin:0}@media(max-width:560px){.ld-rec{grid-template-columns:1fr}}.ld-sl select{width:100%;box-sizing:border-box;min-height:34px}   /* Ergebnis immer unter Normreihe und Strom, Auswahl volle Breite (Safari) */
 .ld-take{display:block;font:inherit;font-size:14px;margin:10px 0 0;padding:7px 14px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);cursor:pointer}
 .ld-tab{width:100%;border-collapse:collapse;margin:16px 0 6px;font-size:14px}.ld-tab th,.ld-tab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
 .ld-tab td:nth-child(3),.ld-tab td:first-child{white-space:nowrap}.ld-tab th{font-size:12px;color:var(--mute);font-weight:600}.ld-tab tr[data-i]{cursor:pointer}.ld-tab tr.on{background:var(--hov)}
@@ -7775,7 +7775,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="5aa0dc6949db",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="1083ac4f4bf6",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

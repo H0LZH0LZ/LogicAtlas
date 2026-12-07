@@ -141,7 +141,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 /* LEDs */
 .dbox{max-width:420px;margin:10px auto 0}.dbox svg[data-xk]{cursor:ew-resize}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
-details.cmp{margin:0 0 14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
+details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.cmp-t td,.cmp-t th{padding-right:14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
 .chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
 .xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:30px;top:50%;transform:translateY(-50%);margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
@@ -272,7 +272,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .pins td{font:12.5px var(--mono);padding:5px 8px;vertical-align:top;border-bottom:1px solid var(--line)}
 .pins tr:last-child td{border-bottom:0}
 .pins .n{color:var(--mute);width:2.5em;text-align:right}
-.pins{table-layout:fixed}.pins tr:first-child th:nth-child(1){width:2.6em}.pins tr:first-child th:nth-child(2){width:7.5em}.pins td.pnm{white-space:normal!important;overflow-wrap:anywhere}   /* gleiche Spaltenbreiten in linker und rechter Tabelle */
+.pinwrap .pins{table-layout:fixed}.pinwrap .pins tr:first-child th:nth-child(1){width:2.6em}.pinwrap .pins tr:first-child th:nth-child(2){width:7.5em}.pinwrap .pins td.pnm{white-space:normal!important;overflow-wrap:anywhere}   /* gleiche Spaltenbreiten in linker und rechter Tabelle */
 .pins td.pnm{white-space:nowrap}
 .pins td.pnm.tgd{white-space:normal}   /* viele Kästchen umbrechen, statt die Funktionsspalte abzuschneiden */
 .pins td.pnm.tgd .tg{margin-right:0}
@@ -7255,7 +7255,7 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}</h3><div class="subb">`}
-   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{body+=cmpHTML(k,list);for(const c of list.filter(c=>c.c===k))body+=chipHTML(c)}
+   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${esc(s.de)}</span><span data-l="en">${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
@@ -7314,7 +7314,7 @@ function cmpHTML(k,list){const L=list.filter(c=>c.c===k&&c.tr);if(L.length<3||!/
  const sub=t=>esc(t).replace(/_([A-Za-z]+(?:\(\w+\))?)/,"<sub>$1</sub>");
  const row=c=>{const t=c.tr,a=x=>Math.abs(x);return k==="bjt"?[[chipLink(c.id),c.id],[c.sym.toUpperCase(),c.sym],[esc(c.pk),c.pk],[both(a(t.vce),"V"),a(t.vce)],[both(a(t.ic),"A"),a(t.ic)],[esc(String(t.hfe)),t.hfe],[both(t.pd||0,"W"),t.pd||0]]
    :[[chipLink(c.id),c.id],[c.sym==="nmos"?two("N-Kanal","N-ch"):two("P-Kanal","P-ch"),c.sym],[esc(c.pk),c.pk],[both(a(t.vds),"V"),a(t.vds)],[both(a(t.id),"A"),a(t.id)],[both(a(t.vth),"V"),a(t.vth)],[two(num(t.rds,"Ω","de")+" @ "+num(a(t.vgs),"V","de"),num(t.rds,"Ω","en")+" @ "+num(a(t.vgs),"V","en")),t.rds],[isLL(c)?two("ja","yes"):two("nein","no"),isLL(c)?1:0]]};
- return `<details class="cmp"><summary>${two("Vergleichstabelle","Comparison table")}</summary><div class="tw"><table class="pins cmp-t"><tr>${H.map((h,i)=>`<th data-i="${i}" tabindex="0"><span data-l="de">${sub(h[0])}</span><span data-l="en">${sub(h[1])}</span></th>`).join("")}</tr>`+
+ return `<details class="cmp ldd"><summary>${two("Vergleichstabelle","Comparison table")}</summary><div class="tw"><table class="pins cmp-t"><tr>${H.map((h,i)=>`<th data-i="${i}" tabindex="0"><span data-l="de">${sub(h[0])}</span><span data-l="en">${sub(h[1])}</span></th>`).join("")}</tr>`+
   L.map(c=>`<tr>${row(c).map(([h,v])=>`<td data-v="${esc(String(v))}">${h}</td>`).join("")}</tr>`).join("")+`</table></div><p class="small">${two("Werte aus den Datenblättern (Beträge bei PNP/P-Kanal), Spaltenkopf antippen sortiert.","Values from the data sheets (magnitudes for PNP/P-channel); tap a column header to sort.")}</p></details>`}
 // Baureihe: Tabelle der Geschwister (Spannungsstufen, Gegenstücke), Zeile des Bauteils hervorgehoben
 function famHTML(c){const F=typeof FAM!=="undefined"&&FAM[c.id];if(!F)return "";const cell=(x,t="td")=>Array.isArray(x)?two(x[0],x[1],t):`<${t}>${esc(x)}</${t}>`;
@@ -7773,7 +7773,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="926ff217cf88",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="d82dd209b1bc",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

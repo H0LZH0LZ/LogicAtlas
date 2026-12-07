@@ -1041,8 +1041,8 @@ def("RGB-LED",{i:["U","R","G","B"],f:I=>{const o={K:0},ch={R:[2.0,150],G:[3.0,10
   for(const k in ch){const [uf,rs]=ch[k],i=I[k]>0&&I.U>uf?(I.U-uf)/rs:0;o["I"+k]=i*1000*I[k]/100}return o},
   paint:(svg,val,out)=>{const c=k=>Math.min(1,(out["I"+k]||0)/20),r=c("R"),g=c("G"),b=c("B"),m=Math.max(r,g,b),body=svg.querySelector(".rgbl");
     // Schaltzeichen: Füllung je Farbe nach mittlerem Strom (Tastgrad), bei 0 % leer
-    svg.querySelectorAll(".rgbd").forEach(t=>{const v=c(t.dataset.c);t.style.fillOpacity=v>0?(0.2+0.8*Math.sqrt(v)).toFixed(2):"0"});// Anschlüsse: Grün = Spannung liegt an (Tastgrad über 0 % → U, sonst 0 V), Kathode 0 V
-    svg.querySelectorAll("[data-n]").forEach(e=>{const k=["R","K","G","B"][+e.dataset.n-1];if(!k)return;e.style.setProperty("--lv",k!=="K"&&val[k]>0?(val.U/5.5).toFixed(3):"0");e.classList.add("an")});
+    svg.querySelectorAll(".rgbd").forEach(t=>{const v=c(t.dataset.c);t.style.fillOpacity=v>0?(0.2+0.8*Math.sqrt(v)).toFixed(2):"0"});// Anschlüsse in Grüntönen wie Analogwerte: Mittelwert der PWM-Spannung = Tastgrad · U (bezogen auf 5,5 V), Kathode 0 V
+    svg.querySelectorAll("[data-n]").forEach(e=>{const k=["R","K","G","B"][+e.dataset.n-1];if(!k)return;e.style.setProperty("--lv",k!=="K"?(val[k]/100*val.U/5.5).toFixed(3):"0");e.classList.add("an")});
     if(!body)return;
     body.style.fill=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}});
 

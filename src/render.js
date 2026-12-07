@@ -586,8 +586,9 @@ function drawVar(chip,opt={}){
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
   bi(g,"RV§RV",{x:cx-18,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-18,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);normTag(g,cx+17,top+30,"start");   // gleicher Abstand (6 px) zur Kante des Festwiderstands
   normTag(g,nx,cy+4,"start");   // Norm direkt am Sensor-Schaltzeichen (rechts neben ggf. den Pfeilen)
-  {const L=60,rx=190,ry=89,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
-    el("line",{x1:rx,y1:50,x2:rx,y2:188,class:"leg rvl"},g);
+  {// oberes Drahtende auf Höhe der Oberkante des Sensors, Beine oben und unten gleich lang
+   const yt={ntc:61,ptc:63,ldr:52,rtd:56}[k]||56,L=60,rx=190,ry=(yt+188)/2-L/2,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
+    el("line",{x1:rx,y1:yt,x2:rx,y2:188,class:"leg rvl"},g);
     const rg=el("g",{transform:`translate(${rx} ${ry}) rotate(90)`},g);
     rg.innerHTML=`<defs><clipPath id="${rid}"><path d="${RB}"/></clipPath><linearGradient id="${rid}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--rc9);stop-opacity:.35"/><stop offset=".45" style="stop-color:var(--rc9);stop-opacity:0"/><stop offset="1" style="stop-color:var(--rc0);stop-opacity:.18"/></linearGradient></defs>`+
       `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+

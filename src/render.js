@@ -652,15 +652,16 @@ function drawSeg(chip,opt={}){
     L("a",w/2,0)+L("b",w-t2,h/4)+L("c",w-t2,3*h/4)+L("d",w/2,h)+L("e",t2,3*h/4)+L("f",t2,h/4)+L("g",w/2,h/2);
   // Schaltbild: gemeinsame Anode oben (Pin 3 und 8), je Segment eine LED nach unten zur Kathode
   const order=["A","B","C","D","E","F","G","DP"],xs=k=>236+k*26,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1];
-  el("line",{x1:xs(0),y1:ya,x2:xs(7),y2:ya,class:"w","data-n":ca[0]},g);el("line",{x1:xs(7),y1:ya,x2:xs(7)+24,y2:ya,class:"w","data-n":ca[0]},g);
-  el("line",{x1:xs(7)+24,y1:ya,x2:xs(7)+24,y2:22,class:"w","data-n":ca[0]},g);
+  // Anodenleitung in einem Zug, damit die Ecke geschlossen ist (keine Kerbe zwischen zwei Linienenden)
+  el("polyline",{points:`${xs(0)},${ya} ${xs(7)+24},${ya} ${xs(7)+24},22`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
   bi(g,`${ca.join(", ")} CA§${ca.join(", ")} CA`,{x:W-4,y:16,"text-anchor":"end",class:"trn"});
-  order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k);sch.dot(g,x,ya);
+  order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k);
+
     diodeSym(g,x,ya,x,yc,"diode",ca[0],i+1);
     [-7,0].forEach(o=>{el("line",{x1:x+8,y1:yl-2+o,x2:x+13,y2:yl-7+o,class:"w"},g);el("path",{d:`M${x+16},${yl-10+o} l-6,1.8 l4,4 Z`,class:"arr"},g)});
     el("text",{x,y:yc+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     el("text",{x,y:yc+27,"text-anchor":"middle",class:"trl"},g).textContent=lab(k)});
-  [ya].forEach(()=>sch.dot(g,xs(7),ya));
+  order.forEach((k,j)=>{if(j)sch.dot(g,xs(j),ya)});   // Abzweigpunkte zuletzt (über den Leitungen); links ist eine Ecke
   normTag(g,xs(0)-6,22,"start");
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}

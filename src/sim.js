@@ -1052,8 +1052,9 @@ def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
     if(!svg._segInit){svg._segInit=1;svg.querySelectorAll("[data-seg]").forEach(e=>{e.style.cursor="pointer";
       e.addEventListener("click",ev=>{ev.stopPropagation();const k=e.dataset.seg;svg._tog[k]=!svg._tog[k];SIM["SA56-11"].paint(svg,...svg._pv)})})}
     const lit={};svg.querySelectorAll("[data-seg]").forEach(e=>{const k=e.dataset.seg;lit[k]=(out[k]===0)!==!!svg._tog[k];e.classList.toggle("segoff",!lit[k])});
-    // Anschlüsse hervorheben, die angesteuert werden: leuchtende Segmente und die gemeinsame Anode
-    const P="E|D|CA|C|DP|B|A|CA|F|G".split("|");svg.querySelectorAll(".ldr[data-n],.fzp[data-n],.segpin[data-n]").forEach(e=>{const k=P[+e.dataset.n-1];e.classList.remove("an");e.classList.toggle("hi",k==="CA"||!!lit[k])})}})}
+    // Pins und Leitungen einheitlich nach Spannung färben, auch nach Antippen eines Segments: Anode 5 V, Kathode 0 V = Segment leuchtet
+    const P="E|D|CA|C|DP|B|A|CA|F|G".split("|");svg.querySelectorAll("[data-n]").forEach(e=>{const k=P[+e.dataset.n-1];if(!k)return;
+      e.style.setProperty("--lv",k==="CA"||!lit[k]?"1":"0");e.classList.add("an");e.classList.remove("hi")})}})}
 
 // Potentiometer/Trimmer: Bahn RT zwischen 1 (CCW, Masse) und 3 (CW, U), Schleifer bei Stellung W (0–100 %), Last RL am Schleifer gegen Masse:
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung

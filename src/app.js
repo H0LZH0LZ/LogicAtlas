@@ -377,6 +377,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <tbody>${LED.map((c,i)=>`<tr data-i="${i}"><td><i style="background:var(--ld${i})"></i>${two(c[0],c[1])}</td><td>${two(c[2],c[3])}</td><td>${two(c[5]+" V",c[5].replace(/,/g,".")+" V")}</td><td>${two(c[6],c[7])}</td></tr>`).join("")}</tbody></table>
   <p class="small" data-l="de">U<sub>F</sub> bei 20 mA, typische Werte aus Datenblättern üblicher 5-mm-LEDs; das genaue Datenblatt hat Vorrang. Die Simulation nutzt ein vereinfachtes Diodenmodell (Exponentialkennlinie mit Bahnwiderstand) und rechnet ohne Erwärmung.</p>
   <p class="small" data-l="en">V<sub>F</sub> at 20 mA, typical values from datasheets of common 5 mm LEDs; the actual datasheet takes precedence. The simulation uses a simplified diode model (exponential curve with series resistance) and ignores heating.</p></details>`;
+ let msgK="";addEventListener("resize",()=>{if(msg.clientWidth+root.lang!==msgK)draw()});
  const pic=B.querySelector(".ld-pic"),sch=B.querySelector(".ld-sch"),iv=B.querySelector(".ld-iv"),msg=B.querySelector(".ld-msg"),rr=B.querySelector(".ld-rr");
  const uI=B.querySelector(".ld-u"),rI=B.querySelector(".ld-r"),iI=B.querySelector(".ld-i");uI.value=U;rI.value=ri;iI.value=It;
  const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`;
@@ -426,6 +427,10 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    mA>20?wbox("cau","Etwas zu viel Strom","Slightly too much current","Mehr als der übliche Dauerstrom von 20 mA – Datenblatt prüfen oder größeren Widerstand wählen.","More than the usual 20 mA continuous current – check the datasheet or choose a larger resistor."):
    mA<1?wbox("cau","Wenig Strom","Low current","Die LED glimmt nur schwach. Kleineren Widerstand wählen, wenn sie heller sein soll.","The LED only glows faintly. Choose a smaller resistor for more brightness."):
    wbox("ok","Passt","Fine","Strom im üblichen Bereich bis 20 mA.","Current within the usual range up to 20 mA.");
+  // Kasten so hoch wie der längste mögliche Hinweis bei dieser Breite und Sprache: kein Springen beim Schieben, kein Leerraum
+  const fk=msg.clientWidth+l;if(fk!==msgK){msgK=fk;const keep=msg.innerHTML;let mx=0;msg.style.minHeight="";
+   for(const v of[["err","LED bleibt dunkel","LED stays dark","Die Spannung reicht nicht über die Durchlassspannung.","The voltage does not exceed the forward voltage."],["err","Zu viel Strom","Too much current","Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","The LED is overloaded and will age quickly or fail. Choose a larger resistor."],["cau","Etwas zu viel Strom","Slightly too much current","Mehr als der übliche Dauerstrom von 20 mA – Datenblatt prüfen oder größeren Widerstand wählen.","More than the usual 20 mA continuous current – check the datasheet or choose a larger resistor."],["cau","Wenig Strom","Low current","Die LED glimmt nur schwach. Kleineren Widerstand wählen, wenn sie heller sein soll.","The LED only glows faintly. Choose a smaller resistor for more brightness."],["ok","Passt","Fine","Strom im üblichen Bereich bis 20 mA.","Current within the usual range up to 20 mA."]]){msg.innerHTML=wbox(...v);mx=Math.max(mx,msg.offsetHeight)}
+   msg.innerHTML=keep;msg.style.minHeight=mx+"px"}
   // Empfehlung: Widerstand für den Wunschstrom, nächster größerer E12-Wert
   const it=It/1000,uf=vd(c,it),rq=(U-uf)/it;B.querySelector(".ld-iv2").textContent=It+" mA";
   if(rq<=0){rr.innerHTML=two(`Bei ${f(U,1,"de")} V lassen sich ${It} mA nicht erreichen (U<sub>F</sub> ≈ ${f(uf,2,"de")} V).`,`${It} mA cannot be reached at ${f(U,1,"en")} V (V<sub>F</sub> ≈ ${f(uf,2,"en")} V).`).replace(/&lt;(\/?)sub&gt;/g,"<$1sub>");return}

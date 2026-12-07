@@ -143,7 +143,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .xcalc{margin:4px 0 18px}
 details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.cmp-t td,.cmp-t th{padding-right:14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
 .chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
-.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:30px;top:50%;transform:translateY(-50%);margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}body.printone h3.coll>.prbtn{display:none!important}
+.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:34px;top:50%;transform:translateY(calc(-50% - 2px));margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
 .prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 @media print{.ld-glow,.ld-hint,.ld-sw button{visibility:hidden}.ld-glow,.ld-hint{display:none}}   /* Leuchtschein: Safari druckt den Verlauf als volle Scheibe */
@@ -196,7 +196,7 @@ details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)
 .ld-ctl b,.ld-rec b{color:var(--fg);font-size:15px}.ld-ctl input,.ld-rec input{grid-column:1/-1;width:100%;accent-color:var(--acc)}
 .ld-out{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:10px 0 0}
 .ld-out div{border:1px solid var(--line);border-radius:var(--rad);padding:8px 10px;background:var(--card)}.ld-out span{display:block;font-size:12px;color:var(--mute)}.ld-out b{font-size:16px;font-weight:600}
-.ld-msg{margin:10px 0 0;font-weight:600}.ld-msg>*{min-height:calc(3 * 1.45em + 26px);box-sizing:border-box}   /* immer drei Zeilen hoch, damit die Seite nicht springt */
+.ld-msg{margin:10px 0 0;font-weight:600}.ld-msg{display:grid}.ld-msg>.nosim{align-items:center}   /* immer drei Zeilen hoch, damit die Seite nicht springt */
 .ld-sl select{grid-column:1/-1;font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}.ld-rr div{margin:0 0 4px}.ld-rr{grid-column:1/-1;font-size:14px;margin-top:8px}.ld-rec label{align-content:start}.ld-rec{align-items:start;grid-template-columns:repeat(2,minmax(0,1fr))}.ld-rec input[type=range]{height:34px;margin:0}@media(max-width:560px){.ld-rec{grid-template-columns:1fr}}.ld-sl select{width:100%;box-sizing:border-box;min-height:34px}   /* Ergebnis immer unter Normreihe und Strom, Auswahl volle Breite (Safari) */
 .ld-take{display:block;font:inherit;font-size:14px;margin:10px 0 0;padding:7px 14px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);cursor:pointer}
 .ld-tab{width:100%;border-collapse:collapse;margin:16px 0 6px;font-size:14px}.ld-tab th,.ld-tab td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}
@@ -6885,8 +6885,9 @@ def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
     if(!svg._segInit){svg._segInit=1;svg.querySelectorAll("[data-seg]").forEach(e=>{e.style.cursor="pointer";
       e.addEventListener("click",ev=>{ev.stopPropagation();const k=e.dataset.seg;svg._tog[k]=!svg._tog[k];SIM["SA56-11"].paint(svg,...svg._pv)})})}
     const lit={};svg.querySelectorAll("[data-seg]").forEach(e=>{const k=e.dataset.seg;lit[k]=(out[k]===0)!==!!svg._tog[k];e.classList.toggle("segoff",!lit[k])});
-    // Anschlüsse hervorheben, die angesteuert werden: leuchtende Segmente und die gemeinsame Anode
-    const P="E|D|CA|C|DP|B|A|CA|F|G".split("|");svg.querySelectorAll(".ldr[data-n],.fzp[data-n],.segpin[data-n]").forEach(e=>{const k=P[+e.dataset.n-1];e.classList.remove("an");e.classList.toggle("hi",k==="CA"||!!lit[k])})}})}
+    // Pins und Leitungen einheitlich nach Spannung färben, auch nach Antippen eines Segments: Anode 5 V, Kathode 0 V = Segment leuchtet
+    const P="E|D|CA|C|DP|B|A|CA|F|G".split("|");svg.querySelectorAll("[data-n]").forEach(e=>{const k=P[+e.dataset.n-1];if(!k)return;
+      e.style.setProperty("--lv",k==="CA"||!lit[k]?"1":"0");e.classList.add("an");e.classList.remove("hi")})}})}
 
 // Potentiometer/Trimmer: Bahn RT zwischen 1 (CCW, Masse) und 3 (CW, U), Schleifer bei Stellung W (0–100 %), Last RL am Schleifer gegen Masse:
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung
@@ -7603,6 +7604,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <tbody>${LED.map((c,i)=>`<tr data-i="${i}"><td><i style="background:var(--ld${i})"></i>${two(c[0],c[1])}</td><td>${two(c[2],c[3])}</td><td>${two(c[5]+" V",c[5].replace(/,/g,".")+" V")}</td><td>${two(c[6],c[7])}</td></tr>`).join("")}</tbody></table>
   <p class="small" data-l="de">U<sub>F</sub> bei 20 mA, typische Werte aus Datenblättern üblicher 5-mm-LEDs; das genaue Datenblatt hat Vorrang. Die Simulation nutzt ein vereinfachtes Diodenmodell (Exponentialkennlinie mit Bahnwiderstand) und rechnet ohne Erwärmung.</p>
   <p class="small" data-l="en">V<sub>F</sub> at 20 mA, typical values from datasheets of common 5 mm LEDs; the actual datasheet takes precedence. The simulation uses a simplified diode model (exponential curve with series resistance) and ignores heating.</p></details>`;
+ let msgK="";addEventListener("resize",()=>{if(msg.clientWidth+root.lang!==msgK)draw()});
  const pic=B.querySelector(".ld-pic"),sch=B.querySelector(".ld-sch"),iv=B.querySelector(".ld-iv"),msg=B.querySelector(".ld-msg"),rr=B.querySelector(".ld-rr");
  const uI=B.querySelector(".ld-u"),rI=B.querySelector(".ld-r"),iI=B.querySelector(".ld-i");uI.value=U;rI.value=ri;iI.value=It;
  const T=(de,en)=>`<tspan data-l="de">${de}</tspan><tspan data-l="en">${en}</tspan>`;
@@ -7652,6 +7654,10 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    mA>20?wbox("cau","Etwas zu viel Strom","Slightly too much current","Mehr als der übliche Dauerstrom von 20 mA – Datenblatt prüfen oder größeren Widerstand wählen.","More than the usual 20 mA continuous current – check the datasheet or choose a larger resistor."):
    mA<1?wbox("cau","Wenig Strom","Low current","Die LED glimmt nur schwach. Kleineren Widerstand wählen, wenn sie heller sein soll.","The LED only glows faintly. Choose a smaller resistor for more brightness."):
    wbox("ok","Passt","Fine","Strom im üblichen Bereich bis 20 mA.","Current within the usual range up to 20 mA.");
+  // Kasten so hoch wie der längste mögliche Hinweis bei dieser Breite und Sprache: kein Springen beim Schieben, kein Leerraum
+  const fk=msg.clientWidth+l;if(fk!==msgK){msgK=fk;const keep=msg.innerHTML;let mx=0;msg.style.minHeight="";
+   for(const v of[["err","LED bleibt dunkel","LED stays dark","Die Spannung reicht nicht über die Durchlassspannung.","The voltage does not exceed the forward voltage."],["err","Zu viel Strom","Too much current","Die LED wird überlastet und altert schnell oder fällt aus. Größeren Widerstand wählen.","The LED is overloaded and will age quickly or fail. Choose a larger resistor."],["cau","Etwas zu viel Strom","Slightly too much current","Mehr als der übliche Dauerstrom von 20 mA – Datenblatt prüfen oder größeren Widerstand wählen.","More than the usual 20 mA continuous current – check the datasheet or choose a larger resistor."],["cau","Wenig Strom","Low current","Die LED glimmt nur schwach. Kleineren Widerstand wählen, wenn sie heller sein soll.","The LED only glows faintly. Choose a smaller resistor for more brightness."],["ok","Passt","Fine","Strom im üblichen Bereich bis 20 mA.","Current within the usual range up to 20 mA."]]){msg.innerHTML=wbox(...v);mx=Math.max(mx,msg.offsetHeight)}
+   msg.innerHTML=keep;msg.style.minHeight=mx+"px"}
   // Empfehlung: Widerstand für den Wunschstrom, nächster größerer E12-Wert
   const it=It/1000,uf=vd(c,it),rq=(U-uf)/it;B.querySelector(".ld-iv2").textContent=It+" mA";
   if(rq<=0){rr.innerHTML=two(`Bei ${f(U,1,"de")} V lassen sich ${It} mA nicht erreichen (U<sub>F</sub> ≈ ${f(uf,2,"de")} V).`,`${It} mA cannot be reached at ${f(U,1,"en")} V (V<sub>F</sub> ≈ ${f(uf,2,"en")} V).`).replace(/&lt;(\/?)sub&gt;/g,"<$1sub>");return}
@@ -7776,7 +7782,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="e46b3198f39f",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="d8da67dda276",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

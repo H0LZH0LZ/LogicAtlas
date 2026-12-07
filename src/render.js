@@ -426,11 +426,11 @@ function arrow(g,x1,y1,x2,y2){const L=Math.hypot(x2-x1,y2-y1),ux=(x2-x1)/L,uy=(y
 function trSym(g,kind,cx,cy,{mx=1,my=1,rot=0}={},nets={}){
   const R=TR_ROLE[kind],t=el("g",{transform:`translate(${cx} ${cy}) rotate(${rot}) scale(${mx} ${my})`},g);
   const W=(pts,r)=>el("polyline",{points:pts.map(p=>p.join(",")).join(" "),class:"w",...(nets[r]!=null?{"data-n":nets[r]}:{})},t);
-  if(kind==="npn"||kind==="pnp"){W([[-16,0],[0,0]],R.ctl);el("line",{x1:0,y1:-11,x2:0,y2:11,class:"w","stroke-width":2.4},t);
+  if(kind==="npn"||kind==="pnp"){W([[-16,0],[0,0]],R.ctl);el("line",{x1:0,y1:-11,x2:0,y2:11,class:"w wb"},t);
     W([[0,-5],[12,-13],[12,-22]],R.top);W([[0,5],[12,13],[12,22]],R.bot);
     if(kind==="npn")arrow(t,0,5,10,11.7);else arrow(t,12,-13,2,-6.3)}
   else{W([[-16,0],[-6,0]],R.ctl);el("line",{x1:-6,y1:-10,x2:-6,y2:10,class:"w"},t);
-    [[-12,-6],[-2.5,2.5],[6,12]].forEach(([a,b])=>el("line",{x1:0,y1:a,x2:0,y2:b,class:"w","stroke-width":2.2},t));
+    [[-12,-6],[-2.5,2.5],[6,12]].forEach(([a,b])=>el("line",{x1:0,y1:a,x2:0,y2:b,class:"w wb"},t));
     W([[0,-9],[12,-9],[12,-22]],R.top);W([[0,9],[12,9],[12,22]],R.bot);
     const sy=kind==="nmos"?9:-9;el("polyline",{points:`0,0 12,0 12,${sy}`,class:"w",...(nets[kind==="nmos"?R.bot:R.top]!=null?{"data-n":nets[kind==="nmos"?R.bot:R.top]}:{})},t);
     if(kind==="nmos")arrow(t,10,0,1.5,0);else arrow(t,2,0,10.5,0)}
@@ -512,7 +512,7 @@ function drawRgb(chip,opt={}){
   g=g0}
   bi(g,"längstes Bein§longest leg",{x:150,y:178,class:"tabt","text-anchor":"start"});bi(g,"= Kathode§= cathode",{x:150,y:189,class:"tabt","text-anchor":"start"});
   const xk=420,yk=[56,104,152];el("line",{x1:xk,y1:yk[0],x2:xk,y2:200,class:"w","data-n":kk+1},g);
-  ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.6)`},g);
+  ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.6)`,style:"--sc:1.6"},g);
     el("line",{x1:236,y1:y,x2:330-6*1.6,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.6,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
     diodeSym(gs,-6,0,6,0,"diode",i+1,kk+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());g.appendChild(gs);   // Diode über den Leitungen, damit das grüne Leitungsende nicht vor dem Dreieck liegt
     {const t=gs.querySelector(".gate");if(t){t.setAttribute("style",`fill:var(--ld${col[c]})`);t.classList.add("rgbd");t.dataset.c=c}}
@@ -746,7 +746,7 @@ function drawDiode(chip,opt={}){
   g.querySelectorAll(".leg").forEach(e=>g.insertBefore(e,g.firstChild));
   // Schaltzeichen, 1,8-fach wie bei den Transistoren; Leitungen außen in normaler Stärke
   const y=104,x0=248,x1=W-10,sc=1.8,txt=(i,x,yy,an)=>{const [de,en]=DIODE_ROLE(names[i]);bi(g,`${i+1} ${de}§${i+1} ${en}`,{x,y:yy,"text-anchor":an,class:"trn"})};
-  const big=(cx,na,nk)=>{const gs=el("g",{transform:`translate(${cx} ${y}) scale(${sc})`},g);diodeSym(gs,-6,0,6,0,k,na,nk);gs.querySelectorAll("polyline.w").forEach(e=>e.remove())};
+  const big=(cx,na,nk)=>{const gs=el("g",{transform:`translate(${cx} ${y}) scale(${sc})`,style:`--sc:${sc}`},g);diodeSym(gs,-6,0,6,0,k,na,nk);gs.querySelectorAll("polyline.w").forEach(e=>e.remove())};
   const wl=(xa,xb,nn)=>el("line",{x1:xa,y1:y,x2:xb,y2:y,class:"w","data-n":nn},g);
   if(names.length===3&&/^K\d?A/.test(names[2])){const xm=(x0+x1)/2,c1=(x0+xm)/2,c2=(xm+x1)/2;   // BAV99: 1 → D1 → 3 (Mitte) → D2 → 2
     wl(x0,c1-6*sc,1);big(c1,1,3);wl(c1+6*sc,xm,3);wl(xm,c2-6*sc,3);big(c2,3,2);wl(c2+6*sc,x1,2);
@@ -844,7 +844,7 @@ function drawTransistor(chip,opt={}){
       el("text",{x:L?x-18:x+18,y:y+4,"text-anchor":L?"end":"start",class:"pnum"},g).textContent=i+1;
       el("text",{x:L?x-34:x+34,y:y+4,"text-anchor":L?"end":"start",class:"trl"},g).textContent=rl[i]}}
   // Schaltzeichen im Kreis mit verlängerten Anschlüssen und Beschriftung „Pin Name“
-  const cx=322,cy=112,s=1.6,G2=el("g",{transform:`translate(${cx} ${cy}) scale(${s})`},g);
+  const cx=322,cy=112,s=1.6,G2=el("g",{transform:`translate(${cx} ${cy}) scale(${s})`,style:`--sc:${s}`},g);
   const my=1,nets={[R.ctl]:pinsOf(R.ctl)[0],[R.top]:pinsOf(R.top)[0],[R.bot]:pinsOf(R.bot)[0]};
   const T=trSym(G2,k,0,0,{my},nets),wp=([x,y])=>[cx+s*x,cy+s*y];
   el("circle",{cx:cx+s*3,cy,r:s*24,class:"trc"},g);

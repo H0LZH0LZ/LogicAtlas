@@ -126,7 +126,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 /* Kondensator-Rechner */
 .sym{margin:0}.sym svg{display:block;width:100%;height:auto}
 .cc-wrap{max-width:560px;margin:10px auto 0}.cc-wrap .cc-f{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:16px;margin-top:12px}.cc-svg{flex:0 1 200px;min-width:0}.cc-sym{display:block}
-.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym,.pic-row>.cc-sym{flex:0 0 43%;margin:0}.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:1 1 auto;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 200px;min-width:0;margin:0}
+.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym,.pic-row>.cc-sym{flex:0 0 43%;margin:0}.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:1 1 auto;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 250px;min-width:0;margin:0}#ledcalc .pic-row>.sym{flex:0 1 230px}   /* LED-Bild und Schaltzeichen etwa gleich groß */
 
 .cc-svg{width:100%;height:auto;display:block}.cc-svg .cc-body{fill:var(--capc);stroke:var(--mute);stroke-width:1.4}.cc-svg .cc-hl{fill:var(--card);opacity:.25}
 .cc-svg .cc-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}.cc-svg .cc-txt{font:700 22px var(--sans);fill:var(--fg)}.cc-svg .cc-bead{stroke:var(--mute);stroke-width:1.2;opacity:.6}
@@ -172,7 +172,7 @@ details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)
 .ld-cols i{margin:0}
 .ld-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start}
 .ld-pane{border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);padding:8px}.ld-pane .pic-row{background:none;border:0;padding:4px 0}   /* ganzer Kasten grau wie die Bauteilbilder */
-.ld-svg{display:block;width:100%;height:auto}.ld-sch{max-width:440px;margin:0 auto}.ld-pic{max-width:220px;margin:0 auto;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ld-svg{display:block;width:100%;height:auto}.ld-sch{max-width:440px;margin:0 auto}.ld-pic{max-width:250px;margin:0 auto;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .ld-pic:focus{outline:2px solid var(--acc);outline-offset:2px;border-radius:var(--rad)}
 .ld-sw{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:6px;margin:2px 0 0}
 .ld-sw button{height:40px;font:inherit;font-size:22px;line-height:1;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);cursor:pointer}
@@ -4951,7 +4951,7 @@ function drawRgb(chip,opt={}){
   const col={R:1,G:5,B:6},xs=[89,103,117,131],kk=names.findIndex(n=>/^K/.test(n));
   // Beinchen mit Nummer und ausgeschriebenem Namen (senkrecht, von oben nach unten lesbar)
   // Gehäuse 1,2-fach um die Unterkante (y 118) vergrößert; Beinchen darunter mit Nummer und farbigem Kurzbuchstaben (waagrecht)
-  const SC=1.1,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
+  const SC=.85,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
   // Drähte 0,5 mm (≈ 7 px), deutlich länger als der Körper; die gemeinsame Kathode ist das längste Bein
   xs.forEach((x,i)=>{const X=sx(x),y2=i===kk?206:196;el("line",{x1:X,y1:124,x2:X,y2,class:"leg","data-n":i+1,style:"stroke-width:6;stroke-linecap:butt",...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
     el("text",{x:X,y:220,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
@@ -5076,20 +5076,22 @@ function drawVar(chip,opt={}){
 function drawWs(chip,opt={}){
   const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,x0=60,y0=58,s=120;
+  // Gehäuse um die Mitte auf 75 % verkleinert (Gruppe gp); Beschriftungen bleiben in normaler Größe an den umgerechneten Stellen
+  const S=.75,qx=x0+s/2,qy=y0+s/2,TX=x=>qx+(x-qx)*S,TY=y=>qy+(y-qy)*S,gp=el("g",{transform:`translate(${qx} ${qy}) scale(${S}) translate(${-qx} ${-qy})`},g);
   [[0,0],[0,1],[1,1],[1,0]].forEach(([c,r],i)=>{const x=c?x0+s:x0-12,y=y0+(r?s-34:10);
-    el("rect",{x,y,width:12,height:24,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
-    el("text",{x:c?x+18:x-6,y:y+16,"text-anchor":c?"start":"end",class:"pnum"},g).textContent=i+1;
-    label(g,names[i],c?x+30:x-18,y+16,c?"start":"end",10,"trl")});
+    el("rect",{x,y,width:12,height:24,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},gp);
+    el("text",{x:c?TX(x+12)+6:TX(x)-6,y:TY(y+12)+4,"text-anchor":c?"start":"end",class:"pnum"},g).textContent=i+1;
+    label(g,names[i],c?TX(x+12)+18:TX(x)-18,TY(y+12)+4,c?"start":"end",10,"trl")});
   // Gehäuse 5 × 5 mm (24 px/mm), weiß mit abgeschrägter Ecke, runde Reflektorwanne mit Verguss; darin drei LED-Chips und der Treiber-IC mit Bonddrähten
-  el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"wsb"},g);
-  const mx=x0+s/2,my=y0+s/2;el("circle",{cx:mx,cy:my,r:50,class:"wsr"},g);el("circle",{cx:mx,cy:my,r:44,class:"wsl"},g);
-  el("rect",{x:mx-24,y:my-6,width:48,height:30,rx:2,class:"wsp"},g);   // Leiterrahmen
-  el("rect",{x:mx-10,y:my+2,width:20,height:16,class:"pkb"},g);   // Treiber-IC
-  [["--ld1",-18],["--ld5",-2],["--ld6",14]].forEach(([v,dx],j)=>{el("rect",{x:mx+dx-4,y:my-26,width:8,height:8,style:`fill:var(${v});stroke:var(--mute);stroke-width:.6`},g);
-    el("path",{d:`M${mx+dx},${my-18} Q${mx+dx/2},${my-8} ${mx-6+j*6},${my+2}`,class:"rgbw"},g)});
-  [[-10,6],[10,6],[-10,14],[10,14]].forEach(([ox,oy])=>el("line",{x1:mx+ox,y1:my+oy,x2:mx+ox*2.2,y2:my+oy,class:"rgbw"},g));
-  bi(g,"Draufsicht§Top view",{x:x0+s/2,y:y0+s+30,class:"tabt","text-anchor":"middle"});
-  bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:x0+s/2,y:y0+s+44,class:"tabt","text-anchor":"middle"});
+  el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"wsb"},gp);
+  const mx=x0+s/2,my=y0+s/2;el("circle",{cx:mx,cy:my,r:50,class:"wsr"},gp);el("circle",{cx:mx,cy:my,r:44,class:"wsl"},gp);
+  el("rect",{x:mx-24,y:my-6,width:48,height:30,rx:2,class:"wsp"},gp);   // Leiterrahmen
+  el("rect",{x:mx-10,y:my+2,width:20,height:16,class:"pkb"},gp);   // Treiber-IC
+  [["--ld1",-18],["--ld5",-2],["--ld6",14]].forEach(([v,dx],j)=>{el("rect",{x:mx+dx-4,y:my-26,width:8,height:8,style:`fill:var(${v});stroke:var(--mute);stroke-width:.6`},gp);
+    el("path",{d:`M${mx+dx},${my-18} Q${mx+dx/2},${my-8} ${mx-6+j*6},${my+2}`,class:"rgbw"},gp)});
+  [[-10,6],[10,6],[-10,14],[10,14]].forEach(([ox,oy])=>el("line",{x1:mx+ox,y1:my+oy,x2:mx+ox*2.2,y2:my+oy,class:"rgbw"},gp));
+  bi(g,"Draufsicht§Top view",{x:qx,y:TY(y0+s)+26,class:"tabt","text-anchor":"middle"});
+  bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:qx,y:TY(y0+s)+40,class:"tabt","text-anchor":"middle"});
   const cx=330,cy=118,bw=104,bh=96,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});
@@ -7845,7 +7847,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="2a3d5e0e6eca",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="37305885b7ca",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

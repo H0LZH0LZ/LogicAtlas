@@ -495,7 +495,7 @@ function drawRgb(chip,opt={}){
   const col={R:1,G:5,B:6},xs=[89,103,117,131],kk=names.findIndex(n=>/^K/.test(n));
   // Beinchen mit Nummer und ausgeschriebenem Namen (senkrecht, von oben nach unten lesbar)
   // Gehäuse 1,2-fach um die Unterkante (y 118) vergrößert; Beinchen darunter mit Nummer und farbigem Kurzbuchstaben (waagrecht)
-  const SC=1.1,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
+  const SC=.85,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
   // Drähte 0,5 mm (≈ 7 px), deutlich länger als der Körper; die gemeinsame Kathode ist das längste Bein
   xs.forEach((x,i)=>{const X=sx(x),y2=i===kk?206:196;el("line",{x1:X,y1:124,x2:X,y2,class:"leg","data-n":i+1,style:"stroke-width:6;stroke-linecap:butt",...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
     el("text",{x:X,y:220,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
@@ -620,20 +620,22 @@ function drawVar(chip,opt={}){
 function drawWs(chip,opt={}){
   const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,x0=60,y0=58,s=120;
+  // Gehäuse um die Mitte auf 75 % verkleinert (Gruppe gp); Beschriftungen bleiben in normaler Größe an den umgerechneten Stellen
+  const S=.75,qx=x0+s/2,qy=y0+s/2,TX=x=>qx+(x-qx)*S,TY=y=>qy+(y-qy)*S,gp=el("g",{transform:`translate(${qx} ${qy}) scale(${S}) translate(${-qx} ${-qy})`},g);
   [[0,0],[0,1],[1,1],[1,0]].forEach(([c,r],i)=>{const x=c?x0+s:x0-12,y=y0+(r?s-34:10);
-    el("rect",{x,y,width:12,height:24,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
-    el("text",{x:c?x+18:x-6,y:y+16,"text-anchor":c?"start":"end",class:"pnum"},g).textContent=i+1;
-    label(g,names[i],c?x+30:x-18,y+16,c?"start":"end",10,"trl")});
+    el("rect",{x,y,width:12,height:24,class:"pin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},gp);
+    el("text",{x:c?TX(x+12)+6:TX(x)-6,y:TY(y+12)+4,"text-anchor":c?"start":"end",class:"pnum"},g).textContent=i+1;
+    label(g,names[i],c?TX(x+12)+18:TX(x)-18,TY(y+12)+4,c?"start":"end",10,"trl")});
   // Gehäuse 5 × 5 mm (24 px/mm), weiß mit abgeschrägter Ecke, runde Reflektorwanne mit Verguss; darin drei LED-Chips und der Treiber-IC mit Bonddrähten
-  el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"wsb"},g);
-  const mx=x0+s/2,my=y0+s/2;el("circle",{cx:mx,cy:my,r:50,class:"wsr"},g);el("circle",{cx:mx,cy:my,r:44,class:"wsl"},g);
-  el("rect",{x:mx-24,y:my-6,width:48,height:30,rx:2,class:"wsp"},g);   // Leiterrahmen
-  el("rect",{x:mx-10,y:my+2,width:20,height:16,class:"pkb"},g);   // Treiber-IC
-  [["--ld1",-18],["--ld5",-2],["--ld6",14]].forEach(([v,dx],j)=>{el("rect",{x:mx+dx-4,y:my-26,width:8,height:8,style:`fill:var(${v});stroke:var(--mute);stroke-width:.6`},g);
-    el("path",{d:`M${mx+dx},${my-18} Q${mx+dx/2},${my-8} ${mx-6+j*6},${my+2}`,class:"rgbw"},g)});
-  [[-10,6],[10,6],[-10,14],[10,14]].forEach(([ox,oy])=>el("line",{x1:mx+ox,y1:my+oy,x2:mx+ox*2.2,y2:my+oy,class:"rgbw"},g));
-  bi(g,"Draufsicht§Top view",{x:x0+s/2,y:y0+s+30,class:"tabt","text-anchor":"middle"});
-  bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:x0+s/2,y:y0+s+44,class:"tabt","text-anchor":"middle"});
+  el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"wsb"},gp);
+  const mx=x0+s/2,my=y0+s/2;el("circle",{cx:mx,cy:my,r:50,class:"wsr"},gp);el("circle",{cx:mx,cy:my,r:44,class:"wsl"},gp);
+  el("rect",{x:mx-24,y:my-6,width:48,height:30,rx:2,class:"wsp"},gp);   // Leiterrahmen
+  el("rect",{x:mx-10,y:my+2,width:20,height:16,class:"pkb"},gp);   // Treiber-IC
+  [["--ld1",-18],["--ld5",-2],["--ld6",14]].forEach(([v,dx],j)=>{el("rect",{x:mx+dx-4,y:my-26,width:8,height:8,style:`fill:var(${v});stroke:var(--mute);stroke-width:.6`},gp);
+    el("path",{d:`M${mx+dx},${my-18} Q${mx+dx/2},${my-8} ${mx-6+j*6},${my+2}`,class:"rgbw"},gp)});
+  [[-10,6],[10,6],[-10,14],[10,14]].forEach(([ox,oy])=>el("line",{x1:mx+ox,y1:my+oy,x2:mx+ox*2.2,y2:my+oy,class:"rgbw"},gp));
+  bi(g,"Draufsicht§Top view",{x:qx,y:TY(y0+s)+26,class:"tabt","text-anchor":"middle"});
+  bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:qx,y:TY(y0+s)+40,class:"tabt","text-anchor":"middle"});
   const cx=330,cy=118,bw=104,bh=96,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});

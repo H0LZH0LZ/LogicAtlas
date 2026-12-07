@@ -633,7 +633,7 @@ function drawWs(chip,opt={}){
 //    zwei Pinreihen oben (10–6) und unten (1–5), je Nummer und Segment; rechts das Schaltbild: acht LEDs mit gemeinsamer Anode.
 //    Segmente tragen data-seg (Simulation: leuchten/aus, Antippen schaltet um), Anschlüsse data-n.
 function drawSeg(chip,opt={}){
-  const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const names=pinNames(chip),n=names.length,W=500,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,lab=k=>k==="CA"?"CA":k==="DP"?"dp":k.toLowerCase();
   // Gehäuse 12,7 × 19 mm, Pinreihen im Abstand 15,24 mm, Teilung 2,54 mm (7,5 px/mm)
   const S=7.5,bw=12.7*S,bh=19*S,x0=110-bw/2,y0=118-bh/2,px=j=>110+(j-2)*2.54*S;
@@ -653,7 +653,7 @@ function drawSeg(chip,opt={}){
   // Schaltbild: gemeinsame Anode oben (Pin 3 und 8), je Segment eine LED nach unten zur Kathode
   // Schaltzeichen wie bei der RGB-LED: Diode vergrößert (×1,3), rot gefüllt solange das Segment leuchtet, zwei parallele Lichtpfeile
   // schräg nach außen rechts neben dem Dreieck, Spitzen wie dort
-  const order=["A","B","C","D","E","F","G","DP"],xs=k=>208+k*30,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1],ds=1.3,hl=6*ds;
+  const order=["A","B","C","D","E","F","G","DP"],xs=k=>210+k*34,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1],ds=1,hl=6*ds;
   // Anodenleitung in einem Zug, damit die Ecke geschlossen ist (keine Kerbe zwischen zwei Linienenden)
   el("polyline",{points:`${xs(0)},${ya} ${xs(7)+28},${ya} ${xs(7)+28},32`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
   // Beschriftung wie an den Kathoden: Pinnummern an der Leitung, darüber der Name
@@ -663,7 +663,9 @@ function drawSeg(chip,opt={}){
     el("line",{x1:x,y1:ya,x2:x,y2:yl-hl,class:"w","data-n":ca[0]},g);el("line",{x1:x,y1:yl+hl,x2:x,y2:yc,class:"w","data-n":i+1},g);
     diodeSym(gs,0,-6,0,6,"diode",ca[0],i+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());
     const tri=gs.querySelector(".gate");if(tri){tri.setAttribute("data-seg",k);tri.classList.add("segled")}
-    [0,-9].forEach(o=>{el("line",{x1:x+10,y1:yl+4+o,x2:x+15,y2:yl-3+o,class:"w"},g);el("path",{d:`M${x+18},${yl-7+o} l-6.2,2.6 l4.4,3.6 Z`,class:"arr"},g)});
+    // Lichtpfeile rechts neben dem Dreieck, in Durchlassrichtung schräg nach außen (wie bei der waagrechten RGB-LED, um 90° gedreht)
+    [-8,-1].forEach(o=>{const x1=x+10,y1=yl+o,ux=.79,uy=.61,L=6,H=4.6,W=2.2,bx=x1+ux*L,by=y1+uy*L,tx=bx+ux*H,ty=by+uy*H;
+      el("line",{x1,y1,x2:bx,y2:by,class:"w"},g);el("path",{d:`M${tx.toFixed(1)},${ty.toFixed(1)} L${(bx-uy*W).toFixed(1)},${(by+ux*W).toFixed(1)} L${(bx+uy*W).toFixed(1)},${(by-ux*W).toFixed(1)} Z`,class:"arr"},g)});
     el("text",{x,y:yc+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     el("text",{x,y:yc+27,"text-anchor":"middle",class:"trl"},g).textContent=lab(k)});
   order.forEach((k,j)=>{if(j)sch.dot(g,xs(j),ya)});   // Abzweigpunkte zuletzt (über den Leitungen); links ist eine Ecke

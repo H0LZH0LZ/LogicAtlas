@@ -513,6 +513,7 @@ function drawRgb(chip,opt={}){
   el("line",{x1:96,y1:top,x2:130,y2:top,class:"rgbe"},g);   // Kante des Ambosses
   ["R","G","B"].forEach((c,j)=>{const x=103+j*8,i=names.indexOf(c),px=xa(i),py=ph[c];el("rect",{x:x-2.5,y:top-4,width:5,height:4,style:`fill:var(--ld${col[c]});stroke:var(--mute);stroke-width:.4`},g);
     el("path",{d:`M${x},${top-4} Q${(x+px)/2},${Math.min(top,py)-16} ${px},${py}`,class:"rgbw"},g)});
+  g.appendChild(g.querySelector(".rgbr"));   // Kragen vor Pfosten und Amboss (die Drähte verschwinden darin)
   g=g0}
   bi(g,"längstes Bein§longest leg",{x:150,y:178,class:"tabt","text-anchor":"start"});bi(g,"= Kathode§= cathode",{x:150,y:189,class:"tabt","text-anchor":"start"});
   el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js

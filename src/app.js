@@ -617,7 +617,9 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
  if(!gl){const m=g.querySelector(":scope>.split");if(!m)return;gl=document.createElementNS(NS,"g");gr=document.createElementNS(NS,"g");
   const kids=[...g.childNodes],i=kids.indexOf(m);kids.slice(0,i).forEach(e=>gl.append(e));kids.slice(i+1).forEach(e=>gr.append(e));m.remove();g.append(gl,gr);svg._gl=gl;svg._gr=gr}
  gl.removeAttribute("transform");gr.removeAttribute("transform");let a,b;try{a=gl.getBBox();b=gr.getBBox()}catch(e){return}if(!a.width||!b.width)return;
- const W=svg.viewBox.baseVal.width,M=4,GAP=12;let dl=W/4-(a.x+a.width/2),dr=3*W/4-(b.x+b.width/2);
+ // ist eine Hälfte breiter als die halbe Bildbreite, wird das Bild breiter angelegt (viewBox), damit die Aufteilung 50/50 bleibt
+ const vb=svg.viewBox.baseVal;if(svg._W0==null)svg._W0=vb.width;const M=4,GAP=12,W=Math.max(svg._W0,2*(Math.max(a.width,b.width)+M+GAP/2));
+ svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${W} ${vb.height}`);let dl=W/4-(a.x+a.width/2),dr=3*W/4-(b.x+b.width/2);
  if(b.x+b.width+dr>W-M)dr=W-M-(b.x+b.width);if(b.x+dr<W/2+M&&b.width<W/2-2*M)dr=W/2+M-b.x;
  if(a.x+dl<M)dl=M-a.x;if(a.x+a.width+dl>b.x+dr-GAP)dl=b.x+dr-GAP-(a.x+a.width);if(a.x+dl<M)dl=M-a.x;
  gl.setAttribute("transform",`translate(${dl.toFixed(1)} 0)`);gr.setAttribute("transform",`translate(${dr.toFixed(1)} 0)`)}

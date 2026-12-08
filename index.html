@@ -508,9 +508,9 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 <div class="grp"><h2 id="links-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Allgemeine Informationen</span><span data-l="en">General information</span></h2>
 <div class="stats" id="stats"></div>
 <section class="tiles">
- <a class="row" href="https://github.com/H0LZH0LZ/LogicAtlas" target="_blank" rel="noopener"><span>GitHub<span class="note"><span data-l="de">Quelltext dieser Seite</span><span data-l="en">Source of this page</span></span></span><span>↗</span></a>
- <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Galerie, die zu dieser Seite angeregt hat</span><span data-l="en">Gallery that inspired this page</span></span></span><span>↗</span></a>
- <a class="row" href="https://www.youtube.com/playlist?list=PLvOlSehNtuHv268f0mW5m1t_hq_RVGRSA" target="_blank" rel="noopener"><span>EEVblog Jellybean Components<span class="note"><span data-l="de">YouTube-Reihe über bewährte Standardbauteile, die zu dieser Seite angeregt hat</span><span data-l="en">YouTube series on tried-and-tested standard parts that inspired this page</span></span></span><span>↗</span></a>
+ <a class="row" href="https://github.com/H0LZH0LZ/LogicAtlas" target="_blank" rel="noopener"><span>GitHub<span class="note"><span data-l="de">Quelltext und Änderungsverlauf der Seite</span><span data-l="en">Source code and change history of the site</span></span></span><span>↗</span></a>
+ <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Schaltungen im Browser simulieren – Vorbild für die Simulation</span><span data-l="en">Simulate circuits in the browser – the model for the simulation</span></span></span><span>↗</span></a>
+ <a class="row" href="https://www.youtube.com/playlist?list=PLvOlSehNtuHv268f0mW5m1t_hq_RVGRSA" target="_blank" rel="noopener"><span>EEVblog Jellybean Components<span class="note"><span data-l="de">Videoreihe über bewährte Standardbauteile – Anregung für die Auswahl</span><span data-l="en">Video series on tried-and-tested standard parts – inspiration for the selection</span></span></span><span>↗</span></a>
 </section>
 <section class="doc">
  <div class="sub"><h3 id="info-1" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Ansicht und Bauform</h3><h3 id="info-1-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">View and package</h3><div class="subb">
@@ -7614,7 +7614,7 @@ $('shade').onclick=()=>menu(false);$('navClose').onclick=()=>{menu(false);$('men
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
 // Abschnitte auf-/zuklappen (Überschrift antippen); Sprünge klappen das Ziel auf
-const grps=()=>[...document.querySelectorAll('.grp')].filter(g=>g.firstElementChild.classList.contains('coll'));
+const grps=()=>[...document.querySelectorAll('.grp')].filter(g=>g.firstElementChild.classList.contains('coll')&&g.firstElementChild.id!=='projekt-h');   // „Projekt“ bleibt beim Alle-Einklappen offen
 function openSec(g,o){g.classList.toggle('closed',!o);g.firstElementChild.setAttribute('aria-expanded',String(o));allLabel()}
 function allLabel(){const b=$('allBtn'),open=grps().every(g=>!g.classList.contains('closed'));b.dataset.open=open?'1':'';
  b.innerHTML=(open?'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 8 8l4.5 4.5M3.5 7.5 8 3l4.5 4.5"/></svg><span class="tx"><span data-l="de">Alle einklappen</span><span data-l="en">Collapse all</span></span>'
@@ -8017,7 +8017,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="465358a03fdd",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="7da1bb34853e",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

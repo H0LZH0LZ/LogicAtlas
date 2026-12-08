@@ -179,7 +179,7 @@ $('shade').onclick=()=>menu(false);$('navClose').onclick=()=>{menu(false);$('men
 document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 
 // Abschnitte auf-/zuklappen (Überschrift antippen); Sprünge klappen das Ziel auf
-const grps=()=>[...document.querySelectorAll('.grp')].filter(g=>g.firstElementChild.classList.contains('coll'));
+const grps=()=>[...document.querySelectorAll('.grp')].filter(g=>g.firstElementChild.classList.contains('coll')&&g.firstElementChild.id!=='projekt-h');   // „Projekt“ bleibt beim Alle-Einklappen offen
 function openSec(g,o){g.classList.toggle('closed',!o);g.firstElementChild.setAttribute('aria-expanded',String(o));allLabel()}
 function allLabel(){const b=$('allBtn'),open=grps().every(g=>!g.classList.contains('closed'));b.dataset.open=open?'1':'';
  b.innerHTML=(open?'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 8 8l4.5 4.5M3.5 7.5 8 3l4.5 4.5"/></svg><span class="tx"><span data-l="de">Alle einklappen</span><span data-l="en">Collapse all</span></span>'

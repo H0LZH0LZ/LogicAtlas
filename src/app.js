@@ -171,7 +171,7 @@ document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parent
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
 // Unterabschnitte (Funktionsgruppen) ebenso, beide Sprachüberschriften schalten denselben Bereich
 function openSub(u,o){u.classList.toggle('closed',!o);u.querySelectorAll(':scope>h3.coll').forEach(h=>h.setAttribute('aria-expanded',String(o)))}
-document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=e=>{if(e&&e.target.closest('.prbtn,.chall'))return;openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
+document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=e=>{if(e&&e.target.closest('.prbtn,.chall'))return;{const ca=h.querySelector('.chall');if(ca){ca.click();return}}   /* Kopf antippen = alle Einträge ein-/ausklappen */openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
 const openFor=t=>{const ac=t&&t.closest&&t.closest('article.chip');if(ac&&ac.classList.contains('shut'))shut(ac,false);const g=t&&t.closest('.grp');if(g&&g.classList.contains('closed'))openSec(g,true);
  const u=t&&t.closest('.sub');if(u&&u.classList.contains('closed'))openSub(u,true)};

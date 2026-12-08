@@ -98,7 +98,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .rc-tabs{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line);margin:6px 0 4px}
 .rc-tabs button{font:inherit;font-size:14px;padding:10px 4px;border:0;border-bottom:3px solid transparent;background:none;color:var(--mute);cursor:pointer}
 .rc-tabs button[aria-selected="true"]{color:var(--fg);font-weight:600;border-bottom-color:var(--acc)}
-.rc-wrap{max-width:560px;margin:8px auto 0}
+.rc-wrap{margin:8px 0 0}
 .rc-ser{display:flex;align-items:center;justify-content:flex-end;gap:8px;font-size:13px;color:var(--mute);margin:8px 0 0}.rc-ser select{font:inherit;font-size:14px;padding:6px 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}
 .rc-res>.rc-es{color:var(--fg)}.rc-res .rc-e{display:inline;font-size:inherit}
 .rc-svg{display:block;width:100%;touch-action:none;user-select:none;-webkit-user-select:none}
@@ -125,8 +125,8 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .plus{color:var(--mute);font-weight:400;margin-left:1px}
 /* Kondensator-Rechner */
 .sym{margin:0}.sym svg{display:block;width:100%;height:auto}
-.cc-wrap{max-width:560px;margin:10px auto 0}.cc-wrap .cc-f{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:16px;margin-top:12px}.cc-svg{flex:0 1 200px;min-width:0}.cc-sym{display:block}
-.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym,.pic-row>.cc-sym{flex:0 0 43%;margin:0}.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:1 1 auto;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 250px;min-width:0;margin:0}#ledcalc .pic-row>.sym{flex:0 1 230px}   /* LED-Bild und Schaltzeichen etwa gleich groß */
+.cc-wrap{margin:10px 0 0}.cc-wrap .cc-f{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:16px;margin-top:12px}.cc-svg{flex:0 1 200px;min-width:0}.cc-sym{display:block}
+.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym,.pic-row>.cc-sym{flex:0 1 230px;margin:0}   /* Schaltzeichen in allen Rechnern gleich groß */.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:0 1 420px;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 250px;min-width:0;margin:0}   /* LED-Bild und Schaltzeichen etwa gleich groß */
 
 .cc-svg{width:100%;height:auto;display:block}.cc-svg .cc-body{fill:var(--capc);stroke:var(--mute);stroke-width:1.4}.cc-svg .cc-hl{fill:var(--card);opacity:.25}
 .cc-svg .cc-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}.cc-svg .cc-txt{font:700 22px var(--sans);fill:var(--fg)}.cc-svg .cc-bead{stroke:var(--mute);stroke-width:1.2;opacity:.6}
@@ -7854,7 +7854,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="704da2bbb907",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="58b87116e321",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

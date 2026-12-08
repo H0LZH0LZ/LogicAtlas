@@ -503,6 +503,8 @@ function drawRgb(chip,opt={}){
   // 5-mm-Gehäuse in den Proportionen des Originals (Ø 5 mm, Höhe ≈ 8,6 mm, Kragen 5,8 mm), darin das Innenleben:
   // Kathode als Träger mit Reflektorwanne und den drei Chips, Anoden als Pfosten, Bonddrähte von den Chips zu den Pfosten; der Körper zeigt die Mischfarbe (SIM.paint)
   {const g0=g;g=gb;
+  // Leuchtschein hinter der Linse wie beim LED-Rechner: Farbe und Stärke setzt die Simulation (SIM.paint)
+  {const gid="rgbg"+chip.id.replace(/\W/g,"");g.insertAdjacentHTML("beforeend",`<defs><radialGradient id="${gid}"><stop class="rgbgs0" offset="0" style="stop-opacity:0"/><stop class="rgbgs1" offset=".5" style="stop-opacity:0"/><stop offset="1" style="stop-opacity:0"/></radialGradient></defs><circle class="rgbglow" cx="110" cy="62" r="60" fill="url(#${gid})"/>`)}
   el("path",{d:"M82,118 V50 A28,28 0 0 1 138,50 V118 Z",class:"rgbl"},g);el("rect",{x:77,y:112,width:66,height:7,class:"rgbr"},g);
   const xa=i=>xs[i],kx=xa(kk);
   // wie im Foto (klares 5-mm-Gehäuse): der Kathodenpfosten geht ohne Absatz in einen breiten, silbernen Amboss über (oben fast so breit wie

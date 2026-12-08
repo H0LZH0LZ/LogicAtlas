@@ -164,7 +164,7 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
 @media print{.chf,.chall{display:none!important}}.sub.closed>h3.coll>.prbtn{display:none}   /* zugeklappt: kein Druckersymbol */body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
 .prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-@media print{.ld-glow,.ld-hint,.ld-sw button{visibility:hidden}.ld-glow,.ld-hint{display:none}}   /* Leuchtschein: Safari druckt den Verlauf als volle Scheibe */
+@media print{.rgbglow{display:none}}@media print{.ld-glow,.ld-hint,.ld-sw button{visibility:hidden}.ld-glow,.ld-hint{display:none}}   /* Leuchtschein: Safari druckt den Verlauf als volle Scheibe */
 @media print{body.printone #menuBtn,body.printone #nav,body.printone #shade,body.printone #prog,body.printone h1{display:none!important}
  body.printone main *:not(:has(.printme)):not(.printme):not(.printme *){display:none!important}
  body.printone .printme .prbtn,body.printone .printme .anpanel,body.printone .printme .hint,body.printone .printme .nosim{display:none!important}
@@ -415,7 +415,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .anr{display:grid;grid-template-columns:var(--nw,3.8em) 1fr 4.6em;align-items:center;gap:10px;padding:3px 4px;border-radius:var(--rad)}
 .anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .anr .ann.wrap{white-space:normal;line-height:1.2;overflow-wrap:anywhere;text-overflow:clip}
-.anr .anv{text-align:right;font-variant-numeric:tabular-nums}
+.anr .anv{text-align:right;font-variant-numeric:tabular-nums}.anr .anv.anedit{cursor:text;border-bottom:1px dotted var(--mute)}.anr .anin{width:100%;max-width:7em;box-sizing:border-box;font:inherit;text-align:right;padding:2px 4px;border:1px solid var(--acc);border-radius:4px;background:var(--card);color:var(--fg)}
 .anr .answ{justify-self:start;width:20px;height:20px;margin:0;accent-color:var(--hi);cursor:pointer}
 /* Balken: Füllstand --p in --hi; Eingangsbalken sind Schieberegler im gleichen Aussehen */
 .anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--line) var(--a,0%),var(--hi) var(--a,0%),var(--hi) var(--b,0%),var(--line) var(--b,0%));-webkit-appearance:none;appearance:none}

@@ -976,6 +976,9 @@ const FLOW=(()=>{const act=new Set(),red=matchMedia("(prefers-reduced-motion: re
   // Anzeige steuern: run = Punkte wandern, pause = Punkte stehen, off = keine Punkte
   const setMode=m=>{mode=m;document.body.classList.toggle("flowoff",m==="off");if(m==="run"&&!raf&&act.size){last=0;raf=requestAnimationFrame(tick)}};
   return {set,all,setMode}})();
+// Eingabe einer Zahl mit Vorsatz: „4k7“ = 4700, „10n“ = 1e-8, „2,5“ = 2.5, „1 M“ = 1e6; nichts Lesbares → null
+const parseAn=t=>{t=String(t).trim().replace(",",".").replace(/\s+/g,"").replace(/(Ω|Hz|F|s|V|%|A|lx|°C|Ohm)$/i,"");const P={p:1e-12,n:1e-9,u:1e-6,"µ":1e-6,m:1e-3,k:1e3,K:1e3,M:1e6};
+  let m=/^(-?\d*\.?\d+)([pnuµmkKM])?$/.exec(t);if(m)return +m[1]*(m[2]?P[m[2]]:1);m=/^(-?\d+)([pnuµmkKM])(\d+)$/.exec(t);return m?+(m[1]+"."+m[3])*P[m[2]]:null};
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
@@ -1006,7 +1009,7 @@ function makeSim(svg,chip,n,d){
     // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt),
     // nach Funktionseinheiten gruppiert: Versorgung, dann je Einheit (Präfix 1, 2 … bzw. a/b/c beim 4053) erst Eingänge, dann Ausgänge;
     // Gruppen breit nebeneinander, schmal untereinander über die ganze Breite (CSS .ancols)
-    P.innerHTML=`<summary><span data-l="de">Simulation: Spannungen und Werte</span><span data-l="en">Simulation: voltages and values</span></summary><p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
+    P.innerHTML=`<summary><span data-l="de">Simulation: Spannungen und Werte</span><span data-l="en">Simulation: voltages and values</span></summary><p class="anh"><span data-l="de">Balken ziehen oder Zahl antippen und Wert eingeben – Bereich nach Datenblatt</span><span data-l="en">Drag the bars or tap a number to type a value – range per datasheet</span></p>`;
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
     const labOf=k=>{const l=anSpec(A,AO,k).lab;return l?l.split("§"):[k,k]};
     const nwc=Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))));
@@ -1056,7 +1059,15 @@ function makeSim(svg,chip,n,d){
     lv[p]=lv[p]?0:1;run()});
   // für den globalen Takt: Takteingänge (Präfix ">" im Block oder typische Taktnamen) von außen setzen
   svg._clk=clockPins(chip,d);svg._set=(p,v)=>{if(lv[p]===v)return;lv[p]=v;run()};
-  svg._setAn=(k,v)=>{if(!(k in A))return;const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,v));run()};svg._val=val;   // Analogwert von außen setzen (z. B. Drehknopf)
+  svg._setAn=(k,v)=>{if(!(k in A))return;const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,v));run()};svg._val=val;
+  // Werte direkt eingeben: Zahl antippen → Eingabefeld; versteht Komma und Punkt sowie Vorsätze p n µ/u m k M (z. B. „4k7“, „10 n“, „2,5“)
+  if(svg._panel)svg._panel.querySelectorAll("label.anr").forEach(r=>{const inp=r.querySelector("input.anbar");if(!inp)return;const k=inp.getAttribute("aria-label"),v=r.querySelector(".anv");
+    v.classList.add("anedit");v.title=document.documentElement.lang==="en"?"Tap to enter a value":"Antippen, um einen Wert einzugeben";
+    v.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(v.querySelector("input"))return;const sp=anSpec(A,AO,k),l=document.documentElement.lang==="en"?"en":"de";
+      const f=document.createElement("input");f.type="text";f.inputMode="decimal";f.className="anin";f.value=anFmt(val[k],l,sp.u).replace(/\s*(Hz|Ω|F|s|V|%|mA|mV|lx|°C|#)$/,"").trim();
+      const old=[...v.childNodes];v.replaceChildren(f);f.focus();f.select();let done=false;
+      const fin=ok=>{if(done)return;done=true;const n=ok?parseAn(f.value):null;v.replaceChildren(...old);if(n!=null)svg._setAn(k,n);else run()};
+      f.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();fin(true)}else if(e.key==="Escape")fin(false)});f.addEventListener("blur",()=>fin(true));f.addEventListener("click",e=>{e.preventDefault();e.stopPropagation()})})});   // Analogwert von außen setzen (z. B. Drehknopf)
   run()}
 function clockPins(chip,d){const nm=pinNames(chip),mt=pinMatcher(nm),ps=new Set();
   (chip.e||[]).forEach(([,ins])=>ins.filter(x=>/^!?>/.test(x)).forEach(x=>mt(x).forEach(p=>ps.add(p))));
@@ -1075,6 +1086,8 @@ def("RGB-LED",{i:["U","R","G","B"],flow:o=>({IRG:(o.IR||0)+(o.IG||0),IK:(o.IR||0
     // Schaltzeichen: Füllung je Farbe nach mittlerem Strom (Tastgrad), bei 0 % leer
     svg.querySelectorAll(".rgbd").forEach(t=>{const v=c(t.dataset.c);t.style.fillOpacity=v>0?(0.2+0.8*Math.sqrt(v)).toFixed(2):"0"});// Anschlüsse in Grüntönen wie Analogwerte: Mittelwert der PWM-Spannung = Tastgrad · U (bezogen auf 5,5 V), Kathode 0 V
     svg.querySelectorAll("[data-n]").forEach(e=>{const k=["R","K","G","B"][+e.dataset.n-1];if(!k)return;e.style.setProperty("--lv",k!=="K"?(val[k]/100*val.U/5.5).toFixed(3):"0");e.classList.add("an")});
+    {const gl=svg.querySelector(".rgbglow");if(gl){const col=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"transparent",br=Math.sqrt(m);
+      gl.setAttribute("r",(34+56*br).toFixed(0));const s0=svg.querySelector(".rgbgs0"),s1=svg.querySelector(".rgbgs1");s0.style.stopColor=col;s1.style.stopColor=col;s0.style.stopOpacity=(.9*br).toFixed(2);s1.style.stopOpacity=(.35*br).toFixed(2)}}
     if(!body)return;
     body.style.fill=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";body.style.fillOpacity=m>0?(0.2+0.45*Math.sqrt(m)).toFixed(2):""   /* klares Gehäuse: Innenleben bleibt sichtbar */}});
 

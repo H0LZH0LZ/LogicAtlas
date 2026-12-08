@@ -164,7 +164,7 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
 @media print{.chf,.chall{display:none!important}}.sub.closed>h3.coll>.prbtn{display:none}   /* zugeklappt: kein Druckersymbol */body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
 .prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
-@media print{.ld-glow,.ld-hint,.ld-sw button{visibility:hidden}.ld-glow,.ld-hint{display:none}}   /* Leuchtschein: Safari druckt den Verlauf als volle Scheibe */
+@media print{.rgbglow{display:none}}@media print{.ld-glow,.ld-hint,.ld-sw button{visibility:hidden}.ld-glow,.ld-hint{display:none}}   /* Leuchtschein: Safari druckt den Verlauf als volle Scheibe */
 @media print{body.printone #menuBtn,body.printone #nav,body.printone #shade,body.printone #prog,body.printone h1{display:none!important}
  body.printone main *:not(:has(.printme)):not(.printme):not(.printme *){display:none!important}
  body.printone .printme .prbtn,body.printone .printme .anpanel,body.printone .printme .hint,body.printone .printme .nosim{display:none!important}
@@ -415,7 +415,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .anr{display:grid;grid-template-columns:var(--nw,3.8em) 1fr 4.6em;align-items:center;gap:10px;padding:3px 4px;border-radius:var(--rad)}
 .anr .ann{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .anr .ann.wrap{white-space:normal;line-height:1.2;overflow-wrap:anywhere;text-overflow:clip}
-.anr .anv{text-align:right;font-variant-numeric:tabular-nums}
+.anr .anv{text-align:right;font-variant-numeric:tabular-nums}.anr .anv.anedit{cursor:text;border-bottom:1px dotted var(--mute)}.anr .anin{width:100%;max-width:7em;box-sizing:border-box;font:inherit;text-align:right;padding:2px 4px;border:1px solid var(--acc);border-radius:4px;background:var(--card);color:var(--fg)}
 .anr .answ{justify-self:start;width:20px;height:20px;margin:0;accent-color:var(--hi);cursor:pointer}
 /* Balken: Füllstand --p in --hi; Eingangsbalken sind Schieberegler im gleichen Aussehen */
 .anr .anbar{display:block;width:100%;height:14px;margin:0;border-radius:3px;background:linear-gradient(to right,var(--line) var(--a,0%),var(--hi) var(--a,0%),var(--hi) var(--b,0%),var(--line) var(--b,0%));-webkit-appearance:none;appearance:none}
@@ -5067,6 +5067,8 @@ function drawRgb(chip,opt={}){
   // 5-mm-Gehäuse in den Proportionen des Originals (Ø 5 mm, Höhe ≈ 8,6 mm, Kragen 5,8 mm), darin das Innenleben:
   // Kathode als Träger mit Reflektorwanne und den drei Chips, Anoden als Pfosten, Bonddrähte von den Chips zu den Pfosten; der Körper zeigt die Mischfarbe (SIM.paint)
   {const g0=g;g=gb;
+  // Leuchtschein hinter der Linse wie beim LED-Rechner: Farbe und Stärke setzt die Simulation (SIM.paint)
+  {const gid="rgbg"+chip.id.replace(/\W/g,"");g.insertAdjacentHTML("beforeend",`<defs><radialGradient id="${gid}"><stop class="rgbgs0" offset="0" style="stop-opacity:0"/><stop class="rgbgs1" offset=".5" style="stop-opacity:0"/><stop offset="1" style="stop-opacity:0"/></radialGradient></defs><circle class="rgbglow" cx="110" cy="62" r="60" fill="url(#${gid})"/>`)}
   el("path",{d:"M82,118 V50 A28,28 0 0 1 138,50 V118 Z",class:"rgbl"},g);el("rect",{x:77,y:112,width:66,height:7,class:"rgbr"},g);
   const xa=i=>xs[i],kx=xa(kk);
   // wie im Foto (klares 5-mm-Gehäuse): der Kathodenpfosten geht ohne Absatz in einen breiten, silbernen Amboss über (oben fast so breit wie
@@ -6978,6 +6980,9 @@ const FLOW=(()=>{const act=new Set(),red=matchMedia("(prefers-reduced-motion: re
   // Anzeige steuern: run = Punkte wandern, pause = Punkte stehen, off = keine Punkte
   const setMode=m=>{mode=m;document.body.classList.toggle("flowoff",m==="off");if(m==="run"&&!raf&&act.size){last=0;raf=requestAnimationFrame(tick)}};
   return {set,all,setMode}})();
+// Eingabe einer Zahl mit Vorsatz: „4k7“ = 4700, „10n“ = 1e-8, „2,5“ = 2.5, „1 M“ = 1e6; nichts Lesbares → null
+const parseAn=t=>{t=String(t).trim().replace(",",".").replace(/\s+/g,"").replace(/(Ω|Hz|F|s|V|%|A|lx|°C|Ohm)$/i,"");const P={p:1e-12,n:1e-9,u:1e-6,"µ":1e-6,m:1e-3,k:1e3,K:1e3,M:1e6};
+  let m=/^(-?\d*\.?\d+)([pnuµmkKM])?$/.exec(t);if(m)return +m[1]*(m[2]?P[m[2]]:1);m=/^(-?\d+)([pnuµmkKM])(\d+)$/.exec(t);return m?+(m[1]+"."+m[3])*P[m[2]]:null};
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
@@ -7008,7 +7013,7 @@ function makeSim(svg,chip,n,d){
     // Eingänge und Ausgänge als gleich aussehende Balken mit Wert; Eingangsbalken lassen sich ziehen (Bereich nach Datenblatt),
     // nach Funktionseinheiten gruppiert: Versorgung, dann je Einheit (Präfix 1, 2 … bzw. a/b/c beim 4053) erst Eingänge, dann Ausgänge;
     // Gruppen breit nebeneinander, schmal untereinander über die ganze Breite (CSS .ancols)
-    P.innerHTML=`<summary><span data-l="de">Simulation: Spannungen und Werte</span><span data-l="en">Simulation: voltages and values</span></summary><p class="anh"><span data-l="de">Balken der Eingänge ziehen – Bereich nach Datenblatt</span><span data-l="en">Drag the input bars – range per datasheet</span></p>`;
+    P.innerHTML=`<summary><span data-l="de">Simulation: Spannungen und Werte</span><span data-l="en">Simulation: voltages and values</span></summary><p class="anh"><span data-l="de">Balken ziehen oder Zahl antippen und Wert eingeben – Bereich nach Datenblatt</span><span data-l="en">Drag the bars or tap a number to type a value – range per datasheet</span></p>`;
     const cols=document.createElement("div");cols.className="ancols";P.append(cols);
     const labOf=k=>{const l=anSpec(A,AO,k).lab;return l?l.split("§"):[k,k]};
     const nwc=Math.max(3,...[...Object.keys(A),...Object.keys(AO)].map(k=>Math.max(...labOf(k).map(x=>x.length))));
@@ -7058,7 +7063,15 @@ function makeSim(svg,chip,n,d){
     lv[p]=lv[p]?0:1;run()});
   // für den globalen Takt: Takteingänge (Präfix ">" im Block oder typische Taktnamen) von außen setzen
   svg._clk=clockPins(chip,d);svg._set=(p,v)=>{if(lv[p]===v)return;lv[p]=v;run()};
-  svg._setAn=(k,v)=>{if(!(k in A))return;const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,v));run()};svg._val=val;   // Analogwert von außen setzen (z. B. Drehknopf)
+  svg._setAn=(k,v)=>{if(!(k in A))return;const [lo,hi]=rng(k);val[k]=Math.min(hi,Math.max(lo,v));run()};svg._val=val;
+  // Werte direkt eingeben: Zahl antippen → Eingabefeld; versteht Komma und Punkt sowie Vorsätze p n µ/u m k M (z. B. „4k7“, „10 n“, „2,5“)
+  if(svg._panel)svg._panel.querySelectorAll("label.anr").forEach(r=>{const inp=r.querySelector("input.anbar");if(!inp)return;const k=inp.getAttribute("aria-label"),v=r.querySelector(".anv");
+    v.classList.add("anedit");v.title=document.documentElement.lang==="en"?"Tap to enter a value":"Antippen, um einen Wert einzugeben";
+    v.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();if(v.querySelector("input"))return;const sp=anSpec(A,AO,k),l=document.documentElement.lang==="en"?"en":"de";
+      const f=document.createElement("input");f.type="text";f.inputMode="decimal";f.className="anin";f.value=anFmt(val[k],l,sp.u).replace(/\s*(Hz|Ω|F|s|V|%|mA|mV|lx|°C|#)$/,"").trim();
+      const old=[...v.childNodes];v.replaceChildren(f);f.focus();f.select();let done=false;
+      const fin=ok=>{if(done)return;done=true;const n=ok?parseAn(f.value):null;v.replaceChildren(...old);if(n!=null)svg._setAn(k,n);else run()};
+      f.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();fin(true)}else if(e.key==="Escape")fin(false)});f.addEventListener("blur",()=>fin(true));f.addEventListener("click",e=>{e.preventDefault();e.stopPropagation()})})});   // Analogwert von außen setzen (z. B. Drehknopf)
   run()}
 function clockPins(chip,d){const nm=pinNames(chip),mt=pinMatcher(nm),ps=new Set();
   (chip.e||[]).forEach(([,ins])=>ins.filter(x=>/^!?>/.test(x)).forEach(x=>mt(x).forEach(p=>ps.add(p))));
@@ -7077,6 +7090,8 @@ def("RGB-LED",{i:["U","R","G","B"],flow:o=>({IRG:(o.IR||0)+(o.IG||0),IK:(o.IR||0
     // Schaltzeichen: Füllung je Farbe nach mittlerem Strom (Tastgrad), bei 0 % leer
     svg.querySelectorAll(".rgbd").forEach(t=>{const v=c(t.dataset.c);t.style.fillOpacity=v>0?(0.2+0.8*Math.sqrt(v)).toFixed(2):"0"});// Anschlüsse in Grüntönen wie Analogwerte: Mittelwert der PWM-Spannung = Tastgrad · U (bezogen auf 5,5 V), Kathode 0 V
     svg.querySelectorAll("[data-n]").forEach(e=>{const k=["R","K","G","B"][+e.dataset.n-1];if(!k)return;e.style.setProperty("--lv",k!=="K"?(val[k]/100*val.U/5.5).toFixed(3):"0");e.classList.add("an")});
+    {const gl=svg.querySelector(".rgbglow");if(gl){const col=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"transparent",br=Math.sqrt(m);
+      gl.setAttribute("r",(34+56*br).toFixed(0));const s0=svg.querySelector(".rgbgs0"),s1=svg.querySelector(".rgbgs1");s0.style.stopColor=col;s1.style.stopColor=col;s0.style.stopOpacity=(.9*br).toFixed(2);s1.style.stopOpacity=(.35*br).toFixed(2)}}
     if(!body)return;
     body.style.fill=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";body.style.fillOpacity=m>0?(0.2+0.45*Math.sqrt(m)).toFixed(2):""   /* klares Gehäuse: Innenleben bleibt sichtbar */}});
 
@@ -8017,7 +8032,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="6c72e387c9ea",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
+{const BUILD="0cac149fefaa",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

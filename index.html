@@ -4084,13 +4084,13 @@ const CHIPS = [
  e:MCU(["AVR CPU",["XTAL1","XTAL2","~RESET"],[]],["FLASH 8 KB",[],[]],["SRAM 1 KB",[],[]],["EEPROM 512 B",[],[]],["ADC 10 BIT",["AREF"],[]],["USART SPI TWI",[],[]],["PORTS",[],["PB","PC","PD"]]),
  f:{9:"Port B, Bit 6 (Ein-/Ausgang); Quarzanschluss 1; Uhrenquarz Timer 2 (TOSC1)§Port B, bit 6 (I/O); crystal 1; timer 2 crystal (TOSC1)",10:"Port B, Bit 7 (Ein-/Ausgang); Quarzanschluss 2; Uhrenquarz Timer 2 (TOSC2)§Port B, bit 7 (I/O); crystal 2; timer 2 crystal (TOSC2)",
     16:"Port B, Bit 2 (Ein-/Ausgang); SPI-Slave-Auswahl (low-aktiv); PWM-Ausgang OC1B§Port B, bit 2 (I/O); SPI slave select (active low); PWM output OC1B",17:"Port B, Bit 3 (Ein-/Ausgang); SPI MOSI; PWM-Ausgang OC2§Port B, bit 3 (I/O); SPI MOSI; PWM output OC2"},
- t:["8-Bit-AVR-Mikrocontroller, 8 KB Flash (28 Pins)","8-bit AVR microcontroller, 8 KB flash (28 pins)"],
+ t:["8-Bit-AVR-Mikrocontroller, 8 KB Flash","8-bit AVR microcontroller, 8 KB flash"],
  d:["Der Klassiker vor dem ATmega328P, mit derselben Lage von Versorgung, Quarz, Reset und Ports: 8 KB Flash, 1 KB SRAM, 512 Byte EEPROM, 23 I/O-Pins, USART, SPI, I²C, drei Timer und ein 10-Bit-ADC (im DIP sechs Kanäle); 2,7–5,5 V, bis 16 MHz. Gegenüber dem 328P hat er nur drei PWM-Kanäle statt sechs und keine Pin-Change-Interrupts.","The classic before the ATmega328P, with the same positions for supply, crystal, reset and ports: 8 KB flash, 1 KB SRAM, 512 bytes EEPROM, 23 I/O pins, USART, SPI, I²C, three timers and a 10-bit ADC (six channels in DIP); 2.7–5.5 V, up to 16 MHz. Compared with the 328P it has only three PWM channels instead of six and no pin-change interrupts."],
  u:["Ältere Arduino-Boards (NG), Bausätze und Lernschaltungen, einfache Steuerungen.","Older Arduino boards (NG), kits and teaching circuits, simple controllers."]},
 {id:"ATmega328P",b:{d:"2026-12-03",s:"block"},v:{n:"Microchip ATmega48A/…/328/P (DS40002061B)",q:"https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",d:"2026-12-03"},s:"cpu",c:"mcu",p:"PC6 ~RESET|PD0 RXD|PD1 TXD|PD2 INT0|PD3 INT1 OC2B|PD4 XCK T0|VCC|GND|PB6 XTAL1|PB7 XTAL2|PD5 OC0B T1|PD6 OC0A AIN0|PD7 AIN1|PB0 ICP1 CLKO|PB1 OC1A|PB2 ~SS OC1B|PB3 MOSI OC2A|PB4 MISO|PB5 SCK|AVCC|AREF|GND|PC0 ADC0|PC1 ADC1|PC2 ADC2|PC3 ADC3|PC4 ADC4 SDA|PC5 ADC5 SCL",
  e:MCU(["AVR CPU",["XTAL1","XTAL2","~RESET"],[]],["FLASH 32 KB",[],[]],["SRAM 2 KB",[],[]],["EEPROM 1 KB",[],[]],["ADC 10 BIT",["AREF"],[]],["USART SPI TWI",[],[]],["PORTS",[],["PB","PC","PD"]]),
  f:{9:"Port B, Bit 6 (Ein-/Ausgang); Quarzanschluss 1; Uhrenquarz Timer 2 (TOSC1)§Port B, bit 6 (I/O); crystal 1; timer 2 crystal (TOSC1)",10:"Port B, Bit 7 (Ein-/Ausgang); Quarzanschluss 2; Uhrenquarz Timer 2 (TOSC2)§Port B, bit 7 (I/O); crystal 2; timer 2 crystal (TOSC2)",16:"Port B, Bit 2 (Ein-/Ausgang); SPI-Slave-Auswahl (low-aktiv); PWM-Ausgang OC1B§Port B, bit 2 (I/O); SPI slave select (active low); PWM output OC1B"},
- t:["8-Bit-AVR-Mikrocontroller","8-bit AVR microcontroller"],
+ t:["8-Bit-AVR-Mikrocontroller, 32 KB Flash","8-bit AVR microcontroller, 32 KB flash"],
  d:["Der Chip des Arduino Uno: 32 KB Flash, 2 KB RAM, ADC, UART, SPI und I²C im schmalen 28-Pin-Gehäuse.","The chip of the Arduino Uno: 32 KB flash, 2 KB RAM, ADC, UART, SPI and I²C in a narrow 28-pin package."],
  u:["Arduino-Projekte, eigenständige Schaltungen ohne Board.","Arduino projects, standalone circuits without a board."]},
 {id:"ATmega16A",b:{d:"2026-12-08",s:"block"},v:{n:"Atmel ATmega16A (Atmel-8154C, 07/2014)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-8154-8-bit-AVR-ATmega16A_Datasheet.pdf",d:"2026-12-08"},s:"cpu",c:"mcu",p:"PB0 XCK T0|PB1 T1|PB2 INT2 AIN0|PB3 OC0 AIN1|PB4 ~SS|PB5 MOSI|PB6 MISO|PB7 SCK|~RESET|VCC|GND|XTAL2|XTAL1|PD0 RXD|PD1 TXD|PD2 INT0|PD3 INT1|PD4 OC1B|PD5 OC1A|PD6 ICP1|PD7 OC2|PC0 SCL|PC1 SDA|PC2 TCK|PC3 TMS|PC4 TDO|PC5 TDI|PC6 TOSC1|PC7 TOSC2|AVCC|GND|AREF|PA7 ADC7|PA6 ADC6|PA5 ADC5|PA4 ADC4|PA3 ADC3|PA2 ADC2|PA1 ADC1|PA0 ADC0",
@@ -4119,7 +4119,7 @@ const CHIPS = [
   28:"Port C, Bit 6 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC1)§Port C, bit 6 (I/O); timer 2 crystal (TOSC1)",29:"Port C, Bit 7 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC2)§Port C, bit 7 (I/O); timer 2 crystal (TOSC2)",
   30:"Versorgung für Port A und ADC§Supply for port A and the ADC",31:"Masse§Ground",32:"Referenzspannung des ADC§ADC reference voltage",
   ...Object.fromEntries([0,1,2,3,4,5,6,7].map(k=>[40-k,`Port A, Bit ${k} (Ein-/Ausgang); Analogeingang ADC${k}§Port A, bit ${k} (I/O); analogue input ADC${k}`]))},
- t:["8-Bit-AVR-Mikrocontroller, 16 KB Flash (40 Pins)","8-bit AVR microcontroller, 16 KB flash (40 pins)"],
+ t:["8-Bit-AVR-Mikrocontroller, 16 KB Flash","8-bit AVR microcontroller, 16 KB flash"],
  d:["Der kleine Bruder des ATmega32 mit derselben Pinbelegung: 16 KB Flash, 1 KB SRAM, 512 Byte EEPROM, 32 I/O-Pins, USART, SPI, I²C, JTAG, drei Timer und ein 10-Bit-ADC mit acht Kanälen; 2,7–5,5 V, bis 16 MHz.","The little brother of the ATmega32 with the same pinout: 16 KB flash, 1 KB SRAM, 512 bytes EEPROM, 32 I/O pins, USART, SPI, I²C, JTAG, three timers and an 8-channel 10-bit ADC; 2.7–5.5 V, up to 16 MHz."],
  u:["AVR-Lernboards (Minimum-System-Boards mit Nullkraftsockel), Steuerungen mit vielen Ein- und Ausgängen.","AVR learning boards (minimum system boards with a ZIF socket), controllers with many inputs and outputs."]},
 {id:"ATmega32",b:{d:"2026-12-08",s:"block"},v:{n:"Atmel ATmega32/L (2503Q–AVR–02/11)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/doc2503.pdf",d:"2026-12-08"},s:"cpu",c:"mcu",p:"PB0 XCK T0|PB1 T1|PB2 INT2 AIN0|PB3 OC0 AIN1|PB4 ~SS|PB5 MOSI|PB6 MISO|PB7 SCK|~RESET|VCC|GND|XTAL2|XTAL1|PD0 RXD|PD1 TXD|PD2 INT0|PD3 INT1|PD4 OC1B|PD5 OC1A|PD6 ICP1|PD7 OC2|PC0 SCL|PC1 SDA|PC2 TCK|PC3 TMS|PC4 TDO|PC5 TDI|PC6 TOSC1|PC7 TOSC2|AVCC|GND|AREF|PA7 ADC7|PA6 ADC6|PA5 ADC5|PA4 ADC4|PA3 ADC3|PA2 ADC2|PA1 ADC1|PA0 ADC0",
@@ -4148,7 +4148,7 @@ const CHIPS = [
   28:"Port C, Bit 6 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC1)§Port C, bit 6 (I/O); timer 2 crystal (TOSC1)",29:"Port C, Bit 7 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC2)§Port C, bit 7 (I/O); timer 2 crystal (TOSC2)",
   30:"Versorgung für Port A und ADC§Supply for port A and the ADC",31:"Masse§Ground",32:"Referenzspannung des ADC§ADC reference voltage",
   ...Object.fromEntries([0,1,2,3,4,5,6,7].map(k=>[40-k,`Port A, Bit ${k} (Ein-/Ausgang); Analogeingang ADC${k}§Port A, bit ${k} (I/O); analogue input ADC${k}`]))},
- t:["8-Bit-AVR-Mikrocontroller, 32 KB Flash (40 Pins)","8-bit AVR microcontroller, 32 KB flash (40 pins)"],
+ t:["8-Bit-AVR-Mikrocontroller, 32 KB Flash","8-bit AVR microcontroller, 32 KB flash"],
  d:["Der klassische große AVR im DIP-40-Gehäuse: 32 KB Flash, 2 KB SRAM, 1 KB EEPROM, 32 I/O-Pins, USART, SPI, I²C, JTAG, drei Timer und ein 10-Bit-ADC mit acht Kanälen; bis 16 MHz bei 4,5–5,5 V (ATmega32L: 8 MHz ab 2,7 V). Atmel führt ihn als nicht mehr für neue Entwicklungen; pinkompatible Nachfolger sind ATmega32A, ATmega644PA und ATmega1284P.","The classic large AVR in a DIP-40 package: 32 KB flash, 2 KB SRAM, 1 KB EEPROM, 32 I/O pins, USART, SPI, I²C, JTAG, three timers and an 8-channel 10-bit ADC; up to 16 MHz at 4.5–5.5 V (ATmega32L: 8 MHz from 2.7 V). No longer recommended for new designs; pin-compatible successors are the ATmega32A, ATmega644PA and ATmega1284P."],
  u:["Mikrocontroller des AVR-NET-IO-Boards, Lehr- und Experimentierplatinen, Steuerungen mit vielen Ein- und Ausgängen.","Microcontroller of the AVR-NET-IO board, teaching and experimenter boards, controllers with many inputs and outputs."]},
 
@@ -4178,7 +4178,7 @@ const CHIPS = [
   28:"Port C, Bit 6 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC1)§Port C, bit 6 (I/O); timer 2 crystal (TOSC1)",29:"Port C, Bit 7 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC2)§Port C, bit 7 (I/O); timer 2 crystal (TOSC2)",
   30:"Versorgung für Port A und ADC§Supply for port A and the ADC",31:"Masse§Ground",32:"Referenzspannung des ADC§ADC reference voltage",
   ...Object.fromEntries([0,1,2,3,4,5,6,7].map(k=>[40-k,`Port A, Bit ${k} (Ein-/Ausgang); Analogeingang ADC${k}§Port A, bit ${k} (I/O); analogue input ADC${k}`]))},
- t:["8-Bit-AVR-Mikrocontroller (40 Pins)","8-bit AVR microcontroller (40 pins)"],
+ t:["8-Bit-AVR-Mikrocontroller, 128 KB Flash","8-bit AVR microcontroller, 128 KB flash"],
  d:["Großer AVR im DIP-40-Gehäuse: 128 KB Flash, 16 KB SRAM, 4 KB EEPROM, 32 I/O-Pins, zwei USARTs, SPI, I²C, JTAG und ein 10-Bit-ADC mit acht Kanälen; bis 20 MHz.","Large AVR in a DIP-40 package: 128 KB flash, 16 KB SRAM, 4 KB EEPROM, 32 I/O pins, two USARTs, SPI, I²C, JTAG and an 8-channel 10-bit ADC; up to 20 MHz."],
  u:["Projekte mit viel RAM, 3D-Drucker-Steuerungen (Sanguino).","Projects needing lots of RAM, 3D printer controllers (Sanguino)."]},
 {id:"ATmega644PA",b:{d:"2026-12-08",s:"block"},v:{n:"Microchip ATmega164A/PA/324A/PA/644A/PA/1284/P (DS40002070B)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega164A_PA-324A_PA-644A_PA-1284_P_Data-Sheet-40002070B.pdf",d:"2026-12-08"},s:"cpu",c:"mcu",p:"PB0 XCK0 T0|PB1 T1 CLKO|PB2 INT2 AIN0|PB3 OC0A AIN1|PB4 ~SS OC0B|PB5 MOSI|PB6 MISO|PB7 SCK|~RESET|VCC|GND|XTAL2|XTAL1|PD0 RXD0|PD1 TXD0|PD2 RXD1 INT0|PD3 TXD1 INT1|PD4 XCK1 OC1B|PD5 OC1A|PD6 OC2B ICP1|PD7 OC2A|PC0 SCL|PC1 SDA|PC2 TCK|PC3 TMS|PC4 TDO|PC5 TDI|PC6 TOSC1|PC7 TOSC2|AVCC|GND|AREF|PA7 ADC7|PA6 ADC6|PA5 ADC5|PA4 ADC4|PA3 ADC3|PA2 ADC2|PA1 ADC1|PA0 ADC0",
@@ -4207,13 +4207,13 @@ const CHIPS = [
   28:"Port C, Bit 6 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC1)§Port C, bit 6 (I/O); timer 2 crystal (TOSC1)",29:"Port C, Bit 7 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC2)§Port C, bit 7 (I/O); timer 2 crystal (TOSC2)",
   30:"Versorgung für Port A und ADC§Supply for port A and the ADC",31:"Masse§Ground",32:"Referenzspannung des ADC§ADC reference voltage",
   ...Object.fromEntries([0,1,2,3,4,5,6,7].map(k=>[40-k,`Port A, Bit ${k} (Ein-/Ausgang); Analogeingang ADC${k}§Port A, bit ${k} (I/O); analogue input ADC${k}`]))},
- t:["8-Bit-AVR-Mikrocontroller, 64 KB Flash (40 Pins)","8-bit AVR microcontroller, 64 KB flash (40 pins)"],
+ t:["8-Bit-AVR-Mikrocontroller, 64 KB Flash","8-bit AVR microcontroller, 64 KB flash"],
  d:["Mittlerer AVR der Familie ATmega164/324/644/1284 im DIP-40-Gehäuse: 64 KB Flash, 4 KB SRAM, 2 KB EEPROM, 32 I/O-Pins, zwei USARTs, SPI, I²C, JTAG und ein 10-Bit-ADC mit acht Kanälen; 1,8–5,5 V, bis 20 MHz bei 4,5–5,5 V. Pinkompatibel zum ATmega32 und zum ATmega1284P, der Timer 3 fehlt ihm aber.","Mid-size AVR of the ATmega164/324/644/1284 family in a DIP-40 package: 64 KB flash, 4 KB SRAM, 2 KB EEPROM, 32 I/O pins, two USARTs, SPI, I²C, JTAG and an 8-channel 10-bit ADC; 1.8–5.5 V, up to 20 MHz at 4.5–5.5 V. Pin-compatible with the ATmega32 and the ATmega1284P, but without timer 3."],
  u:["Ersatz für den ATmega32 mit mehr Speicher, z. B. auf dem AVR-NET-IO-Board; Eigenbau-Rechner und Steuerungen.","Replacement for the ATmega32 with more memory, e.g. on the AVR-NET-IO board; homebrew computers and controllers."]},
 {id:"ATtiny85",b:{d:"2026-12-03",s:"block"},v:{n:"Microchip/Atmel ATtiny25/45/85 (2586Q)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-2586-AVR-8-bit-Microcontroller-ATtiny25-ATtiny45-ATtiny85_Datasheet.pdf",d:"2026-12-03"},s:"cpu",c:"mcu",p:"PB5 ~RESET ADC0|PB3 XTAL1 ADC3|PB4 XTAL2 ADC2|GND|PB0 MOSI SDA AREF|PB1 MISO|PB2 SCK SCL ADC1|VCC",
  e:MCU(["AVR CPU",["~RESET"],[]],["FLASH 8 KB",[],[]],["SRAM 512 B",[],[]],["ADC TIMER USI",[],[]],["PORT B",[],["PB0–PB5"]]),
  f:{1:"Port B, Bit 5; Rücksetzen (low-aktiv, solange RSTDISBL nicht programmiert), ADC0, debugWIRE§Port B, bit 5; reset (active low unless RSTDISBL is programmed), ADC0, debugWIRE",2:"Port B, Bit 3; Quarz XTAL1 / Takteingang CLKI, PWM ~OC1B, ADC3§Port B, bit 3; crystal XTAL1 / clock input CLKI, PWM ~OC1B, ADC3",3:"Port B, Bit 4; Quarz XTAL2 / Taktausgang CLKO, PWM OC1B, ADC2§Port B, bit 4; crystal XTAL2 / clock output CLKO, PWM OC1B, ADC2",5:"Port B, Bit 0; SPI MOSI / USI DI / I²C SDA, Komparator AIN0, PWM OC0A/~OC1A, ADC-Referenz AREF§Port B, bit 0; SPI MOSI / USI DI / I²C SDA, comparator AIN0, PWM OC0A/~OC1A, ADC reference AREF",6:"Port B, Bit 1; SPI MISO / USI DO, Komparator AIN1, PWM OC0B/OC1A§Port B, bit 1; SPI MISO / USI DO, comparator AIN1, PWM OC0B/OC1A",7:"Port B, Bit 2; SPI-/USI-Takt, I²C SCL, ADC1, Zählereingang T0, INT0§Port B, bit 2; SPI/USI clock, I²C SCL, ADC1, counter input T0, INT0"},
- t:["8-Bit-AVR im 8-Pin-Gehäuse","8-bit AVR in an 8-pin package"],
+ t:["8-Bit-AVR-Mikrocontroller, 8 KB Flash","8-bit AVR microcontroller, 8 KB flash"],
  d:["Ein kompletter Mikrocontroller mit 8 KB Flash auf acht Pins: sechs I/O-Leitungen, fünf davon ohne auf den Reset-Pin zu verzichten.","A complete microcontroller with 8 KB flash on eight pins: six I/O lines, five of them without giving up the reset pin."],
  u:["Kleine Steuerungen, Digispark, LED-Effekte.","Small controllers, Digispark, LED effects."]},
 {id:"ATtiny84A",b:{d:"2026-12-03",s:"block"},v:{n:"Microchip ATtiny24A/44A/84A (DS40002269A)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/ATtiny24A-44A-84A-DataSheet-DS40002269A.pdf",d:"2026-12-03"},s:"cpu",c:"mcu",p:"VCC|PB0 XTAL1|PB1 XTAL2|PB3 ~RESET|PB2 INT0 OC0A|PA7 ADC7 OC0B|PA6 ADC6 MOSI SDA|PA5 ADC5 MISO|PA4 ADC4 SCK SCL|PA3 ADC3 T0|PA2 ADC2 AIN1|PA1 ADC1 AIN0|PA0 ADC0 AREF|GND",
@@ -4232,7 +4232,7 @@ const CHIPS = [
   12:"Port A, Bit 1 (Ein-/Ausgang); ADC1; Komparatoreingang + (AIN0)§Port A, bit 1 (I/O); ADC1; comparator positive input (AIN0)",
   13:"Port A, Bit 0 (Ein-/Ausgang); ADC0; externe ADC-Referenz AREF§Port A, bit 0 (I/O); ADC0; external ADC reference AREF",
   14:"Masse§Ground"},
- t:["8-Bit-AVR im 14-Pin-Gehäuse","8-bit AVR in a 14-pin package"],
+ t:["8-Bit-AVR-Mikrocontroller, 8 KB Flash","8-bit AVR microcontroller, 8 KB flash"],
  d:["8 KB Flash, 512 B SRAM, 512 B EEPROM, zwölf I/O-Pins, 10-Bit-ADC mit acht Kanälen, USI für SPI/I²C, ein 8- und ein 16-Bit-Timer; bis 20 MHz.","8 KB flash, 512 B SRAM, 512 B EEPROM, twelve I/O pins, an 8-channel 10-bit ADC, USI for SPI/I²C, one 8-bit and one 16-bit timer; up to 20 MHz."],
  u:["Kleine Steuerungen, die mehr Pins brauchen als der ATtiny85.","Small controllers that need more pins than the ATtiny85."]},
 {id:"ATtiny2313A",b:{d:"2026-12-03",s:"block"},v:{n:"Microchip/Atmel ATtiny2313A/4313 (8246B–AVR–09/11)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/doc8246.pdf",d:"2026-12-03"},s:"cpu",c:"mcu",p:"PA2 ~RESET|PD0 RXD|PD1 TXD|PA1 XTAL2|PA0 XTAL1|PD2 INT0 XCK|PD3 INT1|PD4 T0|PD5 OC0B T1|GND|PD6 ICP1|PB0 AIN0|PB1 AIN1|PB2 OC0A|PB3 OC1A|PB4 OC1B|PB5 MOSI SDA|PB6 MISO|PB7 SCK SCL|VCC",
@@ -4257,7 +4257,7 @@ const CHIPS = [
   18:"Port B, Bit 6 (Ein-/Ausgang); SPI MISO / USI DO§Port B, bit 6 (I/O); SPI MISO / USI DO",
   19:"Port B, Bit 7 (Ein-/Ausgang); USI-/SPI-Takt USCK, I²C SCL§Port B, bit 7 (I/O); USI/SPI clock USCK, I²C SCL",
   20:"Versorgung (1,8–5,5 V)§Supply (1.8–5.5 V)"},
- t:["8-Bit-AVR mit USART (20 Pins)","8-bit AVR with USART (20 pins)"],
+ t:["8-Bit-AVR-Mikrocontroller mit USART, 2 KB Flash","8-bit AVR microcontroller with USART, 2 KB flash"],
  d:["2 KB Flash, 128 B SRAM, 128 B EEPROM, 18 I/O-Pins, Vollduplex-USART, USI für SPI/I²C, Analogkomparator, ein 8- und ein 16-Bit-Timer; kein ADC. Bis 20 MHz.","2 KB flash, 128 B SRAM, 128 B EEPROM, 18 I/O pins, full-duplex USART, USI for SPI/I²C, analogue comparator, one 8-bit and one 16-bit timer; no ADC. Up to 20 MHz."],
  u:["Serielle Steuerungen, LED-Matrizen, USB-Programmer (USBtinyISP).","Serial controllers, LED matrices, USB programmers (USBtinyISP)."]},
 {id:"PIC16F84A",b:{d:"2026-12-03",s:"block"},v:{n:"Microchip PIC16F84A (DS35007C)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/35007C.pdf",d:"2026-12-03"},s:"cpu",c:"mcu",p:"RA2|RA3|RA4 T0CKI|~MCLR|VSS|RB0 INT|RB1|RB2|RB3|RB4|RB5|RB6|RB7|VDD|OSC2 CLKOUT|OSC1 CLKIN|RA0|RA1",
@@ -6113,7 +6113,7 @@ function drawFz(chip){
   // 7-Segment-Anzeige: Segmentbuchstaben klein in Schwarz auf die Segmente (Mittelpunkte aus dem Import, z.segc)
   if(z.segc&&!rot)for(const [k,[cx,cy]] of Object.entries(z.segc))el("text",{x:cx,y:cy+1.1,"text-anchor":"middle",class:"segl"},art).textContent=k.toLowerCase();
   pos.forEach(([x,y],i)=>{const e=sd[i],hz=e==="T"||e==="B",ed=z.edge?{L:x,R:bw-x,T:y,B:bh-y}[e]:0,px=bx+x+(z.edge?{L:-x,R:bw-x,T:0,B:0}[e]:0),py=by+y+(z.edge?{T:-y,B:bh-y,L:0,R:0}[e]:0),dist={L:x,R:bw-x,T:y,B:bh-y}[e]-ed+10+(inner[i]?outMax[e]+8:0),d=e==="L"||e==="B"?-1:1;   // edge: Linie beginnt am Bildrand
-    if(!nl.has(i)){const gp=el("g",{transform:`translate(${px} ${py})`+(hz?" rotate(-90)":"")+(ts!==1?` scale(${ts})`:"")},g);tagRow(gp,tokens(names[i]),d,dist/ts,i+1,inner[i]?jog[i]/ts:0);}
+    if(!nl.has(i)){const jg=inner[i]?jog[i]:0,gp=el("g",{transform:`translate(${px+(z.edge&&hz?jg:0)} ${py+(z.edge&&!hz?jg:0)})`+(hz?" rotate(-90)":"")+(ts!==1?` scale(${ts})`:"")},g);tagRow(gp,tokens(names[i]),d,dist/ts,i+1,z.edge?0:jg/ts);   /* edge: innere Reihe ohne Haken, gleich auf der versetzten Höhe */}
     el("circle",{cx:bx+x,cy:by+y,r:2.4,class:"fzp","data-n":i+1},g)});
   // Bestückungsdruck mit Pinnummern auf 2×20-Leisten (Raspberry Pi): je Reihe „ungerade·gerade“ innen neben der Leiste
   if(z.num==="pair")for(let i=0;i+1<pos.length;i+=2){const [x,y]=pos[i],e=sd[i],q=Math.hypot(pos[1][0]-pos[0][0],pos[1][1]-pos[0][1]);
@@ -8509,7 +8509,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="3e47c3a2160f",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
+{const BUILD="185b4e20681c",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

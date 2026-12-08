@@ -1112,7 +1112,7 @@ function drawFz(chip){
   // 7-Segment-Anzeige: Segmentbuchstaben klein in Schwarz auf die Segmente (Mittelpunkte aus dem Import, z.segc)
   if(z.segc&&!rot)for(const [k,[cx,cy]] of Object.entries(z.segc))el("text",{x:cx,y:cy+1.1,"text-anchor":"middle",class:"segl"},art).textContent=k.toLowerCase();
   pos.forEach(([x,y],i)=>{const e=sd[i],hz=e==="T"||e==="B",ed=z.edge?{L:x,R:bw-x,T:y,B:bh-y}[e]:0,px=bx+x+(z.edge?{L:-x,R:bw-x,T:0,B:0}[e]:0),py=by+y+(z.edge?{T:-y,B:bh-y,L:0,R:0}[e]:0),dist={L:x,R:bw-x,T:y,B:bh-y}[e]-ed+10+(inner[i]?outMax[e]+8:0),d=e==="L"||e==="B"?-1:1;   // edge: Linie beginnt am Bildrand
-    if(!nl.has(i)){const gp=el("g",{transform:`translate(${px} ${py})`+(hz?" rotate(-90)":"")+(ts!==1?` scale(${ts})`:"")},g);tagRow(gp,tokens(names[i]),d,dist/ts,i+1,inner[i]?jog[i]/ts:0);}
+    if(!nl.has(i)){const jg=inner[i]?jog[i]:0,gp=el("g",{transform:`translate(${px+(z.edge&&hz?jg:0)} ${py+(z.edge&&!hz?jg:0)})`+(hz?" rotate(-90)":"")+(ts!==1?` scale(${ts})`:"")},g);tagRow(gp,tokens(names[i]),d,dist/ts,i+1,z.edge?0:jg/ts);   /* edge: innere Reihe ohne Haken, gleich auf der versetzten Höhe */}
     el("circle",{cx:bx+x,cy:by+y,r:2.4,class:"fzp","data-n":i+1},g)});
   // Bestückungsdruck mit Pinnummern auf 2×20-Leisten (Raspberry Pi): je Reihe „ungerade·gerade“ innen neben der Leiste
   if(z.num==="pair")for(let i=0;i+1<pos.length;i+=2){const [x,y]=pos[i],e=sd[i],q=Math.hypot(pos[1][0]-pos[0][0],pos[1][1]-pos[0][1]);

@@ -234,7 +234,7 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
 /* abgesetzter Bereich: Bausteine in anderen Bauformen */
 /* Trennlinien: Bauteil einfach (dünn), Unterkapitel doppelt, Hauptkapitel dreifach */
 .grp+.grp{margin-top:30px;padding-top:30px;border-top:4px solid var(--acc)}
-.grp.sep{margin-top:30px}   /* Trennlinie vor Kapitel 7, deutlich sichtbar */
+.grp.sep{margin-top:30px;border-top-style:dashed}   /* Übergang Chips → Bauelemente gestrichelt wie im Menü */   /* Trennlinie vor Kapitel 7, deutlich sichtbar */
 #nav a.navsep{margin-top:14px;border-top:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);padding-top:12px;border-radius:0}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px;padding:12px 14px;
  border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);background:var(--card);color:var(--fg);text-decoration:none;font-size:15px;font-weight:700}
@@ -8017,7 +8017,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="f0d2c67127c5",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="465358a03fdd",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

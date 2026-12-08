@@ -23,17 +23,20 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
   const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
-  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc"],"@lcalc":[["Spulen","Inductors"],"lcalc"],"@rcalc":[["Widerstände","Resistors"],"rcalc"],"@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc"]};
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc",["Aufdruck-Rechner","Marking calculator","Kapazität aus dem Aufdruck und umgekehrt","Capacitance from the marking and back"]],
+   "@lcalc":[["Spulen","Inductors"],"lcalc",["Code-Rechner","Code calculator","Induktivität aus SMD-Code oder Farbringen","Inductance from SMD code or colour bands"]],
+   "@rcalc":[["Widerstände","Resistors"],"rcalc",["Farbcode-Rechner","Colour code calculator","Widerstandswert aus den Farbringen und umgekehrt","Resistance from the colour bands and back"]],
+   "@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc",["LED-Rechner","LED calculator","Vorwiderstand, Strom und Kennlinie","Series resistor, current and characteristic"]]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${esc(en)}</a>`;
-    const hasChips=XS[k]?!!{"@led":1}[k]:true,CA=hasChips?`<button type="button" class="chall" title="Alle Bauteile ein-/ausklappen / Collapse all parts" aria-label="Alle Bauteile ein-/ausklappen / Collapse all parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button>`:"";
+    const CA=true?`<button type="button" class="chall" title="Alle Bauteile ein-/ausklappen / Collapse all parts" aria-label="Alle Bauteile ein-/ausklappen / Collapse all parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button>`:"";
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}${CA}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}${CA}</h3><div class="subb">`}
    if(typeof SUBI!=="undefined"&&SUBI[k])body+=`<p class="subi" data-l="de">${esc(SUBI[k][0])}</p><p class="subi" data-l="en">${esc(SUBI[k][1])}</p>`;   // Einleitung des Unterkapitels
-   if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
+   if(XS[k]){const T=XS[k][2];body+=`<article class="chip calc" id="calc-${XS[k][1]}"><div class="chh"><div><div class="chd"><span class="cid">${two(T[0],T[1])}</span></div>${two(T[2],T[3],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="true" title="Ein-/Ausklappen / Collapse" aria-label="Ein-/Ausklappen / Collapse"></button></div><div class="xcalc" id="${XS[k][1]}"></div></article>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${esc(s.de)}</span><span data-l="en">${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
@@ -206,7 +209,7 @@ const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']}
 
    document.querySelectorAll('svg.live').forEach(s=>{if(s._clk)s._clk.forEach(p=>s._set(p,lvl))})};
  const start=()=>{clearInterval(timer);timer=setInterval(tick,500/+hz.value)};
- window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.textContent=on?(en?'■ Stop':'■ Stopp'):'▶ Start';btn.setAttribute('aria-pressed',String(on));
+ window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.innerHTML=on?`■<span class="fw"> ${en?'Stop':'Stopp'}</span>`:'▶<span class="fw"> Start</span>';btn.setAttribute('aria-pressed',String(on));
    btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
    [...hz.options].forEach(o=>o.textContent=(en?o.value:o.value.replace('.',','))+' Hz')};
  btn.onclick=()=>{if(timer){clearInterval(timer);timer=null;bar.classList.remove('tick')}else{start();tick()}clkLabel()};
@@ -592,14 +595,15 @@ document.addEventListener("click",e=>{const th=e.target.closest(".cmp-t th");if(
 const PR_MAX=13,prRows=a=>{const t=[...a.querySelectorAll(".pinwrap table")].map(t=>t.rows.length-1),f=a.querySelector(".fam-t");
  return Math.ceil(t.reduce((x,y)=>x+y,0)/2)+(t.length===1?Math.ceil(t[0]/2):0)+(f?f.rows.length-1:0)};
 // Druckansicht je Bauteil: nur dieser Artikel mit Bild, Beschreibung und Pinbelegung (aufgeklappt)
-document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc")||b.closest(".sub")?.querySelector(".xcalc");
- const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);if(a.matches("article.chip"))a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
+document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip");if(!a)return;const intro=a.classList.contains("calc")?[...a.parentNode.querySelectorAll(":scope>p.subi")]:[],iHome=intro.length?intro[0].previousSibling:null;
+ intro.slice().reverse().forEach(p=>a.firstElementChild.after(p));   // im Druck: Einleitung unter dem Titel des Rechners
+ const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);a.querySelectorAll(a.classList.contains("calc")?"details.ldk":"details:not(.anpanel)").forEach(d=>d.open=true);
  const wasShut=a.classList.contains("shut");if(wasShut)shut(a,false);a.classList.add("printme");document.body.classList.add("printone");
  // lange Pinbelegung (mehr als 11 Zeilen je Tabelle) auf eine eigene Seite, damit sie nicht über den Seitenumbruch läuft
  a.classList.toggle("pbreak",prRows(a)>PR_MAX);
  // Stelle merken: Beim Drucken ist nur dieser Teil sichtbar, die Seite springt sonst nach oben (iPad/Safari meldet afterprint nicht immer)
  const y=scrollY;let fin=false;
- const done=()=>{if(fin)return;fin=true;if(wasShut)shut(a,true);a.classList.remove("printme","pbreak");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);
+ const done=()=>{if(fin)return;fin=true;if(wasShut)shut(a,true);if(intro.length){const par=a.parentNode;let ref=iHome;intro.forEach(p=>{if(ref&&ref.parentNode===par){ref.after(p);ref=p}else{a.before(p)}})}a.classList.remove("printme","pbreak");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);
   removeEventListener("afterprint",done);removeEventListener("pointerdown",done);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),300)};
  addEventListener("afterprint",done);window.print();
  // Rückfall nur über Antippen der Seite: Safari erzeugt die Vorschau verzögert und neu (Ausrichtung, Papier), Fokus- und
@@ -640,7 +644,7 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}
 // Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin
 function shut(a,on){a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on))}
-document.addEventListener("click",e=>{const ca=e.target.closest(".chall");if(ca){e.stopPropagation();const u=ca.closest(".sub"),cs=[...u.querySelectorAll("article.chip,.xcalc")],on=cs.some(a=>!a.classList.contains("shut"));   // Rechner (z. B. LED) zählt mit
+document.addEventListener("click",e=>{const ca=e.target.closest(".chall");if(ca){e.stopPropagation();const u=ca.closest(".sub"),cs=[...u.querySelectorAll("article.chip")],on=cs.some(a=>!a.classList.contains("shut"));   // Rechner (z. B. LED) zählt mit
    cs.forEach(a=>shut(a,on));u.classList.toggle("allshut",on);if(u.classList.contains("closed"))openSub(u,true);return}
  const h=e.target.closest("article.chip>.chh");if(!h||e.target.closest(".prbtn,a,.clink"))return;const a=h.parentNode;shut(a,!a.classList.contains("shut"))});
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
@@ -650,4 +654,6 @@ document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find
 // Offline-Nutzung: Service Worker (sw.js) speichert die Seite und die Schrift; nur über http(s), nicht als Datei
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 // Druckersymbol auch in den Rechnern (oben rechts im Rechnerbereich)
-document.querySelectorAll(".xcalc").forEach(x=>{const hs=x.closest(".sub")?.querySelectorAll(":scope>h3.coll");if(hs&&hs.length)hs.forEach(h=>h.insertAdjacentHTML("beforeend",PRB));else x.insertAdjacentHTML("afterbegin",PRB)});   // Rechner: Druckersymbol in der Überschriftszeile links neben dem Pfeil
+// Rechner: einleitende Absätze vor den Eintrag ziehen – sie sind die Einleitung des Unterkapitels und bleiben beim Einklappen sichtbar
+document.querySelectorAll(".xcalc").forEach(x=>{const art=x.closest("article.calc");if(!art)return;
+ while(x.firstElementChild&&x.firstElementChild.tagName==="P"&&x.firstElementChild.dataset.l&&!x.firstElementChild.className){const p=x.firstElementChild;p.className="subi";art.before(p)}});   // Rechner: Druckersymbol in der Überschriftszeile links neben dem Pfeil

@@ -548,3 +548,9 @@ Alle Pinbilder (und Block-/Logikbilder) als Bild gerendert und angesehen; Text u
 - **8251** – Intel 8251A 205222-002 (Kopie); Pinbild S. 1 (170 dpi) + Pinbeschreibungen, Blockbild S. 3 angesehen (Scan). Bild 1 nennt Pin 18 „TxE“, Bild 2/3 „TxEMPTY“.
 - Außerdem: „Allgemeine Informationen“ → neues Unterkapitel „Logikfamilien“ (Werte aus TI SN74LS00 SDLS025D, SN74HC00 SCLS181H, SN74HCT00 SCLS062F, SN74AC00 SCAS524G, SN74ACT00, SN74LVC00A SCAS279U, CD4011B SCHS021D); „Gleiche Pinbelegung“ unter jeder Beschreibung (automatisch aus `p`).
 - Test: `schaltbild_check.py` DE/EN 0/0, Headless-Chrome ohne Konsolenfehler, Screenshots aller 19 Bauteile angesehen.
+
+## 2026-12-08 – AVR-NET-IO-Board, ATmega32, ATmega644PA, ENC28J60
+- **AVR-NET-IO** (neu, Abschnitt 8, Gruppe „AVR-Boards“) – Pollin Bauanleitung V3 (D810058B.PDF): Belegungstabellen J3 und EXT (Text) + Schaltplan S. 7 (400 dpi) und Bestückungsplan S. 3 angesehen. ISP nach Schaltplan (1 MOSI, 2 5 V, 3/4 frei, 5 RESET, 7 SCK, 9 MISO, 6/8/10 GND), Klemmen ADC1–ADC4 = PA4–PA7 laut Schaltplan, J5: Pin 2 T1OUT, 3 R1IN, 5 GND, 7 R2IN, 8 T2OUT. Die J3-Tabelle der Anleitung nennt für PA3 Pin 39 (richtig: 37) – Funktion stimmt. Zeichnung im Fritzing-Stil (`tools/boards_zeichnen.py`), ISP-Wannenstecker ohne Kästchen (Stifte hintereinander, Belegung in der Tabelle; neues Feld `nolab`). Sub-D-Stecker: versetzte Reihen werden jetzt als innere Reihe erkannt (`drawFz`).
+- **ATmega32** – Atmel 2503Q (doc2503.pdf): Pin Descriptions (Text) + Pinbild PDIP S. 2, Blockbild S. 3 angesehen.
+- **ATmega644PA** – Microchip DS40002070B: Pin Descriptions (Text) + Pinbild PDIP S. 11, Blockbild S. 14 angesehen; Timer 3 (T3, ICP3, OC3A/B) nur beim 1284/1284P.
+- **ENC28J60** – Microchip DS39662E: Tabelle 1-1 (Text) + Pinbild S. 1, Blockbild S. 3 angesehen.

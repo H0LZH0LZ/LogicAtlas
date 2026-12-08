@@ -59,8 +59,11 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 /* Abschnitte: fette Überschrift, Inhalt als Karte, aufklappbar */
 h2{display:flex;align-items:center;min-height:52px;margin:0;padding:0;font-size:18px;font-weight:700;scroll-margin-top:calc(env(safe-area-inset-top) + 64px)}
 h2.coll{cursor:pointer;justify-content:space-between;user-select:none;-webkit-tap-highlight-color:transparent}
-h2.coll::after{content:"";flex:none;width:8px;height:8px;margin:0 10px 4px 0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
-.grp.closed>h2.coll::after{transform:rotate(45deg)}
+/* Hauptkapitel wie die Unterkapitel, eine Stufe größer: Balken links, Pfeil im Kasten rechts */
+h2.coll{position:relative;font-size:24px;padding-left:14px;padding-right:44px;border-left:5px solid var(--acc)}
+h2.coll::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}h2.coll:hover::before{background:var(--hov)}
+h2.coll::after{content:"";position:absolute;right:12px;top:calc(50% - 5px);width:7px;height:7px;margin:0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
+.grp.closed>h2.coll::after{transform:rotate(45deg);top:calc(50% - 6px)}.grp>.doc>p.lead{color:var(--fg);font-size:15px;line-height:1.55}
 .grp.closed>section{display:none}
 section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin:0 0 20px;padding:6px 16px}
 #allBtn{margin-left:auto;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--acc);font:600 13px var(--sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}

@@ -7905,7 +7905,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="0dd138db1325",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="661892333e83",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -7965,11 +7965,13 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
   const kids=[...g.childNodes],i=kids.indexOf(m);kids.slice(0,i).forEach(e=>gl.append(e));kids.slice(i+1).forEach(e=>gr.append(e));m.remove();g.append(gl,gr);svg._gl=gl;svg._gr=gr}
  gl.removeAttribute("transform");gr.removeAttribute("transform");let a,b;try{a=gl.getBBox();b=gr.getBBox()}catch(e){return}if(!a.width||!b.width)return;
  // ist eine Hälfte breiter als die halbe Bildbreite, wird das Bild breiter angelegt (viewBox), damit die Aufteilung 50/50 bleibt
- const vb=svg.viewBox.baseVal;if(svg._W0==null)svg._W0=vb.width;const M=4,GAP=12,W=Math.max(svg._W0,2*(Math.max(a.width,b.width)+M+GAP/2));
+ const vb=svg.viewBox.baseVal;if(svg._W0==null)svg._W0=vb.width;const M=4,GAP=12,W=Math.max(550,2*(Math.max(a.width,b.width)+M+GAP/2));   // einheitliche Breite 550 → alle Schaltzeichen im selben Maßstab (nur sehr breite wie 7-Segment größer)
  svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${W} ${vb.height}`);let dl=W/4-(a.x+a.width/2),dr=3*W/4-(b.x+b.width/2);
  if(b.x+b.width+dr>W-M)dr=W-M-(b.x+b.width);if(b.x+dr<W/2+M&&b.width<W/2-2*M)dr=W/2+M-b.x;
  if(a.x+dl<M)dl=M-a.x;if(a.x+a.width+dl>b.x+dr-GAP)dl=b.x+dr-GAP-(a.x+a.width);if(a.x+dl<M)dl=M-a.x;
- gl.setAttribute("transform",`translate(${dl.toFixed(1)} 0)`);gr.setAttribute("transform",`translate(${dr.toFixed(1)} 0)`)}
+ gl.setAttribute("transform",`translate(${dl.toFixed(1)} 0)`);gr.setAttribute("transform",`translate(${dr.toFixed(1)} 0)`);
+ // oben und unten gleicher Rand wie bei den Rechnern: Höhe auf den Inhalt zuschneiden (16 Einheiten Rand)
+ const y0=Math.min(a.y,b.y),y1=Math.max(a.y+a.height,b.y+b.height),P=16;svg.setAttribute("viewBox",`${vb.x} ${(y0-P).toFixed(1)} ${W} ${(y1-y0+2*P).toFixed(1)}`)}
 {const all=()=>document.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});
  requestAnimationFrame(all);new MutationObserver(()=>requestAnimationFrame(all)).observe(root,{attributes:true,attributeFilter:["lang"]})}
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader

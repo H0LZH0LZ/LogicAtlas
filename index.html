@@ -50,9 +50,9 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 #clkBtn{height:34px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}
 #clkBtn:hover{background:var(--hov)}
 #clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-#flowBtn{height:34px;min-width:40px;padding:0 10px;margin-right:6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}#flowBtn:hover{background:var(--hov)}#clkbar .clt{transition:color .08s}#clkbar.tick .clt{color:var(--hi)}body.flowoff .fdot{display:none!important}
+#flowBtn{height:34px;min-width:40px;padding:0 10px;margin-right:6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}#flowBtn:hover{background:var(--hov)}#clkbar .clt{transition:color .08s}#clkbar.tick .clt{color:var(--hi)}#flowBtn,#clkBtn,#clkHz{width:108px;box-sizing:border-box}#flowBtn{margin-right:6px}   /* alle drei Felder gleich breit */body.flowoff .fdot{display:none!important}
 #clkHz{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans)}
-@media (max-width:420px){#clkbar .cl,#flowBtn .fw{display:none}#clkbar{gap:6px}#clkbar.tick #clkBtn{box-shadow:0 0 0 2px var(--hi)}}   /* Handy: nur Zeichen, Takt leuchtet am Knopf */
+@media (max-width:420px){#flowBtn,#clkBtn,#clkHz{width:66px;padding:0 6px}#flowBtn{margin-right:0}#clkbar .cl,#flowBtn .fw{display:none}#clkbar{gap:6px}#clkbar.tick #clkBtn{box-shadow:0 0 0 2px var(--hi)}}   /* Handy: nur Zeichen, Takt leuchtet am Knopf */@media (max-width:370px){#flowBtn,#clkBtn,#clkHz{width:58px;padding:0 4px}}
 #prog{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:3px;z-index:36;background:var(--acc);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 
 /* Abschnitte: fette Überschrift, Inhalt als Karte, aufklappbar */
@@ -7916,7 +7916,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="e84613e07c90",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="0acc16969f05",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

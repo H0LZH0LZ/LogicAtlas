@@ -655,9 +655,11 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
  svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${W} ${vb.height}`);let dl=W/4-(a.x+a.width/2),dr=3*W/4-(bc.x+bc.width/2);
  if(b.x+b.width+dr>W-M)dr=W-M-(b.x+b.width);if(b.x+dr<W/2+M&&b.width<W/2-2*M)dr=W/2+M-b.x;
  if(a.x+dl<M)dl=M-a.x;if(a.x+a.width+dl>b.x+dr-GAP)dl=b.x+dr-GAP-(a.x+a.width);if(a.x+dl<M)dl=M-a.x;
- gl.setAttribute("transform",`translate(${dl.toFixed(1)} 0)`);gr.setAttribute("transform",`translate(${dr.toFixed(1)} 0)`);
+ // beide Hälften auch senkrecht mittig zueinander (gleicher Abstand oben und unten)
+ const Y0=Math.min(a.y,b.y),Y1=Math.max(a.y+a.height,b.y+b.height),cy=(Y0+Y1)/2,ul=cy-(a.y+a.height/2),ur=cy-(b.y+b.height/2);
+ gl.setAttribute("transform",`translate(${dl.toFixed(1)} ${ul.toFixed(1)})`);gr.setAttribute("transform",`translate(${dr.toFixed(1)} ${ur.toFixed(1)})`);
  // oben und unten gleicher Rand wie bei den Rechnern: Höhe auf den Inhalt zuschneiden (16 Einheiten Rand)
- const y0=Math.min(a.y,b.y),y1=Math.max(a.y+a.height,b.y+b.height),P=16;svg.setAttribute("viewBox",`${vb.x} ${(y0-P).toFixed(1)} ${W} ${(y1-y0+2*P).toFixed(1)}`)}
+ const y0=Math.min(a.y+ul,b.y+ur),y1=Math.max(a.y+ul+a.height,b.y+ur+b.height),P=16;svg.setAttribute("viewBox",`${vb.x} ${(y0-P).toFixed(1)} ${W} ${(y1-y0+2*P).toFixed(1)}`)}
 {const all=()=>document.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});
  requestAnimationFrame(all);new MutationObserver(()=>requestAnimationFrame(all)).observe(root,{attributes:true,attributeFilter:["lang"]})}
 // Stromfluss in der Kopfleiste: läuft / angehalten / aus (wird pro Gerät gemerkt)

@@ -618,10 +618,12 @@ document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)r
 function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl,gr=svg._gr;
  if(!gl){const m=g.querySelector(":scope>.split");if(!m)return;gl=document.createElementNS(NS,"g");gr=document.createElementNS(NS,"g");
   const kids=[...g.childNodes],i=kids.indexOf(m);kids.slice(0,i).forEach(e=>gl.append(e));kids.slice(i+1).forEach(e=>gr.append(e));m.remove();g.append(gl,gr);svg._gl=gl;svg._gr=gr}
- gl.removeAttribute("transform");gr.removeAttribute("transform");let a,b;try{a=gl.getBBox();b=gr.getBBox()}catch(e){return}if(!a.width||!b.width)return;
+ gl.removeAttribute("transform");gr.removeAttribute("transform");let a,b,bc;try{a=gl.getBBox();b=gr.getBBox();
+  // Beschriftungen mit .bbx (z. B. „3, 8 CA“ am Leitungsende) zählen fürs Zentrieren nicht mit, nur für den Platz
+  const ex=[...gr.querySelectorAll(".bbx")];ex.forEach(e=>e.style.display="none");bc=gr.getBBox();ex.forEach(e=>e.style.display="")}catch(e){return}if(!a.width||!b.width)return;
  // ist eine Hälfte breiter als die halbe Bildbreite, wird das Bild breiter angelegt (viewBox), damit die Aufteilung 50/50 bleibt
- const vb=svg.viewBox.baseVal;if(svg._W0==null)svg._W0=vb.width;const M=4,GAP=12,W=Math.max(550,2*(Math.max(a.width,b.width)+M+GAP/2));   // einheitliche Breite 550 → alle Schaltzeichen im selben Maßstab (nur sehr breite wie 7-Segment größer)
- svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${W} ${vb.height}`);let dl=W/4-(a.x+a.width/2),dr=3*W/4-(b.x+b.width/2);
+ const vb=svg.viewBox.baseVal;if(svg._W0==null)svg._W0=vb.width;const M=4,GAP=12,ov=Math.max(b.x+b.width-(bc.x+bc.width),bc.x-b.x),W=Math.max(550,2*(Math.max(a.width,bc.width+2*ov)+M+GAP/2));   // einheitliche Breite 550 → alle Schaltzeichen im selben Maßstab (nur sehr breite wie 7-Segment größer)
+ svg.setAttribute("viewBox",`${vb.x} ${vb.y} ${W} ${vb.height}`);let dl=W/4-(a.x+a.width/2),dr=3*W/4-(bc.x+bc.width/2);
  if(b.x+b.width+dr>W-M)dr=W-M-(b.x+b.width);if(b.x+dr<W/2+M&&b.width<W/2-2*M)dr=W/2+M-b.x;
  if(a.x+dl<M)dl=M-a.x;if(a.x+a.width+dl>b.x+dr-GAP)dl=b.x+dr-GAP-(a.x+a.width);if(a.x+dl<M)dl=M-a.x;
  gl.setAttribute("transform",`translate(${dl.toFixed(1)} 0)`);gr.setAttribute("transform",`translate(${dr.toFixed(1)} 0)`);

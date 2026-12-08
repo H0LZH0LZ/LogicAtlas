@@ -700,7 +700,7 @@ function drawSeg(chip,opt={}){
   // Anodenleitung waagrecht in einem Zug, Beschriftung rechts neben dem Ende
   el("polyline",{points:`${xs(0)},${ya} ${xe},${ya}`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
   // Beschriftung wie an den Kathoden: Pinnummern an der Leitung, darüber der Name
-  {const t=el("text",{x:xe+6,y:ya+4,"text-anchor":"start",class:"pnum"},g);t.textContent=ca.join(", ")+" ";const n2=el("tspan",{class:"trl"},t);n2.textContent="CA"}   // rechts neben dem Leitungsende
+  {const t=el("text",{x:xe+6,y:ya+4,"text-anchor":"start",class:"pnum bbx"},g);t.textContent=ca.join(", ")+" ";const n2=el("tspan",{class:"trl"},t);n2.textContent="CA"}   // rechts neben dem Leitungsende
   order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k),gs=el("g",{transform:`translate(${x} ${yl}) scale(${ds})`},g);
     el("line",{x1:x,y1:ya,x2:x,y2:yl-hl,class:"w","data-n":ca[0]},g);el("line",{x1:x,y1:yl+hl,x2:x,y2:yc,class:"w","data-n":i+1},g);
     diodeSym(gs,0,-6,0,6,"diode",ca[0],i+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());g.appendChild(gs);

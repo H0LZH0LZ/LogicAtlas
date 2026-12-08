@@ -180,6 +180,7 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
  /* Pinbelegung und Baureihe nicht über den Seitenumbruch teilen: passt die Tabelle nicht mehr, rückt sie ganz auf die nächste Seite */
  body.printone .printme details:has(.pinwrap),body.printone .printme details.fam,body.printone .printme .pinwrap{break-inside:avoid;page-break-inside:avoid}
  body.printone .printme details>summary{break-after:avoid;page-break-after:avoid}
+ body.printone .printme.pbreak table.pins td,body.printone .printme.pbreak table.pins th{padding:1px 5px!important;line-height:1.2!important}   /* lange Tabellen passen auch auf US-Letter (279 mm) */
  @page{margin:14mm}}
 
 .ld-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:5px;margin:10px 0 0}

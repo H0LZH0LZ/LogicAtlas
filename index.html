@@ -53,9 +53,9 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 #flowBtn,#clkBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.bi{width:12px;height:12px;flex:none;fill:currentColor}#clkHz{text-align:left;width:auto!important;min-width:84px;padding-right:22px!important}#flowBtn:hover,#clkBtn:hover{background:var(--hov)}#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
 #clkbar.tick .hclk .cl{color:var(--hi)}
 /* Strom-Symbol zeigt den Zustand: läuft = grün pulsierend, Pause = grün ruhend, aus = blass */
-#clkbar[data-flow=run] .hflow .hico,#clkbar[data-flow=pause] .hflow .hico{stroke:var(--hi)}#clkbar[data-flow=run] .hflow .cl,#clkbar[data-flow=pause] .hflow .cl{color:var(--hi)}
+#clkbar[data-flow=run] .hflow .hico{stroke:var(--hi)}#clkbar[data-flow=run] .hflow .cl{color:var(--hi)}#clkbar[data-flow=pause] .hflow .hico{stroke:var(--fg)}#clkbar[data-flow=pause] .hflow .cl{color:var(--fg)}   /* Strom: grün = läuft, schwarz = angehalten, grau = aus */
 #clkbar[data-flow=run] .hflow .hico{animation:flowico 1.2s ease-in-out infinite}@keyframes flowico{50%{opacity:.35}}
-#clkbar[data-flow=off] .hflow .hico{opacity:.45}
+#clkbar[data-flow=off] .hflow .hico{stroke:var(--mute);opacity:.6}#clkbar[data-flow=off] .hflow .cl{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){#clkbar[data-flow=run] .hflow .hico{animation:none}}#clkbar.tick .hclk .hico{stroke:var(--hi)}
 @media (max-width:760px){#clkbar .cl,#clkbar .fw{display:none}#flowBtn,#clkBtn{width:40px;padding:0}#clkHz{width:70px}}   /* schmal: nur Symbole */.hico{margin:0 7px 0 8px}@media (max-width:400px){.hico{margin:0 5px 0 6px}}.hzw{position:relative;display:inline-flex}:root{color-scheme:light}:root[data-theme="dark"]{color-scheme:dark}@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}   /* Bedienelemente des Browsers (Auswahlpfeile, Bildlaufleisten) passend hell/dunkel */
 #clkHz{-webkit-appearance:none;appearance:none;padding-right:24px!important}.hzw::after{content:"";position:absolute;right:11px;top:calc(50% - 6px);width:6px;height:6px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}   /* eigener Pfeil in Textfarbe */
@@ -8353,7 +8353,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="086d31a36905",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
+{const BUILD="f4b3cdf09759",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

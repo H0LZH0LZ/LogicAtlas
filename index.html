@@ -323,7 +323,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .chipsvg .w{fill:none;stroke:var(--fg);stroke-width:calc(1.4px / var(--sc,1));stroke-linejoin:round}.chipsvg .w.wb{stroke-width:calc(2.6px / var(--sc,1))}   /* vergrößerte Schaltzeichen (--sc) mit gleicher Linienbreite wie die Leitungen */
 .chipsvg .w.bus{stroke-width:2.6}
 .chipsvg .gate,.chipsvg .eb{fill:var(--card);stroke:var(--fg);stroke-width:calc(1.4px / var(--sc,1))}
-.chipsvg .gbar{fill:none;stroke:var(--fg);stroke-width:1.6}.chipsvg .bandl{fill:var(--mute)}.chipsvg .segf{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .sgs{fill:var(--ld1)}.fdot{fill:none;stroke:var(--flow);stroke-linecap:round;pointer-events:none}@media print{.fdot{display:none!important}}.chipsvg .segled{fill:var(--ld1)}.chipsvg .segled.segoff{fill:var(--card2)!important}.chipsvg .seghit,.chipsvg .seghit.segoff{fill:transparent!important;stroke:none}.chipsvg .sgs.segoff{fill:var(--segdim)!important}.chipsvg .segl2{font:700 7px var(--sans);fill:var(--depo);pointer-events:none}.chipsvg .segpin{cursor:default}
+.chipsvg .gbar{fill:none;stroke:var(--fg);stroke-width:1.6}.chipsvg .bandl{fill:var(--mute)}.chipsvg .segf{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .sgs{fill:var(--ld1)}body.flowoff .fdot{display:none!important}   /* Strom „aus“: keine Punkte */.fdot{fill:none;stroke:var(--flow);stroke-linecap:round;pointer-events:none}@media print{.fdot{display:none!important}}.chipsvg .segled{fill:var(--ld1)}.chipsvg .segled.segoff{fill:var(--card2)!important}.chipsvg .seghit,.chipsvg .seghit.segoff{fill:transparent!important;stroke:none}.chipsvg .sgs.segoff{fill:var(--segdim)!important}.chipsvg .segl2{font:700 7px var(--sans);fill:var(--depo);pointer-events:none}.chipsvg .segpin{cursor:default}
 .wsb{fill:var(--silk);stroke:var(--mute);stroke-width:1}.wsr{fill:var(--silk);stroke:var(--mute);stroke-width:.8}.wsl{fill:var(--wsv);fill-opacity:.9;stroke:var(--mute);stroke-width:.6}.wsp{fill:var(--usbc);opacity:.8}.wsin{fill:var(--wsin);stroke:var(--mute);stroke-width:.6}.wslf{fill:none;stroke:var(--wslf);stroke-width:1.2}.wsic{fill:var(--wsic)}.wsring{fill:none;stroke:var(--wsic);stroke-width:1}.wsbd{stroke:var(--wsbd);stroke-width:.8}.wsbp{fill:var(--wsbd)}
 .rgbl{fill:var(--card);stroke:var(--mute);stroke-width:1.4;fill-opacity:.35}.chipsvg .rgbr{fill:var(--line);stroke:var(--mute);stroke-width:1}
 .chipsvg .eb{stroke-width:1.1}
@@ -8017,7 +8017,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="7da1bb34853e",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="f23e538d03d6",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

@@ -73,7 +73,7 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
  return `<article class="chip shut" id="c-${esc(cid(c))}"><div class="chh"><div><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
- ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="false" title="Ein-/ausklappen / Expand or collapse" aria-label="Ein-/ausklappen / Expand or collapse"></button></div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
+ ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="false" title="Ein-/ausklappen / Expand or collapse" aria-label="Ein-/ausklappen / Expand or collapse"></button></div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Werte unten an den Balken einstellen, Pins antippen – die Farbe zeigt die Spannung","Set values with the bars below, tap pins – the colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
@@ -88,7 +88,7 @@ function seeHTML(c){const L=typeof SEE!=="undefined"&&SEE[c.id];if(!L)return "";
 // Logic-Level-MOSFET: R_DS(on) im Datenblatt bei |U_GS| ≤ 4,5 V angegeben
 function isLL(c){return !!(c.tr&&c.tr.rds!=null&&Math.abs(c.tr.vgs)<=4.5)}
 // Vergleichstabelle je Kapitel (Transistoren, MOSFETs) aus den Datenblatt-Kennwerten tr; Spaltenköpfe sortieren
-function cmpHTML(k,list){const L=list.filter(c=>c.c===k&&c.tr);if(L.length<3||!/^(bjt|fet)$/.test(k))return "";
+function cmpHTML(k,list){if(/^(diode|vreg|vref|opamp)$/.test(k))return cmp2HTML(k,list);const L=list.filter(c=>c.c===k&&c.tr);if(L.length<3||!/^(bjt|fet)$/.test(k))return "";
  const num=(v,u,l)=>(+(+v).toPrecision(3)).toString().replace(".",l==="de"?",":".")+" "+u,both=(v,u)=>two(num(v,u,"de"),num(v,u,"en"));
  const H=k==="bjt"?[["Typ","Type"],["Art","Kind"],["Gehäuse","Package"],["U_CEO","V_CEO"],["I_C","I_C"],["h_FE","h_FE"],["P_tot","P_tot"]]:[["Typ","Type"],["Art","Kind"],["Gehäuse","Package"],["U_DS","V_DS"],["I_D","I_D"],["U_GS(th)","V_GS(th)"],["R_DS(on)","R_DS(on)"],["Logic-Level","Logic level"]];
  const sub=t=>esc(t).replace(/_([A-Za-z]+(?:\(\w+\))?)/,"<sub>$1</sub>");
@@ -96,6 +96,21 @@ function cmpHTML(k,list){const L=list.filter(c=>c.c===k&&c.tr);if(L.length<3||!/
    :[[chipLink(c.id),c.id],[c.sym==="nmos"?two("N-Kanal","N-ch"):two("P-Kanal","P-ch"),c.sym],[esc(c.pk),c.pk],[both(a(t.vds),"V"),a(t.vds)],[both(a(t.id),"A"),a(t.id)],[both(a(t.vth),"V"),a(t.vth)],[two(num(t.rds,"Ω","de")+" @ "+num(a(t.vgs),"V","de"),num(t.rds,"Ω","en")+" @ "+num(a(t.vgs),"V","en")),t.rds],[isLL(c)?two("ja","yes"):two("nein","no"),isLL(c)?1:0]]};
  return `<details class="cmp ldd"><summary>${two("Vergleichstabelle","Comparison table")}</summary><div class="tw"><table class="pins cmp-t"><tr>${H.map((h,i)=>`<th data-i="${i}" tabindex="0"><span data-l="de">${sub(h[0])}</span><span data-l="en">${sub(h[1])}</span></th>`).join("")}</tr>`+
   L.map(c=>`<tr>${row(c).map(([h,v])=>`<td data-v="${esc(String(v))}">${h}</td>`).join("")}</tr>`).join("")+`</table></div><p class="small">${two("Werte aus den Datenblättern (Beträge bei PNP/P-Kanal), Spaltenkopf antippen sortiert.","Values from the data sheets (magnitudes for PNP/P-channel); tap a column header to sort.")}</p></details>`}
+// Vergleichstabellen Dioden (Kennwerte tr), Regler/Referenzen (Kennwerte des Blocks), Operationsverstärker (Anzahl, Gehäuse, Art) – nur Datenblattwerte
+function cmp2HTML(k,list){const L=list.filter(c=>c.c===k);if(L.length<3)return "";
+ const num=(v,u,l)=>(+(+v).toPrecision(3)).toString().replace(".",l==="de"?",":".")+" "+u,both=(v,u)=>two(num(v,u,"de"),num(v,u,"en"));
+ const sub=t=>esc(t).replace(/_([A-Za-z]+(?:\(\w+\))?)/g,"<sub>$1</sub>"),pk=c=>c.pk||("DIP-"+pinNames(c).length);
+ const kind={diode:["Diode","Diode"],schottky:["Schottky","Schottky"],zener:["Z-Diode","Zener"]};
+ let H,row;
+ if(k==="diode"){H=[["Typ","Type"],["Art","Kind"],["Gehäuse","Package"],["U_R / U_Z","V_R / V_Z"],["I_F max","I_F max"],["U_F (bei I_F)","V_F (at I_F)"],["t_rr","t_rr"]];
+  row=c=>{const t=c.tr||{},z=c.sym==="zener";return [[chipLink(c.id),c.id],[two(...(kind[c.sym]||["–","–"])),c.sym],[esc(pk(c)),pk(c)],[z?both(t.vz,"V"):both(t.vr,"V"),z?t.vz:t.vr],[both(t.ifmax*1000,"mA"),t.ifmax],
+   [two(num(t.vf,"V","de")+" ("+num(t.if*1000,"mA","de")+")",num(t.vf,"V","en")+" ("+num(t.if*1000,"mA","en")+")"),t.vf],[t.trr?both(t.trr*1e9,"ns"):"–",t.trr||0]]}}
+ else if(k==="opamp"){H=[["Typ","Type"],["Verstärker","Amplifiers"],["Gehäuse","Package"],["Art","Kind"]];
+  row=c=>[[chipLink(c.id),c.id],[String((c.g||[]).length||1),(c.g||[]).length||1],[esc(pk(c)),pk(c)],[two(c.t[0],c.t[1]),c.t[1]]]}
+ else{H=[["Typ","Type"],["Gehäuse","Package"],["Kennwerte","Ratings"],["Art","Kind"]];
+  row=c=>{const sp=(c.e&&c.e[0]&&c.e[0][3]||[]).map(x=>x.split("§"));return [[chipLink(c.id),c.id],[esc(pk(c)),pk(c)],[two(sp.map(x=>x[0]).join(", "),sp.map(x=>x[1]||x[0]).join(", ")),sp.map(x=>x[0]).join()],[two(c.t[0],c.t[1]),c.t[1]]]}}
+ return `<details class="cmp ldd"><summary>${two("Vergleichstabelle","Comparison table")}</summary><div class="tw"><table class="pins cmp-t"><tr>${H.map((h,i)=>`<th data-i="${i}" tabindex="0"><span data-l="de">${sub(h[0])}</span><span data-l="en">${sub(h[1])}</span></th>`).join("")}</tr>`+
+  L.map(c=>`<tr>${row(c).map(([h,v])=>`<td data-v="${esc(String(v))}">${h}</td>`).join("")}</tr>`).join("")+`</table></div><p class="small">${two("Werte aus den Datenblättern, Spaltenkopf antippen sortiert.","Values from the datasheets; tap a column header to sort.","span")}</p></details>`}
 // Baureihe: Tabelle der Geschwister (Spannungsstufen, Gegenstücke), Zeile des Bauteils hervorgehoben
 function famHTML(c){const F=typeof FAM!=="undefined"&&FAM[c.id];if(!F)return "";const cell=(x,t="td")=>Array.isArray(x)?two(x[0],x[1],t):`<${t}>${esc(x)}</${t}>`;
  const sub=x=>esc(x).replace(/_([A-Za-z]+)/,"<sub>$1</sub>"),th=h=>`<th data-l="de">${sub(h[0])}</th><th data-l="en">${sub(h[1])}</th>`;
@@ -103,13 +118,16 @@ function famHTML(c){const F=typeof FAM!=="undefined"&&FAM[c.id];if(!F)return "";
   F.r.map(r=>`<tr${r.includes(c.id)?' class="cur"':""}>${r.map(x=>typeof x==="string"&&x!==c.id&&CHIPS.some(y=>y.id===x)?`<td>${chipLink(x)}</td>`:cell(x)).join("")}</tr>`).join("")+`</table>${F.n?two(F.n[0],F.n[1],"p","small"):""}</div></details>`}
 
 // Schaltbilder einsetzen
-document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);
- const svg=drawChip(c);svg.setAttribute("aria-label",`${c.id}: ${c.t[0]} / ${c.t[1]}`);
+// Schaltbilder erst zeichnen, wenn ihr Eintrag aufgeklappt wird (schneller Seitenstart); renderFig auch für Druck und Prüfskript
+function renderFig(f){if(f._done)return;f._done=1;const c=CHIPS.find(x=>x.id===f.dataset.chip);if(!c)return;
+ const svg=drawChip(c);svg.setAttribute("aria-label",root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`);
  const vb=svg.viewBox.baseVal;svg.style.maxWidth=Math.round(vb.width*(svg.classList.contains("fz")?1:1.7))+"px";   // Boards alle im gleichen Maßstab
 f.prepend(svg);
  // Legende der Pinfunktionen als HTML unter dem Bild, einheitlich in drei Spalten
  if(svg._legend&&svg._legend.length){const d=document.createElement("div");d.className="lgd";d.innerHTML=svg._legend.map(([v,[de,en]])=>`<span><i style="background:var(${v})"></i>${two(de,en)}</span>`).join("");svg.after(d)}
- if(svg._panel)f.append(svg._panel)});
+ if(svg._panel)f.append(svg._panel);
+ if(svg.querySelector(".split")&&typeof balance2==="function")requestAnimationFrame(()=>balance2(svg))}
+document.querySelectorAll(".fig[data-chip]").forEach(f=>{if(!f.closest("article.chip.shut"))renderFig(f)});
 
 // Legende der Symbole
 {const rows=[["&",["UND (AND)","AND"],["Ausgang 1, wenn alle Eingänge 1 sind","Output 1 when all inputs are 1"]],
@@ -643,7 +661,7 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
  FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}
 // Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin
-function shut(a,on){a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on));
+function shut(a,on){if(!on)a.querySelectorAll(".fig[data-chip]").forEach(renderFig);a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on));
  // beim Aufklappen: Bilder neu ausrichten (im zugeklappten Zustand lassen sie sich nicht messen) und Rechner neu zeichnen lassen
  if(!on)requestAnimationFrame(()=>{a.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});dispatchEvent(new Event("resize"))});
  const u=a.closest(".sub");if(u)u.classList.toggle("allshut",[...u.querySelectorAll("article.chip")].every(x=>x.classList.contains("shut")))}
@@ -659,9 +677,17 @@ function biAttrs(){const en=root.lang==="en";
  for(const a of ["title","aria-label"]){const k=a==="title"?"ttt":"tta";let v=e.dataset[k];if(!v){v=e.getAttribute(a);if(!v||!v.includes(" / "))continue;e.dataset[k]=v;e.dataset.tt=1}
   const [de,en2]=v.split(" / ");e.setAttribute(a,en?en2:de)}})}
 biAttrs();new MutationObserver(()=>setTimeout(biAttrs)).observe(root,{attributes:true,attributeFilter:["lang"]});
+// Direktlinks (#c-7400, #kap7-3 …): Ziel aufklappen und hinspringen, auch bei späterem Wechsel des Ankers
+function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const t=document.getElementById(id);if(!t)return;
+ openFor(t);const a=t.closest("article.chip");if(a)shut(a,false);requestAnimationFrame(()=>t.scrollIntoView())}
+setTimeout(goHash,50);addEventListener("hashchange",goHash);
+// Knopf „nach oben“, erscheint nach etwa zwei Bildschirmhöhen
+{const b=document.createElement("button");b.type="button";b.id="toTop";b.title="Nach oben / Back to top";b.setAttribute("aria-label",b.title);
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';document.body.append(b);
+ b.onclick=()=>scroller().scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ const chk=()=>b.classList.toggle("on",scroller().scrollTop>2*innerHeight);addEventListener("scroll",chk,{passive:true});document.body.addEventListener("scroll",chk,{passive:true})}
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
-document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
- sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});
+
 
 // Offline-Nutzung: Service Worker (sw.js) speichert die Seite und die Schrift; nur über http(s), nicht als Datei
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

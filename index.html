@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>LogicAtlas+</title>
-<meta name="description" content="Anschlussbilder mit Innenschaltung klassischer Logik-ICs – 7400er- und 4000er-Logik, Analog, Treiber, Speicher, Prozessoren, Pegelwandler, Regler und Boards. Pinout diagrams with internal logic of classic ICs.">
+<meta name="description" content="Nachschlagewerk mit Anschlussbildern, Innenschaltung und Live-Simulation: 7400er- und 4000er-Logik, Analog-ICs, Treiber, Speicher, Prozessoren, Bauelemente mit Rechnern (Widerstände, Kondensatoren, Spulen, LEDs, Transistoren, Spannungsregler) und Mikrocontroller-Boards. Pinouts, internal logic and live simulation of classic chips, components and microcontroller boards.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='8' y='3' width='16' height='26' rx='1' fill='%231c1c1e' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3Cpath d='M3 9h5M3 16h5M3 23h5M24 9h5M24 16h5M24 23h5' stroke='%23a1a1aa' stroke-width='2.5'/%3E%3C/svg%3E">
 <!-- Darstellung, Sprache und Menü-Zustand vor dem ersten Zeichnen setzen -->
 <script>
@@ -53,6 +53,10 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 #clkHz{text-align:left;width:auto!important;min-width:84px;padding-right:22px!important}#flowBtn:hover,#clkBtn:hover{background:var(--hov)}#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
 #clkbar.tick .hclk .cl{color:var(--hi)}#clkbar.tick .hclk .hico{stroke:var(--hi)}
 @media (max-width:760px){#clkbar .cl,#clkbar .fw{display:none}#flowBtn,#clkBtn{width:40px;padding:0}#clkHz{width:70px}}   /* schmal: nur Symbole */.hico{margin:0 7px 0 8px}@media (max-width:400px){.hico{margin:0 5px 0 6px}}.hzw{position:relative;display:inline-flex}
+#toTop{position:fixed;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:20;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toTop.on{opacity:1;pointer-events:auto}#toTop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}@media print{#toTop{display:none!important}}
+/* Tastatur: sichtbarer Fokus an allen Bedienelementen */
+:is(button,select,input,a,summary,[role=button],[tabindex]):focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 @media (max-width:520px){#clkHz,#clkHz:is(*){width:34px!important;min-width:0!important;padding:0!important;color:transparent;-webkit-appearance:none;appearance:none;background:var(--card)}#clkHz option{color:var(--fg)}
  .hzw::after{content:"";position:absolute;left:13px;top:10px;width:6px;height:6px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}}   /* sehr schmal: Frequenz nur als Pfeil */@media (max-width:330px){#clkHz{width:44px}}@media (max-width:370px){h1{padding-right:6px!important;padding-left:calc(env(safe-area-inset-left) + 60px)!important}h1>span:first-child{font-size:13px}.hgrp{padding-left:0;gap:0}#clkbar{padding-left:4px;gap:3px}.hico{width:14px;height:14px}#flowBtn,#clkBtn{width:30px}#clkHz{width:50px;font-size:12px}}
 @media (max-width:400px){.hgrp{padding-left:0}#clkbar{gap:4px;padding-left:6px}.hico{width:16px;height:16px}#flowBtn,#clkBtn{width:34px}#clkHz{width:58px;padding:0 2px}}
@@ -69,7 +73,7 @@ h2.coll::after{content:"";position:absolute;right:6px;top:calc(50% - 10px);width
 .grp.closed>section{display:none}
 section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin:0 0 20px;padding:6px 16px}
 #allBtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);height:32px;margin-left:auto;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);box-sizing:border-box;color:var(--acc);font:600 13px var(--sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
-#allBtn:hover{background:var(--hov)}
+#allBtn:hover{background:var(--hov)}#allBtn{width:32px;padding:0;justify-content:center}#allBtn .tx{display:none}#allBtn .ic{margin:0;width:16px;height:16px}   /* nur Doppelpfeil, Text als Tooltip */
 #allBtn .ic{width:14px;height:14px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:360px){#allBtn{width:32px;padding:0}#allBtn .tx{display:none}#allBtn .ic{margin:0}}
 
@@ -146,7 +150,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 /* LEDs */
 .dbox{max-width:420px;margin:10px auto 0}.dbox svg[data-xk]{cursor:ew-resize}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
-details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.cmp-t td,.cmp-t th{padding-right:14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
+.cmp-t td:last-child{white-space:normal;min-width:12em}details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.cmp-t td,.cmp-t th{padding-right:14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
 .chh{display:flex;align-items:center;gap:8px}.chh>.prbtn{width:32px;height:32px}.chh>.prbtn svg{width:18px;height:18px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
 .xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}h3.coll>.chall{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 h3.coll:has(>.chall){position:relative}h3.coll:has(>.chall)>.prbtn{right:80px}.doc h3.coll:has(>.chall)::before,.doc h3.coll:has(>.chall)::after{display:none}h3.coll>.chall{right:0!important}.doc h3.coll:has(>.chall){padding-right:44px}   /* Unterkapitel mit Einträgen: nur der Doppelpfeil */h3.coll>.chall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;transform:rotate(180deg)}
@@ -486,8 +490,8 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <b class="lead"><span data-l="de">Ein Nachschlagewerk für klassische Chips, Bauelemente und Mikrocontroller-Boards – mit Blick ins Innere.</span><span data-l="en">A reference for classic chips, components and microcontroller boards – with a look inside.</span></b>
  <p data-l="de">Jeder Baustein als Anschlussbild in der Draufsicht: Pinbelegung, Innenschaltung mit Gattersymbolen nach DIN EN 60617 bzw. Funktionsblöcken, dazu Beschreibung und typischer Einsatz. Wer im Menü auf Englisch umschaltet, sieht die Schaltzeichen nach der amerikanischen Norm ANSI/IEEE. Gatter, Flipflops, Zähler, Dekoder und Schieberegister lassen sich direkt ausprobieren, Analogbausteine über Regler für Spannungen und Bauteilwerte.</p>
  <p data-l="en">Every device as a top-view pinout: pin assignment, internal logic with ANSI/IEEE Std 91 gate symbols or function blocks, plus a description and typical use. Switching the menu to German shows the symbols to the European standard DIN EN 60617 (IEC). Gates, flip-flops, counters, decoders and shift registers can be tried out right here, analogue devices via sliders for voltages and component values.</p>
- <p data-l="de">Das „+“ im Namen steht für alles, was über die Logikchips hinausgeht: Bauelemente rund um die Logik (Widerstände, Kondensatoren und Spulen mit Code-Rechnern, Dioden, LEDs, Transistoren, Spannungsreferenzen und -regler) sowie Mikrocontroller-Boards (Arduino, ESP, Raspberry Pi, STM32).</p>
- <p data-l="en">The “+” in the name stands for everything beyond the logic chips: components around the logic (resistors, capacitors and inductors with code calculators, diodes, LEDs, transistors, voltage references and regulators) and microcontroller boards (Arduino, ESP, Raspberry Pi, STM32).</p>
+ <p data-l="de">Das „+“ im Namen steht für alles, was über die Logikchips hinausgeht: Bauelemente rund um die Logik (Widerstände, Kondensatoren und Spulen mit Rechnern, Dioden, LEDs, Transistoren, Spannungsreferenzen und -regler) sowie Mikrocontroller-Boards (Arduino, ESP, Raspberry Pi, STM32).</p>
+ <p data-l="en">The “+” in the name stands for everything beyond the logic chips: components around the logic (resistors, capacitors and inductors with calculators, diodes, LEDs, transistors, voltage references and regulators) and microcontroller boards (Arduino, ESP, Raspberry Pi, STM32).</p>
  <form id="find" role="search">
   <input id="q" type="search" list="chiplist" autocomplete="off" enterkeyhint="search">
   <datalist id="chiplist"></datalist>
@@ -521,6 +525,8 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <div class="sub"><h3 id="info-4" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Analoge Simulation</h3><h3 id="info-4-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">Analogue simulation</h3><div class="subb">
  <p data-l="de">Operationsverstärker, Komparatoren, Timer, Analogschalter, Optokoppler und Spannungsregler haben unter dem Schaltbild den aufklappbaren Bereich „Simulation“: Spannungen, Ströme und Bauteilwerte (R, C) stellt man an Balken ein, der Bereich folgt dem Herstellerdatenblatt; Ausgänge, Frequenzen und Zeiten erscheinen als Balken mit Wert. Die Leitungsfarbe zeigt die Spannung stufenlos, negative Spannungen füllen den Balken nach links. Ein Tipp auf einen Analogpin springt zu seinem Balken.</p>
  <p data-l="en">Op-amps, comparators, timers, analogue switches, optocouplers and voltage regulators have a collapsible “Simulation” area below the diagram: voltages, currents and component values (R, C) are set with bars whose range follows the manufacturer's datasheet; outputs, frequencies and times appear as bars with values. The wire colour shows the voltage continuously; negative voltages fill the bar to the left. Tapping an analogue pin jumps to its bar.</p>
+ <p data-l="de">Wo die Simulation Ströme berechnet (Transistoren, MOSFETs, Dioden, LEDs, Potis, Sensoren, Referenzen, Optokoppler), wandern graue Punkte in technischer Stromrichtung von Plus nach Minus über die Leitungen; je größer der Strom, desto schneller. Der Knopf „Strom“ in der Kopfleiste schaltet zwischen laufenden, angehaltenen und ausgeblendeten Punkten um.</p>
+ <p data-l="en">Where the simulation computes currents (transistors, MOSFETs, diodes, LEDs, pots, sensors, references, optocouplers), grey dots travel along the wires in conventional current direction from plus to minus; the larger the current, the faster. The “Current” button in the header switches between moving, paused and hidden dots.</p>
  <p class="note" data-l="de">Ohne Simulation (orangefarbener Hinweis unter dem Schaltbild) sind Bausteine, deren Verhalten von äußerer Beschaltung oder Software abhängt: Speicher, Prozessoren, Busbausteine und Boards. Monoflops zeigen ihren Impuls zur Anschauung 1,5 s lang.</p>
  <p class="note" data-l="en">Devices whose behaviour depends on external components or software carry an orange note instead of a simulation: memory, processors, bus devices and boards. Monostables show their pulse for 1.5 s for illustration.</p>
  </div></div>
@@ -571,8 +577,8 @@ const SERIES = [
  {id:"cpu", n:6, de:"Prozessoren und Mikrocontroller", en:"Processors and microcontrollers",
   ide:"Vom Z80 bis zum ATmega328P des Arduino Uno.", ien:"From the Z80 to the ATmega328P of the Arduino Uno."},
  {id:"mod", n:7, sep:true, de:"Bauelemente", en:"Components",
-  ide:"Alles rund um die Logik: Widerstände, Kondensatoren und Spulen mit Code-Rechnern, Dioden, LEDs und 7-Segment-Anzeigen, Transistoren, Spannungsreferenzen und -regler – jeweils in der echten Bauform gezeichnet.",
-  ien:"Everything around the logic: resistors, capacitors and inductors with code calculators, diodes, LEDs and 7-segment displays, transistors, voltage references and regulators – each drawn in its real package."},
+  ide:"Alles rund um die Logik: Widerstände, Kondensatoren und Spulen mit Rechnern, Dioden, LEDs und 7-Segment-Anzeigen, Transistoren, Spannungsreferenzen und -regler – jeweils in der echten Bauform gezeichnet.",
+  ien:"Everything around the logic: resistors, capacitors and inductors with calculators, diodes, LEDs and 7-segment displays, transistors, voltage references and regulators – each drawn in its real package."},
  {id:"brd", n:8, de:"Mikrocontroller-Boards", en:"Microcontroller boards",
   ide:"Ein Mikrocontroller-Board vereint Mikrocontroller, Spannungsregler, Taktquelle und meist einen USB-Anschluss zum Programmieren auf einer Platine; die Anschlüsse liegen auf Stiftleisten im Rastermaß 2,54 mm. Gezeigt sind Arduino-, ESP8266-, ESP32-, Raspberry-Pi- und STM32-Boards in Draufsicht mit allen Stiftleisten. Jede Funktion eines Pins (z. B. digitaler Ein-/Ausgang, Analogeingang, PWM, UART, I²C, SPI, Versorgung) erscheint als farbiges Kästchen; die Legende unter jedem Bild erklärt die Farben. Achtung bei der Logikspannung: Die meisten Boards arbeiten mit 3,3 V, klassische Arduino-Boards wie Uno und Nano mit 5 V – siehe Pegelwandler.",
   ien:"A microcontroller board combines the microcontroller, voltage regulator, clock source and usually a USB connector for programming on one PCB; the connections are on pin headers with a 2.54 mm pitch. Shown are Arduino, ESP8266, ESP32, Raspberry Pi and STM32 boards in top view with all headers. Each function of a pin (e.g. digital input/output, analogue input, PWM, UART, I²C, SPI, supply) appears as a coloured box; the legend below each picture explains the colours. Mind the logic voltage: most boards run at 3.3 V, classic Arduino boards such as the Uno and Nano at 5 V – see Level shifters."},
@@ -624,6 +630,48 @@ const MCU=(...l)=>l.map(x=>Array.isArray(x)?x:[x,[],[]]);
 // Einleitung je Unterkapitel (vor den Bauteilen), Fakten aus den Datenblättern: LM7805 (TI SNOSBT0L, Dropout 2 V typ., CIN 0,22 µF / COUT 0,1 µF),
 // MC7800 (onsemi, CI 0,33 µF / CO 0,1 µF), AMS1117 (Dropout 1,1 V typ.), LM317 (TI SLVS044Z, VOUT = 1,25 V · (1 + R2/R1)), MC7900 (onsemi, Pin 1 GND, 2 IN, 3 OUT)
 const SUBI = {
+ gate:["Gatter verknüpfen ihre Eingänge logisch: UND, ODER, Exklusiv-ODER und Puffer, jeweils auch negiert (NAND, NOR, Inverter). Schmitt-Trigger-Eingänge haben eine Schaltschwelle mit Hysterese und machen aus langsamen oder verrauschten Flanken saubere Pegel. Open-Collector- bzw. Open-Drain-Ausgänge ziehen nur nach Masse und brauchen einen Pull-up-Widerstand; mehrere davon dürfen an einer Leitung hängen (Wired-AND). Unbenutzte Eingänge von CMOS-Gattern nie offen lassen, sondern an VCC oder Masse legen.",
+  "Gates combine their inputs logically: AND, OR, exclusive OR and buffer, each also inverted (NAND, NOR, inverter). Schmitt-trigger inputs have a switching threshold with hysteresis and turn slow or noisy edges into clean levels. Open-collector or open-drain outputs only pull to ground and need a pull-up resistor; several of them may share one line (wired AND). Never leave unused inputs of CMOS gates floating – tie them to VCC or ground."],
+ ff:["Flipflops und Latches speichern ein Bit. Ein Latch ist transparent, solange sein Freigabeeingang aktiv ist, und hält den Wert danach fest. Ein Flipflop übernimmt den Eingang nur an der Taktflanke (D-Flipflop) bzw. kippt je nach J und K. Setz- und Rücksetzeingänge (PRE, CLR) wirken meist sofort und sind low-aktiv.",
+  "Flip-flops and latches store one bit. A latch is transparent while its enable input is active and holds the value afterwards. A flip-flop takes the input only on the clock edge (D flip-flop) or toggles depending on J and K. Preset and clear inputs (PRE, CLR) usually act immediately and are active low."],
+ mono:["Ein Monoflop erzeugt nach einem Auslöseimpuls einen Ausgangsimpuls fester Länge, die ein äußeres RC-Glied bestimmt. Nachtriggerbare Typen verlängern den Impuls bei jedem neuen Auslösen, andere ignorieren Auslösungen während des Impulses. In der Simulation dauert der Impuls zur Anschauung 1,5 s.",
+  "A monostable produces an output pulse of fixed length after a trigger, set by an external RC network. Retriggerable types extend the pulse on each new trigger, others ignore triggers during the pulse. In the simulation the pulse lasts 1.5 s for clarity."],
+ cnt:["Zähler zählen Taktimpulse binär oder dezimal (BCD). Asynchrone Zähler (Ripple) schalten Stufe für Stufe weiter und sind einfach, ihre Ausgänge ändern sich aber kurz nacheinander. Synchrone Zähler schalten alle Stufen gleichzeitig mit dem Takt; über Freigabe-, Lade- und Übertragsanschlüsse lassen sie sich kaskadieren und vorbelegen.",
+  "Counters count clock pulses in binary or decimal (BCD). Asynchronous (ripple) counters advance stage by stage and are simple, but their outputs change one after another. Synchronous counters switch all stages together with the clock; with enable, load and carry pins they can be cascaded and preset."],
+ dec:["Dekoder aktivieren genau einen von mehreren Ausgängen passend zur Binärzahl am Eingang, z. B. zur Auswahl von Speicherbausteinen; Encoder machen es umgekehrt. Multiplexer schalten einen von mehreren Eingängen auf den Ausgang, Demultiplexer verteilen ein Signal. Freigabeeingänge erlauben das Zusammenschalten mehrerer Bausteine.",
+  "Decoders activate exactly one of several outputs according to the binary number at the input, e.g. to select memory chips; encoders do the reverse. Multiplexers route one of several inputs to the output, demultiplexers distribute one signal. Enable inputs allow several chips to be combined."],
+ reg:["Register speichern mehrere Bits gleichzeitig mit dem Takt. Schieberegister schieben die Bits bei jedem Takt eine Stelle weiter: seriell nach parallel (z. B. 74595, mehr Ausgänge an wenigen Pins) oder parallel nach seriell (z. B. 74165, mehr Eingänge einlesen). Ein Ausgangsregister mit eigenem Übernahmetakt verhindert Flackern beim Schieben.",
+  "Registers store several bits at once on the clock. Shift registers move the bits one place per clock: serial to parallel (e.g. 74595, more outputs from few pins) or parallel to serial (e.g. 74165, reading more inputs). An output register with its own latch clock prevents flicker while shifting."],
+ arith:["Addierer, ALUs und Vergleicher rechnen mit Binärzahlen. Volladdierer haben einen Übertragseingang und -ausgang zum Kaskadieren; Vergleicher melden größer, gleich oder kleiner. Paritätsgeneratoren prüfen Datenworte auf eine gerade oder ungerade Zahl von Einsen.",
+  "Adders, ALUs and comparators compute with binary numbers. Full adders have a carry input and output for cascading; comparators report greater than, equal or less than. Parity generators check data words for an even or odd number of ones."],
+ bus:["Bustreiber verstärken Signale auf Datenleitungen und können ihre Ausgänge hochohmig schalten (Tri-State), damit mehrere Bausteine eine Leitung teilen. Bidirektionale Treiber (Transceiver) schalten die Richtung über einen DIR-Eingang um.",
+  "Bus drivers buffer signals on data lines and can switch their outputs to high impedance (3-state) so that several chips can share one line. Bidirectional drivers (transceivers) switch direction with a DIR input."],
+ sw:["Analogschalter und -multiplexer verbinden Signale wie ein Relais, nur elektronisch: Im eingeschalteten Zustand liegt ein kleiner Widerstand zwischen den Anschlüssen, in beide Richtungen. Die Signalspannung muss zwischen den Versorgungsspannungen liegen; der Einschaltwiderstand hängt von Versorgung und Signal ab.",
+  "Analogue switches and multiplexers connect signals like a relay, only electronically: when on, a small resistance lies between the terminals, in both directions. The signal voltage must stay between the supply rails; the on-resistance depends on supply and signal."],
+ timer:["Timer wie der 555 erzeugen mit Widerständen und einem Kondensator Rechtecksignale (astabil) oder einzelne Impulse (monostabil). Zwei Komparatoren vergleichen die Kondensatorspannung mit 1/3 und 2/3 der Versorgung und setzen bzw. löschen ein Flipflop; der Entladetransistor leert den Kondensator.",
+  "Timers such as the 555 generate square waves (astable) or single pulses (monostable) with resistors and a capacitor. Two comparators compare the capacitor voltage with 1/3 and 2/3 of the supply and set or reset a flip-flop; the discharge transistor empties the capacitor."],
+ opamp:["Operationsverstärker verstärken die Spannungsdifferenz zwischen ihrem Plus- und Minuseingang sehr stark; erst die äußere Gegenkopplung legt die Verstärkung fest (z. B. nichtinvertierend 1 + R2/R1). Wichtig sind Versorgungsbereich, ob Ein- und Ausgang bis an die Versorgung reichen (Rail-to-Rail) und Rauschen bzw. Offset bei Präzisionsanwendungen.",
+  "Op-amps amplify the voltage difference between their plus and minus inputs very strongly; only the external feedback sets the gain (e.g. non-inverting 1 + R2/R1). Important are the supply range, whether input and output reach the rails (rail-to-rail), and noise and offset in precision applications."],
+ cmp:["Komparatoren vergleichen zwei Spannungen und schalten ihren Ausgang entsprechend – ohne Gegenkopplung, auf Geschwindigkeit ausgelegt. Viele haben Open-Collector-Ausgänge, die einen Pull-up brauchen und sich so an andere Logikpegel anpassen lassen. Eine kleine Mitkopplung (Hysterese) verhindert Flattern bei langsamen Signalen.",
+  "Comparators compare two voltages and switch their output accordingly – without feedback, designed for speed. Many have open-collector outputs that need a pull-up and can thus adapt to other logic levels. A little positive feedback (hysteresis) prevents chatter with slow signals."],
+ drv:["Treiber schalten Lasten, die ein Logikausgang nicht direkt versorgen kann: Relais, Motoren, Lampen, LED-Anzeigen. Darlington-Arrays wie der ULN2003 enthalten Freilaufdioden für induktive Lasten; Motortreiber (H-Brücken) lassen den Strom in beide Richtungen fließen.",
+  "Drivers switch loads that a logic output cannot supply directly: relays, motors, lamps, LED displays. Darlington arrays such as the ULN2003 contain flyback diodes for inductive loads; motor drivers (H-bridges) let current flow in both directions."],
+ opto:["Optokoppler übertragen ein Signal über Licht: Eine LED auf der Eingangsseite steuert einen Fototransistor, eine Fotodiode oder ein Gatter auf der Ausgangsseite. Beide Seiten sind galvanisch getrennt – wichtig bei unterschiedlichen Massen oder Netzspannung. Das Übertragungsverhältnis (CTR) gibt an, wie viel Ausgangsstrom pro LED-Strom fließt.",
+  "Optocouplers transfer a signal by light: an LED on the input side drives a phototransistor, photodiode or gate on the output side. Both sides are galvanically isolated – important with different grounds or mains voltage. The current transfer ratio (CTR) states how much output current flows per LED current."],
+ xcvr:["Schnittstellenbausteine setzen Logikpegel in die Pegel eines Busses um und zurück: RS-485 und CAN übertragen differenziell über verdrillte Leitungen und sind dadurch störfest über große Entfernungen; USB-Seriell-Wandler stellen eine serielle Schnittstelle (UART) am Rechner bereit.",
+  "Interface chips convert logic levels to bus levels and back: RS-485 and CAN transmit differentially over twisted pairs and are therefore robust over long distances; USB-to-serial converters provide a serial port (UART) on the computer."],
+ lvl:["Pegelwandler verbinden Schaltungen mit unterschiedlicher Logikspannung, z. B. 3,3 V und 5 V. Je nach Typ arbeiten sie in eine Richtung, mit Richtungsumschaltung oder selbsttätig in beide Richtungen (z. B. für I²C mit Open-Drain-Leitungen). RS-232-Treiber erzeugen dazu die höheren, negativen Schnittstellenspannungen.",
+  "Level shifters connect circuits with different logic voltages, e.g. 3.3 V and 5 V. Depending on the type they work in one direction, with direction control or automatically in both directions (e.g. for I²C with open-drain lines). RS-232 drivers also generate the higher, negative interface voltages."],
+ memory:["Speicherbausteine halten Daten flüchtig (RAM, verliert den Inhalt ohne Spannung) oder dauerhaft (EPROM, EEPROM, Flash). Parallele Speicher haben Adress- und Datenleitungen sowie Steuereingänge (CE, OE, WE, meist low-aktiv); serielle Speicher kommen mit wenigen Pins über SPI oder I²C aus.",
+  "Memory chips hold data volatile (RAM, loses its content without power) or non-volatile (EPROM, EEPROM, flash). Parallel memories have address and data lines plus control inputs (CE, OE, WE, usually active low); serial memories manage with a few pins via SPI or I²C."],
+ per:["Busbausteine erweitern einen Mikrocontroller über I²C oder SPI: Uhren, Wandler, Port-Erweiterungen, Sensoren. I²C braucht zwei Leitungen mit Pull-up-Widerständen und unterscheidet die Teilnehmer über Adressen; SPI ist schneller und wählt jeden Baustein über eine eigene Chip-Select-Leitung.",
+  "Bus peripherals extend a microcontroller via I²C or SPI: clocks, converters, port expanders, sensors. I²C needs two lines with pull-up resistors and tells devices apart by address; SPI is faster and selects each chip with its own chip-select line."],
+ cpu:["Klassische Prozessoren arbeiten mit externem Speicher und Peripherie: Adressbus, Datenbus und Steuerleitungen (Lesen, Schreiben, Takt, Reset, Interrupts) verbinden sie mit dem Rest des Systems.",
+  "Classic processors work with external memory and peripherals: address bus, data bus and control lines (read, write, clock, reset, interrupts) connect them to the rest of the system."],
+ cpuper:["Peripheriebausteine ergänzen klassische Prozessoren um Ein-/Ausgabeports, Zeitgeber, serielle Schnittstellen oder Tonerzeugung und werden wie Speicher über Adress- und Datenbus angesprochen.",
+  "Peripheral chips add I/O ports, timers, serial interfaces or sound generation to classic processors and are accessed like memory via the address and data bus."],
+ mcu:["Mikrocontroller vereinen Prozessor, Programmspeicher, RAM und Peripherie (Ports, Timer, UART, I²C, SPI, Analog-Digital-Wandler) in einem Baustein. Die meisten Pins haben mehrere Funktionen, welche gerade aktiv ist, bestimmt das Programm – die farbigen Kästchen in der Pinbelegung zeigen die Möglichkeiten.",
+  "Microcontrollers combine processor, program memory, RAM and peripherals (ports, timers, UART, I²C, SPI, analogue-to-digital converter) in one chip. Most pins have several functions; the program decides which one is active – the coloured boxes in the pinout show the options."],
  pot:["Veränderbare Widerstände ändern ihren Wert von Hand oder durch eine Messgröße. Potentiometer und Trimmer haben eine Widerstandsbahn zwischen zwei Enden und einen Schleifer; als Spannungsteiler liefern sie am Schleifer einen Teil der angelegten Spannung. Eine Last am Schleifer verbiegt die Kennlinie, sie sollte deshalb deutlich hochohmiger sein als die Bahn. Sensoren ändern ihren Widerstand mit der Temperatur (NTC sinkt, PTC und Platin-Messwiderstände steigen) oder mit dem Licht (LDR sinkt bei Helligkeit). Ausgelesen werden sie meist in einem Spannungsteiler mit Festwiderstand RV, am besten mit RV etwa gleich dem Sensorwert in der Mitte des Messbereichs.",
   "Variable resistors change their value by hand or with a measured quantity. Potentiometers and trimmers have a resistive track between two ends and a wiper; as a voltage divider they deliver part of the applied voltage at the wiper. A load on the wiper bends the characteristic, so it should be much higher in resistance than the track. Sensors change their resistance with temperature (NTC falls, PTC and platinum sensors rise) or with light (LDR falls as it gets brighter). They are usually read in a voltage divider with a fixed resistor RV, ideally with RV about equal to the sensor value in the middle of the measuring range."],
  diode:["Eine Diode leitet in Durchlassrichtung (Anode positiver als Kathode) und sperrt in Gegenrichtung. Oberhalb der Durchlassspannung (Silizium etwa 0,6–0,7 V, Schottky etwa 0,2–0,4 V) steigt der Strom steil an, deshalb braucht sie wie die LED eine Strombegrenzung. Gleichrichterdioden wie die 1N4007 vertragen hohe Sperrspannungen, Schaltdioden wie die 1N4148 schalten schnell, Schottky-Dioden haben die kleinste Durchlassspannung, aber einen größeren Sperrstrom. Z-Dioden werden in Sperrrichtung betrieben: Oberhalb der Z-Spannung halten sie die Spannung nahezu konstant – mit Vorwiderstand eine einfache Stabilisierung. Der Ring auf dem Gehäuse markiert die Kathode.",
@@ -4493,6 +4541,16 @@ const SEE={"7805":["7905","LM317","78L05","AMS1117"],"7905":["7805","LM317"],"LM
  "BC547":["2N3904","SS8050"],"2N3904":["BC547","2N2222"],"2N2222":["2N3904","SS8050"],"SS8050":["2N2222"],"TIP120":["ULN2003","IRLZ44N"],
  "555":["ICM7555"],"ICM7555":["555"],"74595":["TPIC6B595","74HC4094"],"TPIC6B595":["74595"],"ULN2003":["ULN2803","TIP120"],"ULN2803":["ULN2003"],
  "PT100":["PT1000","KTY81-210"],"PT1000":["PT100","KTY81-210"],"KTY81-210":["PT1000","NTCLE100E3103"],"NTCLE100E3103":["KTY81-210","PT1000"]};
+// Logik-Bausteine: verwandte Typen (Funktion ergänzt oder ersetzt)
+Object.assign(SEE,{"7400":["7402","7404","7408"],"7402":["7400","7432"],"7404":["7414","7400"],"7408":["7400","7432"],"7414":["7404","74132"],"74132":["7414","7400"],"7432":["7402","7408"],"7486":["74266"],
+ "7474":["7473","74112","74175"],"74112":["7474","7473"],"74121":["74123","4538"],"74123":["74121","4538"],"4538":["74123","4047"],
+ "74138":["74139","74154","74238"],"74139":["74138"],"74151":["74153","74157"],"74157":["74151","74158"],
+ "74161":["74163","74191","74193"],"74163":["74161"],"74193":["74191","74161"],"7490":["7493","74390"],"7493":["7490","74393"],
+ "74165":["74595","74166"],"74595":["74165","74164","TPIC6B595","74HC4094"],"74164":["74595"],"74573":["74574","74373"],"74574":["74573","74374"],"74373":["74374","74573"],"74374":["74373","74574"],
+ "74244":["74245","74541","74240"],"74245":["74244","74640"],"74541":["74244","74540"],"7483":["74283"],"74283":["7483","74181"],"7485":["74688"],"74688":["7485"],
+ "4017":["4022","4026","4060"],"4022":["4017"],"4060":["4020","4040"],"4040":["4020","4060"],"4020":["4040","4060"],"4511":["7447","4543"],"7447":["4511","7448"],
+ "4051":["4052","4053","74HC4051"],"4052":["4051","4053"],"4053":["4051","4052"],"4066":["4016","74HC4066"],"4016":["4066"],"4013":["7474","4027"],"4027":["74112","4013"],
+ "4011":["4001","7400"],"4001":["4011","7402"],"4093":["7414","4011"],"4094":["74595"]});
 for(const k in SEE)SEE[k]=SEE[k].filter(x=>CHIPS.some(c=>c.id===x));
 // Erzeugt von tools/fritzing_import.js – nicht von Hand bearbeiten.
 // Board-Grafiken aus der Fritzing-Bibliothek (fritzing-parts, CC BY-SA 3.0), Logos entfernt.
@@ -7446,7 +7504,7 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
  return `<article class="chip shut" id="c-${esc(cid(c))}"><div class="chh"><div><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
- ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="false" title="Ein-/ausklappen / Expand or collapse" aria-label="Ein-/ausklappen / Expand or collapse"></button></div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
+ ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="false" title="Ein-/ausklappen / Expand or collapse" aria-label="Ein-/ausklappen / Expand or collapse"></button></div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Werte unten an den Balken einstellen, Pins antippen – die Farbe zeigt die Spannung","Set values with the bars below, tap pins – the colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
@@ -7461,7 +7519,7 @@ function seeHTML(c){const L=typeof SEE!=="undefined"&&SEE[c.id];if(!L)return "";
 // Logic-Level-MOSFET: R_DS(on) im Datenblatt bei |U_GS| ≤ 4,5 V angegeben
 function isLL(c){return !!(c.tr&&c.tr.rds!=null&&Math.abs(c.tr.vgs)<=4.5)}
 // Vergleichstabelle je Kapitel (Transistoren, MOSFETs) aus den Datenblatt-Kennwerten tr; Spaltenköpfe sortieren
-function cmpHTML(k,list){const L=list.filter(c=>c.c===k&&c.tr);if(L.length<3||!/^(bjt|fet)$/.test(k))return "";
+function cmpHTML(k,list){if(/^(diode|vreg|vref|opamp)$/.test(k))return cmp2HTML(k,list);const L=list.filter(c=>c.c===k&&c.tr);if(L.length<3||!/^(bjt|fet)$/.test(k))return "";
  const num=(v,u,l)=>(+(+v).toPrecision(3)).toString().replace(".",l==="de"?",":".")+" "+u,both=(v,u)=>two(num(v,u,"de"),num(v,u,"en"));
  const H=k==="bjt"?[["Typ","Type"],["Art","Kind"],["Gehäuse","Package"],["U_CEO","V_CEO"],["I_C","I_C"],["h_FE","h_FE"],["P_tot","P_tot"]]:[["Typ","Type"],["Art","Kind"],["Gehäuse","Package"],["U_DS","V_DS"],["I_D","I_D"],["U_GS(th)","V_GS(th)"],["R_DS(on)","R_DS(on)"],["Logic-Level","Logic level"]];
  const sub=t=>esc(t).replace(/_([A-Za-z]+(?:\(\w+\))?)/,"<sub>$1</sub>");
@@ -7469,6 +7527,21 @@ function cmpHTML(k,list){const L=list.filter(c=>c.c===k&&c.tr);if(L.length<3||!/
    :[[chipLink(c.id),c.id],[c.sym==="nmos"?two("N-Kanal","N-ch"):two("P-Kanal","P-ch"),c.sym],[esc(c.pk),c.pk],[both(a(t.vds),"V"),a(t.vds)],[both(a(t.id),"A"),a(t.id)],[both(a(t.vth),"V"),a(t.vth)],[two(num(t.rds,"Ω","de")+" @ "+num(a(t.vgs),"V","de"),num(t.rds,"Ω","en")+" @ "+num(a(t.vgs),"V","en")),t.rds],[isLL(c)?two("ja","yes"):two("nein","no"),isLL(c)?1:0]]};
  return `<details class="cmp ldd"><summary>${two("Vergleichstabelle","Comparison table")}</summary><div class="tw"><table class="pins cmp-t"><tr>${H.map((h,i)=>`<th data-i="${i}" tabindex="0"><span data-l="de">${sub(h[0])}</span><span data-l="en">${sub(h[1])}</span></th>`).join("")}</tr>`+
   L.map(c=>`<tr>${row(c).map(([h,v])=>`<td data-v="${esc(String(v))}">${h}</td>`).join("")}</tr>`).join("")+`</table></div><p class="small">${two("Werte aus den Datenblättern (Beträge bei PNP/P-Kanal), Spaltenkopf antippen sortiert.","Values from the data sheets (magnitudes for PNP/P-channel); tap a column header to sort.")}</p></details>`}
+// Vergleichstabellen Dioden (Kennwerte tr), Regler/Referenzen (Kennwerte des Blocks), Operationsverstärker (Anzahl, Gehäuse, Art) – nur Datenblattwerte
+function cmp2HTML(k,list){const L=list.filter(c=>c.c===k);if(L.length<3)return "";
+ const num=(v,u,l)=>(+(+v).toPrecision(3)).toString().replace(".",l==="de"?",":".")+" "+u,both=(v,u)=>two(num(v,u,"de"),num(v,u,"en"));
+ const sub=t=>esc(t).replace(/_([A-Za-z]+(?:\(\w+\))?)/g,"<sub>$1</sub>"),pk=c=>c.pk||("DIP-"+pinNames(c).length);
+ const kind={diode:["Diode","Diode"],schottky:["Schottky","Schottky"],zener:["Z-Diode","Zener"]};
+ let H,row;
+ if(k==="diode"){H=[["Typ","Type"],["Art","Kind"],["Gehäuse","Package"],["U_R / U_Z","V_R / V_Z"],["I_F max","I_F max"],["U_F (bei I_F)","V_F (at I_F)"],["t_rr","t_rr"]];
+  row=c=>{const t=c.tr||{},z=c.sym==="zener";return [[chipLink(c.id),c.id],[two(...(kind[c.sym]||["–","–"])),c.sym],[esc(pk(c)),pk(c)],[z?both(t.vz,"V"):both(t.vr,"V"),z?t.vz:t.vr],[both(t.ifmax*1000,"mA"),t.ifmax],
+   [two(num(t.vf,"V","de")+" ("+num(t.if*1000,"mA","de")+")",num(t.vf,"V","en")+" ("+num(t.if*1000,"mA","en")+")"),t.vf],[t.trr?both(t.trr*1e9,"ns"):"–",t.trr||0]]}}
+ else if(k==="opamp"){H=[["Typ","Type"],["Verstärker","Amplifiers"],["Gehäuse","Package"],["Art","Kind"]];
+  row=c=>[[chipLink(c.id),c.id],[String((c.g||[]).length||1),(c.g||[]).length||1],[esc(pk(c)),pk(c)],[two(c.t[0],c.t[1]),c.t[1]]]}
+ else{H=[["Typ","Type"],["Gehäuse","Package"],["Kennwerte","Ratings"],["Art","Kind"]];
+  row=c=>{const sp=(c.e&&c.e[0]&&c.e[0][3]||[]).map(x=>x.split("§"));return [[chipLink(c.id),c.id],[esc(pk(c)),pk(c)],[two(sp.map(x=>x[0]).join(", "),sp.map(x=>x[1]||x[0]).join(", ")),sp.map(x=>x[0]).join()],[two(c.t[0],c.t[1]),c.t[1]]]}}
+ return `<details class="cmp ldd"><summary>${two("Vergleichstabelle","Comparison table")}</summary><div class="tw"><table class="pins cmp-t"><tr>${H.map((h,i)=>`<th data-i="${i}" tabindex="0"><span data-l="de">${sub(h[0])}</span><span data-l="en">${sub(h[1])}</span></th>`).join("")}</tr>`+
+  L.map(c=>`<tr>${row(c).map(([h,v])=>`<td data-v="${esc(String(v))}">${h}</td>`).join("")}</tr>`).join("")+`</table></div><p class="small">${two("Werte aus den Datenblättern, Spaltenkopf antippen sortiert.","Values from the datasheets; tap a column header to sort.","span")}</p></details>`}
 // Baureihe: Tabelle der Geschwister (Spannungsstufen, Gegenstücke), Zeile des Bauteils hervorgehoben
 function famHTML(c){const F=typeof FAM!=="undefined"&&FAM[c.id];if(!F)return "";const cell=(x,t="td")=>Array.isArray(x)?two(x[0],x[1],t):`<${t}>${esc(x)}</${t}>`;
  const sub=x=>esc(x).replace(/_([A-Za-z]+)/,"<sub>$1</sub>"),th=h=>`<th data-l="de">${sub(h[0])}</th><th data-l="en">${sub(h[1])}</th>`;
@@ -7476,13 +7549,16 @@ function famHTML(c){const F=typeof FAM!=="undefined"&&FAM[c.id];if(!F)return "";
   F.r.map(r=>`<tr${r.includes(c.id)?' class="cur"':""}>${r.map(x=>typeof x==="string"&&x!==c.id&&CHIPS.some(y=>y.id===x)?`<td>${chipLink(x)}</td>`:cell(x)).join("")}</tr>`).join("")+`</table>${F.n?two(F.n[0],F.n[1],"p","small"):""}</div></details>`}
 
 // Schaltbilder einsetzen
-document.querySelectorAll(".fig[data-chip]").forEach(f=>{const c=CHIPS.find(x=>x.id===f.dataset.chip);
- const svg=drawChip(c);svg.setAttribute("aria-label",`${c.id}: ${c.t[0]} / ${c.t[1]}`);
+// Schaltbilder erst zeichnen, wenn ihr Eintrag aufgeklappt wird (schneller Seitenstart); renderFig auch für Druck und Prüfskript
+function renderFig(f){if(f._done)return;f._done=1;const c=CHIPS.find(x=>x.id===f.dataset.chip);if(!c)return;
+ const svg=drawChip(c);svg.setAttribute("aria-label",root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`);
  const vb=svg.viewBox.baseVal;svg.style.maxWidth=Math.round(vb.width*(svg.classList.contains("fz")?1:1.7))+"px";   // Boards alle im gleichen Maßstab
 f.prepend(svg);
  // Legende der Pinfunktionen als HTML unter dem Bild, einheitlich in drei Spalten
  if(svg._legend&&svg._legend.length){const d=document.createElement("div");d.className="lgd";d.innerHTML=svg._legend.map(([v,[de,en]])=>`<span><i style="background:var(${v})"></i>${two(de,en)}</span>`).join("");svg.after(d)}
- if(svg._panel)f.append(svg._panel)});
+ if(svg._panel)f.append(svg._panel);
+ if(svg.querySelector(".split")&&typeof balance2==="function")requestAnimationFrame(()=>balance2(svg))}
+document.querySelectorAll(".fig[data-chip]").forEach(f=>{if(!f.closest("article.chip.shut"))renderFig(f)});
 
 // Legende der Symbole
 {const rows=[["&",["UND (AND)","AND"],["Ausgang 1, wenn alle Eingänge 1 sind","Output 1 when all inputs are 1"]],
@@ -7936,7 +8012,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="483d78e1160f",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="41f8eebe7e05",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -8016,7 +8092,7 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
  FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}
 // Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin
-function shut(a,on){a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on));
+function shut(a,on){if(!on)a.querySelectorAll(".fig[data-chip]").forEach(renderFig);a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on));
  // beim Aufklappen: Bilder neu ausrichten (im zugeklappten Zustand lassen sie sich nicht messen) und Rechner neu zeichnen lassen
  if(!on)requestAnimationFrame(()=>{a.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});dispatchEvent(new Event("resize"))});
  const u=a.closest(".sub");if(u)u.classList.toggle("allshut",[...u.querySelectorAll("article.chip")].every(x=>x.classList.contains("shut")))}
@@ -8032,9 +8108,17 @@ function biAttrs(){const en=root.lang==="en";
  for(const a of ["title","aria-label"]){const k=a==="title"?"ttt":"tta";let v=e.dataset[k];if(!v){v=e.getAttribute(a);if(!v||!v.includes(" / "))continue;e.dataset[k]=v;e.dataset.tt=1}
   const [de,en2]=v.split(" / ");e.setAttribute(a,en?en2:de)}})}
 biAttrs();new MutationObserver(()=>setTimeout(biAttrs)).observe(root,{attributes:true,attributeFilter:["lang"]});
+// Direktlinks (#c-7400, #kap7-3 …): Ziel aufklappen und hinspringen, auch bei späterem Wechsel des Ankers
+function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const t=document.getElementById(id);if(!t)return;
+ openFor(t);const a=t.closest("article.chip");if(a)shut(a,false);requestAnimationFrame(()=>t.scrollIntoView())}
+setTimeout(goHash,50);addEventListener("hashchange",goHash);
+// Knopf „nach oben“, erscheint nach etwa zwei Bildschirmhöhen
+{const b=document.createElement("button");b.type="button";b.id="toTop";b.title="Nach oben / Back to top";b.setAttribute("aria-label",b.title);
+ b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';document.body.append(b);
+ b.onclick=()=>scroller().scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ const chk=()=>b.classList.toggle("on",scroller().scrollTop>2*innerHeight);addEventListener("scroll",chk,{passive:true});document.body.addEventListener("scroll",chk,{passive:true})}
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
-document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
- sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});
+
 
 // Offline-Nutzung: Service Worker (sw.js) speichert die Seite und die Schrift; nur über http(s), nicht als Datei
 if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));

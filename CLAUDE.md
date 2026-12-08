@@ -66,6 +66,7 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` und `v
   Akzent grau (#5f6368 / #a1a1aa), Darstellung standardmäßig automatisch (folgt dem System), Schrift Raleway (Google Fonts) 300/400/600/700.
 - Kapitelnummern werden nirgends angezeigt (weder im Menü noch in den Überschriften); `n` in `SERIES` dient nur der Sortierung und den Sprungmarken (`#kap7`).
 - Rechner (Widerstände, Kondensatoren, Spulen, LEDs) stehen als eigener Eintrag `article.chip.calc` (Titel in `XS`, `app.js`) im Unterkapitel; jedes Bauteil/jeder Rechner ist einzeln einklappbar (Pfeil im Kopf), der Doppelpfeil im Unterkapitel klappt alle; Druckersymbol nur bei aufgeklapptem Eintrag. Einleitung je Unterkapitel: `SUBI` in `data.js` bzw. die ersten Absätze eines Rechners.
+- Schaltbilder werden erst beim Aufklappen gezeichnet (`renderFig` in `app.js`; Prüfskript und Druck rufen es selbst auf). Direktlinks `#c-<id>` klappen das Ziel auf. Vergleichstabellen: `cmpHTML` (bjt, fet) und `cmp2HTML` (diode, vreg, vref, opamp).
 - Alle Abschnitte sind beim Laden aufgeklappt; im Menü sind alle Unterkapitel zugeklappt außer dem Kapitel der aktuellen Stelle (`spy`/`navFold`), der Pfeil `.navc` klappt von Hand; je Chip sind Pinbelegung und Simulationsbereich zugeklappt.
 - Jeder Text doppelt (`data-l="de"` / `data-l="en"`), auch in SVGs (`"de§en"`-Titel).
 - Schaltbilder sauber: **niemals Leitungen übereinander** (weder waagrecht noch senkrecht, auch nicht mit kleinem

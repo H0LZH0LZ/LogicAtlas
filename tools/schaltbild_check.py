@@ -34,7 +34,7 @@ try:
         b = p.chromium.launch(executable_path='/usr/bin/google-chrome')
         pg = b.new_page(viewport={'width': 1300, 'height': 900})
         pg.goto('http://localhost:8790/index.html'); pg.wait_for_timeout(600)
-        pg.evaluate("document.querySelectorAll('.grp.closed,.sub.closed').forEach(g=>g.classList.remove('closed'));document.querySelectorAll('article.chip.shut').forEach(a=>a.classList.remove('shut'));document.querySelectorAll('svg.chipsvg').forEach(s=>{if(s._gl||s.querySelector('.split'))balance2(s)})")   # zugeklappte Kapitel (7, 8) mitprüfen
+        pg.evaluate("document.querySelectorAll('.grp.closed,.sub.closed').forEach(g=>g.classList.remove('closed'));document.querySelectorAll('.fig[data-chip]').forEach(renderFig);document.querySelectorAll('article.chip.shut').forEach(a=>a.classList.remove('shut'));document.querySelectorAll('svg.chipsvg').forEach(s=>{if(s._gl||s.querySelector('.split'))balance2(s)})")   # zugeklappte Kapitel (7, 8) mitprüfen
         for lang in ('de', 'en'):
             pg.evaluate(f"document.documentElement.lang='{lang}'"); pg.wait_for_timeout(200)
             r = pg.evaluate(JS)

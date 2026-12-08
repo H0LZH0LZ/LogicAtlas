@@ -62,14 +62,14 @@ h2.coll{cursor:pointer;justify-content:space-between;user-select:none;-webkit-ta
 /* Hauptkapitel wie die Unterkapitel, eine Stufe größer: Balken links, Pfeil im Kasten rechts */
 h2.coll{position:relative;font-size:24px;padding-left:14px;padding-right:44px;border-left:5px solid var(--acc)}
 h2.coll::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}h2.coll:hover::before{background:var(--hov)}
-h2.coll::after{content:"";position:absolute;right:12px;top:calc(50% - 5px);width:7px;height:7px;margin:0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
-.grp.closed>h2.coll::after{transform:rotate(45deg);top:calc(50% - 6px)}.grp>.doc>p.lead{color:var(--fg);font-size:15px;line-height:1.55}
+h2.coll::after{content:"";position:absolute;right:6px;top:calc(50% - 10px);width:20px;height:20px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l6 4.5L18 3M6 9.5l6 4.5 6-4.5M6 16l6 4.5 6-4.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l6 4.5L18 3M6 9.5l6 4.5 6-4.5M6 16l6 4.5 6-4.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s;transform:rotate(180deg)}   /* Hauptkapitel: Dreifachpfeil */
+.grp.closed>h2.coll::after{transform:none}.grp>.doc>p.lead{color:var(--fg);font-size:15px;line-height:1.55}
 .grp.closed>section{display:none}
 section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin:0 0 20px;padding:6px 16px}
-#allBtn{margin-left:auto;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--acc);font:600 13px var(--sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
+#allBtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);height:32px;margin-left:auto;height:34px;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--acc);font:600 13px var(--sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
 #allBtn:hover{background:var(--hov)}
 #allBtn .ic{width:14px;height:14px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-@media (max-width:360px){#allBtn{width:40px;padding:0}#allBtn .tx{display:none}#allBtn .ic{margin:0}}
+@media (max-width:360px){#allBtn{width:32px;padding:0}#allBtn .tx{display:none}#allBtn .ic{margin:0}}
 
 /* Einstieg als Hero-Karte */
 .intro{padding:20px;border-top:4px solid var(--acc)}
@@ -219,8 +219,8 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
 
 /* abgesetzter Bereich: Bausteine in anderen Bauformen */
 /* Trennlinien: Bauteil einfach (dünn), Unterkapitel doppelt, Hauptkapitel dreifach */
-.grp+.grp{margin-top:34px;padding-top:26px;background:linear-gradient(var(--acc),var(--acc)) 0 0/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 5px/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 10px/100% 2px no-repeat}
-.grp.sep{margin-top:46px}   /* Trennlinie vor Kapitel 7, deutlich sichtbar */
+.grp+.grp{margin-top:30px;padding-top:30px;border-top:4px solid var(--acc)}
+.grp.sep{margin-top:30px}   /* Trennlinie vor Kapitel 7, deutlich sichtbar */
 #nav a.navsep{margin-top:14px;border-top:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);padding-top:12px;border-radius:0}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px;padding:12px 14px;
  border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);background:var(--card);color:var(--fg);text-decoration:none;font-size:15px;font-weight:700}
@@ -250,7 +250,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 
 /* Ein Chip */
 .chip{padding:18px 0 16px;border-top:1px solid var(--line);scroll-margin-top:calc(env(safe-area-inset-top) + 76px)}
-.doc .sub+.sub{border-top:5px double color-mix(in srgb,var(--acc) 70%,transparent);margin-top:28px}.doc .sub+.sub>h3{margin-top:22px}   /* Trennstrich zwischen den Unterkapiteln */
+.doc .sub+.sub{border-top:2px solid color-mix(in srgb,var(--acc) 45%,transparent);margin-top:26px}.doc .sub+.sub>h3{margin-top:26px}   /* Trennstrich zwischen den Unterkapiteln */
 .doc h3+.chip,.subb>.chip:first-child{border-top:0;padding-top:8px}
 .doc h3.coll{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .doc h3.coll{position:relative;padding-right:84px}.doc h3.coll::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}.doc h3.coll:hover::before{background:var(--hov)}
@@ -474,7 +474,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
   <span class="hgrp hclk"><svg class="hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h4V7h6v10h6V7h4"/></svg><span class="cl clt" data-l="de">Takt</span><span class="cl clt" data-l="en">Clock</span><button type="button" id="clkBtn" aria-pressed="false"></button>
   <select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></span></h1>
 
-<div class="grp"><h2 id="projekt-h"><span data-l="de">Projekt</span><span data-l="en">Project</span>
+<div class="grp"><h2 id="projekt-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Projekt</span><span data-l="en">Project</span>
  <button type="button" id="allBtn" data-open=""></button></h2>
 <section class="intro">
  <b class="lead"><span data-l="de">Ein Nachschlagewerk für klassische Chips, Bauelemente und Mikrocontroller-Boards – mit Blick ins Innere.</span><span data-l="en">A reference for classic chips, components and microcontroller boards – with a look inside.</span></b>
@@ -499,22 +499,26 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <a class="row" href="https://www.youtube.com/playlist?list=PLvOlSehNtuHv268f0mW5m1t_hq_RVGRSA" target="_blank" rel="noopener"><span>EEVblog Jellybean Components<span class="note"><span data-l="de">YouTube-Reihe über bewährte Standardbauteile, die zu dieser Seite angeregt hat</span><span data-l="en">YouTube series on tried-and-tested standard parts that inspired this page</span></span></span><span>↗</span></a>
 </section>
 <section class="doc">
- <h3 data-l="de">Ansicht und Bauform</h3><h3 data-l="en">View and package</h3>
+ <div class="sub"><h3 id="info-1" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Ansicht und Bauform</h3><h3 id="info-1-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">View and package</h3><div class="subb">
  <p data-l="de">Chips mit zwei Pinreihen (DIP, SOIC, TSSOP …) sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Bauform steht neben der Typnummer. Regler im TO-220-, TO-92- oder SOT-223-Gehäuse sind von vorn gezeichnet, Beinchen unten, Pin 1 links; die Kühlfahne ist mit ihrem Anschluss beschriftet. Boards und Module erscheinen in der Draufsicht mit ihren Stiftleisten – die Beschriftung steht außen an der Leiste, bei Doppelleisten die innere Reihe innen.</p>
  <p data-l="en">Chips with two rows of pins (DIP, SOIC, TSSOP …) are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. The package is shown next to the part number. Regulators in TO-220, TO-92 or SOT-223 packages are drawn from the front, leads down, pin 1 on the left; the tab is labelled with its connection. Boards and modules appear in top view with their pin headers – labels sit outside the header, on double headers the inner row is labelled inside.</p>
- <h3 data-l="de">Symbole</h3><h3 data-l="en">Symbols</h3>
+ </div></div>
+ <div class="sub"><h3 id="info-2" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Symbole</h3><h3 id="info-2-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">Symbols</h3><div class="subb">
  <p data-l="de">Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617), größere Funktionen erscheinen als beschriftete Blöcke. Dicke Linien sind Busse, Punkte markieren Abzweige. Wo Blöcke die Schaltung nicht treffen (z. B. 555, Monoflops, Optokoppler), ist die <b>Innenschaltung wie im Datenblatt</b> gezeichnet – mit Gattern, Transistoren, Dioden und Widerständen. Die Tabelle zeigt beide Normen nebeneinander: links DIN EN 60617, rechts die amerikanische Kennform nach ANSI/IEEE Std 91. Auf Boards und bei Mikrocontrollern sind die Pins nach Funktion gefärbt (Versorgung, Masse, Steuerung, Schnittstelle, Analog, digital).</p>
  <p data-l="en">Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets (the German version shows the rectangular IEC 60617 symbols); larger functions appear as labelled blocks. Thick lines are buses, dots mark junctions. Where blocks do not capture the circuit (e.g. 555, monostables, optocouplers), the <b>internal circuit is drawn as in the datasheet</b> – with gates, transistors, diodes and resistors. The table shows both standards side by side: IEC/DIN EN 60617 on the left, the American distinctive shapes of ANSI/IEEE Std 91 on the right. On boards and microcontrollers the pins are coloured by function (power, ground, control, interface, analogue, digital).</p>
  <div class="tw"><table class="leg" id="legend"></table></div>
- <h3 data-l="de">Digitale Simulation</h3><h3 data-l="en">Digital simulation</h3>
+ </div></div>
+ <div class="sub"><h3 id="info-3" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Digitale Simulation</h3><h3 id="info-3-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">Digital simulation</h3><div class="subb">
  <p data-l="de">Steht unter einem Schaltbild „Eingänge antippen“, läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, Leitungen mit Pegel 1 werden farbig, hochohmige Ausgänge gestrichelt. Low-aktive Eingänge (Überstrich) starten auf 1. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. „Takt“ in der Kopfleiste treibt alle Takteingänge gemeinsam (0,5 bis 10 Hz); Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161). VCC (grün) antippen schaltet die Versorgung ab – alle Pegel werden grau –, erneut antippen wieder ein; beim Laden ist sie immer eingeschaltet. GND ist schwarz.</p>
  <p data-l="en">If a diagram says “Tap the inputs”, it runs a simulation: tapping an input toggles it between 0 and 1, lines at logic 1 are coloured and high-impedance outputs dashed. Active-low inputs (overline) start at 1. Clock inputs react to edges – two taps make one clock pulse. “Clock” in the header drives all clock inputs together (0.5 to 10 Hz); counters still need their enables (e.g. ENP/ENT on the 74161). Tapping VCC (green) switches the supply off – all levels turn grey – and tapping again switches it back on; it is always on after loading. GND is black.</p>
- <h3 data-l="de">Analoge Simulation</h3><h3 data-l="en">Analogue simulation</h3>
+ </div></div>
+ <div class="sub"><h3 id="info-4" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Analoge Simulation</h3><h3 id="info-4-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">Analogue simulation</h3><div class="subb">
  <p data-l="de">Operationsverstärker, Komparatoren, Timer, Analogschalter, Optokoppler und Spannungsregler haben unter dem Schaltbild den aufklappbaren Bereich „Simulation“: Spannungen, Ströme und Bauteilwerte (R, C) stellt man an Balken ein, der Bereich folgt dem Herstellerdatenblatt; Ausgänge, Frequenzen und Zeiten erscheinen als Balken mit Wert. Die Leitungsfarbe zeigt die Spannung stufenlos, negative Spannungen füllen den Balken nach links. Ein Tipp auf einen Analogpin springt zu seinem Balken.</p>
  <p data-l="en">Op-amps, comparators, timers, analogue switches, optocouplers and voltage regulators have a collapsible “Simulation” area below the diagram: voltages, currents and component values (R, C) are set with bars whose range follows the manufacturer's datasheet; outputs, frequencies and times appear as bars with values. The wire colour shows the voltage continuously; negative voltages fill the bar to the left. Tapping an analogue pin jumps to its bar.</p>
  <p class="note" data-l="de">Ohne Simulation (orangefarbener Hinweis unter dem Schaltbild) sind Bausteine, deren Verhalten von äußerer Beschaltung oder Software abhängt: Speicher, Prozessoren, Busbausteine und Boards. Monoflops zeigen ihren Impuls zur Anschauung 1,5 s lang.</p>
  <p class="note" data-l="en">Devices whose behaviour depends on external components or software carry an orange note instead of a simulation: memory, processors, bus devices and boards. Monostables show their pulse for 1.5 s for illustration.</p>
- <h3 data-l="de">Herkunft und Hinweise</h3><h3 data-l="en">Origin and notes</h3>
+ </div></div>
+ <div class="sub"><h3 id="info-5" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Herkunft und Hinweise</h3><h3 id="info-5-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">Origin and notes</h3><div class="subb">
  <p data-l="de">Alle Schaltbilder sind selbst gezeichnet und entstehen im Browser als SVG – es werden keine Datenblatt-Scans verwendet. Herstellernamen und Marken gehören ihren Inhabern.</p>
  <p data-l="en">All diagrams are original drawings generated in the browser as SVG – no datasheet scans are used. Manufacturer names and trademarks belong to their owners.</p>
  <p class="warn" data-l="de">Angaben ohne Gewähr. Pinbelegungen können je nach Hersteller und Gehäuse abweichen – maßgeblich ist immer das Datenblatt.</p>
@@ -523,6 +527,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
  <p class="small" data-l="en">Typeface: Raleway (SIL Open Font License) via Google Fonts.</p>
  <p class="small" data-l="de">Board-Grafiken von Arduino Uno, Nano und Pro Mini, D1 mini, NodeMCU, Raspberry Pi 3 B / 4 B und Zero sowie STM32 Blue Pill: <a href="https://github.com/fritzing/fritzing-parts">Fritzing-Bauteilbibliothek</a> (fritzing.org), Lizenz <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; verändert (Logos entfernt, Pinbeschriftung ergänzt). Diese Grafiken stehen unter derselben Lizenz.</p>
  <p class="small" data-l="en">Board drawings of Arduino Uno, Nano and Pro Mini, D1 mini, NodeMCU, Raspberry Pi 3 B / 4 B and Zero, and STM32 Blue Pill: <a href="https://github.com/fritzing/fritzing-parts">Fritzing parts library</a> (fritzing.org), licence <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>; modified (logos removed, pin labels added). These drawings are under the same licence.</p>
+ </div></div>
 </section></div>
 
 
@@ -7925,7 +7930,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="cb111c60f63b",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="23efe0bcf2c9",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

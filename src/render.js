@@ -680,12 +680,11 @@ function drawSeg(chip,opt={}){
   // Schaltbild: gemeinsame Anode oben (Pin 3 und 8), je Segment eine LED nach unten zur Kathode
   // Schaltzeichen wie bei der RGB-LED: Diode vergrößert (×1,3), rot gefüllt solange das Segment leuchtet, zwei parallele Lichtpfeile
   // schräg nach außen rechts neben dem Dreieck, Spitzen wie dort
-  const order=["A","B","C","D","E","F","G","DP"],xs=k=>210+k*34,ya=50,yl=127,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1],ds=1,hl=6*ds;
-  // Anodenleitung in einem Zug, damit die Ecke geschlossen ist (keine Kerbe zwischen zwei Linienenden)
-  el("polyline",{points:`${xs(0)},${ya} ${xs(7)+28},${ya} ${xs(7)+28},32`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
+  const order=["A","B","C","D","E","F","G","DP"],xs=k=>200+k*33,ya=50,yl=127,xe=xs(7)+12,yc=204,ca=[names.indexOf("CA")+1,names.lastIndexOf("CA")+1],ds=1,hl=6*ds;
+  // Anodenleitung waagrecht in einem Zug, Beschriftung rechts neben dem Ende
+  el("polyline",{points:`${xs(0)},${ya} ${xe},${ya}`,class:"w","data-n":ca[0],fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
   // Beschriftung wie an den Kathoden: Pinnummern an der Leitung, darüber der Name
-  el("text",{x:xs(7)+28,y:26,"text-anchor":"middle",class:"pnum"},g).textContent=ca.join(", ");
-  el("text",{x:xs(7)+28,y:13,"text-anchor":"middle",class:"trl"},g).textContent="CA";
+  {const t=el("text",{x:xe+6,y:ya+4,"text-anchor":"start",class:"pnum"},g);t.textContent=ca.join(", ")+" ";const n2=el("tspan",{class:"trl"},t);n2.textContent="CA"}   // rechts neben dem Leitungsende
   order.forEach((k,j)=>{const x=xs(j),i=names.indexOf(k),gs=el("g",{transform:`translate(${x} ${yl}) scale(${ds})`},g);
     el("line",{x1:x,y1:ya,x2:x,y2:yl-hl,class:"w","data-n":ca[0]},g);el("line",{x1:x,y1:yl+hl,x2:x,y2:yc,class:"w","data-n":i+1},g);
     diodeSym(gs,0,-6,0,6,"diode",ca[0],i+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());g.appendChild(gs);
@@ -695,7 +694,7 @@ function drawSeg(chip,opt={}){
     el("text",{x,y:yc+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     el("text",{x,y:yc+27,"text-anchor":"middle",class:"trl"},g).textContent=lab(k)});
   // Stromfluss: vom Anodenpin über die Sammelleitung (Abschnitt k trägt die Ströme der Segmente 0…k), je Segment zur Kathode
-  fcar(g,[[xs(7)+28,32],[xs(7)+28,ya]],"CA");order.forEach((k,j)=>{fcar(g,[[j===7?xs(7)+28:xs(j+1),ya],[xs(j),ya]],"b"+j);
+  order.forEach((k,j)=>{fcar(g,[[j===7?xe:xs(j+1),ya],[xs(j),ya]],"b"+j);
     fcar(g,[[xs(j),ya],[xs(j),yl-hl]],"s"+k);fcar(g,[[xs(j),yl+hl],[xs(j),yc]],"s"+k)});
   order.forEach((k,j)=>{if(j)sch.dot(g,xs(j),ya)});   // Abzweigpunkte zuletzt (über den Leitungen); links ist eine Ecke
   normTag(g,xs(0)-6,22,"start");

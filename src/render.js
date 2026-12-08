@@ -100,6 +100,8 @@ function prepBlocks(es,names,n){
     const ml=Math.max(0,...b.L.map(p=>plain(p.txt).length)),mr=Math.max(0,...b.R.map(p=>plain(p.txt).length));
     const ll=Math.max(0,...b.lines.map(titleLen));
     b.w=b.gate?Math.max(titleLen(b.t)*8*.62+14,30):Math.max(titleLen(b.t)*8*.62+14,(ml+mr)*ECW+(ml&&mr?16:10)+(b.ports.some(p=>p.clk)?7:0),ll*ECW+14,44);
+    // Textzeilen stehen mittig auf denselben Zeilen wie die Anschlussnamen: Block so breit, dass beide nebeneinander passen
+    if(!b.gate)b.lines.forEach((t,k)=>{const pl=p=>p?plain(p.txt).length+(p.clk?1:0):0,m=Math.max(pl(b.L[k]),pl(b.R[k]));if(m)b.w=Math.max(b.w,titleLen(t)*ECW+2*m*ECW+20)});
     b.n=Math.max(b.L.length,b.R.length,b.lines.length);
     b.h=ETITLE+b.n*EPITCH+(b.n?4:3)}
   return B}
@@ -966,9 +968,9 @@ function drawReg(chip,opt={}){
 
 // ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
 //    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
-const ROWPK=/^(TO-220|TO-92|SOT-223|Multiwatt15)/;
+const ROWPK=/^(TO-220|TO-92|SOT-223|Multiwatt15|Pentawatt)/;
 function drawRow(chip,opt={}){
-  const names=pinNames(chip),n=names.length,pk=chip.pk,fs=8;
+  const names=pinNames(chip),n=names.length,pk=chip.pk==="Pentawatt"?"TO-220-5":chip.pk,fs=8;   // Pentawatt: wie TO-220-5 (5 Beinchen, Fahne oben)
   // Proportionen wie im Original: TO-220 10 mm breit (Teilung 2,54 mm, TO-220-5 1,7 mm), TO-92 etwa quadratisch
   const mw=pk==="Multiwatt15",pitch=mw?28:pk==="TO-220-5"?46:pk==="TO-220"?40:pk==="TO-92"?40:n>3?46:56,tw=(n-1)*pitch,bodyW=pk==="SOT-223"?Math.max(tw+64,180):pk==="TO-220-5"||mw?tw+(mw?84:64):Math.max(tw+34,pk==="TO-92"?148:144),M=26,x0=M;
   const top=pk.startsWith("TO-220")||mw?54:pk==="SOT-223"?34:14,bh=116,plen=30;

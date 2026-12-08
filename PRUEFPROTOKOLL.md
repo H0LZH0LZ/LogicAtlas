@@ -524,3 +524,27 @@ Zusätzlich gibt es den Vermerk `k` (Vorabgleich mit dem Buch „CMOS 7400 ICs D
 - b (block) bestätigt: LM2903, LM2901, LMV331, LMV393, LMV339, TS391, TS3021, TSM102 (Datenblätter zeigen nur Transistorschaltung/Pinbild, Blöcke stimmen).
 - k nachgetragen: 7401 (S. 35), 7409 (S. 44), 74390 (S. 181), 74594 (S. 213). Im Buch fehlerhaft (kein k): 7412, 74423, 7492, 74168, 74169, 74593, 74258, 74589, 7477, 74543. Nicht im Buch: 7416, 7417, 7425, 7426, 7437, 7438, 7447, 74121, 74122, 74136, 74140, 74247, 74348, 74596 und alle 74HC40xx/45xx, 74LVC4245A, 74LV4046A.
 - Baureihen-Tabellen (FAM) mit Herstellerdatenblättern abgeglichen: LM336-5.0 auf 5,00 V korrigiert, AMS1117-Dropout (1,1 V typ. bei 0,8 A, Eingang max. 15 V), 78L09 ergänzt, 78xx max. 35 V (7824: 40 V); übrige Werte bestätigt.
+
+## 2026-12-08 – neue Bauteile (Stromversorgung, Treiber, Audio, Retro)
+Alle Pinbilder (und Block-/Logikbilder) als Bild gerendert und angesehen; Text und Bild stimmen jeweils überein. `v` und `b` (block) gesetzt, außer TM1637 (Datenblatt ohne Blockbild → kein `b`).
+- **TL494** – TI SLVS074J; Pin-Functions-Tabelle (Text) + Pinbild S. 3, Blockbild S. 10 angesehen. f = 1/(RT·CT) nach Rev. J.
+- **UC3843** – TI UCx84x SLUS223H; Pin-Functions-Tabelle (Text) + Pinbild S. 3/4, Blockbild S. 11 angesehen. Als ein Block gezeichnet (Reglerdarstellung DIP-8).
+- **TP4056** – NanJing Top Power, chinesisches Datenblatt 2022 (tp-asic.com); Pinfunktionen (Text) S. 6 + Pinbild S. 3, Blockbild S. 7 angesehen. Werte nach aktueller Fassung (PROG 1 V/0,1 V), nicht nach der alten englischen Kurzfassung. Simulation: I = 1200 V/RPROG, Vorladen unter 2,9 V (I/10), Ende bei 4,2 V.
+- **MCP1700** – Microchip DS20001826E; Tabelle 3-1 (Text) + Gehäusebilder S. 1, Blockbild S. 12 angesehen. TO-92: GND-VIN-VOUT (SOT-23 abweichend, in der Beschreibung genannt). Simulation mit Dropout 178 mV.
+- **LM2576** – TI SNVS107G; Table 5-1 (Text) + Pinbild S. 3, Blockbild S. 12 angesehen. Pin 5 im Bild ~ON/OFF. Fahne an GND. Simulation wie LM2596 mit VSAT 1,4 V, Dmax 98 %.
+- **A4988** – Allegro A4988-DS Rev. 8; Terminal List (Text) + Pinbild S. 18, Blockbild S. 3 angesehen.
+- **PCA9685** – NXP Rev. 4; Tabelle 3 (Text) + Pinbild S. 6, Blockbild S. 5 angesehen (TSSOP-28).
+- **TM1637** – Titan Micro V2.4 (Kopie Akizuki); Pinfunktionen (Text) S. 2 + Pinbild S. 1 angesehen; kein Blockbild im Datenblatt.
+- **INA219** – TI SBOS448G; Pin-Functions-Tabelle (Text) + Pinbilder S. 3, Blockbild S. 9 angesehen (SOIC-8; SOT-23-8 umgekehrt, in der Beschreibung genannt).
+- **IR2110** – Infineon PD60147 rev. V; Lead Definitions (Text) + Pinbild S. 4/5, Blockbild S. 4, Zeitdiagramm Bild 1 S. 6 angesehen. Simulation: HO = HIN, LO = LIN, SD flankengesteuert (Bild 1) – getestet.
+- **ADC0804** – TI SNOSBI1C; Pin-Functions-Tabelle (Text) + Pinbild S. 3, Blockbild S. 12 angesehen. Eingeordnet bei den Prozessor-Peripheriebausteinen.
+- **TDA2030A** – ST Doc ID 1459 Rev 2; nur Pinbild angesehen (Bild 2 „tab connected to pin 3“; keine Pintabelle). Gehäuse Pentawatt, als TO-220-5 gezeichnet (`drawRow`).
+- **PAM8403** – Diodes DS36439 Rev. 2-3; Pintabelle (Text) + Pinbild S. 1, Blockbild S. 2 angesehen. Pin 12 im Text „SHND“, im Bild ~SHDN → ~SHDN.
+- **NE5534** – TI SLOS070D; Pin-Functions-Tabelle (Text) + Pinbild S. 3 angesehen. Die Tabelle vertauscht die Funktionen von Pin 1 und 5; Funktionen nach Text und Bild 10 (Kompensation COMP–COMP/BAL, Abgleich BALANCE–COMP/BAL).
+- **LM3915** – TI SNVS740C (Kopie, TI-Server liefert die Datei nicht mehr); nur Pinbild S. 27 + Text angesehen, Blockbild S. 7. Simulation mit 3-dB-Schwellen – getestet (LED 1 bei 0,447 V von 10 V).
+- **ICL7107** – Renesas FN3082 Rev 10.00; Pinbild S. 2 + Text angesehen (keine Pintabelle), Bilder 2/3/8. Bild 8 nennt DIGITAL GROUND an Pin 27 (falsch, Pin 21 laut Pinbild).
+- **6821** – Motorola MC6821 DS9435-R3 (Kopie); Pinbild S. 1 + Signalbeschreibungen, Blockbild S. 6 angesehen (Scan, keine Pintabelle).
+- **6850** – Motorola MC6850 DS9493R4 (Kopie); Pinbild S. 1 + Funktionsbeschreibung, Blockbild S. 5 angesehen (Scan).
+- **8251** – Intel 8251A 205222-002 (Kopie); Pinbild S. 1 (170 dpi) + Pinbeschreibungen, Blockbild S. 3 angesehen (Scan). Bild 1 nennt Pin 18 „TxE“, Bild 2/3 „TxEMPTY“.
+- Außerdem: „Allgemeine Informationen“ → neues Unterkapitel „Logikfamilien“ (Werte aus TI SN74LS00 SDLS025D, SN74HC00 SCLS181H, SN74HCT00 SCLS062F, SN74AC00 SCAS524G, SN74ACT00, SN74LVC00A SCAS279U, CD4011B SCHS021D); „Gleiche Pinbelegung“ unter jeder Beschreibung (automatisch aus `p`).
+- Test: `schaltbild_check.py` DE/EN 0/0, Headless-Chrome ohne Konsolenfehler, Screenshots aller 19 Bauteile angesehen.

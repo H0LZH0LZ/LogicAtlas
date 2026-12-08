@@ -513,6 +513,14 @@ def("ICM7555",{i:["VDD","~TRIG","THR","~RESET","RA","RB","C"],f:(I,S)=>{const c=
   return {OUT:S.q?I.VDD-Math.max(0.3,0.85-0.03*I.VDD):0.2,DIS:S.q?"z":0.2,CTRL:c,f,D:D*100,tH:D/f,tL:(1-D)/f,tw:1.1*I.RA*I.C}}});
 // LM3914 (TI SNVS761B): 10 × 1 kΩ zwischen RHI und RLO, Stufe k aktiv bei SIG > RLO + k·(RHI − RLO)/10;
 // MODE high (an V+) = Balken, sonst Punkt (nur höchste aktive Stufe); LED-Ausgang zieht Strom = low; REF OUT 1,25 V über REF ADJ (an Masse)
+// LM3915 (TI SNVS740C): Schwellen im Abstand von 3 dB, LED k bei (RHI − RLO)·10^(3(k − 10)/20) über RLO (LED 1: −27 dB)
+def("LM3915",{i:["V+","SIG","RLO","RHI","MODE"],f:I=>{const o={"REF OUT":1.25};let top=0;
+  for(let k=1;k<=10;k++)if(I.SIG>I.RLO+(I.RHI-I.RLO)*Math.pow(10,3*(k-10)/20))top=k;
+  for(let k=1;k<=10;k++)o["LED"+k]=(I.MODE?k<=top:k===top)?0:1;return o}});
+// IR2110 (Infineon PD60147 rev. V, Bild 1): HO folgt HIN, LO folgt LIN; SD = 1 zieht beide auf low. Abschaltung flankengesteuert:
+// nach SD bleibt ein Ausgang low bis zur nächsten steigenden Flanke seines Eingangs
+def("IR2110",{i:["HIN","SD","LIN"],f:(I,S,R)=>{const o={};
+  for(const [u,a,q] of [["h","HIN","HO"],["l","LIN","LO"]]){if(I.SD)S[u]=1;else if(R(a))S[u]=0;o[q]=I[a]&&!I.SD&&!S[u]?1:0}return o}});
 def("LM3914",{i:["V+","SIG","RLO","RHI","MODE"],f:I=>{const o={"REF OUT":1.25};let top=0;
   for(let k=1;k<=10;k++)if(I.SIG>I.RLO+k*(I.RHI-I.RLO)/10)top=k;
   for(let k=1;k<=10;k++)o["LED"+k]=(I.MODE?k<=top:k===top)?0:1;return o}});
@@ -840,6 +848,17 @@ def("LM337",{i:["INPUT","R1","R2"],f:I=>{const v=-Math.max(0,Math.min(1.25*(1+I.
 def("MC34063A",{i:["VCC","R1","R2"],f:I=>{const vs=1,vf=0.4,dm=220/255,vin=I.VCC-vs+vf;
   const v=Math.max(0,Math.min(1.25*(1+I.R2/I.R1),dm*vin-vf));
   return {VOUT:v,CII:v*I.R1/(I.R1+I.R2),D:Math.min(100,(v+vf)/vin*100)}}});
+// MCP1700-3302 (Microchip DS20001826E): VOUT 3,3 V; Dropout 178 mV typ. bei 250 mA → darunter VOUT ≈ VIN − 0,178 V
+def("MCP1700",{i:["VIN"],f:I=>({VOUT:I.VIN>=3.478?3.3:Math.max(0,I.VIN-0.178)})});
+// LM2576-ADJ (TI SNVS107G): VOUT = 1,23 V·(1 + R2/R1); VSAT 1,4 V typ. bei 3 A, Tastgrad bis 98 %; ~ON/OFF über ≈ 1,4 V schaltet ab;
+// Tastgrad ≈ (VOUT + VD)/(VIN − VSAT + VD), VD = 0,5 V (Schottky, Annahme); FEEDBACK = VOUT·R1/(R1 + R2)
+def("LM2576",{i:["VIN","~ON/OFF","R1","R2"],f:I=>{if(I["~ON/OFF"]>1.4)return {VOUT:0,FEEDBACK:0,D:0};
+  const v=Math.max(0,Math.min(1.23*(1+I.R2/I.R1),0.98*(I.VIN-1.4+0.5)-0.5));
+  return {VOUT:v,FEEDBACK:v*I.R1/(I.R1+I.R2),D:Math.min(98,(v+0.5)/(I.VIN-1.4+0.5)*100)}}});
+// TP4056 (NanJing Top Power, Datenblatt 2022): I = 1200 V/RPROG (höchstens 1 A); unter 2,9 V Vorladen mit VPROG 0,1 V (I/10);
+// ab 4,2 V Ladeschluss (Strom unter I/10 → aus); Betrieb nur mit VCC ≥ UVLO 3,7 V und VCC > BAT + 30 mV; VPROG = I·RPROG/1200
+def("TP4056",{i:["VCC","BAT","RPROG"],f:I=>{const ok=I.VCC>=3.7&&I.VCC>I.BAT+0.03,ic=Math.min(1000,1.2e6/I.RPROG);
+  const i=!ok||I.BAT>=4.2?0:I.BAT<2.9?ic/10:ic;return {I:i,PROG:i*I.RPROG/1.2e6,"~CHRG":ok&&I.BAT<4.2?0:1,"~STDBY":ok&&I.BAT>=4.2?0:1}}});
 def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=Math.min(s,I["V+"]);
   return {CATHODE:k,REF:s>I["V+"]?k*I.R2/(I.R1+I.R2):2.495}}});
 
@@ -1160,7 +1179,7 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
 // Kennlinien durch Abtasten der Simulation: x = Eingang (an), y = Ausgang; übrige Regler wie eingestellt. Regler: U_aus(U_ein) mit Dropout,
 // Referenzen: Ausgangs- bzw. Kathodenspannung über der Speisespannung, Potis/Trimmer: Schleiferspannung über der Stellung (mit Last, gestrichelt ohne Last)
 {const SW={REF01:["VIN","VOUT"],REF02:["VIN","VOUT"],"LM336-2.5":["V+","CATHODE"],"LM385-2.5":["V+","CATHODE"],LM4040:["V+","CATHODE"],LM4041:["V+","CATHODE"],TL431:["V+","CATHODE"],
-   "7805":["INPUT","OUTPUT"],"78L05":["INPUT","OUTPUT"],"7905":["INPUT","OUTPUT"],LM317:["INPUT","OUTPUT"],LM337:["INPUT","OUTPUT"],AMS1117:["VIN","VOUT"],LM2596:["VIN","VOUT"],MC34063A:["VCC","VOUT"],
+   "7805":["INPUT","OUTPUT"],"78L05":["INPUT","OUTPUT"],"7905":["INPUT","OUTPUT"],LM317:["INPUT","OUTPUT"],LM337:["INPUT","OUTPUT"],AMS1117:["VIN","VOUT"],MCP1700:["VIN","VOUT"],LM2596:["VIN","VOUT"],LM2576:["VIN","VOUT"],MC34063A:["VCC","VOUT"],
    PTV09A:["W","UW"],"3362P":["W","UW"],"3296W":["W","UW"]};
  for(const [id,[xk,yk]] of Object.entries(SW)){const d=SIM[id],c=CHIPS.find(c=>c.id===id);if(!d||d.chart||!c||!c.an||!c.an[xk])continue;
    const lb=k=>{const l=(c.an[k]||c.ao&&c.ao[k]||[])[k in c.an?5:4];return l?l.split("§"):[k,k]},un=k=>k in c.an?c.an[k][3]||"V":(c.ao[k]&&c.ao[k][2])||"V";

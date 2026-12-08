@@ -85,7 +85,20 @@ function pairHTML(c){const P=typeof PAIR!=="undefined"&&PAIR[c.id];if(!P)return 
  const lab=P[1]?two("Gegenstück (gängige Paarung):","Counterpart (common pairing):"):two("Komplementärtyp laut Datenblatt:","Complementary type per datasheet:");
  return `<p class="use"><b>${lab}</b> ${chipLink(P[0])} (${two(kind[0],kind[1])})</p>`}
 // Siehe auch: verwandte Bauteile (gleiche Funktion in anderem Gehäuse, Gegenstück der Spannung, Nachfolger), data.js SEE
-function seeHTML(c){const L=typeof SEE!=="undefined"&&SEE[c.id];if(!L)return "";return `<p class="use"><b>${two("Siehe auch:","See also:")}</b> ${L.map(chipLink).join(", ")}</p>`}
+// „Gleiche Pinbelegung“: Bauteile derselben Gruppe mit identischen Pinnamen (Versorgung vereinheitlicht), Logik zusätzlich mit gleichem Gattertyp, Einzelhalbleiter im gleichen Gehäuse
+var _pinEq=null;
+function pinEq(c){if(!_pinEq){_pinEq={};const PEQ={LM339:"q339",LMV339:"q339",LM2901:"q339"};   /* gleiche Anschlüsse, Komparatoren im Datenblatt anders nummeriert */const AB={A:1,B:2,C:3,D:4},PN=n=>{n=n.toUpperCase().replace(/[−–]/g,"-").replace(/[\s~]+/g,"")
+   .replace(/^V?OUT([A-D])$/,(m,a)=>AB[a]+"OUT").replace(/^V?IN([A-D])([+-])$/,(m,a,b)=>AB[a]+"IN"+b)   // MCP6002: VOUTA, VINA− …
+   .replace(/^T(\d)(IN|OUT)$/,(m,d,x)=>"D"+x+d).replace(/^R(\d)(IN|OUT)$/,(m,d,x)=>"R"+x+d).replace(/^VS([+-])$/,"V$1");   // MAX232 ↔ MAX3232
+  return {VDD:"VCC","V+":"VCC",VS:"VCC",VSS:"GND","V-":"GND"}[n]||n};
+  const key=x=>{if(!x.p||/Board|Modul/.test(x.pk||""))return null;const p=x.p.split("|");if(p.length<3||x.c==="pot")return null;
+   const gt=x.g?[...new Set(x.g.map(g=>g[0]))].sort().join(","):"";return [x.c,x.sym||"",x.sym?x.pk||"":"",gt,p.map(PN).join("|")].join("#")};
+  CHIPS.forEach(x=>{const k=PEQ[x.id]||key(x);if(k)(_pinEq[k]=_pinEq[k]||[]).push(x)});CHIPS.forEach(x=>{const k=PEQ[x.id]||key(x);x._eq=k?_pinEq[k].filter(y=>y!==x):[]})}
+ return c._eq||[]}
+function seeHTML(c){const E=pinEq(c),S=((typeof SEE!=="undefined"&&SEE[c.id])||[]).filter(id=>!E.some(x=>x.id===id));let h="";
+ if(E.length)h+=`<p class="use"><b>${two("Gleiche Pinbelegung:","Same pinout:")}</b> ${E.map(x=>`${chipLink(x.id)} <span class="eqt">(${two(x.t[0]+((x.pk||"")!==(c.pk||"")&&x.pk?", "+x.pk:""),x.t[1]+((x.pk||"")!==(c.pk||"")&&x.pk?", "+x.pk:""))})</span>`).join(", ")}</p>`;
+ if(S.length)h+=`<p class="use"><b>${two("Siehe auch:","See also:")}</b> ${S.map(chipLink).join(", ")}</p>`;
+ return h}
 // Logic-Level-MOSFET: R_DS(on) im Datenblatt bei |U_GS| ≤ 4,5 V angegeben
 function isLL(c){return !!(c.tr&&c.tr.rds!=null&&Math.abs(c.tr.vgs)<=4.5)}
 // Vergleichstabelle je Kapitel (Transistoren, MOSFETs) aus den Datenblatt-Kennwerten tr; Spaltenköpfe sortieren

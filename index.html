@@ -250,7 +250,7 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
 .doc>h3:first-child,.doc>.lead+h3{margin-top:16px}
 .doc table{border-collapse:collapse;width:100%;font-size:13.5px;line-height:1.35}
 .doc th{font-weight:600;text-align:left;color:var(--fg);background:var(--card2);padding:8px}
-.doc td{border-top:1px solid var(--line);padding:8px;vertical-align:top}
+.doc td{border-top:1px solid var(--line);padding:8px;vertical-align:top}table.fam{min-width:640px}table.fam td:nth-child(-n+2){white-space:nowrap}
 .doc .tw{overflow-x:auto;margin:10px 0}
 .doc code{font:12px var(--mono);background:var(--card2);padding:1px 4px;border-radius:var(--rad)}
 .doc .note,.doc .warn{border-left:3px solid var(--acc);background:var(--card2);border-radius:0 var(--rad) var(--rad) 0;padding:8px 12px;margin:10px 0;font-size:13px}
@@ -525,11 +525,23 @@ h2.coll::before,.doc h3.coll::before{display:none!important}
  <div class="sub"><h3 id="info-1" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Ansicht und Bauform</h3><h3 id="info-1-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">View and package</h3><div class="subb">
  <p data-l="de">Chips mit zwei Pinreihen (DIP, SOIC, TSSOP …) sind in der <b>Draufsicht</b> gezeichnet: Die Kerbe zeigt nach oben, Pin 1 liegt links oben (Punkt), gezählt wird gegen den Uhrzeigersinn. Die Bauform steht neben der Typnummer. Regler im TO-220-, TO-92- oder SOT-223-Gehäuse sind von vorn gezeichnet, Beinchen unten, Pin 1 links; die Kühlfahne ist mit ihrem Anschluss beschriftet. Boards und Module erscheinen in der Draufsicht mit ihren Stiftleisten – die Beschriftung steht außen an der Leiste, bei Doppelleisten die innere Reihe innen.</p>
  <p data-l="en">Chips with two rows of pins (DIP, SOIC, TSSOP …) are drawn in <b>top view</b>: the notch points up, pin 1 is top left (dot) and pins are numbered anticlockwise. The package is shown next to the part number. Regulators in TO-220, TO-92 or SOT-223 packages are drawn from the front, leads down, pin 1 on the left; the tab is labelled with its connection. Boards and modules appear in top view with their pin headers – labels sit outside the header, on double headers the inner row is labelled inside.</p>
+ <p data-l="de">Unter der Beschreibung nennt <b>„Gleiche Pinbelegung“</b> Bauteile im Atlas mit denselben Anschlüssen an denselben Pins – bei Einzelhalbleitern auch im selben Gehäuse. Sie passen auf dieselbe Platine; Versorgungsbereich, Ausgangsstrom und Geschwindigkeit können sich trotzdem stark unterscheiden, also im Datenblatt vergleichen. „Siehe auch“ nennt verwandte Typen mit anderer Pinbelegung.</p>
+ <p data-l="en">Below the description, <b>“Same pinout”</b> lists parts in the atlas with the same connections on the same pins – for discrete semiconductors also in the same package. They fit the same board; supply range, output current and speed may still differ widely, so compare the datasheets. “See also” lists related types with a different pinout.</p>
  </div></div>
  <div class="sub"><h3 id="info-2" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Symbole</h3><h3 id="info-2-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">Symbols</h3><div class="subb">
  <p data-l="de">Die Gatter verwenden die Rechtecksymbole nach <b>DIN EN 60617</b> (IEC 60617), größere Funktionen erscheinen als beschriftete Blöcke. Dicke Linien sind Busse, Punkte markieren Abzweige. Wo Blöcke die Schaltung nicht treffen (z. B. 555, Monoflops, Optokoppler), ist die <b>Innenschaltung wie im Datenblatt</b> gezeichnet – mit Gattern, Transistoren, Dioden und Widerständen. Die Tabelle zeigt beide Normen nebeneinander: links DIN EN 60617, rechts die amerikanische Kennform nach ANSI/IEEE Std 91. Auf Boards und bei Mikrocontrollern sind die Pins nach Funktion gefärbt (Versorgung, Masse, Steuerung, Schnittstelle, Analog, digital).</p>
  <p data-l="en">Gates use the distinctive-shape symbols of <b>ANSI/IEEE Std 91</b>, common in English-language datasheets (the German version shows the rectangular IEC 60617 symbols); larger functions appear as labelled blocks. Thick lines are buses, dots mark junctions. Where blocks do not capture the circuit (e.g. 555, monostables, optocouplers), the <b>internal circuit is drawn as in the datasheet</b> – with gates, transistors, diodes and resistors. The table shows both standards side by side: IEC/DIN EN 60617 on the left, the American distinctive shapes of ANSI/IEEE Std 91 on the right. On boards and microcontrollers the pins are coloured by function (power, ground, control, interface, analogue, digital).</p>
  <div class="tw"><table class="leg" id="legend"></table></div>
+ </div></div>
+ <div class="sub"><h3 id="info-fam" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Logikfamilien</h3><h3 id="info-fam-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">Logic families</h3><div class="subb">
+ <p data-l="de">Die Nummer nach der Familie bestimmt die Funktion – ein 74LS00, 74HC00 und 74AC00 haben dieselbe Pinbelegung. Elektrisch unterscheiden sich die Familien aber deutlich: bei Versorgung, Eingangspegeln, Ausgangsstrom und Geschwindigkeit. Die Werte stammen aus den TI-Datenblättern des jeweiligen NAND-Gatters (…00 bzw. CD4011B), Laufzeit bei 25 °C.</p>
+ <p data-l="en">The number after the family defines the function – a 74LS00, 74HC00 and 74AC00 share the same pinout. Electrically, however, the families differ markedly in supply, input levels, output current and speed. Values are from the TI datasheets of each family's NAND gate (…00 or CD4011B), delay at 25 °C.</p>
+ <div class="tw" data-l="de"><table class="fam"><thead><tr><th>Familie</th><th>Versorgung</th><th>Eingangspegel</th><th>Ausgangsstrom H&nbsp;/ L</th><th>Laufzeit typ.&nbsp;/ max.</th><th>Hinweis</th></tr></thead><tbody><tr><td><b>74LS</b></td><td>4,75–5,25&nbsp;V</td><td>L ≤&nbsp;0,8&nbsp;V<br>H ≥&nbsp;2&nbsp;V</td><td>−0,4&nbsp;/ +8&nbsp;mA</td><td>9–10&nbsp;/ 15&nbsp;ns (5&nbsp;V, 15&nbsp;pF)</td><td>Bipolar (TTL). Ein L-Eingang liefert bis 0,4&nbsp;mA, H-Ausgang nur ≥&nbsp;2,5&nbsp;V.</td></tr><tr><td><b>74HC</b></td><td>2–6&nbsp;V</td><td>L ≤&nbsp;1,35&nbsp;V<br>H ≥&nbsp;3,15&nbsp;V (4,5&nbsp;V)</td><td>±4&nbsp;mA</td><td>9&nbsp;/ 18&nbsp;ns (4,5&nbsp;V, 50&nbsp;pF)</td><td>CMOS-Pegel; Ausgang fast bis an die Versorgung.</td></tr><tr><td><b>74HCT</b></td><td>4,5–5,5&nbsp;V</td><td>L ≤&nbsp;0,8&nbsp;V<br>H ≥&nbsp;2&nbsp;V</td><td>±4&nbsp;mA</td><td>11&nbsp;/ 20&nbsp;ns (4,5&nbsp;V, 50&nbsp;pF)</td><td>Wie HC, aber TTL-Eingangspegel.</td></tr><tr><td><b>74AC</b></td><td>2–6&nbsp;V</td><td>L ≤&nbsp;1,35&nbsp;V<br>H ≥&nbsp;3,15&nbsp;V (4,5&nbsp;V)</td><td>±24&nbsp;mA</td><td>4,5–6&nbsp;/ 8&nbsp;ns (5&nbsp;V, 50&nbsp;pF)</td><td>Schnell und kräftig; steile Flanken, auf Abblockung und Leitungslänge achten.</td></tr><tr><td><b>74ACT</b></td><td>4,5–5,5&nbsp;V</td><td>L ≤&nbsp;0,8&nbsp;V<br>H ≥&nbsp;2&nbsp;V</td><td>±24&nbsp;mA</td><td>4–5,5&nbsp;/ 9&nbsp;ns (5&nbsp;V, 50&nbsp;pF)</td><td>Wie AC, aber TTL-Eingangspegel.</td></tr><tr><td><b>74LVC</b></td><td>1,65–3,6&nbsp;V</td><td>L ≤&nbsp;0,8&nbsp;V<br>H ≥&nbsp;2&nbsp;V (2,7–3,6&nbsp;V)</td><td>±24&nbsp;mA (3&nbsp;V)</td><td>3,5&nbsp;/ 4,1&nbsp;ns (3,3&nbsp;V)</td><td>Eingänge vertragen 5,5&nbsp;V (Ansteuerung von 5-V-Bausteinen).</td></tr><tr><td><b>4000B</b></td><td>3–18&nbsp;V</td><td>L ≤&nbsp;1,5&nbsp;V<br>H ≥&nbsp;3,5&nbsp;V (5&nbsp;V)</td><td>min. ±0,5min. ±0.5≈&nbsp;±0,5&nbsp;mA (5&nbsp;V)nbsp;mA (5≈&nbsp;±0,5&nbsp;mA (5&nbsp;V)nbsp;V)nbsp;mA (5≈&nbsp;±0,5&nbsp;mA (5&nbsp;V)nbsp;V)</td><td>125&nbsp;/ 250&nbsp;ns (5&nbsp;V, 50&nbsp;pF)</td><td>Langsam, schwacher Ausgang; bei 10–15&nbsp;V deutlich schneller und kräftiger.</td></tr></tbody></table></div>
+ <div class="tw" data-l="en"><table class="fam"><thead><tr><th>Family</th><th>Supply</th><th>Input levels</th><th>Output current H&nbsp;/ L</th><th>Delay typ.&nbsp;/ max.</th><th>Note</th></tr></thead><tbody><tr><td><b>74LS</b></td><td>4.75–5.25&nbsp;V</td><td>L ≤&nbsp;0.8&nbsp;V<br>H ≥&nbsp;2&nbsp;V</td><td>−0.4&nbsp;/ +8&nbsp;mA</td><td>9–10&nbsp;/ 15&nbsp;ns (5&nbsp;V, 15&nbsp;pF)</td><td>Bipolar (TTL). A low input sources up to 0.4&nbsp;mA; high output only ≥&nbsp;2.5&nbsp;V.</td></tr><tr><td><b>74HC</b></td><td>2–6&nbsp;V</td><td>L ≤&nbsp;1.35&nbsp;V<br>H ≥&nbsp;3.15&nbsp;V (4.5&nbsp;V)</td><td>±4&nbsp;mA</td><td>9&nbsp;/ 18&nbsp;ns (4.5&nbsp;V, 50&nbsp;pF)</td><td>CMOS levels; output swings nearly rail to rail.</td></tr><tr><td><b>74HCT</b></td><td>4.5–5.5&nbsp;V</td><td>L ≤&nbsp;0.8&nbsp;V<br>H ≥&nbsp;2&nbsp;V</td><td>±4&nbsp;mA</td><td>11&nbsp;/ 20&nbsp;ns (4.5&nbsp;V, 50&nbsp;pF)</td><td>Like HC but with TTL input levels.</td></tr><tr><td><b>74AC</b></td><td>2–6&nbsp;V</td><td>L ≤&nbsp;1.35&nbsp;V<br>H ≥&nbsp;3.15&nbsp;V (4.5&nbsp;V)</td><td>±24&nbsp;mA</td><td>4.5–6&nbsp;/ 8&nbsp;ns (5&nbsp;V, 50&nbsp;pF)</td><td>Fast and strong; steep edges, mind decoupling and trace length.</td></tr><tr><td><b>74ACT</b></td><td>4.5–5.5&nbsp;V</td><td>L ≤&nbsp;0.8&nbsp;V<br>H ≥&nbsp;2&nbsp;V</td><td>±24&nbsp;mA</td><td>4–5.5&nbsp;/ 9&nbsp;ns (5&nbsp;V, 50&nbsp;pF)</td><td>Like AC but with TTL input levels.</td></tr><tr><td><b>74LVC</b></td><td>1.65–3.6&nbsp;V</td><td>L ≤&nbsp;0.8&nbsp;V<br>H ≥&nbsp;2&nbsp;V (2.7–3.6&nbsp;V)</td><td>±24&nbsp;mA (3&nbsp;V)</td><td>3.5&nbsp;/ 4.1&nbsp;ns (3.3&nbsp;V)</td><td>Inputs tolerate 5.5&nbsp;V (can be driven by 5 V devices).</td></tr><tr><td><b>4000B</b></td><td>3–18&nbsp;V</td><td>L ≤&nbsp;1.5&nbsp;V<br>H ≥&nbsp;3.5&nbsp;V (5&nbsp;V)</td><td>min. ±0.5≈&nbsp;±0.5&nbsp;mA (5&nbsp;V)nbsp;mA (5≈&nbsp;±0.5&nbsp;mA (5&nbsp;V)nbsp;V)</td><td>125&nbsp;/ 250&nbsp;ns (5&nbsp;V, 50&nbsp;pF)</td><td>Slow, weak output; much faster and stronger at 10–15&nbsp;V.</td></tr></tbody></table></div>
+ <p data-l="de"><b>Wann HCT oder ACT?</b> Wenn ein 5-V-Baustein von einem Ausgang mit kleinem H-Pegel angesteuert wird: Ein LS-Ausgang garantiert nur 2,5 V, ein 3,3-V-Mikrocontroller höchstens 3,3 V – ein HC-Eingang an 5 V braucht aber 3,15 V (bei 4,5 V Versorgung). HCT und ACT erkennen schon 2 V sicher als H und sind daher der übliche Pegelwandler von 3,3 V auf 5 V. In umgekehrter Richtung (5 V → 3,3 V) hilft LVC, dessen Eingänge 5,5 V vertragen.</p>
+ <p data-l="en"><b>When HCT or ACT?</b> When a 5 V device is driven by an output with a low high level: an LS output only guarantees 2.5 V, a 3.3 V microcontroller at most 3.3 V – but an HC input at 5 V needs 3.15 V (at a 4.5 V supply). HCT and ACT reliably detect 2 V as high and are therefore the usual level shifter from 3.3 V to 5 V. In the other direction (5 V → 3.3 V), LVC helps: its inputs tolerate 5.5 V.</p>
+ <p class="note" data-l="de">Unbenutzte CMOS-Eingänge (HC, HCT, AC, ACT, LVC, 4000) nie offen lassen, sondern an VCC oder GND legen – ein offener Eingang schwingt und erhöht die Stromaufnahme. Bei LS gilt ein offener Eingang als H, sicherer ist trotzdem ein fester Pegel.</p>
+ <p class="note" data-l="en">Never leave unused CMOS inputs (HC, HCT, AC, ACT, LVC, 4000) open; tie them to VCC or GND – a floating input oscillates and raises the supply current. On LS an open input counts as high, but a fixed level is still safer.</p>
  </div></div>
  <div class="sub"><h3 id="info-3" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">Digitale Simulation</h3><h3 id="info-3-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">Digital simulation</h3><div class="subb">
  <p data-l="de">Steht unter einem Schaltbild „Eingänge antippen“, läuft eine Simulation: Ein Tipp auf einen Eingang schaltet zwischen 0 und 1, Leitungen mit Pegel 1 werden farbig, hochohmige Ausgänge gestrichelt. Low-aktive Eingänge (Überstrich) starten auf 1. Takteingänge reagieren auf die Flanke – zweimal tippen ergibt einen Taktimpuls. „Takt“ in der Kopfleiste treibt alle Takteingänge gemeinsam (0,5 bis 10 Hz); Zähler brauchen dazu ihre Freigaben (z. B. ENP/ENT beim 74161). VCC (grün) antippen schaltet die Versorgung ab – alle Pegel werden grau –, erneut antippen wieder ein; beim Laden ist sie immer eingeschaltet. GND ist schwarz.</p>
@@ -582,7 +594,7 @@ const SERIES = [
   ide:"Die klassische CMOS-Reihe für 3 bis 15 V – sparsam, langsamer als 74HC und ideal für Batteriegeräte.",
   ien:"The classic CMOS family for 3 to 15 V – low power, slower than 74HC and ideal for battery devices."},
  {id:"analog", n:3, de:"Analog", en:"Analog",
-  ide:"Timer, Operationsverstärker, Komparatoren sowie Audioverstärker, Tondecoder und LED-Balkenanzeige.", ien:"Timers, operational amplifiers, comparators plus an audio amplifier, a tone decoder and an LED bar driver."},
+  ide:"Timer, Operationsverstärker, Komparatoren sowie Audioverstärker, Tondecoder, LED-Balkenanzeigen und ein Anzeige-ADC.", ien:"Timers, operational amplifiers, comparators plus audio amplifiers, a tone decoder, LED bar drivers and a display ADC."},
  {id:"iface", n:4, de:"Treiber und Schnittstellen", en:"Drivers and interfaces",
   ide:"Leistungstreiber, Anzeigetreiber, Optokoppler, Schnittstellenbausteine für RS-485, CAN und USB sowie Pegelwandler.", ien:"Power drivers, display drivers, optocouplers, interface chips for RS-485, CAN and USB, and level shifters."},
  {id:"mem", n:5, de:"Speicher und Busbausteine", en:"Memory and bus devices",
@@ -2846,6 +2858,28 @@ const CHIPS = [
  t:["NF-Leistungsverstärker","Audio power amplifier"],
  d:["Kleiner Audioverstärker für Lautsprecher bis etwa 1 W. Verstärkung 20, mit Kondensator zwischen den GAIN-Pins bis 200.","Small audio amplifier for speakers up to about 1 W. Gain 20, up to 200 with a capacitor between the GAIN pins."],
  u:["Mini-Lautsprecher, Radios, Gitarren-Kleinverstärker.","Small speakers, radios, practice guitar amps."]},
+{id:"TDA2030A",s:"analog",c:"misc",pk:"Pentawatt",tab:"−Vs",b:{d:"2026-12-08",s:"block"},
+ v:{n:"STMicroelectronics TDA2030A (Doc ID 1459 Rev 2)",q:"https://www.st.com/resource/en/datasheet/tda2030a.pdf",d:"2026-12-08"},
+ p:"IN+|IN−|−Vs|OUTPUT|+Vs",
+ e:[["LEISTUNGS-OPV§POWER OP-AMP",["IN+","IN−"],["OUTPUT"],["18 W an 4 Ω§18 W into 4 Ω"]]],
+ f:{1:"Nichtinvertierender Eingang§Non-inverting input",2:"Invertierender Eingang (Gegenkopplung)§Inverting input (feedback)",3:"Negative Versorgung bzw. Masse bei Einfachversorgung (auch Kühlfahne)§Negative supply, or ground with a single supply (also the tab)",
+    4:"Leistungsausgang, Spitzenstrom 3,5 A (intern begrenzt)§Power output, 3.5 A peak (internally limited)",5:"Positive Versorgung§Positive supply"},
+ t:["NF-Leistungsverstärker 18 W","18 W audio power amplifier"],
+ d:["Audio-Endstufe im fünfbeinigen Pentawatt-Gehäuse, aufgebaut wie ein Operationsverstärker mit kräftigem Ausgang: 18 W an 4 Ω bei ±16 V (0,5 % Klirr), Versorgung ±6 bis ±22 V oder einfach bis 44 V. Kurzschluss- und Übertemperaturschutz; die Verstärkung legt die äußere Gegenkopplung fest (im Datenblatt 26 dB). Die Kühlfahne liegt an −Vs. ST führt ihn als abgekündigt.",
+    "Audio power amplifier in the five-lead Pentawatt package, built like an op-amp with a strong output: 18 W into 4 Ω at ±16 V (0.5 % distortion), supply ±6 to ±22 V or single up to 44 V. Short-circuit and thermal protection; the gain is set by the external feedback (26 dB in the datasheet). The tab is connected to −Vs. ST lists it as obsolete."],
+ u:["Verstärkerbausätze, Aktivboxen, Subwoofer-Endstufen.","Amplifier kits, active speakers, subwoofer amplifiers."]},
+{id:"PAM8403",s:"analog",c:"misc",pk:"SOP-16",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Diodes Incorporated PAM8403 (DS36439 Rev. 2-3)",q:"https://www.diodes.com/assets/Datasheets/PAM8403.pdf",d:"2026-12-08"},
+ p:"+OUT_L|PGND|−OUT_L|PVDD|~MUTE|VDD|INL|VREF|NC|INR|GND|~SHDN|PVDD|−OUT_R|PGND|+OUT_R",
+ e:[["KLASSE D LINKS§CLASS D LEFT",["INL"],["+OUT_L","−OUT_L"]],["KLASSE D RECHTS§CLASS D RIGHT",["INR"],["+OUT_R","−OUT_R"]],["STEUERUNG§CONTROL",["~MUTE","~SHDN"],["VREF"]]],
+ f:{1:"Ausgang links, Plus (Lautsprecher in Brücke)§Left output, plus (speaker bridged)",2:"Leistungsmasse§Power ground",3:"Ausgang links, Minus§Left output, minus",4:"Leistungsversorgung 2,5–5,5 V§Power supply 2.5–5.5 V",
+    5:"Stummschaltung (low-aktiv)§Mute (active low)",6:"Analogversorgung§Analog supply",7:"Eingang links (über Koppelkondensator)§Left input (through a coupling capacitor)",8:"Interne Referenz, Kondensator nach Masse§Internal reference, capacitor to ground",
+    9:"Nicht belegt§Not connected",10:"Eingang rechts§Right input",11:"Analogmasse§Analog ground",12:"Abschalten (low-aktiv), Stromaufnahme unter 1 µA§Shutdown (active low), supply current below 1 µA",
+    13:"Leistungsversorgung§Power supply",14:"Ausgang rechts, Minus§Right output, minus",15:"Leistungsmasse§Power ground",16:"Ausgang rechts, Plus§Right output, plus"},
+ t:["Stereo-Klasse-D-Verstärker 2 × 3 W","2 × 3 W class-D stereo amplifier"],
+ d:["Zwei Klasse-D-Endstufen ohne Ausgangsfilter: Die Lautsprecher hängen direkt in Brückenschaltung an den Ausgängen. 3,2 W an 4 Ω bei 5 V (10 % Klirr), Verstärkung fest 24 dB, Wirkungsgrad bis 90 %, Schaltfrequenz 260 kHz. Versorgung 2,5–5,5 V, also direkt aus USB oder einem Li-Ionen-Akku. Diodes empfiehlt für neue Entwicklungen den PAM8406.",
+    "Two class-D power stages without an output filter: the speakers connect directly in bridge mode to the outputs. 3.2 W into 4 Ω at 5 V (10 % distortion), fixed gain 24 dB, efficiency up to 90 %, switching frequency 260 kHz. Supply 2.5–5.5 V, so straight from USB or a Li-ion cell. Diodes recommends the PAM8406 for new designs."],
+ u:["Die winzigen Verstärkermodule für kleine Lautsprecher, Bluetooth-Boxen, Spielzeug.","The tiny amplifier boards for small speakers, Bluetooth speakers, toys."]},
 {id:"LM331",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments LM231, LM331 (SNOSBI2C)",q:"https://www.ti.com/lit/gpn/lm331",d:"2026-12-03"},s:"analog",c:"misc",
  p:"IOUT|IREF|FOUT|GND|RC|THRESH|COMPIN|VS",
  e:[["EINGANGSKOMPARATOR§INPUT COMPARATOR",["COMPIN","THRESH"],["S"]],["TIMER-KOMPARATOR§TIMER COMPARATOR",["RC"],["R"],["⅔ VS"]],["RS-FF",["S","R"],["Q"]],
@@ -2908,6 +2942,17 @@ const CHIPS = [
  t:["2 rauscharme Operationsverstärker","Dual low-noise op-amp"],
  d:["Ein Audio-Klassiker mit sehr geringem Rauschen, verbaut in unzähligen Mischpulten.","An audio classic with very low noise, found in countless mixing desks."],
  u:["Mikrofonvorverstärker, Audio-Filter.","Microphone preamps, audio filters."]},
+{id:"NE5534",s:"analog",c:"opamp",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Texas Instruments NE5534 (SLOS070D)",q:"https://www.ti.com/lit/gpn/ne5534",d:"2026-12-08"},
+ an:{"VCC+":[3,20,15],"VCC−":[-20,-3,-15],"IN+":["VCC−+2","VCC+-2",0.5],"IN−":["VCC−+2","VCC+-2",0]},ao:{OUT:["VCC−","VCC+"]},
+ p:"BALANCE|IN−|IN+|VCC−|COMP|OUT|VCC+|COMP/BAL",g:[["opamp",[2,3],6]],
+ f:{1:"Offsetabgleich (Poti zwischen BALANCE und COMP/BAL)§Offset null (pot between BALANCE and COMP/BAL)",2:"Invertierender Eingang§Inverting input",3:"Nichtinvertierender Eingang§Non-inverting input",
+    4:"Negative Versorgung§Negative supply",5:"Frequenzkompensation: Kondensator zwischen COMP und COMP/BAL (22 pF bei Verstärkung 1)§Frequency compensation: capacitor between COMP and COMP/BAL (22 pF at unity gain)",
+    6:"Ausgang§Output",7:"Positive Versorgung§Positive supply",8:"Kompensation und Offsetabgleich§Compensation and offset null"},
+ t:["Rauscharmer Operationsverstärker","Low-noise op-amp"],
+ d:["Die Einzelversion des NE5532: Rauschen 4 nV/√Hz (NE5534A 3,5 nV/√Hz), Transitfrequenz 10 MHz, Anstiegsrate 13 V/µs und 38 mA Ausgangsstrom – treibt auch 600-Ω-Leitungen. Intern kompensiert ab Verstärkung 3; für kleinere Verstärkung kommt ein Kondensator zwischen COMP und COMP/BAL. Versorgung ±3 bis ±20 V.",
+    "The single version of the NE5532: noise 4 nV/√Hz (NE5534A 3.5 nV/√Hz), unity-gain bandwidth 10 MHz, slew rate 13 V/µs and 38 mA output current – it also drives 600 Ω lines. Internally compensated for gains of 3 and above; for lower gain a capacitor goes between COMP and COMP/BAL. Supply ±3 to ±20 V."],
+ u:["Mikrofon- und Phono-Vorverstärker, Studiotechnik, Messverstärker.","Microphone and phono preamps, studio equipment, measurement amplifiers."]},
 {id:"TL072",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments TL072 (SLOS080W)",q:"https://www.ti.com/lit/gpn/tl072",d:"2026-12-03"},s:"analog",c:"opamp",an:{"V+":[2.25,20,15],"V−":[-20,-2.25,-15],"1IN+":["V−+4","V+",1],"1IN−":["V−+4","V+",0],"2IN+":["V−+4","V+",1],"2IN−":["V−+4","V+",0]},ao:{"1OUT":["V−","V+"],"2OUT":["V−","V+"]},p:DOP,g:DOPG("opamp"),
  t:["2 JFET-Operationsverstärker","Dual JFET op-amp"],
  d:["Operationsverstärker mit JFET-Eingängen: sehr hochohmig und mit hoher Anstiegsrate.","Op-amp with JFET inputs: very high input impedance and high slew rate."],
@@ -2929,6 +2974,36 @@ const CHIPS = [
  t:["LED-Balkenanzeige-Treiber","LED bar/dot display driver"],
  d:["Zehn Komparatoren an einem Spannungsteiler steuern zehn LEDs direkt an – wahlweise als Balken oder als wandernder Punkt.","Ten comparators on a voltage divider drive ten LEDs directly – as a bar or as a moving dot."],
  u:["Aussteuerungsanzeigen, Batterie- und Füllstandsanzeigen.","VU meters, battery and level indicators."]},
+{id:"LM3915",s:"analog",c:"misc",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Texas Instruments LM3915 (SNVS740C)",q:"https://pdf.direnc.net/upload/lm3915-datasheet.pdf",d:"2026-12-08"},
+ an:{"V+":[3,20,5],SIG:[0,"V+-1.5",0.6],RLO:[0,"V+-1.5",0],RHI:[0,"V+-1.5",1.25]},ao:{"REF OUT":[0,"V+"]},
+ p:"LED1|V−|V+|RLO|SIG|RHI|REF OUT|REF ADJ|MODE|LED10|LED9|LED8|LED7|LED6|LED5|LED4|LED3|LED2",
+ e:[["REFERENZ§REFERENCE",["REF ADJ"],["REF OUT"]],["TEILER 3 dB/STUFE§3 dB/STEP DIVIDER",["RLO","RHI"],["U"]],["10 KOMPARATOREN§10 COMPARATORS",["SIG","U","MODE"],["LED1–LED10"]]],
+ f:{1:"LED 1 (−27 dB), geregelte Stromsenke§LED 1 (−27 dB), regulated current sink",2:"Masse§Ground",3:"Versorgung 3–25 V§Supply 3–25 V",4:"Unteres Ende des Spannungsteilers§Low end of the divider",
+    5:"Signaleingang, verträgt ±35 V§Signal input, withstands ±35 V",6:"Oberes Ende des Teilers (0 dB)§High end of the divider (0 dB)",7:"Referenz 1,25 V über REF ADJ; der Laststrom legt den LED-Strom fest (≈ 10-fach)§Reference 1.25 V above REF ADJ; its load current sets the LED current (≈ 10×)",
+    8:"Fußpunkt der Referenz§Reference adjust (low side)",9:"Betriebsart: an V+ = Balken, offen = Punkt§Mode: to V+ = bar, open = dot",10:"LED 10 (0 dB)§LED 10 (0 dB)",
+    ...Object.fromEntries(R(2,9,k=>[20-k,`LED ${k} (${(k-10)*3} dB)§LED ${k} (${(k-10)*3} dB)`]))},
+ t:["LED-Balkenanzeige-Treiber, logarithmisch","Logarithmic LED bar/dot display driver"],
+ d:["Wie der LM3914, aber mit logarithmisch gestuftem Teiler: zehn Komparatoren schalten im Abstand von 3 dB, die Anzeige überstreicht also 30 dB (kaskadiert 60 oder 90 dB). Die LED-Ausgänge sind geregelte Stromsenken (1–30 mA, ohne Vorwiderstände), Balken- oder Punktbetrieb über MODE. Versorgung 3–25 V.",
+    "Like the LM3914, but with a logarithmically stepped divider: ten comparators switch 3 dB apart, so the display covers 30 dB (cascaded 60 or 90 dB). The LED outputs are regulated current sinks (1–30 mA, no series resistors), bar or dot mode via MODE. Supply 3–25 V."],
+ u:["Aussteuerungs- und Pegelanzeigen für Audio, Signalstärkeanzeigen.","Audio level and VU meters, signal strength indicators."]},
+{id:"ICL7107",s:"analog",c:"misc",pk:"DIP-40",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Renesas ICL7106/ICL7107 (FN3082 Rev 10.00)",q:"https://www.renesas.com/us/en/document/dst/icl7106-icl7107-icl7107s-datasheet",d:"2026-12-08"},
+ p:"V+|D1|C1|B1|A1|F1|G1|E1|D2|C2|B2|A2|F2|E2|D3|B3|F3|E3|AB4|POL|GND|G3|A3|C3|G2|V−|INT|BUFF|A-Z|IN LO|IN HI|COMMON|CREF−|CREF+|REF LO|REF HI|TEST|OSC 3|OSC 2|OSC 1",
+ e:[["DOPPEL-RAMPEN-ADC§DUAL-SLOPE ADC",["IN HI","IN LO","REF HI","REF LO","CREF+","CREF−","COMMON"],["BUFF","A-Z","INT"]],["OSZILLATOR§OSCILLATOR",["OSC 1"],["OSC 2","OSC 3"]],
+    ["ZÄHLER, DEKODER§COUNTERS, DECODERS",["TEST"],["POL","AB4"],["3½ Stellen, ±1999§3½ digits, ±1999"]]],
+ f:{1:"Versorgung +5 V§+5 V supply",19:"Tausenderstelle „1“ (Segmente b und c), 16 mA§Thousands digit “1” (segments b and c), 16 mA",20:"Minuszeichen, an bei negativer Eingangsspannung§Minus sign, on for a negative input",
+    21:"Digitalmasse (beim ICL7106: LCD-Rückelektrode BP)§Digital ground (on the ICL7106: LCD backplane BP)",26:"Versorgung −5 V§−5 V supply",27:"Integrationskondensator§Integrator capacitor",
+    28:"Integrationswiderstand (Pufferausgang)§Integration resistor (buffer output)",29:"Auto-Zero-Kondensator§Auto-zero capacitor",30:"Messeingang −§Input low (−)",31:"Messeingang +§Input high (+)",
+    32:"Analoge Bezugsmasse, etwa 2,8 V unter V+§Analog common, about 2.8 V below V+",33:"Referenzkondensator −§Reference capacitor −",34:"Referenzkondensator +§Reference capacitor +",
+    35:"Referenzeingang −§Reference input low",36:"Referenzeingang +: 100 mV für 200 mV Endwert, 1 V für 2 V§Reference input high: 100 mV for 200 mV full scale, 1 V for 2 V",
+    37:"Lampentest: an V+ zeigt die Anzeige −1888§Lamp test: to V+ the display shows −1888",38:"Oszillator, Kondensator§Oscillator, capacitor",39:"Oszillator, Widerstand§Oscillator, resistor",40:"Oszillator, Takteingang (f = 0,45/RC)§Oscillator, clock input (f = 0.45/RC)",
+    ...Object.fromEntries("D1 C1 B1 A1 F1 G1 E1 D2 C2 B2 A2 F2 E2 D3 B3 F3 E3".split(" ").map((n,i)=>[i+2,`Segment ${n[0].toLowerCase()}, ${["Einer","Zehner","Hunderter"][n[1]-1]} (Stromsenke 8 mA)§Segment ${n[0].toLowerCase()}, ${["ones","tens","hundreds"][n[1]-1]} (8 mA sink)`])),
+    22:"Segment g, Hunderter (Stromsenke 8 mA)§Segment g, hundreds (8 mA sink)",23:"Segment a, Hunderter§Segment a, hundreds",24:"Segment c, Hunderter§Segment c, hundreds",25:"Segment g, Zehner§Segment g, tens"},
+ t:["3½-stelliger ADC mit LED-Treiber","3½-digit ADC with LED driver"],
+ d:["Das Herz vieler Digitalvoltmeter: ein Doppel-Rampen-ADC mit automatischem Nullabgleich, Zählern und Dekodern, der eine 3½-stellige LED-Anzeige mit gemeinsamer Anode direkt treibt. Anzeige = 1000 · VIN/VREF, Endwert 200 mV oder 2 V, Eingangsstrom 1 pA. Versorgung ±5 V; bei 48 kHz Takt drei Messungen pro Sekunde. Der ICL7106 ist dieselbe Schaltung für LCDs und läuft an einer 9-V-Batterie.",
+    "The heart of many digital voltmeters: a dual-slope ADC with auto-zero, counters and decoders that drives a 3½-digit common-anode LED display directly. Reading = 1000 · VIN/VREF, full scale 200 mV or 2 V, input current 1 pA. Supply ±5 V; at a 48 kHz clock three readings per second. The ICL7106 is the same circuit for LCDs and runs from a 9 V battery."],
+ u:["Digitalvoltmeter, Panelmeter, Thermometer und Netzteilanzeigen.","Digital voltmeters, panel meters, thermometers and power supply displays."]},
 {id:"TL071",b:{d:"2026-12-03",s:"block"},v:{n:"STMicroelectronics TL071 (Doc 2296 Rev 3)",q:"https://www.st.com/resource/en/datasheet/tl071.pdf",d:"2026-12-03"},s:"analog",c:"opamp",an:{"V+":[3,18,15],"V−":[-18,-3,-15],"IN+":["V−+3","V+",1],"IN−":["V−+3","V+",0]},ao:{OUT:["V−","V+"]},p:"OFFSET N1|IN−|IN+|V−|OFFSET N2|OUT|V+|NC",g:[["opamp",[2,3],6]],
  f:{1:"Offset-Abgleich: 100-kΩ-Poti zwischen Pin 1 und 5, Schleifer an V−§Offset null: 100 kΩ pot between pins 1 and 5, wiper to V−",5:"Offset-Abgleich (siehe Pin 1)§Offset null (see pin 1)"},
  t:["JFET-Operationsverstärker","JFET-input op-amp"],
@@ -3087,6 +3162,27 @@ const CHIPS = [
  d:["Zwei H-Brücken aus N-Kanal-MOSFETs (oben + unten 360 mΩ) für eine Versorgung von 2,7–10,8 V: je Brücke 1,5 A effektiv und 2 A Spitze im HTSSOP (PWP), 0,5 A im TSSOP ohne Kühlfläche; Ausgänge parallel schaltbar. Je zwei Eingänge steuern Vorwärts, Rückwärts, Bremse (beide H) und Freilauf (beide L, hochohmig). Strombegrenzung über einen Messwiderstand an xISEN. Überstrom, Übertemperatur und Unterspannung schalten ab und melden über ~FAULT; ~SLEEP = L ist der Stromsparmodus.",
     "Two H bridges of N-channel MOSFETs (upper + lower 360 mΩ) for a 2.7–10.8 V supply: 1.5 A RMS and 2 A peak per bridge in HTSSOP (PWP), 0.5 A in the TSSOP without thermal pad; outputs can be paralleled. Two inputs per bridge select forward, reverse, brake (both H) and coast (both L, high impedance). Current limiting with a sense resistor at xISEN. Overcurrent, overtemperature and undervoltage shut down and are reported on ~FAULT; ~SLEEP = L is the low-power mode."],
  u:["Batteriebetriebene Motoren, Spielzeug, kleine Schrittmotoren (eine bipolare Wicklung je Brücke), Drucker.","Battery-powered motors, toys, small stepper motors (one bipolar winding per bridge), printers."]},
+{id:"A4988",s:"iface",c:"drv",pk:"QFN-28",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Allegro MicroSystems A4988 (A4988-DS Rev. 8)",q:"https://www.allegromicro.com/-/media/files/datasheets/a4988-datasheet.pdf",d:"2026-12-08"},
+ p:"OUT2B|~ENABLE|GND|CP1|CP2|VCP|NC|VREG|MS1|MS2|MS3|~RESET|ROSC|~SLEEP|VDD|STEP|REF|GND|DIR|NC|OUT1B|VBB1|SENSE1|OUT1A|NC|OUT2A|SENSE2|VBB2",
+ e:[["TRANSLATOR",[">STEP","DIR","MS1","MS2","MS3","~RESET"],["T"]],["STEUERLOGIK§CONTROL LOGIC",["T","~ENABLE","~SLEEP","REF","ROSC"],["G"]],
+    ["BRÜCKE 1§BRIDGE 1",["G","SENSE1"],["OUT1A","OUT1B"]],["BRÜCKE 2§BRIDGE 2",["G","SENSE2"],["OUT2A","OUT2B"]]],
+ f:{1:"Ausgang B der Vollbrücke 2§Full bridge 2 output B",2:"Freigabe (low-aktiv): high schaltet die Ausgänge ab, STEP/DIR werden weiter gezählt§Enable (active low): high turns the outputs off, STEP/DIR are still processed",
+    3:"Masse§Ground",4:"Ladepumpe: 0,1 µF nach CP2§Charge pump: 0.1 µF to CP2",5:"Ladepumpe: Kondensator von CP1§Charge pump: capacitor from CP1",6:"Ladepumpe: 0,1 µF nach VBB§Charge pump: 0.1 µF to VBB",
+    7:"Nicht belegt§Not connected",8:"Interner Regler: 0,22 µF nach Masse§Internal regulator: 0.22 µF to ground",
+    9:"Schrittauflösung MS1 (Pull-down 100 kΩ)§Microstep select MS1 (100 kΩ pull-down)",10:"Schrittauflösung MS2 (Pull-down 50 kΩ)§Microstep select MS2 (50 kΩ pull-down)",11:"Schrittauflösung MS3 (Pull-down 100 kΩ)§Microstep select MS3 (100 kΩ pull-down)",
+    12:"Reset (low-aktiv): Translator auf Grundstellung, Ausgänge aus§Reset (active low): translator to home, outputs off",
+    13:"Ausschaltzeit: an VDD oder GND 30 µs, sonst tOFF ≈ ROSC/825 (µs)§Off time: tied to VDD or GND 30 µs, otherwise tOFF ≈ ROSC/825 (µs)",
+    14:"Schlafmodus (low-aktiv): Ausgänge, Regler und Ladepumpe aus§Sleep (active low): outputs, regulator and charge pump off",15:"Logikversorgung 3–5,5 V§Logic supply 3–5.5 V",
+    16:"Schritt: jede steigende Flanke = ein Mikroschritt§Step: each rising edge = one microstep",17:"Referenz für den Spulenstrom (0–4 V): I = VREF/(8·RS)§Current reference (0–4 V): I = VREF/(8·RS)",
+    18:"Masse§Ground",19:"Drehrichtung, gilt ab der nächsten STEP-Flanke§Direction, applies from the next STEP edge",20:"Nicht belegt§Not connected",
+    21:"Ausgang B der Vollbrücke 1§Full bridge 1 output B",22:"Motorversorgung 8–35 V§Motor supply 8–35 V",23:"Messwiderstand RS der Brücke 1 nach Masse§Sense resistor RS of bridge 1 to ground",
+    24:"Ausgang A der Vollbrücke 1§Full bridge 1 output A",25:"Nicht belegt§Not connected",26:"Ausgang A der Vollbrücke 2§Full bridge 2 output A",
+    27:"Messwiderstand RS der Brücke 2 nach Masse§Sense resistor RS of bridge 2 to ground",28:"Motorversorgung 8–35 V§Motor supply 8–35 V"},
+ t:["Schrittmotortreiber mit Mikroschritt (bis 1/16)","Microstepping stepper motor driver (up to 1/16)"],
+ d:["Zwei DMOS-Vollbrücken für einen bipolaren Schrittmotor mit eingebautem Translator: Jede steigende Flanke an STEP dreht um einen (Mikro-)Schritt in Richtung DIR. MS1–MS3 wählen Voll-, Halb-, Viertel-, Achtel- oder Sechzehntelschritt (LLL, HLL, LHL, HHL, HHH). Motorversorgung 8–35 V, bis ±2 A; der Spulenstrom wird über REF und den Messwiderstand begrenzt (I = VREF/(8·RS)). Schutz gegen Übertemperatur, Unterspannung und Kurzschluss.",
+    "Two DMOS full bridges for one bipolar stepper motor with a built-in translator: each rising edge at STEP moves one (micro)step in direction DIR. MS1–MS3 select full, half, quarter, eighth or sixteenth step (LLL, HLL, LHL, HHL, HHH). Motor supply 8–35 V, up to ±2 A; the coil current is limited via REF and the sense resistor (I = VREF/(8·RS)). Protected against overtemperature, undervoltage and short circuits."],
+ u:["Die kleinen Treibermodule in 3D-Druckern, CNC-Fräsen und Plottern (RAMPS, CNC-Shield).","The small driver modules in 3D printers, CNC mills and plotters (RAMPS, CNC shield)."]},
 {id:"TPIC6B595",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments TPIC6B595 (SLIS032D)",q:"https://www.ti.com/lit/gpn/tpic6b595",d:"2026-12-03"},s:"iface",c:"drv",
  p:"NC|VCC|SER IN|DRAIN0|DRAIN1|DRAIN2|DRAIN3|~SRCLR|~G|GND|GND|RCK|SRCK|DRAIN4|DRAIN5|DRAIN6|DRAIN7|SER OUT|GND|NC",
  e:[["SRG 8",["SER IN",">SRCK","~SRCLR"],["SER OUT","8 BIT"]],["REG 8",["8 BIT",">RCK"],["8 BIT"]],["OPEN DRAIN",["8 BIT","~G"],["DRAIN0","DRAIN1","DRAIN2","DRAIN3","DRAIN4","DRAIN5","DRAIN6","DRAIN7"]]],
@@ -3100,6 +3196,19 @@ const CHIPS = [
  d:["Wie ein 74595, aber mit acht DMOS-Leistungstransistoren statt Logikausgängen: je 150 mA Dauerstrom (500 mA Strombegrenzung), 50 V Klemmspannung für induktive Lasten, RDS(on) typ. 5 Ω. Ein Bit = 1 schaltet den Ausgang gegen Masse durch. SRCK schiebt, RCK übernimmt ins Ausgangsregister, ~G = H schaltet alle Ausgänge ab. Über SER OUT kaskadierbar. Pinbelegung anders als beim 74595.",
     "Like a 74595, but with eight DMOS power transistors instead of logic outputs: 150 mA continuous each (500 mA current limit), 50 V clamp for inductive loads, RDS(on) typ. 5 Ω. A bit = 1 turns the output on to ground. SRCK shifts, RCK loads the output register, ~G = H turns all outputs off. Cascadable through SER OUT. Pinout differs from the 74595."],
  u:["Relais, LED-Ketten und Lampen an höherer Spannung, große 7-Segment-Anzeigen, Magnetventile.","Relays, LED strings and lamps on higher voltages, large 7-segment displays, solenoids."]},
+{id:"IR2110",s:"iface",c:"drv",pk:"DIP-14",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Infineon IR2110(S)PbF/IR2113(S)PbF (PD60147 rev. V)",q:"https://www.infineon.com/assets/row/public/documents/24/49/infineon-ir2110-datasheet-en.pdf",d:"2026-12-08"},
+ p:"LO|COM|VCC|NC|VS|VB|HO|NC|VDD|HIN|SD|LIN|VSS|NC",
+ e:[["HIGH-SIDE-TREIBER§HIGH-SIDE DRIVER",["HIN","SD"],["HO"],["Pegelversatz bis 500 V§Level shift up to 500 V"]],["LOW-SIDE-TREIBER§LOW-SIDE DRIVER",["LIN","SD"],["LO"]]],
+ f:{1:"Gate-Ausgang Low-Side, 2 A§Low-side gate output, 2 A",2:"Bezug der Low-Side (Source des unteren MOSFET)§Low-side return (source of the lower MOSFET)",3:"Versorgung der Low-Side 10–20 V§Low-side supply 10–20 V",
+    4:"Nicht belegt§Not connected",5:"Bezug der schwimmenden High-Side-Versorgung (Brückenmitte)§Return of the floating high-side supply (bridge midpoint)",
+    6:"Schwimmende High-Side-Versorgung VS + 10…20 V (Bootstrap-Kondensator)§Floating high-side supply VS + 10…20 V (bootstrap capacitor)",7:"Gate-Ausgang High-Side, 2 A§High-side gate output, 2 A",8:"Nicht belegt§Not connected",
+    9:"Logikversorgung 3,3–20 V über VSS§Logic supply 3.3–20 V above VSS",10:"Logikeingang für HO, gleichphasig (Schmitt-Trigger, Pull-down)§Logic input for HO, in phase (Schmitt trigger, pull-down)",
+    11:"Abschalten, high-aktiv: beide Ausgänge low§Shutdown, active high: both outputs low",12:"Logikeingang für LO, gleichphasig§Logic input for LO, in phase",13:"Logikmasse (±5 V gegen COM)§Logic ground (±5 V relative to COM)",14:"Nicht belegt§Not connected"},
+ t:["High- und Low-Side-Gate-Treiber, 500 V","High- and low-side gate driver, 500 V"],
+ d:["Treibt die beiden MOSFETs oder IGBTs einer Halbbrücke mit je 2 A: HO folgt HIN, LO folgt LIN, SD = 1 schaltet beide ab. Die High-Side wird über einen Bootstrap-Kondensator zwischen VB und VS versorgt und darf bis 500 V über COM liegen. Logikeingänge ab 3,3 V, Laufzeit 120/94 ns; Unterspannungsabschaltung bei etwa 8,5 V. Totzeit muss die Ansteuerung selbst einhalten.",
+    "Drives both MOSFETs or IGBTs of a half bridge with 2 A each: HO follows HIN, LO follows LIN, SD = 1 turns both off. The high side is supplied by a bootstrap capacitor between VB and VS and may sit up to 500 V above COM. Logic inputs from 3.3 V, delay 120/94 ns; undervoltage lockout at about 8.5 V. The controller must provide the dead time itself."],
+ u:["H-Brücken für Motoren, Wechselrichter, Klasse-D-Endstufen, Induktionsheizer.","H-bridges for motors, inverters, class-D power stages, induction heaters."]},
 {id:"RGB-LED",s:"mod",c:"led",pk:"5 mm",sym:"rgb",
  an:{U:[3,5.5,5,"V",0,"U (über Vorwiderstände)§U (via series resistors)"],R:[0,100,100,"%",0,"Rot: PWM-Tastgrad§Red: PWM duty"],G:[0,100,40,"%",0,"Grün: PWM-Tastgrad§Green: PWM duty"],B:[0,100,0,"%",0,"Blau: PWM-Tastgrad§Blue: PWM duty"]},
  ao:{IR:[0,25,"mA",0,"Strom Rot (Mittelwert)§Red current (mean)"],IG:[0,25,"mA",0,"Strom Grün (Mittelwert)§Green current (mean)"],IB:[0,25,"mA",0,"Strom Blau (Mittelwert)§Blue current (mean)"]},
@@ -3705,6 +3814,33 @@ const CHIPS = [
  t:["LED-Anzeigetreiber für 8 Stellen","8-digit LED display driver"],
  d:["Steuert acht 7-Segment-Ziffern oder eine 8×8-LED-Matrix im Multiplexbetrieb – über drei Leitungen und mit nur einem Widerstand für den Strom.","Drives eight 7-segment digits or an 8×8 LED matrix in multiplex mode – over three wires and with a single current-setting resistor."],
  u:["LED-Matrizen und 7-Segment-Module am Arduino.","LED matrices and 7-segment modules for Arduino."]},
+{id:"TM1637",s:"iface",c:"drv",pk:"DIP-20",
+ v:{n:"Titan Micro Electronics TM1637 (V2.4)",q:"https://akizukidenshi.com/goodsaffix/TM1637_V2.4_EN.PDF",d:"2026-12-08"},
+ p:"GND|SEG1/KS1|SEG2/KS2|SEG3/KS3|SEG4/KS4|SEG5/KS5|SEG6/KS6|SEG7/KS7|SEG8/KS8|GRID6|GRID5|GRID4|GRID3|GRID2|GRID1|VDD|DIO|CLK|K1|K2",
+ e:[["SCHNITTSTELLE§INTERFACE",[">CLK","DIO"],["D"]],["TASTENABFRAGE§KEY SCAN",["K1","K2"],[]],
+    ["ANZEIGE-RAM 6 × 8§DISPLAY RAM 6 × 8",["D"],["SEG1/KS1","SEG2/KS2","SEG3/KS3","SEG4/KS4","SEG5/KS5","SEG6/KS6","SEG7/KS7","SEG8/KS8","GRID1–GRID6"]]],
+ f:{1:"Masse§Ground",2:"Segment 1 (N-Kanal, Open Drain), zugleich Tastenabfrage KS1§Segment 1 (N-channel open drain), also key scan KS1",3:"Segment 2, Tastenabfrage KS2§Segment 2, key scan KS2",
+    4:"Segment 3, Tastenabfrage KS3§Segment 3, key scan KS3",5:"Segment 4, Tastenabfrage KS4§Segment 4, key scan KS4",6:"Segment 5, Tastenabfrage KS5§Segment 5, key scan KS5",
+    7:"Segment 6, Tastenabfrage KS6§Segment 6, key scan KS6",8:"Segment 7, Tastenabfrage KS7§Segment 7, key scan KS7",9:"Segment 8, Tastenabfrage KS8§Segment 8, key scan KS8",
+    10:"Stelle 6 (P-Kanal, Open Drain, gemeinsame Anode)§Digit 6 (P-channel open drain, common anode)",11:"Stelle 5§Digit 5",12:"Stelle 4§Digit 4",13:"Stelle 3§Digit 3",14:"Stelle 2§Digit 2",15:"Stelle 1§Digit 1",
+    16:"Versorgung 5 V§Supply 5 V",17:"Serielle Daten ein/aus (Bestätigung durch Low nach dem 8. Takt)§Serial data in/out (acknowledge pulled low after the 8th clock)",
+    18:"Takt, Datenübernahme bei steigender Flanke (bis 500 kHz)§Clock, data taken on the rising edge (up to 500 kHz)",19:"Tasteneingang 1 (Pull-down 10 kΩ)§Key input 1 (10 kΩ pull-down)",20:"Tasteneingang 2 (Pull-down 10 kΩ)§Key input 2 (10 kΩ pull-down)"},
+ t:["LED-Anzeigetreiber für 6 Stellen mit Tastenabfrage","6-digit LED display driver with key scan"],
+ d:["Treibt bis zu sechs 7-Segment-Stellen mit gemeinsamer Anode (8 Segmente × 6 Stellen) im Multiplexbetrieb und fragt bis zu 16 Tasten ab. Angesteuert über zwei Leitungen CLK und DIO mit Start/Stopp wie bei I²C, aber ohne Adresse und mit dem niederwertigsten Bit zuerst. Helligkeit in 8 Stufen; Segmente nehmen 30 mA, Stellen liefern 120 mA (typ.).",
+    "Drives up to six common-anode 7-segment digits (8 segments × 6 digits) in multiplex mode and scans up to 16 keys. Controlled over two wires CLK and DIO with start/stop as in I²C, but without an address and least significant bit first. Brightness in 8 steps; segments sink 30 mA, digits source 120 mA (typ.)."],
+ u:["Die 4-stelligen Uhren-Anzeigemodule mit Doppelpunkt am Arduino.","The 4-digit clock display modules with colon for Arduino."]},
+{id:"PCA9685",s:"iface",c:"drv",pk:"TSSOP-28",b:{d:"2026-12-08",s:"block"},
+ v:{n:"NXP PCA9685 (Rev. 4, 16.04.2015)",q:"https://www.nxp.com/docs/en/data-sheet/PCA9685.pdf",d:"2026-12-08"},
+ p:"A0|A1|A2|A3|A4|LED0|LED1|LED2|LED3|LED4|LED5|LED6|LED7|VSS|LED8|LED9|LED10|LED11|LED12|LED13|LED14|LED15|~OE|A5|EXTCLK|SCL|SDA|VDD",
+ e:[["I²C",["SCL","SDA","A0–A5"],["R"]],["OSZILLATOR 25 MHz§25 MHz OSCILLATOR",["EXTCLK"],["CLK"]],["16 × PWM 12 BIT§16 × 12-BIT PWM",["R","CLK","~OE"],["LED0–LED15"]]],
+ f:{1:"Adresseingang A0 (ohne Pull-up, fest anschließen)§Address input A0 (no pull-up, tie high or low)",2:"Adresseingang A1§Address input A1",3:"Adresseingang A2§Address input A2",4:"Adresseingang A3§Address input A3",5:"Adresseingang A4§Address input A4",
+    14:"Masse§Ground",23:"Ausgangsfreigabe (low-aktiv): high = Ausgänge nach OUTNE (Standard: low)§Output enable (active low): high = outputs per OUTNE (default: low)",24:"Adresseingang A5§Address input A5",
+    25:"Externer Takt bis 50 MHz; unbenutzt an Masse§External clock up to 50 MHz; tie to ground when unused",26:"I²C-Takt§I²C clock",27:"I²C-Daten§I²C data",28:"Versorgung 2,3–5,5 V§Supply 2.3–5.5 V",
+    ...Object.fromEntries(R(0,15,i=>[i<8?6+i:7+i,`PWM-Ausgang ${i} (12 Bit, 25 mA)§PWM output ${i} (12-bit, 25 mA)`]))},
+ t:["16-Kanal-PWM-Baustein, 12 Bit, I²C","16-channel 12-bit PWM controller, I²C"],
+ d:["Sechzehn PWM-Ausgänge mit je 12 Bit (4096 Stufen) und einer gemeinsamen Frequenz von etwa 24 bis 1526 Hz aus dem internen 25-MHz-Oszillator. Die Ausgänge ziehen 25 mA (Gegentakt: 10 mA liefern) und vertragen 5,5 V. Sechs Adresspins ergeben die Adressen 0x40–0x7F, I²C bis 1 MHz. Versorgung 2,3–5,5 V.",
+    "Sixteen PWM outputs with 12 bits each (4096 steps) and one shared frequency of about 24 to 1526 Hz from the internal 25 MHz oscillator. The outputs sink 25 mA (totem pole: source 10 mA) and tolerate 5.5 V. Six address pins give the addresses 0x40–0x7F, I²C up to 1 MHz. Supply 2.3–5.5 V."],
+ u:["16-Kanal-Servotreiber-Module für Roboterarme, LED-Dimmer.","16-channel servo driver modules for robot arms, LED dimmers."]},
 {id:"24C02",b:{d:"2026-12-03",s:"block"},v:{n:"onsemi CAT24C02 (CAT24C01/D Rev. 36)",q:"https://www.onsemi.com/pdf/datasheet/cat24c01-d.pdf",d:"2026-12-03"},s:"mem",c:"memory",p:"A0|A1|A2|GND|SDA|SCL|WP|VCC",
  e:[["I²C",["SCL","SDA","A0","A1","A2"],["ADR"]],["EEPROM 256 × 8",["ADR","WP"],[]]],
  t:["I²C-EEPROM, 256 Byte","I²C EEPROM, 256 bytes"],
@@ -3745,6 +3881,31 @@ const CHIPS = [
  t:["8-Kanal-ADC, 10 Bit, SPI","8-channel 10-bit ADC, SPI"],
  d:["Analog-Digital-Wandler mit acht Eingängen und SPI-Schnittstelle – der Klassiker, um dem Raspberry Pi analoge Eingänge zu geben.","Analogue-to-digital converter with eight inputs and an SPI interface – the classic way to give a Raspberry Pi analogue inputs."],
  u:["Potis, Sensoren und Spannungen messen.","Measuring pots, sensors and voltages."]},
+{id:"ADC0804",s:"cpu",c:"cpuper",pk:"DIP-20",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Texas Instruments ADC080x (SNOSBI1C)",q:"https://www.ti.com/lit/gpn/adc0804-n",d:"2026-12-08"},
+ p:"~CS|~RD|~WR|CLK IN|~INTR|VIN(+)|VIN(−)|A GND|VREF/2|D GND|DB7|DB6|DB5|DB4|DB3|DB2|DB1|DB0|CLK R|VCC",
+ e:[["TAKTGEBER§CLOCK",["CLK R"],["CLK IN"]],["SAR-ADC 8 BIT§8-BIT SAR ADC",["VIN(+)","VIN(−)","VREF/2","~CS","~WR"],["~INTR","SAR"]],["AUSGANGSLATCH§OUTPUT LATCH",["SAR","~RD"],["DB0–DB7"]]],
+ f:{1:"Chipauswahl (low-aktiv)§Chip select (active low)",2:"Lesen (low-aktiv): gibt die Tri-State-Ausgänge frei§Read (active low): enables the tri-state outputs",
+    3:"Schreiben (low-aktiv): die steigende Flanke startet die Wandlung§Write (active low): the rising edge starts the conversion",4:"Takteingang bzw. Schmitt-Trigger des RC-Taktgebers (100–1460 kHz)§Clock input or Schmitt trigger of the RC clock (100–1460 kHz)",
+    5:"Wandlung fertig (Interrupt, low-aktiv)§End of conversion (interrupt, active low)",6:"Analogeingang +§Analog input +",7:"Analogeingang − (Differenzeingang)§Analog input − (differential input)",8:"Analogmasse§Analog ground",
+    9:"Halbe Referenzspannung: offen = VCC/2, sonst kleinerer Messbereich§Half reference voltage: open = VCC/2, otherwise a smaller span",10:"Digitalmasse§Digital ground",
+    11:"Datenbit 7 (MSB), Tri-State§Data bit 7 (MSB), tri-state",18:"Datenbit 0 (LSB), Tri-State§Data bit 0 (LSB), tri-state",19:"Widerstand des internen Taktgebers (RC zu CLK IN)§Resistor of the internal clock (RC to CLK IN)",
+    20:"Versorgung 5 V, zugleich obere Referenz§5 V supply, also the upper reference"},
+ t:["8-Bit-ADC mit Prozessor-Schnittstelle","8-bit µP-compatible ADC"],
+ d:["Analog-Digital-Wandler mit sukzessiver Approximation, der wie ein Speicherbaustein am Datenbus hängt: ~CS und ~WR starten die Wandlung, nach etwa 100 µs (bei 640 kHz) meldet ~INTR das Ergebnis, ~CS und ~RD legen es auf DB0–DB7. Eingang 0–5 V bei 5 V Versorgung, Gesamtfehler ±1 LSB; Takt über RC am Chip oder von außen.",
+    "Successive-approximation analog-to-digital converter that sits on the data bus like a memory chip: ~CS and ~WR start a conversion, after about 100 µs (at 640 kHz) ~INTR signals the result, ~CS and ~RD put it on DB0–DB7. Input 0–5 V at a 5 V supply, total error ±1 LSB; clock via an on-chip RC or external."],
+ u:["Messwerterfassung an 8-Bit-Rechnern (Z80, 6502, 8051), Lehrbeispiel für ADCs.","Data acquisition on 8-bit computers (Z80, 6502, 8051), teaching example for ADCs."]},
+{id:"INA219",s:"mem",c:"per",pk:"SOIC-8",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Texas Instruments INA219 (SBOS448G)",q:"https://www.ti.com/lit/gpn/ina219",d:"2026-12-08"},
+ p:"A1|A0|SDA|SCL|VS|GND|IN−|IN+",
+ e:[["ADC 12 BIT + PGA§12-BIT ADC + PGA",["IN+","IN−"],["U"]],["REGISTER§REGISTERS",["U"],["R"],["U, I, P§U, I, P"]],["I²C",["R","SCL","A0","A1"],["SDA"]]],
+ f:{1:"Adresspin A1: an GND, VS, SDA oder SCL§Address pin A1: to GND, VS, SDA or SCL",2:"Adresspin A0: an GND, VS, SDA oder SCL§Address pin A0: to GND, VS, SDA or SCL",3:"I²C-Daten (Open Drain)§I²C data (open drain)",4:"I²C-Takt§I²C clock",
+    5:"Versorgung 3–5,5 V§Supply 3–5.5 V",6:"Masse§Ground",7:"Minusseite des Shunts; die Busspannung wird von hier gegen Masse gemessen (0–26 V)§Negative side of the shunt; bus voltage is measured from here to ground (0–26 V)",
+    8:"Plusseite des Shunts§Positive side of the shunt"},
+ t:["Strom- und Leistungsmesser, I²C","Current and power monitor, I²C"],
+ d:["Misst den Spannungsabfall an einem Shunt (±40 bis ±320 mV) und die Busspannung (0–26 V) mit einem 12-Bit-ADC und rechnet mit einem Kalibrierwert Strom und Leistung aus. 16 Adressen 0x40–0x4F über A0/A1, I²C bis 400 kHz (High-Speed 2,56 MHz), Versorgung 3–5,5 V. Im SOT-23-8 liegen die Pins in umgekehrter Reihenfolge.",
+    "Measures the drop across a shunt (±40 to ±320 mV) and the bus voltage (0–26 V) with a 12-bit ADC and calculates current and power using a calibration value. 16 addresses 0x40–0x4F via A0/A1, I²C up to 400 kHz (high speed 2.56 MHz), supply 3–5.5 V. In SOT-23-8 the pins are in reverse order."],
+ u:["Strommess-Module für Akkus, Solarpaneele und Netzteile am Arduino oder Raspberry Pi.","Current sensor modules for batteries, solar panels and power supplies on Arduino or Raspberry Pi."]},
 {id:"ADS1115",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments ADS1113/ADS1114/ADS1115 (SBAS444E)",q:"https://www.ti.com/lit/gpn/ads1115",d:"2026-12-03"},s:"mem",c:"per",pk:"VSSOP-10",p:"ADDR|ALERT/RDY|GND|AIN0|AIN1|AIN2|AIN3|VDD|SDA|SCL",
  e:[["MUX",["AIN0–AIN3"],["U"]],["PGA + ADC 16 BIT",["U"],["D"]],["I²C + KOMPARATOR§I²C + COMPARATOR",["D","SCL","SDA","ADDR"],["ALERT/RDY"]]],
  f:{1:"Wahl der I²C-Adresse (an GND, VDD, SDA oder SCL: 0x48–0x4B)§I²C address select (to GND, VDD, SDA or SCL: 0x48–0x4B)",2:"Komparatorausgang bzw. Wandlung fertig (Open Drain, Pull-up nötig)§Comparator output or conversion ready (open drain, needs pull-up)",4:"Analogeingang 0§Analogue input 0",5:"Analogeingang 1§Analogue input 1",6:"Analogeingang 2§Analogue input 2",7:"Analogeingang 3§Analogue input 3",8:"Versorgung 2,0–5,5 V§Supply 2.0–5.5 V"},
@@ -3855,6 +4016,43 @@ const CHIPS = [
  d:["Drei unabhängige 16-Bit-Zähler mit je Takt-, Gate-Eingang und Ausgang, bis 2 MHz (8253), zählen binär oder BCD in sechs programmierbaren Betriebsarten. A0/A1 wählen Zähler 0–2 oder das Steuerwortregister. Der 8254 bzw. 82C54 ist die pinkompatible, schnellere Weiterentwicklung mit Status-Rücklesen.",
     "Three independent 16-bit counters, each with clock and gate input and an output, up to 2 MHz (8253), counting in binary or BCD in six programmable modes. A0/A1 select counter 0–2 or the control word register. The 8254 and 82C54 are the pin-compatible, faster successors with status read-back."],
  u:["Taktteiler, Baudratengenerator, Monoflop, Echtzeittakt; im IBM PC Systemtakt und Lautsprecherton.","Clock divider, baud rate generator, one-shot, real-time clock; in the IBM PC the system timer and speaker tone."]},
+{id:"6821",s:"cpu",c:"cpuper",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Motorola MC6821 (DS9435-R3)",q:"https://git.applefritter.com/Apple-1-HW/RC6502-Apple-1-Replica/raw/branch/master/documentation/datasheets/MC6821.pdf",d:"2026-12-08"},
+ p:"VSS|PA0|PA1|PA2|PA3|PA4|PA5|PA6|PA7|PB0|PB1|PB2|PB3|PB4|PB5|PB6|PB7|CB1|CB2|VCC|R/~W|CS0|~CS2|CS1|E|D7|D6|D5|D4|D3|D2|D1|D0|~RESET|RS1|RS0|~IRQB|~IRQA|CA2|CA1",
+ e:MCU(["BUS-INTERFACE§BUS INTERFACE",["D0–D7","RS0","RS1","CS0","CS1","~CS2","R/~W","E","~RESET"],[]],["PORT A",["CA1","CA2"],["PA0–PA7","~IRQA"]],["PORT B",["CB1","CB2"],["PB0–PB7","~IRQB"]]),
+ f:{18:"Interrupt-Eingang CB1§Interrupt input CB1",19:"Steuerleitung CB2: Interrupt-Eingang oder Ausgang§Control line CB2: interrupt input or output",25:"Freigabetakt E (φ2), einziges Zeitsignal§Enable clock E (φ2), the only timing signal",
+    34:"Reset (low-aktiv): alle Register auf 0§Reset (active low): clears all registers",35:"Registerwahl RS1§Register select RS1",36:"Registerwahl RS0§Register select RS0",
+    37:"Interrupt B (low-aktiv, Open Drain)§Interrupt B (active low, open drain)",38:"Interrupt A (low-aktiv, Open Drain)§Interrupt A (active low, open drain)",
+    39:"Steuerleitung CA2: Interrupt-Eingang oder Ausgang§Control line CA2: interrupt input or output",40:"Interrupt-Eingang CA1§Interrupt input CA1"},
+ t:["Peripheriebaustein (PIA)","Peripheral interface adapter (PIA)"],
+ d:["Zwei 8-Bit-Ports mit je eigenem Richtungsregister und vier Steuer- und Interruptleitungen für 6800- und 6502-Systeme. Port A hat Pull-ups, Port B treibt 1 mA für eine Transistorbasis. Sechs Register über RS0/RS1 und ein Bit im Steuerregister. Takt 1, 1,5 oder 2 MHz (MC6821, MC68A21, MC68B21).",
+    "Two 8-bit ports, each with its own data direction register, and four control and interrupt lines for 6800 and 6502 systems. Port A has pull-ups, port B drives 1 mA for a transistor base. Six registers via RS0/RS1 and one bit in the control register. Clock 1, 1.5 or 2 MHz (MC6821, MC68A21, MC68B21)."],
+ u:["Tastatur und Anzeige im Apple I, Ein-/Ausgabe in 6800- und 6809-Rechnern.","Keyboard and display in the Apple I, I/O in 6800 and 6809 computers."]},
+{id:"6850",s:"cpu",c:"cpuper",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Motorola MC6850 (DS9493R4)",q:"https://ipv4.pccomponents.com/datasheets/MOTOR-MC6850P.pdf",d:"2026-12-08"},
+ p:"VSS|Rx Data|Rx CLK|Tx CLK|~RTS|Tx Data|~IRQ|CS0|~CS2|CS1|RS|VCC|R/~W|E|D7|D6|D5|D4|D3|D2|D1|D0|~DCD|~CTS",
+ e:MCU(["BUS-INTERFACE§BUS INTERFACE",["D0–D7","RS","CS0","CS1","~CS2","R/~W","E"],["~IRQ"]],["SENDER§TRANSMITTER",["Tx CLK","~CTS"],["Tx Data","~RTS"]],["EMPFÄNGER§RECEIVER",["Rx Data","Rx CLK","~DCD"],[]]),
+ f:{2:"Serieller Empfangseingang§Serial receive input",3:"Empfangstakt (Abtastung bei steigender Flanke)§Receive clock (sampled on the rising edge)",4:"Sendetakt (Ausgabe bei fallender Flanke)§Transmit clock (data out on the falling edge)",
+    5:"Sendeanforderung an das Modem (Ausgang)§Request to send to the modem (output)",6:"Serieller Sendeausgang§Serial transmit output",7:"Interrupt (low-aktiv, Open Drain)§Interrupt (active low, open drain)",
+    11:"Registerwahl: 1 = Daten, 0 = Steuer-/Statusregister§Register select: 1 = data, 0 = control/status",14:"Freigabetakt E (φ2)§Enable clock E (φ2)",
+    23:"Trägererkennung vom Modem (Eingang)§Data carrier detect from the modem (input)",24:"Sendefreigabe vom Modem (Eingang)§Clear to send from the modem (input)"},
+ t:["Serielle Schnittstelle (ACIA)","Asynchronous communications interface adapter (ACIA)"],
+ d:["Asynchrone serielle Schnittstelle für 6800- und 6502-Systeme: 7 oder 8 Datenbits, gerade oder ungerade Parität, 1 oder 2 Stoppbits, Taktteiler 1, 16 oder 64, doppelt gepuffert. Vier Register (Status, Empfang, Steuerung, Senden) über RS und R/~W. 5 V, Bustakt 1–2 MHz.",
+    "Asynchronous serial interface for 6800 and 6502 systems: 7 or 8 data bits, even or odd parity, 1 or 2 stop bits, clock divider 1, 16 or 64, double buffered. Four registers (status, receive, control, transmit) via RS and R/~W. 5 V, bus clock 1–2 MHz."],
+ u:["Serielle Konsole in Eigenbau-Rechnern mit 6502, 6809 oder Z80.","Serial console in homebrew computers with a 6502, 6809 or Z80."]},
+{id:"8251",s:"cpu",c:"cpuper",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Intel 8251A (205222-002)",q:"https://mark-ogden.uk/files/intel/publications/205222-002%208251A%20Programmable%20Communication%20Interface-Nov86.pdf",d:"2026-12-08"},
+ p:"D2|D3|RxD|GND|D4|D5|D6|D7|~TxC|~WR|~CS|C/~D|~RD|RxRDY|TxRDY|SYNDET/BD|~CTS|TxEMPTY|TxD|CLK|RESET|~DSR|~RTS|~DTR|~RxC|VCC|D0|D1",
+ e:MCU(["BUS-INTERFACE§BUS INTERFACE",["D0–D7","~CS","C/~D","~RD","~WR","RESET","CLK"],[]],["SENDER§TRANSMITTER",["~TxC","~CTS"],["TxD","TxRDY","TxEMPTY"]],["EMPFÄNGER§RECEIVER",["RxD","~RxC"],["RxRDY","SYNDET/BD"]],["MODEM",["~DSR"],["~RTS","~DTR"]]),
+ f:{3:"Serieller Empfangseingang§Serial receive input",9:"Sendetakt (1-, 16- oder 64-fache Baudrate)§Transmitter clock (1×, 16× or 64× baud rate)",12:"1 = Steuer-/Statusregister, 0 = Daten§1 = control/status, 0 = data",
+    14:"Zeichen empfangen, abholbereit§Received character ready",15:"Sendepuffer frei§Transmit buffer ready",16:"Sync erkannt (synchron) bzw. Break erkannt (asynchron)§Sync detect (synchronous) or break detect (asynchronous)",
+    17:"Sendefreigabe (low = senden erlaubt)§Clear to send (low enables transmission)",18:"Sender leer§Transmitter empty",19:"Serieller Sendeausgang§Serial transmit output",
+    20:"Systemtakt, mehr als 30-fache Bitrate§System clock, more than 30× the bit rate",21:"Reset (high-aktiv): Leerlauf§Reset (active high): idle",22:"Eingang Data Set Ready, im Status lesbar§Data set ready input, readable in the status",
+    23:"Ausgang Request to Send§Request to send output",24:"Ausgang Data Terminal Ready§Data terminal ready output",25:"Empfangstakt§Receiver clock"},
+ t:["Serielle Schnittstelle (USART)","Programmable communication interface (USART)"],
+ d:["Serieller Baustein der 8080/8085-Familie für synchrone (bis 64 kBaud) und asynchrone Übertragung (bis 19,2 kBaud): 5–8 Datenbits, Parität, 1, 1½ oder 2 Stoppbits, Takt 1-, 16- oder 64-fach. Vollduplex und doppelt gepuffert, mit Modemleitungen. 5 V; CMOS-Nachfolger 82C51A mit gleicher Pinbelegung.",
+    "Serial chip of the 8080/8085 family for synchronous (up to 64 kBaud) and asynchronous transfer (up to 19.2 kBaud): 5–8 data bits, parity, 1, 1½ or 2 stop bits, clock 1×, 16× or 64×. Full duplex and double buffered, with modem lines. 5 V; CMOS successor 82C51A with the same pinout."],
+ u:["Serielle Schnittstelle in 8080- und 8085-Rechnern, Terminals und Lernsystemen.","Serial port in 8080 and 8085 computers, terminals and trainer boards."]},
 {id:"8051",b:{d:"2026-12-03",s:"block"},v:{n:"Intel 8051AH (270499-006)",q:"https://www.komponenten.es.aau.dk/fileadmin/komponenten/Data_Sheet/Microprossor/8031.pdf",d:"2026-12-03"},s:"cpu",c:"mcu",p:"P1.0|P1.1|P1.2|P1.3|P1.4|P1.5|P1.6|P1.7|RST|P3.0 RXD|P3.1 TXD|P3.2 ~INT0|P3.3 ~INT1|P3.4 T0|P3.5 T1|P3.6 ~WR|P3.7 ~RD|XTAL2|XTAL1|GND|P2.0 A8|P2.1 A9|P2.2 A10|P2.3 A11|P2.4 A12|P2.5 A13|P2.6 A14|P2.7 A15|~PSEN|ALE|~EA|P0.7 AD7|P0.6 AD6|P0.5 AD5|P0.4 AD4|P0.3 AD3|P0.2 AD2|P0.1 AD1|P0.0 AD0|VCC",
  e:MCU(["CPU 8 BIT",["XTAL1","XTAL2","RST","~EA"],["ALE","~PSEN"]],["ROM 4 KB",[],[]],["RAM 128 B",[],[]],["TIMER 0/1",["T0","T1"],[]],["UART",["RXD"],["TXD"]],["PORTS",[],["P0","P1","P2","P3"]]),
  t:["8-Bit-Mikrocontroller","8-bit microcontroller"],
@@ -4114,6 +4312,17 @@ const CHIPS = [
  d:["Linearregler mit kleiner Spannungsdifferenz: 1 A Ausgangsstrom, Dropout typisch 1,1 V (max. 1,3 V bei 0,8 A). Die 3,3-V-Version macht aus 5 V sauber 3,3 V; es gibt auch 1,5/1,8/2,5/2,85/5 V und eine einstellbare Version.",
     "Low-dropout linear regulator: 1 A output current, dropout typically 1.1 V (max. 1.3 V at 0.8 A). The 3.3 V version turns 5 V into a clean 3.3 V; 1.5/1.8/2.5/2.85/5 V and an adjustable version also exist."],
  u:["3,3-V-Versorgung auf Mikrocontroller- und ESP-Boards aus 5 V (USB).","3.3 V rail on microcontroller and ESP boards from 5 V (USB)."]},
+{id:"MCP1700",s:"mod",c:"vreg",pk:"TO-92",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Microchip MCP1700 (DS20001826E)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/MCP1700-Low-Quiescent-Current-LDO-20001826E.pdf",d:"2026-12-08"},
+ p:"GND|VIN|VOUT",
+ e:[["LDO-REGLER§LDO REGULATOR",["VIN","GND"],["VOUT"],["3,3 V, 250 mA§3.3 V, 250 mA"]]],
+ an:{VIN:[0,6,5,"V",0,"VIN§VIN"]},ao:{VOUT:[0,3.5,"V",0,"VOUT§VOUT"]},
+ f:{1:"Masse, Bezug der Regelung (nur 1,6 µA Ruhestrom)§Ground, regulation reference (only 1.6 µA quiescent current)",2:"Eingang 2,3–6,0 V§Input 2.3–6.0 V",
+    3:"Geregelter Ausgang 3,3 V, bis 250 mA; mindestens 1 µF§Regulated 3.3 V output, up to 250 mA; at least 1 µF"},
+ t:["LDO-Spannungsregler 3,3 V mit 1,6 µA Ruhestrom","3.3 V LDO regulator with 1.6 µA quiescent current"],
+ d:["Linearregler für Batteriegeräte: Ruhestrom nur 1,6 µA typisch, 250 mA Ausgangsstrom, Dropout 178 mV typisch bei 250 mA. Eingang 2,3–6,0 V – also nicht für 9 oder 12 V. Stabil mit 1 µF Keramik. Im TO-92 liegen die Pins GND-VIN-VOUT, im SOT-23 GND-VOUT-VIN.",
+    "Linear regulator for battery devices: quiescent current only 1.6 µA typical, 250 mA output current, dropout 178 mV typical at 250 mA. Input 2.3–6.0 V – so not for 9 or 12 V. Stable with 1 µF ceramic. In TO-92 the pins are GND-VIN-VOUT, in SOT-23 GND-VOUT-VIN."],
+ u:["3,3 V für ESP-Module und Sensoren aus einem Li-Ionen-Akku, Langzeit-Batteriebetrieb.","3.3 V for ESP modules and sensors from a Li-ion cell, long battery life."]},
 {id:"LM2596",s:"mod",c:"vreg",pk:"TO-220-5",tab:"GND",b:{d:"2026-12-03",s:"block"},
  v:{n:"Texas Instruments LM2596 (SNVS124G)",q:"https://www.ti.com/lit/gpn/lm2596",d:"2026-12-03"},
  p:"VIN|OUTPUT|GND|FEEDBACK|~ON/OFF",
@@ -4129,6 +4338,20 @@ const CHIPS = [
  d:["Abwärts-Schaltregler (Buck) mit eingebautem 3-A-Schalter und 150-kHz-Oszillator; braucht außen nur Spule, Schottkydiode und Kondensatoren. Die einstellbare Version regelt FEEDBACK auf 1,23 V: VOUT = 1,23 V · (1 + R2/R1). Fest gibt es 3,3, 5 und 12 V.",
     "Step-down (buck) switching regulator with a built-in 3 A switch and 150 kHz oscillator; needs only an inductor, a Schottky diode and capacitors. The adjustable version regulates FEEDBACK to 1.23 V: VOUT = 1.23 V · (1 + R2/R1). Fixed 3.3, 5 and 12 V versions exist."],
  u:["Effiziente Versorgung aus 12–24 V, fertige Step-down-Module.","Efficient supply from 12–24 V, ready-made step-down modules."]},
+{id:"LM2576",s:"mod",c:"vreg",pk:"TO-220-5",tab:"GND",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Texas Instruments LM2576 (SNVS107G)",q:"https://www.ti.com/lit/gpn/lm2576",d:"2026-12-08"},
+ p:"VIN|OUTPUT|GND|FEEDBACK|~ON/OFF",
+ e:[["ABWÄRTSREGLER§STEP-DOWN REGULATOR",["VIN","FEEDBACK","~ON/OFF"],["OUTPUT"],["52 kHz, 3 A§52 kHz, 3 A","VREF 1,23 V§VREF 1.23 V"]]],
+ an:{VIN:[4.5,40,12,"V",0,"VIN§VIN"],"~ON/OFF":[0,25,0,"V",0,"ON/OFF§ON/OFF"],R1:[1000,5000,1000,"Ω",1,"R1 (FEEDBACK–GND)§R1 (FEEDBACK–GND)"],R2:[100,1e5,3060,"Ω",1,"R2 (VOUT–FEEDBACK)§R2 (VOUT–FEEDBACK)"]},
+ ao:{FEEDBACK:[0,1.5,"V",0,"VFB§VFB"],VOUT:[0,40,"V",0,"VOUT (nach Spule)§VOUT (after inductor)"],D:[0,100,"%",0,"Tastgrad§Duty cycle"]},
+ f:{1:"Eingangsspannung bis 40 V (HV-Version 60 V); Eingangskondensator dicht am Pin§Input voltage up to 40 V (HV version 60 V); input capacitor close to the pin",
+    2:"Schalterausgang (Emitter) zur Spule und zur Kathode der Freilaufdiode§Switch output (emitter) to the inductor and the catch diode cathode",
+    3:"Masse (auch Kühlfahne)§Ground (also the tab)",4:"Rückführung: Teiler vom Ausgang, Regelung auf 1,23 V; Festspannungsversionen direkt an den Ausgang§Feedback: divider from the output, regulated to 1.23 V; fixed versions straight to the output",
+    5:"Abschalten: high (über ≈ 1,4 V) = aus mit 50 µA, low oder GND = ein; nicht offen lassen§Shutdown: high (above ≈ 1.4 V) = off at 50 µA, low or GND = on; do not leave open"},
+ t:["Schaltregler abwärts 3 A, 52 kHz","3 A step-down switching regulator, 52 kHz"],
+ d:["Der Vorgänger des LM2596 mit derselben Pinbelegung: Abwärtswandler mit eingebautem 3-A-Schalter und festem 52-kHz-Oszillator, außen nur Spule, Schottkydiode und Kondensatoren. Die einstellbare Version regelt FEEDBACK auf 1,23 V: VOUT = 1,23 V · (1 + R2/R1) mit R1 = 1–5 kΩ. Fest gibt es 3,3, 5, 12 und 15 V. Wegen der niedrigeren Frequenz braucht er größere Spulen als der LM2596.",
+    "The predecessor of the LM2596 with the same pinout: buck converter with a built-in 3 A switch and a fixed 52 kHz oscillator, needing only an inductor, Schottky diode and capacitors. The adjustable version regulates FEEDBACK to 1.23 V: VOUT = 1.23 V · (1 + R2/R1) with R1 = 1–5 kΩ. Fixed versions exist for 3.3, 5, 12 and 15 V. Because of the lower frequency it needs larger inductors than the LM2596."],
+ u:["Abwärtswandler-Module, Netzteile für Mikrocontroller aus 12–24 V.","Buck converter modules, microcontroller supplies from 12–24 V."]},
 {id:"MC34063A",s:"mod",c:"vreg",pk:"DIP-8",b:{d:"2026-12-03",s:"block"},
  v:{n:"Texas Instruments MC33063A, MC34063A (SLLS636N)",q:"https://www.ti.com/lit/gpn/mc34063a",d:"2026-12-03"},
  p:"SWC|SWE|CT|GND|CII|VCC|IPK|DRC",
@@ -4147,6 +4370,55 @@ const CHIPS = [
  d:["Universeller Gleichspannungswandler mit Referenz 1,25 V, Komparator, Oszillator mit Strombegrenzung, Flipflop und 1,5-A-Ausgangsschalter (Darlington); damit lassen sich Abwärts-, Aufwärts- und invertierende Wandler mit wenigen Bauteilen bauen. Versorgung 3–40 V, Schaltfrequenz bis 100 kHz (CT = 1 nF ergibt etwa 33 kHz). Der Ausgang wird über einen Teiler an CII geregelt: VOUT = 1,25 V · (1 + R2/R1). Spannungsabfall am Schalter etwa 1 V bei 1 A (Darlington). TI nennt die Pins Switch Collector, Switch Emitter, Timing Capacitor, GND, Comparator Inverting Input, VCC, Ipk und Driver Collector; die Kurznamen hier sind gebräuchliche Abkürzungen.",
     "General-purpose DC-DC converter with a 1.25 V reference, comparator, oscillator with current limiting, flip-flop and a 1.5 A output switch (Darlington); step-down, step-up and inverting converters need only a few parts. Supply 3–40 V, switching frequency up to 100 kHz (CT = 1 nF gives about 33 kHz). The output is regulated via a divider to CII: VOUT = 1.25 V · (1 + R2/R1). The switch drops about 1 V at 1 A (Darlington). TI names the pins Switch Collector, Switch Emitter, Timing Capacitor, GND, Comparator Inverting Input, VCC, Ipk and Driver Collector; the short names used here are common abbreviations."],
  u:["Einfache Schaltnetzteile: 5 V aus 12–25 V, Aufwärtswandler für 12–28 V aus 5 V, negative Hilfsspannungen.","Simple switch-mode supplies: 5 V from 12–25 V, boost converters for 12–28 V from 5 V, negative auxiliary rails."]},
+{id:"TL494",s:"mod",c:"vreg",pk:"DIP-16",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Texas Instruments TL494 (SLVS074J)",q:"https://www.ti.com/lit/gpn/tl494",d:"2026-12-08"},
+ p:"1IN+|1IN−|FEEDBACK|DTC|CT|RT|GND|C1|E1|E2|C2|VCC|OUTPUT CTRL|REF|2IN−|2IN+",
+ e:[["FEHLERVERSTÄRKER 1§ERROR AMP 1",["1IN+","1IN−"],["FEEDBACK"]],["FEHLERVERSTÄRKER 2§ERROR AMP 2",["2IN+","2IN−"],["FEEDBACK"]],
+    ["OSZILLATOR§OSCILLATOR",["RT","CT"],["RAMP"],["f = 1/(RT·CT)§f = 1/(RT·CT)"]],
+    ["PWM UND TOTZEIT§PWM AND DEAD TIME",["RAMP","FEEDBACK","DTC","OUTPUT CTRL"],["C1","E1","C2","E2"]],["REFERENZ 5 V§5 V REFERENCE",["VCC"],["REF"]]],
+ f:{1:"Nichtinvertierender Eingang von Fehlerverstärker 1§Non-inverting input of error amplifier 1",2:"Invertierender Eingang von Fehlerverstärker 1§Inverting input of error amplifier 1",
+    3:"Rückkopplung: gemeinsamer Ausgang beider Fehlerverstärker am PWM-Komparator; 0,5 V → 97 % Puls, 3,5 V → 0 %§Feedback: common output of both error amplifiers at the PWM comparator; 0.5 V → 97 % pulse, 3.5 V → 0 %",
+    4:"Totzeit-Steuerung: 0 V ≈ 3 % Mindesttotzeit, höher = längere Totzeit; nicht offen lassen§Dead-time control: 0 V ≈ 3 % minimum dead time, higher = longer dead time; do not leave open",
+    5:"Zeitkondensator des Oszillators (Sägezahn bis 3 V)§Oscillator timing capacitor (sawtooth up to 3 V)",6:"Zeitwiderstand nach Masse, legt den Ladestrom 3 V/RT fest§Timing resistor to ground, sets the charge current 3 V/RT",
+    7:"Masse§Ground",8:"Ausgangstransistor 1, oberer Anschluss (C1)§Output transistor 1, upper terminal (C1)",9:"Ausgangstransistor 1, unterer Anschluss (E1)§Output transistor 1, lower terminal (E1)",
+    10:"Ausgangstransistor 2, unterer Anschluss (E2)§Output transistor 2, lower terminal (E2)",11:"Ausgangstransistor 2, oberer Anschluss (C2)§Output transistor 2, upper terminal (C2)",12:"Versorgung 7–40 V§Supply 7–40 V",
+    13:"Betriebsart: an GND = beide Ausgänge gleichzeitig (Eintakt), an REF = abwechselnd (Gegentakt)§Output mode: to GND = both outputs together (single-ended), to REF = alternating (push-pull)",
+    14:"Referenzausgang 5 V ±5 %, bis 10 mA§5 V ±5 % reference output, up to 10 mA",15:"Invertierender Eingang von Fehlerverstärker 2§Inverting input of error amplifier 2",16:"Nichtinvertierender Eingang von Fehlerverstärker 2§Non-inverting input of error amplifier 2"},
+ t:["PWM-Regler-Baustein mit zwei Ausgängen","PWM controller with two outputs"],
+ d:["Steuerbaustein für Schaltnetzteile: Oszillator (1–300 kHz, f = 1/(RT·CT)), zwei Fehlerverstärker, Totzeitsteuerung, 5-V-Referenz und zwei Ausgangstransistoren mit je 200 mA. Mit OUTPUT CTRL an REF arbeiten die Ausgänge im Gegentakt mit halber Oszillatorfrequenz, an GND gemeinsam. Versorgung 7–40 V.",
+    "Control IC for switch-mode power supplies: oscillator (1–300 kHz, f = 1/(RT·CT)), two error amplifiers, dead-time control, a 5 V reference and two output transistors of 200 mA each. With OUTPUT CTRL tied to REF the outputs work push-pull at half the oscillator frequency, tied to GND together. Supply 7–40 V."],
+ u:["Gegentaktwandler, PC- und Labornetzteile, Wechselrichter, Motor-PWM.","Push-pull converters, PC and bench supplies, inverters, motor PWM."]},
+{id:"UC3843",s:"mod",c:"vreg",pk:"DIP-8",b:{d:"2026-12-08",s:"block"},
+ v:{n:"Texas Instruments UCx84x (SLUS223H)",q:"https://www.ti.com/lit/gpn/uc3843",d:"2026-12-08"},
+ p:"COMP|VFB|ISENSE|RT/CT|GROUND|OUTPUT|VCC|VREF",
+ e:[["PWM-REGLER§PWM CONTROLLER",["VFB","ISENSE","RT/CT","VCC","GROUND"],["COMP","OUTPUT","VREF"],["Soll 2,5 V§Set 2.5 V","bis 500 kHz§up to 500 kHz","UVLO 8,4/7,6 V§UVLO 8.4/7.6 V"]]],
+ f:{1:"Ausgang des Fehlerverstärkers zur Kompensation; an GND = 0 % Tastgrad§Error amplifier output for compensation; to GND = 0 % duty cycle",
+    2:"Invertierender Eingang des Fehlerverstärkers, Regelung auf 2,5 V§Inverting error amplifier input, regulates to 2.5 V",
+    3:"Strommessung am Shunt: beendet den Puls, Höchstwert 1 V§Current sense from the shunt: ends the pulse, maximum 1 V",
+    4:"Oszillator: RT nach VREF, CT nach GND; f = 1,72/(RT·CT), RT ≥ 5 kΩ§Oscillator: RT to VREF, CT to GND; f = 1.72/(RT·CT), RT ≥ 5 kΩ",
+    5:"Masse§Ground",6:"Gegentakt-Gate-Treiber für einen N-MOSFET, ±1 A Spitze; low unterhalb der Einschaltschwelle§Totem-pole gate driver for an N-MOSFET, ±1 A peak; low below the turn-on threshold",
+    7:"Versorgung: Einschalten bei 8,4 V, Ausschalten bei 7,6 V; interne Z-Diode ≈ 34 V§Supply: turns on at 8.4 V, off at 7.6 V; internal Zener ≈ 34 V",
+    8:"Referenzausgang 5 V (4,9–5,1 V), bis 20 mA; mindestens 0,1 µF§5 V reference output (4.9–5.1 V), up to 20 mA; at least 0.1 µF"},
+ t:["Stromgesteuerter PWM-Regler-Baustein","Current-mode PWM controller"],
+ d:["Steuert einen externen MOSFET in Sperr- und Durchflusswandlern im Stromregelbetrieb (Current Mode): Der Oszillator startet jeden Puls, die Strommessung an ISENSE oder der Fehlerverstärker beendet ihn. Bis 500 kHz, Tastgrad bis 97 %, Anlaufstrom unter 1 mA; die UC3843 schaltet bei 8,4 V ein und bei 7,6 V aus (UC3842: 16/10 V für Netzbetrieb).",
+    "Drives an external MOSFET in flyback and forward converters in current mode: the oscillator starts each pulse, the current sense at ISENSE or the error amplifier ends it. Up to 500 kHz, duty cycle up to 97 %, start-up current below 1 mA; the UC3843 turns on at 8.4 V and off at 7.6 V (UC3842: 16/10 V for off-line use)."],
+ u:["Sperrwandler-Netzteile, Aufwärtswandler, LED-Treiber.","Flyback power supplies, boost converters, LED drivers."]},
+{id:"TP4056",s:"mod",c:"vreg",pk:"SOP-8",b:{d:"2026-12-08",s:"block"},
+ v:{n:"NanJing Top Power TP4056 (Datenblatt 2022)",q:"http://www.tp-asic.com/res/tp-asic/pdres/202206/TP4056_42.pdf",d:"2026-12-08"},
+ p:"TEMP|PROG|GND|VCC|BAT|~STDBY|~CHRG|CE",
+ e:[["LADEREGLER§CHARGE CONTROLLER",["VCC","PROG","CE","TEMP"],["BAT","~CHRG","~STDBY"],["4,2 V, bis 1 A§4.2 V, up to 1 A","I = 1200 V / RPROG§I = 1200 V / RPROG"]]],
+ an:{VCC:[0,8,5,"V",0,"VCC§VCC"],BAT:[2.5,4.3,3.7,"V",0,"Akkuspannung§Battery voltage"],RPROG:[1200,12000,2400,"Ω",1,"RPROG (PROG–GND)§RPROG (PROG–GND)"]},
+ ao:{I:[0,1000,"mA",0,"Ladestrom§Charge current"],PROG:[0,1.1,"V",0,"VPROG§VPROG"]},
+ f:{1:"Temperaturfühler-Eingang (NTC-Teiler): unter 45 % oder über 80 % von VCC wird das Laden angehalten; an GND abgeschaltet§Battery temperature input (NTC divider): charging pauses below 45 % or above 80 % of VCC; tie to GND to disable",
+    2:"Ladestrom einstellen (RPROG nach GND) und messen: I = VPROG/RPROG · 1200; 1 V bei Konstantstrom, 0,1 V beim Vorladen§Sets (RPROG to GND) and monitors the charge current: I = VPROG/RPROG · 1200; 1 V in constant-current mode, 0.1 V in precharge",
+    3:"Masse§Ground",4:"Versorgung 4,0–8,0 V; liegt VCC weniger als 30 mV über BAT, schläft der Baustein§Supply 4.0–8.0 V; within 30 mV of BAT the chip sleeps",
+    5:"Akku-Plus: Ladestrom und Ladeschlussspannung 4,2 V ±1 %§Battery positive: charge current and 4.2 V ±1 % end voltage",
+    6:"Statusausgang (Open Drain): low = Akku voll§Status output (open drain): low = charge complete",7:"Statusausgang (Open Drain): low = lädt§Status output (open drain): low = charging",
+    8:"Freigabe: high = laden, low = gesperrt§Enable: high = charge, low = disabled"},
+ t:["Ladeschaltung für Lithium-Ionen-Akkus, 1 A","1 A lithium-ion charger"],
+ d:["Linearer Lader für eine Li-Ionen-Zelle mit Konstantstrom/Konstantspannung: Ladestrom bis 1 A über RPROG (1,2 kΩ → 1 A, 2,4 kΩ → 500 mA), Ladeschlussspannung 4,2 V ±1 %. Unter 2,9 V wird mit kleinem Strom vorgeladen, bei einem Zehntel des Ladestroms ist Schluss, unter 4,05 V lädt er nach. ~CHRG und ~STDBY treiben je eine LED; bei hoher Chiptemperatur (um 145 °C) senkt er den Strom.",
+    "Linear CC/CV charger for one Li-ion cell: charge current up to 1 A set by RPROG (1.2 kΩ → 1 A, 2.4 kΩ → 500 mA), end voltage 4.2 V ±1 %. Below 2.9 V it precharges with a small current, it stops at one tenth of the charge current and recharges below 4.05 V. ~CHRG and ~STDBY each drive an LED; at high die temperature (around 145 °C) it reduces the current."],
+ u:["Die blauen USB-Lademodule für 18650-Zellen, Powerbanks, akkubetriebene Mikrocontroller-Projekte.","The blue USB charging modules for 18650 cells, power banks, battery-powered microcontroller projects."]},
 {id:"TL431",s:"mod",c:"vref",pk:"TO-92",b:{d:"2026-12-03",s:"block"},
  v:{n:"onsemi TL431A, B Series (TL431/D Rev. 45)",q:"https://www.onsemi.com/download/data-sheet/pdf/tl431-d.pdf",d:"2026-12-03"},
  p:"REF|ANODE|CATHODE",
@@ -4564,6 +4836,12 @@ Object.assign(SEE,{"7400":["7402","7404","7408"],"7402":["7400","7432"],"7404":[
  "4017":["4022","4026","4060"],"4022":["4017"],"4060":["4020","4040"],"4040":["4020","4060"],"4020":["4040","4060"],"4511":["7447","4543"],"7447":["4511","7448"],
  "4051":["4052","4053","74HC4051"],"4052":["4051","4053"],"4053":["4051","4052"],"4066":["4016","74HC4066"],"4016":["4066"],"4013":["7474","4027"],"4027":["74112","4013"],
  "4011":["4001","7400"],"4001":["4011","7402"],"4093":["7414","4011"],"4094":["74595"]});
+// neue Bauteile (Dezember 2026): verwandte Typen in beide Richtungen
+[["LM2576","LM2596"],["MCP1700","AMS1117"],["MCP1700","78L05"],["TL494","UC3843"],["UC3843","MC34063A"],["TL494","MC34063A"],["NE5534","NE5532"],["NE5534","741"],
+ ["TDA2030A","LM386"],["PAM8403","LM386"],["ICL7107","ADC0804"],["ICL7107","LM3914"],["PCA9685","MAX7219"],["TM1637","MAX7219"],["A4988","DRV8833"],["A4988","L298N"],
+ ["IR2110","L298N"],["INA219","ADS1115"],["ADC0804","MCP3008"],["6821","6522"],["6821","8255"],["6850","8251"],["8251","8255"],["TP4056","MCP1700"]].forEach(([a,b])=>{for(const [x,y] of [[a,b],[b,a]]){SEE[x]=SEE[x]||[];if(!SEE[x].includes(y))SEE[x].push(y)}});
+// gleiche Funktion in der anderen Logikreihe, aber andere Pinbelegung (Hinweis „Siehe auch“ in beide Richtungen)
+[["7400","4011"],["7402","4001"],["7408","4081"],["7432","4071"],["7486","4070"],["7414","40106"]].forEach(([a,b])=>{for(const [x,y] of [[a,b],[b,a]]){SEE[x]=SEE[x]||[];if(!SEE[x].includes(y))SEE[x].push(y)}});
 for(const k in SEE)SEE[k]=SEE[k].filter(x=>CHIPS.some(c=>c.id===x));
 // Erzeugt von tools/fritzing_import.js – nicht von Hand bearbeiten.
 // Board-Grafiken aus der Fritzing-Bibliothek (fritzing-parts, CC BY-SA 3.0), Logos entfernt.
@@ -4673,6 +4951,8 @@ function prepBlocks(es,names,n){
     const ml=Math.max(0,...b.L.map(p=>plain(p.txt).length)),mr=Math.max(0,...b.R.map(p=>plain(p.txt).length));
     const ll=Math.max(0,...b.lines.map(titleLen));
     b.w=b.gate?Math.max(titleLen(b.t)*8*.62+14,30):Math.max(titleLen(b.t)*8*.62+14,(ml+mr)*ECW+(ml&&mr?16:10)+(b.ports.some(p=>p.clk)?7:0),ll*ECW+14,44);
+    // Textzeilen stehen mittig auf denselben Zeilen wie die Anschlussnamen: Block so breit, dass beide nebeneinander passen
+    if(!b.gate)b.lines.forEach((t,k)=>{const pl=p=>p?plain(p.txt).length+(p.clk?1:0):0,m=Math.max(pl(b.L[k]),pl(b.R[k]));if(m)b.w=Math.max(b.w,titleLen(t)*ECW+2*m*ECW+20)});
     b.n=Math.max(b.L.length,b.R.length,b.lines.length);
     b.h=ETITLE+b.n*EPITCH+(b.n?4:3)}
   return B}
@@ -5539,9 +5819,9 @@ function drawReg(chip,opt={}){
 
 // ── Einreihige Gehäuse (TO-220, TO-220-5, TO-92, SOT-223): Vorderansicht, Beinchen unten, Pin 1 links;
 //    Kühlfahne/Tab oben mit ihrem Anschluss (chip.tab), Innenschaltung als Block mit je einer Leitung zum Pin
-const ROWPK=/^(TO-220|TO-92|SOT-223|Multiwatt15)/;
+const ROWPK=/^(TO-220|TO-92|SOT-223|Multiwatt15|Pentawatt)/;
 function drawRow(chip,opt={}){
-  const names=pinNames(chip),n=names.length,pk=chip.pk,fs=8;
+  const names=pinNames(chip),n=names.length,pk=chip.pk==="Pentawatt"?"TO-220-5":chip.pk,fs=8;   // Pentawatt: wie TO-220-5 (5 Beinchen, Fahne oben)
   // Proportionen wie im Original: TO-220 10 mm breit (Teilung 2,54 mm, TO-220-5 1,7 mm), TO-92 etwa quadratisch
   const mw=pk==="Multiwatt15",pitch=mw?28:pk==="TO-220-5"?46:pk==="TO-220"?40:pk==="TO-92"?40:n>3?46:56,tw=(n-1)*pitch,bodyW=pk==="SOT-223"?Math.max(tw+64,180):pk==="TO-220-5"||mw?tw+(mw?84:64):Math.max(tw+34,pk==="TO-92"?148:144),M=26,x0=M;
   const top=pk.startsWith("TO-220")||mw?54:pk==="SOT-223"?34:14,bh=116,plen=30;
@@ -6526,6 +6806,14 @@ def("ICM7555",{i:["VDD","~TRIG","THR","~RESET","RA","RB","C"],f:(I,S)=>{const c=
   return {OUT:S.q?I.VDD-Math.max(0.3,0.85-0.03*I.VDD):0.2,DIS:S.q?"z":0.2,CTRL:c,f,D:D*100,tH:D/f,tL:(1-D)/f,tw:1.1*I.RA*I.C}}});
 // LM3914 (TI SNVS761B): 10 × 1 kΩ zwischen RHI und RLO, Stufe k aktiv bei SIG > RLO + k·(RHI − RLO)/10;
 // MODE high (an V+) = Balken, sonst Punkt (nur höchste aktive Stufe); LED-Ausgang zieht Strom = low; REF OUT 1,25 V über REF ADJ (an Masse)
+// LM3915 (TI SNVS740C): Schwellen im Abstand von 3 dB, LED k bei (RHI − RLO)·10^(3(k − 10)/20) über RLO (LED 1: −27 dB)
+def("LM3915",{i:["V+","SIG","RLO","RHI","MODE"],f:I=>{const o={"REF OUT":1.25};let top=0;
+  for(let k=1;k<=10;k++)if(I.SIG>I.RLO+(I.RHI-I.RLO)*Math.pow(10,3*(k-10)/20))top=k;
+  for(let k=1;k<=10;k++)o["LED"+k]=(I.MODE?k<=top:k===top)?0:1;return o}});
+// IR2110 (Infineon PD60147 rev. V, Bild 1): HO folgt HIN, LO folgt LIN; SD = 1 zieht beide auf low. Abschaltung flankengesteuert:
+// nach SD bleibt ein Ausgang low bis zur nächsten steigenden Flanke seines Eingangs
+def("IR2110",{i:["HIN","SD","LIN"],f:(I,S,R)=>{const o={};
+  for(const [u,a,q] of [["h","HIN","HO"],["l","LIN","LO"]]){if(I.SD)S[u]=1;else if(R(a))S[u]=0;o[q]=I[a]&&!I.SD&&!S[u]?1:0}return o}});
 def("LM3914",{i:["V+","SIG","RLO","RHI","MODE"],f:I=>{const o={"REF OUT":1.25};let top=0;
   for(let k=1;k<=10;k++)if(I.SIG>I.RLO+k*(I.RHI-I.RLO)/10)top=k;
   for(let k=1;k<=10;k++)o["LED"+k]=(I.MODE?k<=top:k===top)?0:1;return o}});
@@ -6853,6 +7141,17 @@ def("LM337",{i:["INPUT","R1","R2"],f:I=>{const v=-Math.max(0,Math.min(1.25*(1+I.
 def("MC34063A",{i:["VCC","R1","R2"],f:I=>{const vs=1,vf=0.4,dm=220/255,vin=I.VCC-vs+vf;
   const v=Math.max(0,Math.min(1.25*(1+I.R2/I.R1),dm*vin-vf));
   return {VOUT:v,CII:v*I.R1/(I.R1+I.R2),D:Math.min(100,(v+vf)/vin*100)}}});
+// MCP1700-3302 (Microchip DS20001826E): VOUT 3,3 V; Dropout 178 mV typ. bei 250 mA → darunter VOUT ≈ VIN − 0,178 V
+def("MCP1700",{i:["VIN"],f:I=>({VOUT:I.VIN>=3.478?3.3:Math.max(0,I.VIN-0.178)})});
+// LM2576-ADJ (TI SNVS107G): VOUT = 1,23 V·(1 + R2/R1); VSAT 1,4 V typ. bei 3 A, Tastgrad bis 98 %; ~ON/OFF über ≈ 1,4 V schaltet ab;
+// Tastgrad ≈ (VOUT + VD)/(VIN − VSAT + VD), VD = 0,5 V (Schottky, Annahme); FEEDBACK = VOUT·R1/(R1 + R2)
+def("LM2576",{i:["VIN","~ON/OFF","R1","R2"],f:I=>{if(I["~ON/OFF"]>1.4)return {VOUT:0,FEEDBACK:0,D:0};
+  const v=Math.max(0,Math.min(1.23*(1+I.R2/I.R1),0.98*(I.VIN-1.4+0.5)-0.5));
+  return {VOUT:v,FEEDBACK:v*I.R1/(I.R1+I.R2),D:Math.min(98,(v+0.5)/(I.VIN-1.4+0.5)*100)}}});
+// TP4056 (NanJing Top Power, Datenblatt 2022): I = 1200 V/RPROG (höchstens 1 A); unter 2,9 V Vorladen mit VPROG 0,1 V (I/10);
+// ab 4,2 V Ladeschluss (Strom unter I/10 → aus); Betrieb nur mit VCC ≥ UVLO 3,7 V und VCC > BAT + 30 mV; VPROG = I·RPROG/1200
+def("TP4056",{i:["VCC","BAT","RPROG"],f:I=>{const ok=I.VCC>=3.7&&I.VCC>I.BAT+0.03,ic=Math.min(1000,1.2e6/I.RPROG);
+  const i=!ok||I.BAT>=4.2?0:I.BAT<2.9?ic/10:ic;return {I:i,PROG:i*I.RPROG/1.2e6,"~CHRG":ok&&I.BAT<4.2?0:1,"~STDBY":ok&&I.BAT>=4.2?0:1}}});
 def("TL431",{i:["V+","R1","R2"],f:I=>{const s=2.495*(1+I.R1/I.R2)+1.8e-6*I.R1,k=Math.min(s,I["V+"]);
   return {CATHODE:k,REF:s>I["V+"]?k*I.R2/(I.R1+I.R2):2.495}}});
 
@@ -7173,7 +7472,7 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
 // Kennlinien durch Abtasten der Simulation: x = Eingang (an), y = Ausgang; übrige Regler wie eingestellt. Regler: U_aus(U_ein) mit Dropout,
 // Referenzen: Ausgangs- bzw. Kathodenspannung über der Speisespannung, Potis/Trimmer: Schleiferspannung über der Stellung (mit Last, gestrichelt ohne Last)
 {const SW={REF01:["VIN","VOUT"],REF02:["VIN","VOUT"],"LM336-2.5":["V+","CATHODE"],"LM385-2.5":["V+","CATHODE"],LM4040:["V+","CATHODE"],LM4041:["V+","CATHODE"],TL431:["V+","CATHODE"],
-   "7805":["INPUT","OUTPUT"],"78L05":["INPUT","OUTPUT"],"7905":["INPUT","OUTPUT"],LM317:["INPUT","OUTPUT"],LM337:["INPUT","OUTPUT"],AMS1117:["VIN","VOUT"],LM2596:["VIN","VOUT"],MC34063A:["VCC","VOUT"],
+   "7805":["INPUT","OUTPUT"],"78L05":["INPUT","OUTPUT"],"7905":["INPUT","OUTPUT"],LM317:["INPUT","OUTPUT"],LM337:["INPUT","OUTPUT"],AMS1117:["VIN","VOUT"],MCP1700:["VIN","VOUT"],LM2596:["VIN","VOUT"],LM2576:["VIN","VOUT"],MC34063A:["VCC","VOUT"],
    PTV09A:["W","UW"],"3362P":["W","UW"],"3296W":["W","UW"]};
  for(const [id,[xk,yk]] of Object.entries(SW)){const d=SIM[id],c=CHIPS.find(c=>c.id===id);if(!d||d.chart||!c||!c.an||!c.an[xk])continue;
    const lb=k=>{const l=(c.an[k]||c.ao&&c.ao[k]||[])[k in c.an?5:4];return l?l.split("§"):[k,k]},un=k=>k in c.an?c.an[k][3]||"V":(c.ao[k]&&c.ao[k][2])||"V";
@@ -7544,7 +7843,20 @@ function pairHTML(c){const P=typeof PAIR!=="undefined"&&PAIR[c.id];if(!P)return 
  const lab=P[1]?two("Gegenstück (gängige Paarung):","Counterpart (common pairing):"):two("Komplementärtyp laut Datenblatt:","Complementary type per datasheet:");
  return `<p class="use"><b>${lab}</b> ${chipLink(P[0])} (${two(kind[0],kind[1])})</p>`}
 // Siehe auch: verwandte Bauteile (gleiche Funktion in anderem Gehäuse, Gegenstück der Spannung, Nachfolger), data.js SEE
-function seeHTML(c){const L=typeof SEE!=="undefined"&&SEE[c.id];if(!L)return "";return `<p class="use"><b>${two("Siehe auch:","See also:")}</b> ${L.map(chipLink).join(", ")}</p>`}
+// „Gleiche Pinbelegung“: Bauteile derselben Gruppe mit identischen Pinnamen (Versorgung vereinheitlicht), Logik zusätzlich mit gleichem Gattertyp, Einzelhalbleiter im gleichen Gehäuse
+var _pinEq=null;
+function pinEq(c){if(!_pinEq){_pinEq={};const PEQ={LM339:"q339",LMV339:"q339",LM2901:"q339"};   /* gleiche Anschlüsse, Komparatoren im Datenblatt anders nummeriert */const AB={A:1,B:2,C:3,D:4},PN=n=>{n=n.toUpperCase().replace(/[−–]/g,"-").replace(/[\s~]+/g,"")
+   .replace(/^V?OUT([A-D])$/,(m,a)=>AB[a]+"OUT").replace(/^V?IN([A-D])([+-])$/,(m,a,b)=>AB[a]+"IN"+b)   // MCP6002: VOUTA, VINA− …
+   .replace(/^T(\d)(IN|OUT)$/,(m,d,x)=>"D"+x+d).replace(/^R(\d)(IN|OUT)$/,(m,d,x)=>"R"+x+d).replace(/^VS([+-])$/,"V$1");   // MAX232 ↔ MAX3232
+  return {VDD:"VCC","V+":"VCC",VS:"VCC",VSS:"GND","V-":"GND"}[n]||n};
+  const key=x=>{if(!x.p||/Board|Modul/.test(x.pk||""))return null;const p=x.p.split("|");if(p.length<3||x.c==="pot")return null;
+   const gt=x.g?[...new Set(x.g.map(g=>g[0]))].sort().join(","):"";return [x.c,x.sym||"",x.sym?x.pk||"":"",gt,p.map(PN).join("|")].join("#")};
+  CHIPS.forEach(x=>{const k=PEQ[x.id]||key(x);if(k)(_pinEq[k]=_pinEq[k]||[]).push(x)});CHIPS.forEach(x=>{const k=PEQ[x.id]||key(x);x._eq=k?_pinEq[k].filter(y=>y!==x):[]})}
+ return c._eq||[]}
+function seeHTML(c){const E=pinEq(c),S=((typeof SEE!=="undefined"&&SEE[c.id])||[]).filter(id=>!E.some(x=>x.id===id));let h="";
+ if(E.length)h+=`<p class="use"><b>${two("Gleiche Pinbelegung:","Same pinout:")}</b> ${E.map(x=>`${chipLink(x.id)} <span class="eqt">(${two(x.t[0]+((x.pk||"")!==(c.pk||"")&&x.pk?", "+x.pk:""),x.t[1]+((x.pk||"")!==(c.pk||"")&&x.pk?", "+x.pk:""))})</span>`).join(", ")}</p>`;
+ if(S.length)h+=`<p class="use"><b>${two("Siehe auch:","See also:")}</b> ${S.map(chipLink).join(", ")}</p>`;
+ return h}
 // Logic-Level-MOSFET: R_DS(on) im Datenblatt bei |U_GS| ≤ 4,5 V angegeben
 function isLL(c){return !!(c.tr&&c.tr.rds!=null&&Math.abs(c.tr.vgs)<=4.5)}
 // Vergleichstabelle je Kapitel (Transistoren, MOSFETs) aus den Datenblatt-Kennwerten tr; Spaltenköpfe sortieren
@@ -8041,7 +8353,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="596129aff3bd",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
+{const BUILD="086d31a36905",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

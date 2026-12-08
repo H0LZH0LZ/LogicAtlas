@@ -127,15 +127,12 @@ Nach jeder Änderung in `src/`: `python3 src/build.py`, dann `index.html` und `v
 
 Ideen für neue Chips – noch fehlende Typen, die TI im Dezember 2026 noch führt (Status „Production“ bzw. „nicht für neue Designs“,
 geprüft über ti.com/product/<Typ>); Vorrang haben gängige Typen:
-- 4000er: 4007, 4009, 4010, 4019, 4031, 4034, 4041, 4045, 4048, 4054, 4055, 4085, 4086, 4089, 4097, 4502, 4508, 4521, 4522, 4527,
-  4572, 40102, 40103, 40105, 40110, 40117, 40147, 40160, 40161, 40194; außerdem 4008 (nur Nexperia).
-- 74er: 7419, 7431, 7433, 7445, 7497, 74124, 74128, 74260, 74292, 74294, 74297, 74354,
-  74356, 74518, 74520, 74569, 74575, 74577, 74598, 74620, 74621, 74624, 74628, 74629, 74638, 74639, 74641, 74642, 74648,
-  74652, 74653, 74657, 74666, 74667, 74674, 74697.
-- Weitere: ICM7555, MCP6002, TL071, LM35, LM331, XR2206, TDA2030A, L298N, TB6612FNG, TPIC6B595, MOC3021, 6N138, MAX485,
-  MCP2515, W25Qxx, 6264, 27C256, DS3231, PCF8591, ADS1115, MCP4725, HX711, 8085, 8255, 8253, 6551, AY-3-8910, SID 6581,
-  ATmega1284P, ATtiny84, PIC16F628A; Abschnitt 7: 7905, LM337, 78L05, MC34063, Raspberry Pi Pico, STM32 Blue Pill,
-  Transistoren (BC547, 2N2222, 2N7000, IRLZ44N, TIP120), Anzeigen und Module (HD44780, 7-Segment, SSD1306, nRF24L01, DS18B20).
+- 4000er: 4009, 4031, 4034, 4041, 4045, 4048, 4054, 4055, 4085, 4086, 4089, 4502, 4508, 4522, 4527, 4572, 40102, 40117, 40147;
+  außerdem 4008 (nur Nexperia).
+- 74er: 7419, 7431, 7433, 7445, 7497, 74124, 74128, 74260, 74292, 74294, 74297, 74354, 74518, 74569, 74577, 74598, 74620,
+  74621, 74624, 74628, 74629, 74638, 74639, 74642, 74648, 74652, 74653, 74657, 74666, 74667, 74674, 74697.
+- Weitere (Stand 2026-12-08, Liste vor dem Einbau gegen `CHIPS` prüfen): 8085, 6551, AY-3-8910, SID 6581; Abschnitt 7: BC337/BC327,
+  TIP31/TIP32, TIP122, BS170, IRF540N, IRFZ44N, 1N5817, 1N5822; Anzeigen und Module (HD44780, SSD1306, nRF24L01).
 
 Hilfsmittel für einen Vorabgleich: KiCad-Symbolbibliothek (Spiegel `github.com/KiCad/kicad-symbols`, Format
 KiCad 5 `.lib`, z. B. `74xx.lib`, `4xxx.lib`) – sparse klonen. Sie ersetzt das Datenblatt nicht.

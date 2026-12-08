@@ -620,7 +620,7 @@ function drawVar(chip,opt={}){
 // ── WS2812B (5050, Draufsicht nach Worldsemi-Datenblatt): weißes Gehäuse mit runder Linse, Pin 1 VDD oben links, 2 DOUT unten links,
 //    3 VSS unten rechts (abgeschrägte Ecke), 4 DIN oben rechts; rechts der Baustein mit DIN links, DOUT rechts, VDD oben, VSS unten
 function drawWs(chip,opt={}){
-  const names=pinNames(chip),n=names.length,W=460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const names=pinNames(chip),n=names.length,W=500,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,x0=60,y0=58,s=120;
   // Gehäuse um die Mitte auf 75 % verkleinert (Gruppe gp); Beschriftungen bleiben in normaler Größe an den umgerechneten Stellen
   const S=.75,qx=x0+s/2,qy=y0+s/2,TX=x=>qx+(x-qx)*S,TY=y=>qy+(y-qy)*S,gp=el("g",{transform:`translate(${qx} ${qy}) scale(${S}) translate(${-qx} ${-qy})`},g);
@@ -638,16 +638,21 @@ function drawWs(chip,opt={}){
   [[-10,6],[10,6],[-10,14],[10,14]].forEach(([ox,oy])=>el("line",{x1:mx+ox,y1:my+oy,x2:mx+ox*2.2,y2:my+oy,class:"rgbw"},gp));
   bi(g,"Draufsicht§Top view",{x:qx,y:TY(y0+s)+26,class:"tabt","text-anchor":"middle"});
   bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:qx,y:TY(y0+s)+40,class:"tabt","text-anchor":"middle"});
-  const cx=330,cy=118,bw=104,bh=96,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
+  // Schaltbild wie im Datenblatt (Funktionsbild): drei LEDs mit gemeinsamer Anode an VDD, Kathoden an den Treiber (Konstantstromausgänge),
+  // Treiber mit DIN/DOUT und VSS; Lichtpfeile wie bei den übrigen LEDs
+  const cx=360,cy=118,bw=116,bh=128,bx0=cx-bw/2,by=cy-64,yb=by+22,yd=by+104,pin=k=>names.indexOf(k)+1,
+    W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
-  el("rect",{x:cx-bw/2,y:cy-bh/2,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx,y:cy-bh/2+14,"text-anchor":"middle",class:"et"});
-  bi(g,"24 Bit G-R-B§24-bit G-R-B",{x:cx,y:cy-bh/2+28,"text-anchor":"middle",class:"ep","font-size":9});
-  [["--ld1",-18],["--ld5",0],["--ld6",18]].forEach(([v,dx])=>el("path",{d:`M${cx+dx-6},${cy-6} h12 l-6,10 z`,style:`fill:var(${v});stroke:var(--fg);stroke-width:.8`},g));
-
-  W2([[cx-bw/2,cy+20],[226,cy+20]],pin("DIN"));inl("DIN",cx-bw/2+5,cy+23,"start");txt("DIN","Daten ein","Data in",cx-bw/2-6,cy+13,"end");
-  W2([[cx+bw/2,cy+20],[W-4,cy+20]],pin("DOUT"));inl("DOUT",cx+bw/2-5,cy+23,"end");txt("DOUT","Daten aus","Data out",cx+bw/2+6,cy+13,"start");
-  W2([[cx,cy-bh/2],[cx,cy-96]],pin("VDD"));txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
-  W2([[cx,cy+bh/2],[cx,cy+100]],pin("VSS"));inl("VSS",cx,cy+bh/2-6,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
+  el("rect",{x:bx0,y:by,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:bx0+6,y:by+13,"text-anchor":"start",class:"et"});
+  const dx=[-32,0,32],vd=pin("VDD");W2([[cx,by],[cx,yb]],vd);W2([[cx+dx[0],yb],[cx+dx[2],yb]],vd);sch.dot(g,cx,yb);
+  [["--ld1","R"],["--ld5","G"],["--ld6","B"]].forEach(([v],j)=>{const x=cx+dx[j];diodeSym(g,x,yb,x,by+70,"diode",vd,"@k"+j);
+    const t=[...g.querySelectorAll(".gate")].pop();t.setAttribute("style",`fill:var(${v})`);g.insertAdjacentHTML("beforeend",ledArr(x,(yb+by+70)/2,12,7,90))});
+  el("rect",{x:cx-48,y:by+70,width:96,height:46,class:"eb"},g);
+  bi(g,"Treiber§Driver",{x:cx,y:by+84,"text-anchor":"middle",class:"ep","font-size":9});bi(g,"24 Bit G-R-B§24-bit G-R-B",{x:cx,y:by+95,"text-anchor":"middle",class:"ep","font-size":8});
+  W2([[cx-48,yd],[214,yd]],pin("DIN"));inl("DIN",cx-44,yd+3,"start");txt("DIN","Daten ein","Data in",bx0-4,yd-7,"end");
+  W2([[cx+48,yd],[W-4,yd]],pin("DOUT"));inl("DOUT",cx+44,yd+3,"end");txt("DOUT","Daten aus","Data out",W-4,yd-7,"end");
+  W2([[cx,by],[cx,cy-96]],vd);txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
+  W2([[cx,by+116],[cx,cy+100]],pin("VSS"));inl("VSS",cx,by+113,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -685,6 +690,7 @@ function drawSeg(chip,opt={}){
     el("line",{x1:x,y1:ya,x2:x,y2:yl-hl,class:"w","data-n":ca[0]},g);el("line",{x1:x,y1:yl+hl,x2:x,y2:yc,class:"w","data-n":i+1},g);
     diodeSym(gs,0,-6,0,6,"diode",ca[0],i+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());g.appendChild(gs);
     const tri=gs.querySelector(".gate");if(tri){tri.setAttribute("data-seg",k);tri.classList.add("segled")}
+    el("rect",{x:x-14,y:yl-14,width:34,height:28,class:"seghit","data-seg":k},g);   // größere Klickfläche um Dreieck und Pfeile
     g.insertAdjacentHTML("beforeend",ledArr(x,yl,12*ds,7*ds,90));
     el("text",{x,y:yc+14,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     el("text",{x,y:yc+27,"text-anchor":"middle",class:"trl"},g).textContent=lab(k)});

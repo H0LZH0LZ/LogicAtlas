@@ -72,7 +72,7 @@ h2.coll::after{content:"";position:absolute;right:6px;top:calc(50% - 10px);width
 section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin:0 0 20px;padding:6px 16px}
 #allBtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);height:32px;margin-left:auto;padding:0 12px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);box-sizing:border-box;color:var(--acc);font:600 13px var(--sans);cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center}
 #allBtn:hover{background:var(--hov)}#allBtn{width:32px;padding:0;justify-content:center}#allBtn .tx{display:none}#allBtn .ic{margin:0;width:16px;height:16px}   /* nur Doppelpfeil, Text als Tooltip */
-#allBtn .ic{width:14px;height:14px;margin-right:7px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#allBtn .ic{width:16px;height:16px;margin:0;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
 @media (max-width:360px){#allBtn{width:32px;padding:0}#allBtn .tx{display:none}#allBtn .ic{margin:0}}
 
 /* Einstieg als Hero-Karte */
@@ -8011,7 +8011,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="7c80e4cfe01e",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="53c0ed8f3471",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

@@ -4976,7 +4976,9 @@ function drawRgb(chip,opt={}){
     fcar(g,[[236,y],[330-6*1.6,y]],"I"+c);fcar(g,[[330+6*1.6,y],[xk,y]],"I"+c);
     bi(g,`${i+1} ${({R:"Rot",G:"Grün",B:"Blau"})[c]}§${i+1} ${({R:"Red",G:"Green",B:"Blue"})[c]}`,{x:236,y:y-7,"text-anchor":"start",class:"trn"})});
   fcar(g,[[xk,yk[0]],[xk,yk[1]]],"IR");fcar(g,[[xk,yk[1]],[xk,yk[2]]],"IRG");fcar(g,[[xk,yk[2]],[xk,200]],"IK");
-  bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-6,y:216,"text-anchor":"end",class:"trn"});normTag(g,330,yk[2]+34);
+  // Kathode an Masse wie im LED-Rechner (die Simulation rechnet so): Massezeichen am Ende der Sammelleitung, Beschriftung links daneben
+  el("path",{d:`M${xk-12},200 h24 M${xk-8},205 h16 M${xk-4},210 h8`,class:"w"},g);
+  bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-18,y:209,"text-anchor":"end",class:"trn"});normTag(g,330,yk[2]+30);
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
   return svg}
 
@@ -7847,7 +7849,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="6236e020e1f8",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="b25c7fc0e84d",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

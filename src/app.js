@@ -611,6 +611,18 @@ document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)r
  addEventListener("scroll",()=>{if(!tick){tick=1;requestAnimationFrame(()=>{tick=0;mark()})}},{passive:true});
  addEventListener("resize",()=>{if(innerWidth===w0)return;w0=innerWidth;if(!anc||!anc[0].isConnected)return;const [el,dy]=anc;hold=Date.now()+900;
   const go=()=>{const r=el.getBoundingClientRect();if(r.height||r.width)scrollBy(0,r.top-dy)};[0,120,350,700].forEach(t=>setTimeout(go,t))})}
+// Zweiteilige Bauteilbilder (links Bauteil, rechts Schaltzeichen; Marke .split vom Zeichner): beide Hälften je in ihrer Bildhälfte mittig,
+// ist eine Hälfte breiter als die Bildhälfte, an den Rand gerückt mit mindestens 12 Einheiten Abstand. Neu bei Sprachwechsel (Textbreiten)
+function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl,gr=svg._gr;
+ if(!gl){const m=g.querySelector(":scope>.split");if(!m)return;gl=document.createElementNS(NS,"g");gr=document.createElementNS(NS,"g");
+  const kids=[...g.childNodes],i=kids.indexOf(m);kids.slice(0,i).forEach(e=>gl.append(e));kids.slice(i+1).forEach(e=>gr.append(e));m.remove();g.append(gl,gr);svg._gl=gl;svg._gr=gr}
+ gl.removeAttribute("transform");gr.removeAttribute("transform");let a,b;try{a=gl.getBBox();b=gr.getBBox()}catch(e){return}if(!a.width||!b.width)return;
+ const W=svg.viewBox.baseVal.width,M=4,GAP=12;let dl=W/4-(a.x+a.width/2),dr=3*W/4-(b.x+b.width/2);
+ if(b.x+b.width+dr>W-M)dr=W-M-(b.x+b.width);if(b.x+dr<W/2+M&&b.width<W/2-2*M)dr=W/2+M-b.x;
+ if(a.x+dl<M)dl=M-a.x;if(a.x+a.width+dl>b.x+dr-GAP)dl=b.x+dr-GAP-(a.x+a.width);if(a.x+dl<M)dl=M-a.x;
+ gl.setAttribute("transform",`translate(${dl.toFixed(1)} 0)`);gr.setAttribute("transform",`translate(${dr.toFixed(1)} 0)`)}
+{const all=()=>document.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});
+ requestAnimationFrame(all);new MutationObserver(()=>requestAnimationFrame(all)).observe(root,{attributes:true,attributeFilter:["lang"]})}
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
 document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
  sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});

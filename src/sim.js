@@ -1102,7 +1102,7 @@ def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,
     const k=svg.querySelector(".potk");if(!k)return;const cx=+k.dataset.cx,cy=+k.dataset.cy,rg=+k.dataset.range,ang=rg>360?val.W/100*rg:-rg/2+val.W/100*rg;
     k.querySelector(".potind").setAttribute("transform",`rotate(${ang.toFixed(1)} ${cx} ${cy})`);
     if(!k._init){k._init=1;k.style.cursor="grab";k.style.touchAction="none";let last=null;
-      const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return Math.atan2(p.y-cy,p.x-cx)*180/Math.PI};
+      const at=e=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(k.getScreenCTM().inverse());return Math.atan2(p.y-cy,p.x-cx)*180/Math.PI};
       k.addEventListener("pointerdown",e=>{e.stopPropagation();e.preventDefault();k.setPointerCapture(e.pointerId);last=at(e)});
       k.addEventListener("pointermove",e=>{if(last==null)return;const a=at(e);let d=a-last;if(d>180)d-=360;if(d<-180)d+=360;last=a;svg._setAn("W",svg._val.W+d/rg*100)});
       ["pointerup","pointercancel"].forEach(t=>k.addEventListener(t,()=>last=null));k.addEventListener("click",e=>e.stopPropagation())}}});

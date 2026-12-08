@@ -511,6 +511,7 @@ function drawRgb(chip,opt={}){
     el("path",{d:`M${x},68.5 Q${(x+xa(i))/2},${58-j*3} ${xa(i)},84`,class:"rgbw"},g)});
   g=g0}
   bi(g,"längstes Bein§longest leg",{x:150,y:178,class:"tabt","text-anchor":"start"});bi(g,"= Kathode§= cathode",{x:150,y:189,class:"tabt","text-anchor":"start"});
+  el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   const xk=420,yk=[56,104,152];el("line",{x1:xk,y1:yk[0],x2:xk,y2:200,class:"w","data-n":kk+1},g);
   ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.8)`,style:"--sc:1.8"},g);
     el("line",{x1:236,y1:y,x2:330-6*1.8,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.8,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
@@ -545,6 +546,7 @@ function drawPot(chip,opt={}){
   const ind=el("g",{class:"potind"},gk);
   if(kn==="shaft")el("line",{x1:kx,y1:ky-6,x2:kx,y2:ky-kr+6,class:"potpt"},ind);else{el("line",{x1:kx,y1:ky-kr+(kn==="slot"?11:4),x2:kx,y2:ky+kr-4,class:"potsl"},ind);   // Schlitz mit Pfeilspitze: zeigt die Stellung
     if(kn==="slot")el("path",{d:`M${kx},${ky-kr+3} l-5,9 h10 z`,class:"potar"},ind)}
+  el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   const cx=340,cy=110,pin=k=>names.indexOf(k)+1,W2=(pts,nn,c="w")=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:c,"data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a,gg=g)=>bi(gg,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"});
   // DIN-Widerstand 26 × 72 (etwa 1 : 2,8), Schleiferpfeil senkrecht auf die Bahn, verschiebbar über ±28
@@ -578,6 +580,7 @@ function drawVar(chip,opt={}){
     bi(g,"3× vergrößert§enlarged 3×",{x:110,y:44,class:"tabt","text-anchor":"middle"})}
   else{el("circle",{cx:110,cy:76,r:24,class:"ldrb"},g);let d="M84,52";for(let j=0;j<7;j++)d+=` H136 v${j%2?-0:0}`;
     d="";for(let j=0;j<7;j++){const y=61+j*5;d+=(j?` L`:`M`)+`${j%2?124:96},${y} L${j%2?96:124},${y}`}el("path",{d,class:"ldrt"},g)}
+  el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   // Spannungsteiler: Sensor oben (A an U), Knoten B, Festwiderstand RV mit Farbringen nach Masse (Werte aus der Simulation, siehe SIM.paint)
   const cx=330,cy=64,h2=26,yb=118,nx=cx+(k==="ldr"?17:39),W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   el("rect",{x:cx-11,y:cy-h2,width:22,height:2*h2,class:"gate","data-l":"de"},g);   // DIN-Widerstand etwa 1 : 2,4
@@ -606,6 +609,7 @@ function drawVar(chip,opt={}){
   el("line",{x1:cx-11,y1:214,x2:cx+11,y2:214,class:"w"},g);el("line",{x1:cx-7,y1:218,x2:cx+7,y2:218,class:"w"},g);el("line",{x1:cx-3,y1:222,x2:cx+3,y2:222,class:"w"},g);
   bi(g,"RV§RV",{x:cx-18,y:164,"text-anchor":"end",class:"trn"});el("text",{x:cx-18,y:177,"text-anchor":"end",class:"ep rvv",style:"font-size:9px"},g);normTag(g,cx+17,top+30,"start");   // gleicher Abstand (6 px) zur Kante des Festwiderstands
   normTag(g,nx,cy+4,"start");   // Norm direkt am Sensor-Schaltzeichen (rechts neben ggf. den Pfeilen)
+  const nRV=g.childNodes.length;
   {// oberes Drahtende auf Höhe der Oberkante des Sensors, Beine oben und unten gleich lang
    const yt={ntc:61,ptc:63,ldr:52,rtd:56}[k]||56,L=60,rx=190,ry=(yt+188)/2-L/2,RB=resBody(0,0,L),rid="rv"+chip.id.replace(/\W/g,""),h=L/2.7;
     el("line",{x1:rx,y1:yt,x2:rx,y2:188,class:"leg rvl"},g);
@@ -614,6 +618,7 @@ function drawVar(chip,opt={}){
       `<path class="rvb" d="${RB}"/><g clip-path="url(#${rid})">`+ringF(5).map((f,j)=>`<rect class="rvr" data-r="${j}" x="${(f-RING_W/2)*L}" y="${-h}" width="${RING_W*L}" height="${2*h}"/>`).join("")+
       `<path d="${RB}" fill="url(#${rid}s)"/></g><path class="rve" d="${RB}"/>`;
     bi(g,"RV§RV",{x:rx,y:204,"text-anchor":"middle",class:"pnum"});el("text",{x:rx,y:217,"text-anchor":"middle",class:"trl rvv"},g)}
+  {const mk=g.querySelector(":scope>.split");[...g.childNodes].slice(nRV).forEach(e=>g.insertBefore(e,mk))}   // Festwiderstand gehört zur linken Hälfte
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -643,6 +648,7 @@ function drawWs(chip,opt={}){
     .forEach(([a,b,c,d])=>{el("line",{x1:a,y1:b,x2:c,y2:d,class:"wsbd"},gi);el("circle",{cx:c,cy:d,r:1.4,class:"wsbp"},gi);el("circle",{cx:a,cy:b,r:1,class:"wsbp"},gi)});
   bi(g,"Draufsicht§Top view",{x:qx,y:TY(y0+s)+26,class:"tabt","text-anchor":"middle"});
   bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:qx,y:TY(y0+s)+40,class:"tabt","text-anchor":"middle"});
+  el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   // Schaltzeichen wie in den üblichen Bibliotheken (z. B. Worldsemi/SnapMagic): Kasten mit drei LEDs, Anoden gemeinsam an VDD,
   // Kathoden verbunden (zum Treiber im Inneren); DIN links, DOUT rechts, VSS unten
   const cx=360,cy=118,bw=116,bh=128,bx0=cx-bw/2,by=cy-64,yb=by+22,yk=by+72,yd=by+100,pin=k=>names.indexOf(k)+1,
@@ -681,6 +687,7 @@ function drawSeg(chip,opt={}){
   gd.innerHTML=hz(0,"A")+vt(w-t2,0,h/2,"B")+vt(w-t2,h/2,h,"C")+hz(h,"D")+vt(t2,h/2,h,"E")+vt(t2,0,h/2,"F")+hz(h/2,"G")+
     `<circle data-seg="DP" class="sgs" cx="${w+t}" cy="${h-t2}" r="${t2+1}"/>`+
     L("a",w/2,0)+L("b",w-t2,h/4)+L("c",w-t2,3*h/4)+L("d",w/2,h)+L("e",t2,3*h/4)+L("f",t2,h/4)+L("g",w/2,h/2);
+  el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   // Schaltbild: gemeinsame Anode oben (Pin 3 und 8), je Segment eine LED nach unten zur Kathode
   // Schaltzeichen wie bei der RGB-LED: Diode vergrößert (×1,3), rot gefüllt solange das Segment leuchtet, zwei parallele Lichtpfeile
   // schräg nach außen rechts neben dem Dreieck, Spitzen wie dort
@@ -757,6 +764,7 @@ function drawDiode(chip,opt={}){
     const xa=smd?x0-3:26,xk=smd?cx+L/2+3:194;lab(xa,cy+30,0);lab(xk,cy+30,1);
     bi(g,"Ring = Kathode§Band = cathode",{x:cx,y:cy+Math.max(H/2,18)+(smd?48:44),class:"tabt","text-anchor":"middle"})}
   g.querySelectorAll(".leg").forEach(e=>g.insertBefore(e,g.firstChild));
+  el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   // Schaltzeichen, 1,8-fach wie bei den Transistoren; Leitungen außen in normaler Stärke
   const y=104,x0=248,x1=W-10,sc=1.8,txt=(i,x,yy,an)=>{const [de,en]=DIODE_ROLE(names[i]);bi(g,`${i+1} ${de}§${i+1} ${en}`,{x,y:yy,"text-anchor":an,class:"trn"})};
   const big=(cx,na,nk)=>{const gs=el("g",{transform:`translate(${cx} ${y}) scale(${sc})`,style:`--sc:${sc}`},g);diodeSym(gs,-6,0,6,0,k,na,nk);gs.querySelectorAll("polyline.w").forEach(e=>e.remove())};
@@ -856,6 +864,7 @@ function drawTransistor(chip,opt={}){
     for(let i=0;i<n;i++){const L=i<n/2,r=L?i:n-1-i,y=58+r*32,x=L?74:146;el("rect",{x:L?x-14:x,y:y-4,width:14,height:8,class:"pin","data-n":i+1},g);
       el("text",{x:L?x-18:x+18,y:y+4,"text-anchor":L?"end":"start",class:"pnum"},g).textContent=i+1;
       el("text",{x:L?x-34:x+34,y:y+4,"text-anchor":L?"end":"start",class:"trl"},g).textContent=rl[i]}}
+  el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   // Schaltzeichen im Kreis mit verlängerten Anschlüssen und Beschriftung „Pin Name“
   const cx=322,cy=112,s=1.6,G2=el("g",{transform:`translate(${cx} ${cy}) scale(${s})`,style:`--sc:${s}`},g);
   const my=1,nets={[R.ctl]:pinsOf(R.ctl)[0],[R.top]:pinsOf(R.top)[0],[R.bot]:pinsOf(R.bot)[0]};
@@ -909,6 +918,7 @@ function drawReg(chip,opt={}){
   if(bb!=null)for(let i=0;i<n;i++){const a=xs(i),b=fx(i),y1=bb+16,y2=pk==="TO-220-5"?y1+30:y1+20;
     el("polyline",{points:`${a},${bb} ${a},${y1} ${b},${y2} ${b},188`,class:"leg","data-n":i+1,style:`stroke-width:${pk==="TO-220-5"?5:6}`,...(inp(i)?{"data-p":i+1}:{})},g);
     el("text",{x:b,y:204,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;label(g,role(i)[0],b,217,"middle",10,"trl")}
+  el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   // Schaltzeichen mit Leitungen und Beschriftung „Pin Name“
   const cx=330,cy=104,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,x,y,an)=>{const i=names.indexOf(k);if(i<0)return;const r=role(i);bi(g,`${i+1} ${r[1]}§${i+1} ${r[2]}`,{x,y,"text-anchor":an,class:"trn"})};

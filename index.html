@@ -21,7 +21,7 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
-:root{--wsin:#1f3a52;--wsic:#9a9aa0;--wsbd:#b9662f;--flow:#8e8e93;--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--ok:#1e7e34;--okbg:#e9f6ec;--cau:#9a6b00;--caubg:#fff8db;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--lbody:#3f8f5a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--tg-seg:#c77700;--capc:#e8a33d;--film:#b8423a;--elko:#24418f;--elstr:#d5dbe8;--tant:#e2b33c;--dglass:#cfe0e3;--segdim:#3a3a3e;--wsv:#fff6d8;--dcore:#c0532e;--depo:#1d1d1f;--dband:#c9ccd1;--segoff:#9e9e9e;--potb:#2b5fb3;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
+:root{--wsin:#58585e;--wslf:#2e2e32;--wsic:#111114;--wsbd:#f2f2f2;--flow:#8e8e93;--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--ok:#1e7e34;--okbg:#e9f6ec;--cau:#9a6b00;--caubg:#fff8db;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--lbody:#3f8f5a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--tg-seg:#c77700;--capc:#e8a33d;--film:#b8423a;--elko:#24418f;--elstr:#d5dbe8;--tant:#e2b33c;--dglass:#cfe0e3;--segdim:#3a3a3e;--wsv:#fff6d8;--dcore:#c0532e;--depo:#1d1d1f;--dband:#c9ccd1;--segoff:#9e9e9e;--potb:#2b5fb3;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--flow:#aeaeb2;--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--ok:#30d158;--okbg:#0d2416;--cau:#ffd60a;--caubg:#2a2405;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}}
 :root[data-theme="dark"]{--flow:#aeaeb2;--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--ok:#30d158;--okbg:#0d2416;--cau:#ffd60a;--caubg:#2a2405;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}
@@ -291,7 +291,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .chipsvg .w.bus{stroke-width:2.6}
 .chipsvg .gate,.chipsvg .eb{fill:var(--card);stroke:var(--fg);stroke-width:calc(1.4px / var(--sc,1))}
 .chipsvg .gbar{fill:none;stroke:var(--fg);stroke-width:1.6}.chipsvg .bandl{fill:var(--mute)}.chipsvg .segf{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .sgs{fill:var(--ld1)}.fdot{fill:none;stroke:var(--flow);stroke-linecap:round;pointer-events:none}@media print{.fdot{display:none!important}}.chipsvg .segled{fill:var(--ld1)}.chipsvg .segled.segoff{fill:var(--card2)!important}.chipsvg .seghit,.chipsvg .seghit.segoff{fill:transparent!important;stroke:none}.chipsvg .sgs.segoff{fill:var(--segdim)!important}.chipsvg .segl2{font:700 7px var(--sans);fill:var(--depo);pointer-events:none}.chipsvg .segpin{cursor:default}
-.wsb{fill:var(--cer);stroke:var(--mute);stroke-width:1}.wsr{fill:var(--silk);stroke:var(--mute);stroke-width:.8}.wsl{fill:var(--wsv);fill-opacity:.9;stroke:var(--mute);stroke-width:.6}.wsp{fill:var(--usbc);opacity:.8}.wsin{fill:var(--wsin);stroke:var(--mute);stroke-width:.6}.wsgap{fill:none;stroke:var(--silk);stroke-width:3.5}.wsic{fill:var(--wsic);stroke:var(--mute);stroke-width:.5}.wsbd{fill:none;stroke:var(--wsbd);stroke-width:1}
+.wsb{fill:var(--silk);stroke:var(--mute);stroke-width:1}.wsr{fill:var(--silk);stroke:var(--mute);stroke-width:.8}.wsl{fill:var(--wsv);fill-opacity:.9;stroke:var(--mute);stroke-width:.6}.wsp{fill:var(--usbc);opacity:.8}.wsin{fill:var(--wsin);stroke:var(--mute);stroke-width:.6}.wslf{fill:none;stroke:var(--wslf);stroke-width:1.2}.wsic{fill:var(--wsic)}.wsring{fill:none;stroke:var(--wsic);stroke-width:1}.wsbd{stroke:var(--wsbd);stroke-width:.8}.wsbp{fill:var(--wsbd)}
 .rgbl{fill:var(--card);stroke:var(--mute);stroke-width:1.4;fill-opacity:.85}.chipsvg .rgbr{fill:var(--line);stroke:var(--mute);stroke-width:1}
 .chipsvg .eb{stroke-width:1.1}
 .chipsvg .gsym{font-family:var(--sans);font-weight:700;fill:var(--fg)}
@@ -591,6 +591,12 @@ const F8DRV=(de,en)=>Object.fromEntries(R(1,8,i=>[[i+1,`Eingang, ${de} ${i}§Inp
 const F8BIDIR=()=>Object.fromEntries(R(1,8,i=>[[i+1,`Kanal ${i}, Seite A (bidirektional)§Channel ${i}, side A (bidirectional)`],[19-i,`Kanal ${i}, Seite B (bidirektional)§Channel ${i}, side B (bidirectional)`]]).flat());
 const MCU=(...l)=>l.map(x=>Array.isArray(x)?x:[x,[],[]]);
 
+// Einleitung je Unterkapitel (vor den Bauteilen), Fakten aus den Datenblättern: LM7805 (TI SNOSBT0L, Dropout 2 V typ., CIN 0,22 µF / COUT 0,1 µF),
+// MC7800 (onsemi, CI 0,33 µF / CO 0,1 µF), AMS1117 (Dropout 1,1 V typ.), LM317 (TI SLVS044Z, VOUT = 1,25 V · (1 + R2/R1)), MC7900 (onsemi, Pin 1 GND, 2 IN, 3 OUT)
+const SUBI = {
+ vreg:["Ein Linearregler macht aus einer höheren, auch schwankenden Eingangsspannung eine feste Ausgangsspannung. Die Differenz wird zu Wärme: P = (UE − UA) · I – von 12 V auf 5 V bei 1 A sind das 7 W, die einen Kühlkörper brauchen; bei Überlast schaltet die eingebaute Temperatursicherung ab. Festspannungsregler wie der 7805 brauchen am Eingang etwa 2 V mehr als am Ausgang (Dropout), Low-Drop-Typen wie der AMS1117 kommen mit gut 1 V aus. Kleine Kondensatoren direkt am Regler (typisch 0,22–0,33 µF am Eingang und 0,1 µF am Ausgang, Werte laut Datenblatt) verhindern Schwingen und verbessern das Verhalten bei Lastsprüngen. Die 79xx-Reihe regelt negative Spannungen und hat eine andere Pinbelegung als die 78xx-Reihe; LM317 und LM337 werden über zwei Widerstände eingestellt. Schaltregler wie LM2596 und MC34063A setzen die Spannung mit hohem Wirkungsgrad um und werden deshalb kaum warm.",
+  "A linear regulator turns a higher, possibly fluctuating input voltage into a fixed output voltage. The difference becomes heat: P = (VIN − VOUT) · I – 12 V down to 5 V at 1 A means 7 W, which needs a heat sink; under overload the built-in thermal shutdown switches off. Fixed regulators such as the 7805 need about 2 V more at the input than at the output (dropout); low-dropout types such as the AMS1117 manage with just over 1 V. Small capacitors right at the regulator (typically 0.22–0.33 µF at the input and 0.1 µF at the output, values per datasheet) prevent oscillation and improve the response to load steps. The 79xx series regulates negative voltages and has a different pinout from the 78xx series; the LM317 and LM337 are set with two resistors. Switching regulators such as the LM2596 and MC34063A convert the voltage with high efficiency and therefore stay almost cool."]
+};
 const CHIPS = [
 // ═════════ 74xx ═════════
 {id:"7400",b:{d:"2026-12-03",s:"block"},k:{s:34,d:"2026-12-02"},s:"ttl",c:"gate",p:Q2,g:Q2G("nand"),
@@ -5086,16 +5092,17 @@ function drawWs(chip,opt={}){
     label(g,names[i],c?TX(x+12)+18:TX(x)-18,TY(y+12)+4,c?"start":"end",10,"trl")});
   // Gehäuse 5 × 5 mm (24 px/mm), weiß mit abgeschrägter Ecke, runde Reflektorwanne mit Verguss; darin drei LED-Chips und der Treiber-IC mit Bonddrähten
   el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"wsb"},gp);
-  // Innenleben wie in den Herstellerbildern: weißer Ring, dunkler Leiterrahmen (vier Eckfelder zu den Pins, Mittelfeld), Treiber-IC grau,
-  // drei kleine LED-Chips, Bonddrähte (Kupfer) vom IC zu den Chips und zu den Eckfeldern
+  // Innenleben nach der Herstellerzeichnung (Worldsemi, dort um 180° gedreht): dunkelgrauer Leiterrahmen mit Feldgrenzen, links der Treiber-IC,
+  // rechts drei LED-Chips (oben, Mitte rund, unten), weiße Bonddrähte mit Bondpunkten
   const mx=x0+s/2,my=y0+s/2,cid="wsc"+chip.id.replace(/\W/g,"");el("circle",{cx:mx,cy:my,r:50,class:"wsr"},gp);el("circle",{cx:mx,cy:my,r:44,class:"wsin"},gp);
-  gp.insertAdjacentHTML("beforeend",`<defs><clipPath id="${cid}"><circle cx="${mx}" cy="${my}" r="44"/></clipPath></defs>`);
-  const gc=el("g",{"clip-path":`url(#${cid})`},gp);
-  el("path",{d:`M${mx-15},${my-46} V${my-16} H${mx-46} M${mx+15},${my-46} V${my-16} H${mx+46} M${mx-15},${my+46} V${my+16} H${mx-46} M${mx+15},${my+46} V${my+16} H${mx+46}`,class:"wsgap"},gc);
-  el("rect",{x:mx-9,y:my-6,width:18,height:18,rx:1,class:"wsic"},gp);
-  [["--ld1",-9],["--ld5",-2.5],["--ld6",4]].forEach(([v,dx])=>{el("rect",{x:mx+dx,y:my-17,width:5,height:5,style:`fill:var(${v});stroke:var(--mute);stroke-width:.4`},gp);
-    el("path",{d:`M${mx+dx+2.5},${my-12} L${mx+dx/2},${my-5}`,class:"wsbd"},gp)});
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>el("path",{d:`M${mx+a*7},${my+3+b*7} Q${mx+a*18},${my+b*14} ${mx+a*28},${my+b*28}`,class:"wsbd"},gp));
+  gp.insertAdjacentHTML("beforeend",`<defs><clipPath id="${cid}"><circle cx="0" cy="0" r="44"/></clipPath></defs>`);
+  const gi=el("g",{transform:`translate(${mx} ${my}) rotate(180)`},gp),gc=el("g",{"clip-path":`url(#${cid})`},gi);
+  el("path",{d:"M-12,-46 V-14 H-46 M4,-46 V-22 H22 V-46 M-12,46 V14 H-46 M4,46 V22 H22 V46 M30,-46 V-10 H46 M30,46 V10 H46 M14,-10 H30 M14,10 H30 M14,-10 V10",class:"wslf"},gc);
+  el("rect",{x:-24,y:-9,width:20,height:18,class:"wsic"},gi);
+  el("rect",{x:13,y:-28,width:8,height:6,class:"wsic"},gi);el("rect",{x:13,y:21,width:8,height:6,class:"wsic"},gi);
+  el("circle",{cx:22,cy:0,r:5,class:"wsring"},gi);el("circle",{cx:22,cy:0,r:2.6,class:"wsic"},gi);
+  [[-20,-6,-30,-30],[-8,-7,8,-34],[-5,-4,15,-25],[-5,-1,20,0],[-5,2,15,24],[-22,4,-34,6],[-14,8,-20,30],[-9,8,-6,32],[19,-25,32,-4],[19,24,34,4]]
+    .forEach(([a,b,c,d])=>{el("line",{x1:a,y1:b,x2:c,y2:d,class:"wsbd"},gi);el("circle",{cx:c,cy:d,r:1.4,class:"wsbp"},gi);el("circle",{cx:a,cy:b,r:1,class:"wsbp"},gi)});
   bi(g,"Draufsicht§Top view",{x:qx,y:TY(y0+s)+26,class:"tabt","text-anchor":"middle"});
   bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:qx,y:TY(y0+s)+40,class:"tabt","text-anchor":"middle"});
   // Schaltzeichen wie in den üblichen Bibliotheken (z. B. Worldsemi/SnapMagic): Kasten mit drei LEDs, Anoden gemeinsam an VDD,
@@ -7334,6 +7341,7 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${esc(en)}</a>`;
     body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}</h3><div class="subb">`}
+   if(typeof SUBI!=="undefined"&&SUBI[k])body+=`<p class="subi" data-l="de">${esc(SUBI[k][0])}</p><p class="subi" data-l="en">${esc(SUBI[k][1])}</p>`;   // Einleitung des Unterkapitels
    if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${esc(s.de)}</span><span data-l="en">${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
@@ -7857,7 +7865,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="ea50d03f9117",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="dcac7f212bad",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

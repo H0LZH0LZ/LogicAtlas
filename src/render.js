@@ -630,16 +630,17 @@ function drawWs(chip,opt={}){
     label(g,names[i],c?TX(x+12)+18:TX(x)-18,TY(y+12)+4,c?"start":"end",10,"trl")});
   // Gehäuse 5 × 5 mm (24 px/mm), weiß mit abgeschrägter Ecke, runde Reflektorwanne mit Verguss; darin drei LED-Chips und der Treiber-IC mit Bonddrähten
   el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"wsb"},gp);
-  // Innenleben wie in den Herstellerbildern: weißer Ring, dunkler Leiterrahmen (vier Eckfelder zu den Pins, Mittelfeld), Treiber-IC grau,
-  // drei kleine LED-Chips, Bonddrähte (Kupfer) vom IC zu den Chips und zu den Eckfeldern
+  // Innenleben nach der Herstellerzeichnung (Worldsemi, dort um 180° gedreht): dunkelgrauer Leiterrahmen mit Feldgrenzen, links der Treiber-IC,
+  // rechts drei LED-Chips (oben, Mitte rund, unten), weiße Bonddrähte mit Bondpunkten
   const mx=x0+s/2,my=y0+s/2,cid="wsc"+chip.id.replace(/\W/g,"");el("circle",{cx:mx,cy:my,r:50,class:"wsr"},gp);el("circle",{cx:mx,cy:my,r:44,class:"wsin"},gp);
-  gp.insertAdjacentHTML("beforeend",`<defs><clipPath id="${cid}"><circle cx="${mx}" cy="${my}" r="44"/></clipPath></defs>`);
-  const gc=el("g",{"clip-path":`url(#${cid})`},gp);
-  el("path",{d:`M${mx-15},${my-46} V${my-16} H${mx-46} M${mx+15},${my-46} V${my-16} H${mx+46} M${mx-15},${my+46} V${my+16} H${mx-46} M${mx+15},${my+46} V${my+16} H${mx+46}`,class:"wsgap"},gc);
-  el("rect",{x:mx-9,y:my-6,width:18,height:18,rx:1,class:"wsic"},gp);
-  [["--ld1",-9],["--ld5",-2.5],["--ld6",4]].forEach(([v,dx])=>{el("rect",{x:mx+dx,y:my-17,width:5,height:5,style:`fill:var(${v});stroke:var(--mute);stroke-width:.4`},gp);
-    el("path",{d:`M${mx+dx+2.5},${my-12} L${mx+dx/2},${my-5}`,class:"wsbd"},gp)});
-  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>el("path",{d:`M${mx+a*7},${my+3+b*7} Q${mx+a*18},${my+b*14} ${mx+a*28},${my+b*28}`,class:"wsbd"},gp));
+  gp.insertAdjacentHTML("beforeend",`<defs><clipPath id="${cid}"><circle cx="0" cy="0" r="44"/></clipPath></defs>`);
+  const gi=el("g",{transform:`translate(${mx} ${my}) rotate(180)`},gp),gc=el("g",{"clip-path":`url(#${cid})`},gi);
+  el("path",{d:"M-12,-46 V-14 H-46 M4,-46 V-22 H22 V-46 M-12,46 V14 H-46 M4,46 V22 H22 V46 M30,-46 V-10 H46 M30,46 V10 H46 M14,-10 H30 M14,10 H30 M14,-10 V10",class:"wslf"},gc);
+  el("rect",{x:-24,y:-9,width:20,height:18,class:"wsic"},gi);
+  el("rect",{x:13,y:-28,width:8,height:6,class:"wsic"},gi);el("rect",{x:13,y:21,width:8,height:6,class:"wsic"},gi);
+  el("circle",{cx:22,cy:0,r:5,class:"wsring"},gi);el("circle",{cx:22,cy:0,r:2.6,class:"wsic"},gi);
+  [[-20,-6,-30,-30],[-8,-7,8,-34],[-5,-4,15,-25],[-5,-1,20,0],[-5,2,15,24],[-22,4,-34,6],[-14,8,-20,30],[-9,8,-6,32],[19,-25,32,-4],[19,24,34,4]]
+    .forEach(([a,b,c,d])=>{el("line",{x1:a,y1:b,x2:c,y2:d,class:"wsbd"},gi);el("circle",{cx:c,cy:d,r:1.4,class:"wsbp"},gi);el("circle",{cx:a,cy:b,r:1,class:"wsbp"},gi)});
   bi(g,"Draufsicht§Top view",{x:qx,y:TY(y0+s)+26,class:"tabt","text-anchor":"middle"});
   bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:qx,y:TY(y0+s)+40,class:"tabt","text-anchor":"middle"});
   // Schaltzeichen wie in den üblichen Bibliotheken (z. B. Worldsemi/SnapMagic): Kasten mit drei LEDs, Anoden gemeinsam an VDD,

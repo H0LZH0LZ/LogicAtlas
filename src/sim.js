@@ -1074,7 +1074,7 @@ def("RGB-LED",{i:["U","R","G","B"],flow:o=>({IRG:(o.IR||0)+(o.IG||0),IK:(o.IR||0
     svg.querySelectorAll(".rgbd").forEach(t=>{const v=c(t.dataset.c);t.style.fillOpacity=v>0?(0.2+0.8*Math.sqrt(v)).toFixed(2):"0"});// Anschlüsse in Grüntönen wie Analogwerte: Mittelwert der PWM-Spannung = Tastgrad · U (bezogen auf 5,5 V), Kathode 0 V
     svg.querySelectorAll("[data-n]").forEach(e=>{const k=["R","K","G","B"][+e.dataset.n-1];if(!k)return;e.style.setProperty("--lv",k!=="K"?(val[k]/100*val.U/5.5).toFixed(3):"0");e.classList.add("an")});
     if(!body)return;
-    body.style.fill=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";body.style.fillOpacity=m>0?(0.35+0.65*Math.sqrt(m)).toFixed(2):""}});
+    body.style.fill=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";body.style.fillOpacity=m>0?(0.2+0.45*Math.sqrt(m)).toFixed(2):""   /* klares Gehäuse: Innenleben bleibt sichtbar */}});
 
 // 7-Segment-Anzeige mit gemeinsamer Anode (SA56-11): Ziffer 0–F wie ein Dekoder (Segmenttabelle a–g), Segment leuchtet,
 // wenn seine Kathode auf 0 V liegt (Anode an 5 V). Die Segmente in der Grafik leuchten mit; Antippen eines Segments schaltet es einzeln um

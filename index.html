@@ -52,7 +52,9 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 #flowBtn,#clkBtn,#clkHz{height:30px;width:84px;box-sizing:border-box;padding:0 8px;border:0;border-radius:calc(var(--rad) - 2px);background:var(--card);color:var(--fg);font:600 13px var(--sans);cursor:pointer;text-align:center}
 #clkHz{text-align:left;width:auto!important;min-width:84px;padding-right:22px!important}#flowBtn:hover,#clkBtn:hover{background:var(--hov)}#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
 #clkbar.tick .hclk .cl{color:var(--hi)}#clkbar.tick .hclk .hico{stroke:var(--hi)}
-@media (max-width:760px){#clkbar .cl,#clkbar .fw{display:none}#flowBtn,#clkBtn{width:40px;padding:0}#clkHz{width:70px}}   /* schmal: nur Symbole */@media (max-width:330px){#clkHz{width:44px}}@media (max-width:370px){h1{padding-right:6px!important;padding-left:calc(env(safe-area-inset-left) + 60px)!important}h1>span:first-child{font-size:13px}.hgrp{padding-left:4px;gap:0}#clkbar{padding-left:4px;gap:3px}.hico{width:14px;height:14px}#flowBtn,#clkBtn{width:30px}#clkHz{width:50px;font-size:12px}}
+@media (max-width:760px){#clkbar .cl,#clkbar .fw{display:none}#flowBtn,#clkBtn{width:40px;padding:0}#clkHz{width:70px}}   /* schmal: nur Symbole */.hzw{position:relative;display:inline-flex}
+@media (max-width:520px){#clkHz,#clkHz:is(*){width:34px!important;min-width:0!important;padding:0!important;color:transparent;-webkit-appearance:none;appearance:none;background:var(--card)}#clkHz option{color:var(--fg)}
+ .hzw::after{content:"";position:absolute;left:13px;top:10px;width:6px;height:6px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}}   /* sehr schmal: Frequenz nur als Pfeil */@media (max-width:330px){#clkHz{width:44px}}@media (max-width:370px){h1{padding-right:6px!important;padding-left:calc(env(safe-area-inset-left) + 60px)!important}h1>span:first-child{font-size:13px}.hgrp{padding-left:4px;gap:0}#clkbar{padding-left:4px;gap:3px}.hico{width:14px;height:14px}#flowBtn,#clkBtn{width:30px}#clkHz{width:50px;font-size:12px}}
 @media (max-width:400px){.hgrp{padding-left:6px}#clkbar{gap:4px;padding-left:6px}.hico{width:16px;height:16px}#flowBtn,#clkBtn{width:34px}#clkHz{width:58px;padding:0 2px}}
 #prog{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:3px;z-index:36;background:var(--acc);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 
@@ -72,7 +74,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 @media (max-width:360px){#allBtn{width:32px;padding:0}#allBtn .tx{display:none}#allBtn .ic{margin:0}}
 
 /* Einstieg als Hero-Karte */
-.intro{padding:20px;border-top:4px solid var(--acc)}
+.intro{padding:20px}
 .intro b.lead{display:block;font-size:22px;line-height:1.2;margin:16px 0 8px}
 .intro p{margin:0 0 10px;font-size:14px;color:var(--mute)}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0 4px}
@@ -476,7 +478,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 <h1><span>LogicAtlas<span class="plus">+</span></span>
  <span id="clkbar" role="group"><span class="hgrp hflow"><svg class="hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-7 4 14 3-7h5"/></svg><span class="cl" data-l="de">Strom</span><span class="cl" data-l="en">Current</span><button type="button" id="flowBtn"></button></span>
   <span class="hgrp hclk"><svg class="hico" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 17h4V7h6v10h6V7h4"/></svg><span class="cl clt" data-l="de">Takt</span><span class="cl clt" data-l="en">Clock</span><button type="button" id="clkBtn" aria-pressed="false"></button>
-  <select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></span></h1>
+  <span class="hzw"><select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></span></span></h1>
 
 <div class="grp"><h2 id="projekt-h" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">Projekt</span><span data-l="en">Project</span>
  <button type="button" id="allBtn" data-open=""></button></h2>
@@ -7934,7 +7936,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="ab76bdb4e2f0",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="c0235e9b7622",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

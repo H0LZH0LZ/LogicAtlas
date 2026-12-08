@@ -47,15 +47,15 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 /* Globaler Takt in der Kopfleiste: treibt alle Takteingänge der Schaltbilder */
 #clkbar{margin-left:auto;padding-left:12px;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600}
 /* zwei Gruppen „Strom“ und „Takt“: Rahmen mit Symbol und Wort, darin flache Knöpfe gleicher Breite */
-.hgrp{display:flex;align-items:center;gap:2px;height:36px;box-sizing:border-box;padding:0 2px 0 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}
-.hgrp .cl{color:var(--mute);margin:0 4px 0 2px;transition:color .08s}.hico{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .08s}
+.hgrp{display:flex;align-items:center;gap:0;height:36px;box-sizing:border-box;padding:0 2px 0 0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}
+.hgrp .cl{color:var(--mute);margin:0 8px 0 0;transition:color .08s}.hico{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .08s}
 #flowBtn,#clkBtn,#clkHz{height:30px;width:84px;box-sizing:border-box;padding:0 8px;border:0;border-radius:calc(var(--rad) - 2px);background:var(--card);color:var(--fg);font:600 13px var(--sans);cursor:pointer;text-align:center}
 #clkHz{text-align:left;width:auto!important;min-width:84px;padding-right:22px!important}#flowBtn:hover,#clkBtn:hover{background:var(--hov)}#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
 #clkbar.tick .hclk .cl{color:var(--hi)}#clkbar.tick .hclk .hico{stroke:var(--hi)}
-@media (max-width:760px){#clkbar .cl,#clkbar .fw{display:none}#flowBtn,#clkBtn{width:40px;padding:0}#clkHz{width:70px}}   /* schmal: nur Symbole */.hzw{position:relative;display:inline-flex}
+@media (max-width:760px){#clkbar .cl,#clkbar .fw{display:none}#flowBtn,#clkBtn{width:40px;padding:0}#clkHz{width:70px}}   /* schmal: nur Symbole */.hico{margin:0 7px 0 8px}@media (max-width:400px){.hico{margin:0 5px 0 6px}}.hzw{position:relative;display:inline-flex}
 @media (max-width:520px){#clkHz,#clkHz:is(*){width:34px!important;min-width:0!important;padding:0!important;color:transparent;-webkit-appearance:none;appearance:none;background:var(--card)}#clkHz option{color:var(--fg)}
- .hzw::after{content:"";position:absolute;left:13px;top:10px;width:6px;height:6px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}}   /* sehr schmal: Frequenz nur als Pfeil */@media (max-width:330px){#clkHz{width:44px}}@media (max-width:370px){h1{padding-right:6px!important;padding-left:calc(env(safe-area-inset-left) + 60px)!important}h1>span:first-child{font-size:13px}.hgrp{padding-left:4px;gap:0}#clkbar{padding-left:4px;gap:3px}.hico{width:14px;height:14px}#flowBtn,#clkBtn{width:30px}#clkHz{width:50px;font-size:12px}}
-@media (max-width:400px){.hgrp{padding-left:6px}#clkbar{gap:4px;padding-left:6px}.hico{width:16px;height:16px}#flowBtn,#clkBtn{width:34px}#clkHz{width:58px;padding:0 2px}}
+ .hzw::after{content:"";position:absolute;left:13px;top:10px;width:6px;height:6px;border:solid var(--fg);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}}   /* sehr schmal: Frequenz nur als Pfeil */@media (max-width:330px){#clkHz{width:44px}}@media (max-width:370px){h1{padding-right:6px!important;padding-left:calc(env(safe-area-inset-left) + 60px)!important}h1>span:first-child{font-size:13px}.hgrp{padding-left:0;gap:0}#clkbar{padding-left:4px;gap:3px}.hico{width:14px;height:14px}#flowBtn,#clkBtn{width:30px}#clkHz{width:50px;font-size:12px}}
+@media (max-width:400px){.hgrp{padding-left:0}#clkbar{gap:4px;padding-left:6px}.hico{width:16px;height:16px}#flowBtn,#clkBtn{width:34px}#clkHz{width:58px;padding:0 2px}}
 #prog{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:3px;z-index:36;background:var(--acc);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 
 /* Abschnitte: fette Überschrift, Inhalt als Karte, aufklappbar */

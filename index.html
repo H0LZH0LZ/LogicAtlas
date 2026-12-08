@@ -605,8 +605,8 @@ const SERIES = [
   ide:"Alles rund um die Logik: Widerstände, Kondensatoren und Spulen mit Rechnern, Dioden, LEDs und 7-Segment-Anzeigen, Transistoren, Spannungsreferenzen und -regler – jeweils in der echten Bauform gezeichnet.",
   ien:"Everything around the logic: resistors, capacitors and inductors with calculators, diodes, LEDs and 7-segment displays, transistors, voltage references and regulators – each drawn in its real package."},
  {id:"brd", n:8, de:"Mikrocontroller-Boards", en:"Microcontroller boards",
-  ide:"Ein Mikrocontroller-Board vereint Mikrocontroller, Spannungsregler, Taktquelle und meist einen USB-Anschluss zum Programmieren auf einer Platine; die Anschlüsse liegen auf Stiftleisten im Rastermaß 2,54 mm. Gezeigt sind Arduino-, ESP8266-, ESP32-, Raspberry-Pi-, STM32- und AVR-Boards in Draufsicht mit allen Stiftleisten. Jede Funktion eines Pins (z. B. digitaler Ein-/Ausgang, Analogeingang, PWM, UART, I²C, SPI, Versorgung) erscheint als farbiges Kästchen; die Legende unter jedem Bild erklärt die Farben. Achtung bei der Logikspannung: Die meisten Boards arbeiten mit 3,3 V, klassische Arduino-Boards wie Uno und Nano mit 5 V – siehe Pegelwandler.",
-  ien:"A microcontroller board combines the microcontroller, voltage regulator, clock source and usually a USB connector for programming on one PCB; the connections are on pin headers with a 2.54 mm pitch. Shown are Arduino, ESP8266, ESP32, Raspberry Pi, STM32 and AVR boards in top view with all headers. Each function of a pin (e.g. digital input/output, analogue input, PWM, UART, I²C, SPI, supply) appears as a coloured box; the legend below each picture explains the colours. Mind the logic voltage: most boards run at 3.3 V, classic Arduino boards such as the Uno and Nano at 5 V – see Level shifters."},
+  ide:"Ein Mikrocontroller-Board vereint Mikrocontroller, Spannungsregler, Taktquelle und meist einen USB-Anschluss zum Programmieren auf einer Platine; die Anschlüsse liegen auf Stiftleisten im Rastermaß 2,54 mm. Gezeigt sind – nach Rechenleistung aufsteigend – AVR-, Arduino-, STM32-, ESP8266-, ESP32- und Raspberry-Pi-Boards in Draufsicht mit allen Stiftleisten. Jede Funktion eines Pins (z. B. digitaler Ein-/Ausgang, Analogeingang, PWM, UART, I²C, SPI, Versorgung) erscheint als farbiges Kästchen; die Legende unter jedem Bild erklärt die Farben. Achtung bei der Logikspannung: Die meisten Boards arbeiten mit 3,3 V, klassische Arduino-Boards wie Uno und Nano mit 5 V – siehe Pegelwandler.",
+  ien:"A microcontroller board combines the microcontroller, voltage regulator, clock source and usually a USB connector for programming on one PCB; the connections are on pin headers with a 2.54 mm pitch. Shown are – in order of increasing computing power – AVR, Arduino, STM32, ESP8266, ESP32 and Raspberry Pi boards in top view with all headers. Each function of a pin (e.g. digital input/output, analogue input, PWM, UART, I²C, SPI, supply) appears as a coloured box; the legend below each picture explains the colours. Mind the logic voltage: most boards run at 3.3 V, classic Arduino boards such as the Uno and Nano at 5 V – see Level shifters."},
 ];
 const CATS = {
  gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],
@@ -614,10 +614,10 @@ const CATS = {
  reg:["Register und Schieberegister","Registers and shift registers"], arith:["Rechnen und Vergleichen","Arithmetic and comparison"],
  bus:["Bustreiber","Bus drivers"], sw:["Analogschalter","Analogue switches"],
  timer:["Timer","Timers"], opamp:["Operationsverstärker","Operational amplifiers"], cmp:["Komparatoren","Comparators"],
- drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], xcvr:["Schnittstellen (RS-485, CAN, USB-Seriell, Ethernet)","Interfaces (RS-485, CAN, USB-serial, Ethernet)"], pot:["Veränderbare Widerstände","Variable resistors"], diode:["Dioden","Diodes"], led:["LEDs","LEDs"], seg:["7-Segment-Anzeigen","7-segment displays"], bjt:["Transistoren","Transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], ard:["Arduino-Boards","Arduino boards"], esp8266:["ESP8266-Boards","ESP8266 boards"], esp32:["ESP32-Boards","ESP32 boards"], rpi:["Raspberry Pi","Raspberry Pi"], stm:["STM32-Boards","STM32 boards"],
+ drv:["Leistungs- und Anzeigetreiber","Power and display drivers"], opto:["Optokoppler","Optocouplers"], xcvr:["Schnittstellen (RS-485, CAN, USB-Seriell, Ethernet)","Interfaces (RS-485, CAN, USB-serial, Ethernet)"], pot:["Veränderbare Widerstände","Variable resistors"], diode:["Dioden","Diodes"], led:["LEDs","LEDs"], seg:["7-Segment-Anzeigen","7-segment displays"], bjt:["Transistoren","Transistors"], fet:["MOSFETs","MOSFETs"], vref:["Spannungsreferenzen","Voltage references"], vreg:["Spannungsregler","Voltage regulators"], lvl:["Pegelwandler","Level shifters"], avrb:["AVR-Boards","AVR boards"], ard:["Arduino-Boards","Arduino boards"], stm:["STM32-Boards","STM32 boards"], esp8266:["ESP8266-Boards","ESP8266 boards"], esp32:["ESP32-Boards","ESP32 boards"], rpi:["Raspberry Pi","Raspberry Pi"],   /* Boards nach Rechenleistung */
  memory:["Speicher","Memory"], per:["Busbausteine (I²C, SPI)","Bus peripherals (I²C, SPI)"],
- cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"],
-avrb:["AVR-Boards","AVR boards"]};
+ cpu:["Prozessoren","Processors"], cpuper:["Peripheriebausteine","Peripheral chips"], mcu:["Mikrocontroller","Microcontrollers"], misc:["Sonstige","Other"]
+};
 
 const Q2="1A|1B|1Y|2A|2B|2Y|GND|3Y|3A|3B|4Y|4A|4B|VCC";
 const Q2G=(t,o={})=>[[t,[1,2],3,o],[t,[4,5],6,o],[t,[9,10],8,o],[t,[12,13],11,o]];
@@ -4688,6 +4688,33 @@ const CHIPS = [
  d:["Daumengroßes Board (22,5 × 18 mm) mit ESP32-C3 (RISC-V, ein Kern bis 160 MHz, WLAN 802.11 b/g/n, Bluetooth LE 5) und 4 MB Flash, Keramikantenne, 3,3-V-Regler und den Tasten BOOT (GPIO9) und RST. USB-C führt direkt auf den USB-Seriell-/JTAG-Anschluss des Chips (GPIO18/19), ein eigener Wandler fehlt. GPIO2, 8 und 9 sind Strapping-Pins; die blaue LED an GPIO8 ist low-aktiv.",
     "Thumb-sized board (22.5 × 18 mm) with ESP32-C3 (RISC-V, single core up to 160 MHz, 802.11 b/g/n Wi-Fi, Bluetooth LE 5) and 4 MB flash, ceramic antenna, 3.3 V regulator and BOOT (GPIO9) and RST buttons. USB-C goes straight to the chip's USB serial/JTAG port (GPIO18/19), there is no separate bridge. GPIO2, 8 and 9 are strapping pins; the blue LED on GPIO8 is active low."],
  u:["Sehr kleine WLAN-/BLE-Sensoren, batteriebetriebene Knoten, Einstieg in RISC-V.","Very small Wi-Fi/BLE sensors, battery-powered nodes, getting started with RISC-V."]},
+{id:"ESP32-C6-LCD-1.47",usbt:"C",btn:["BOOT","RST"],pcb:"k",s:"brd",c:"esp32",pk:"Board",mcu:"ESP32-C6FH4",usb:"T",ant:"B",lcd:"1,47″ 172×320",
+ v:{n:"Waveshare ESP32-C6-LCD-1.47 (Schaltplan ESP32-C6-LCD-1.47_schemetics, Leiste U2, + Pinout-Bild docs.waveshare.com)",q:"https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47_schemetics.pdf",d:"2026-12-03"},
+ p:"TXD GPIO16|RXD GPIO17|GPIO13 USB_D+|GPIO12 USB_D-|GPIO23|GPIO20|GPIO19|GPIO18|GPIO9 BOOT"
+  +"|5V|GND|3V3|GPIO0|GPIO1|GPIO2|GPIO3|GPIO4 SD_CS|GPIO5 SD_MISO",
+ hd:[["L",9,"U2 Pin 9–1§U2 pins 9–1",[9,1]],["R",9,"U2 Pin 10–18§U2 pins 10–18",[10,18]]],
+ f:{1:"GPIO16, UART0-Senden (U0TXD, über 499 Ω); Boot-Meldungen§GPIO16, UART0 transmit (U0TXD, via 499 Ω); boot log", // U2-9
+    2:"GPIO17, UART0-Empfang (U0RXD)§GPIO17, UART0 receive (U0RXD)", // U2-8
+    3:"GPIO13 = USB D+ (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO13 = USB D+ (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-7
+    4:"GPIO12 = USB D− (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO12 = USB D− (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-6
+    5:"GPIO23§GPIO23", // U2-5
+    6:"GPIO20§GPIO20", // U2-4
+    7:"GPIO19§GPIO19", // U2-3
+    8:"GPIO18§GPIO18", // U2-2
+    9:"GPIO9, parallel zur Taste BOOT (10 kΩ Pull-up); Strapping-Pin: Low beim Start = Download-Modus§GPIO9, in parallel with the BOOT button (10 kΩ pull-up); strapping pin: low at boot = download mode", // U2-1
+    10:"5-V-Versorgung (VBUS der USB-C-Buchse, Eingang des 3,3-V-Reglers ME6217)§5 V supply (VBUS of the USB-C socket, input of the ME6217 3.3 V regulator)", // U2-10
+    11:"Masse§Ground", // U2-11
+    12:"3,3-V-Ausgang des Reglers ME6217 (max. 800 mA)§3.3 V output of the ME6217 regulator (max. 800 mA)", // U2-12
+    13:"GPIO0, ADC1_CH0, 32-kHz-Quarz (XTAL_32K_P)§GPIO0, ADC1_CH0, 32 kHz crystal (XTAL_32K_P)", // U2-13
+    14:"GPIO1, ADC1_CH1, 32-kHz-Quarz (XTAL_32K_N)§GPIO1, ADC1_CH1, 32 kHz crystal (XTAL_32K_N)", // U2-14
+    15:"GPIO2, ADC1_CH2§GPIO2, ADC1_CH2", // U2-15
+    16:"GPIO3, ADC1_CH3§GPIO3, ADC1_CH3", // U2-16
+    17:"GPIO4, ADC1_CH4, JTAG MTMS; intern auch CS der microSD-Karte; Strapping-Pin§GPIO4, ADC1_CH4, JTAG MTMS; also microSD card CS on board; strapping pin", // U2-17
+    18:"GPIO5, ADC1_CH5, JTAG MTDI; intern auch MISO der microSD-Karte; Strapping-Pin§GPIO5, ADC1_CH5, JTAG MTDI; also microSD card MISO on board; strapping pin"}, // U2-18
+ t:["ESP32-C6-Board mit 1,47″-Display von Waveshare","Waveshare ESP32-C6 board with 1.47″ display"],
+ d:["Kleines Board mit USB-C und ESP32-C6FH4 (RISC-V bis 160 MHz plus Niedrigenergie-Kern, WLAN 6, Bluetooth LE, Zigbee/Thread), 4 MB Flash im Chip, Keramikantenne, 3,3-V-Regler ME6217 und den Tasten BOOT (GPIO9) und RESET. Fest belegt sind das LCD 1,47″ 172×320 mit ST7789 (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, Hintergrundlicht GPIO22), die RGB-LED WS2812B an GPIO8 und der microSD-Halter im SPI-Modus (MOSI/SCLK gemeinsam mit dem LCD an GPIO6/7, MISO GPIO5, CS GPIO4). GPIO4/5 teilt sich die Leiste mit der SD-Karte, GPIO12/13 mit USB.",
+    "Small board with USB-C and ESP32-C6FH4 (RISC-V up to 160 MHz plus a low-power core, Wi-Fi 6, Bluetooth LE, Zigbee/Thread), 4 MB in-package flash, ceramic antenna, ME6217 3.3 V regulator and BOOT (GPIO9) and RESET buttons. Hard-wired are the 1.47″ 172×320 ST7789 LCD (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, backlight GPIO22), the WS2812B RGB LED on GPIO8 and the microSD socket in SPI mode (MOSI/SCLK shared with the LCD on GPIO6/7, MISO GPIO5, CS GPIO4). GPIO4/5 are shared with the SD card, GPIO12/13 with USB."],
+ u:["Kleine Anzeigen und Bedienoberflächen (LVGL), WLAN-6-/BLE-/Zigbee-Sensoren mit Statusanzeige.","Small displays and user interfaces (LVGL), Wi-Fi 6/BLE/Zigbee sensors with a status display."]},
 {id:"ESP32-C5-WIFI6-KIT",s:"brd",c:"esp32",pk:"Board",pcb:"k",mcu:"ESP32-C5-WROOM-1",usb:"B",
  v:{n:"Waveshare ESP32-C5-WIFI6-KIT (Pinbild und Maßzeichnung, docs.waveshare.com)",q:"https://docs.waveshare.com/ESP32-C5-WIFI6-KIT",d:"2026-12-03"},
  p:"3V3|~RST|GPIO2 MTMS ADC1_CH1|GPIO3 MTDI ADC1_CH2|GPIO0 XTAL_32K_P|GPIO1 XTAL_32K_N ADC1_CH0|GPIO6 ADC1_CH5 FSPICLK|GPIO7 FSPID|GPIO8|GPIO9|GPIO10 FSPICS0|GPIO26|GPIO25|5V|GND|VBAT"
@@ -4757,33 +4784,6 @@ const CHIPS = [
  d:["Referenzboard von Espressif mit Modul ESP32-WROOM-32E (Zweikern-Xtensa bis 240 MHz, WLAN, Bluetooth Classic und BLE, 4 MB Flash), USB-Seriell-Wandler an Micro-USB und Tasten EN (Reset) und Boot. Die sechs Flash-Pins (CLK, D0–D3, CMD) bei der USB-Buchse sind belegt. GPIO34–39 sind reine Eingänge.",
     "Espressif reference board with the ESP32-WROOM-32E module (dual-core Xtensa up to 240 MHz, Wi-Fi, Bluetooth Classic and BLE, 4 MB flash), USB-serial bridge on micro-USB and EN (reset) and Boot buttons. The six flash pins (CLK, D0–D3, CMD) next to the USB socket are in use. GPIO34–39 are input only."],
  u:["Entwicklung mit ESP-IDF, Arduino oder MicroPython; WLAN-/Bluetooth-Projekte auf dem Steckbrett.","Development with ESP-IDF, Arduino or MicroPython; Wi-Fi/Bluetooth projects on a breadboard."]},
-{id:"ESP32-C6-LCD-1.47",usbt:"C",btn:["BOOT","RST"],pcb:"k",s:"brd",c:"esp32",pk:"Board",mcu:"ESP32-C6FH4",usb:"T",ant:"B",lcd:"1,47″ 172×320",
- v:{n:"Waveshare ESP32-C6-LCD-1.47 (Schaltplan ESP32-C6-LCD-1.47_schemetics, Leiste U2, + Pinout-Bild docs.waveshare.com)",q:"https://files.waveshare.com/wiki/ESP32-C6-LCD-1.47/ESP32-C6-LCD-1.47_schemetics.pdf",d:"2026-12-03"},
- p:"TXD GPIO16|RXD GPIO17|GPIO13 USB_D+|GPIO12 USB_D-|GPIO23|GPIO20|GPIO19|GPIO18|GPIO9 BOOT"
-  +"|5V|GND|3V3|GPIO0|GPIO1|GPIO2|GPIO3|GPIO4 SD_CS|GPIO5 SD_MISO",
- hd:[["L",9,"U2 Pin 9–1§U2 pins 9–1",[9,1]],["R",9,"U2 Pin 10–18§U2 pins 10–18",[10,18]]],
- f:{1:"GPIO16, UART0-Senden (U0TXD, über 499 Ω); Boot-Meldungen§GPIO16, UART0 transmit (U0TXD, via 499 Ω); boot log", // U2-9
-    2:"GPIO17, UART0-Empfang (U0RXD)§GPIO17, UART0 receive (U0RXD)", // U2-8
-    3:"GPIO13 = USB D+ (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO13 = USB D+ (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-7
-    4:"GPIO12 = USB D− (USB Serial/JTAG), mit der USB-C-Buchse verbunden – als GPIO nur ohne USB nutzbar§GPIO12 = USB D− (USB Serial/JTAG), wired to the USB-C socket – usable as GPIO only without USB", // U2-6
-    5:"GPIO23§GPIO23", // U2-5
-    6:"GPIO20§GPIO20", // U2-4
-    7:"GPIO19§GPIO19", // U2-3
-    8:"GPIO18§GPIO18", // U2-2
-    9:"GPIO9, parallel zur Taste BOOT (10 kΩ Pull-up); Strapping-Pin: Low beim Start = Download-Modus§GPIO9, in parallel with the BOOT button (10 kΩ pull-up); strapping pin: low at boot = download mode", // U2-1
-    10:"5-V-Versorgung (VBUS der USB-C-Buchse, Eingang des 3,3-V-Reglers ME6217)§5 V supply (VBUS of the USB-C socket, input of the ME6217 3.3 V regulator)", // U2-10
-    11:"Masse§Ground", // U2-11
-    12:"3,3-V-Ausgang des Reglers ME6217 (max. 800 mA)§3.3 V output of the ME6217 regulator (max. 800 mA)", // U2-12
-    13:"GPIO0, ADC1_CH0, 32-kHz-Quarz (XTAL_32K_P)§GPIO0, ADC1_CH0, 32 kHz crystal (XTAL_32K_P)", // U2-13
-    14:"GPIO1, ADC1_CH1, 32-kHz-Quarz (XTAL_32K_N)§GPIO1, ADC1_CH1, 32 kHz crystal (XTAL_32K_N)", // U2-14
-    15:"GPIO2, ADC1_CH2§GPIO2, ADC1_CH2", // U2-15
-    16:"GPIO3, ADC1_CH3§GPIO3, ADC1_CH3", // U2-16
-    17:"GPIO4, ADC1_CH4, JTAG MTMS; intern auch CS der microSD-Karte; Strapping-Pin§GPIO4, ADC1_CH4, JTAG MTMS; also microSD card CS on board; strapping pin", // U2-17
-    18:"GPIO5, ADC1_CH5, JTAG MTDI; intern auch MISO der microSD-Karte; Strapping-Pin§GPIO5, ADC1_CH5, JTAG MTDI; also microSD card MISO on board; strapping pin"}, // U2-18
- t:["ESP32-C6-Board mit 1,47″-Display von Waveshare","Waveshare ESP32-C6 board with 1.47″ display"],
- d:["Kleines Board mit USB-C und ESP32-C6FH4 (RISC-V bis 160 MHz plus Niedrigenergie-Kern, WLAN 6, Bluetooth LE, Zigbee/Thread), 4 MB Flash im Chip, Keramikantenne, 3,3-V-Regler ME6217 und den Tasten BOOT (GPIO9) und RESET. Fest belegt sind das LCD 1,47″ 172×320 mit ST7789 (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, Hintergrundlicht GPIO22), die RGB-LED WS2812B an GPIO8 und der microSD-Halter im SPI-Modus (MOSI/SCLK gemeinsam mit dem LCD an GPIO6/7, MISO GPIO5, CS GPIO4). GPIO4/5 teilt sich die Leiste mit der SD-Karte, GPIO12/13 mit USB.",
-    "Small board with USB-C and ESP32-C6FH4 (RISC-V up to 160 MHz plus a low-power core, Wi-Fi 6, Bluetooth LE, Zigbee/Thread), 4 MB in-package flash, ceramic antenna, ME6217 3.3 V regulator and BOOT (GPIO9) and RESET buttons. Hard-wired are the 1.47″ 172×320 ST7789 LCD (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, backlight GPIO22), the WS2812B RGB LED on GPIO8 and the microSD socket in SPI mode (MOSI/SCLK shared with the LCD on GPIO6/7, MISO GPIO5, CS GPIO4). GPIO4/5 are shared with the SD card, GPIO12/13 with USB."],
- u:["Kleine Anzeigen und Bedienoberflächen (LVGL), WLAN-6-/BLE-/Zigbee-Sensoren mit Statusanzeige.","Small displays and user interfaces (LVGL), Wi-Fi 6/BLE/Zigbee sensors with a status display."]},
 {id:"LILYGO T-Display",s:"brd",c:"esp32",pk:"Board",pcb:"k",mcu:"ESP32",usb:"B",
  v:{n:"LILYGO TTGO T-Display V1.1 (Pinbild pinmap.jpg und Pin-Tabelle im Hersteller-Repository)",q:"https://github.com/Xinyuan-LilyGO/TTGO-T-Display",d:"2026-12-03"},
  p:"GND|GND|GPIO21 SDA|GPIO22 SCL|GPIO17|GPIO2|GPIO15|GPIO13|GPIO12|GND|GND|3V3"
@@ -8508,7 +8508,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="72329ebeaf3b",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
+{const BUILD="f1dbbc345e4e",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

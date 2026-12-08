@@ -33,7 +33,7 @@ body{margin:0;min-height:100vh;background:var(--bg);color:var(--fg);font:300 16p
  -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;-webkit-text-size-adjust:100%;
  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
 a{color:var(--acc)}
-:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+:focus-visible{outline:none}body.kbd :focus-visible{outline:2px solid var(--acc);outline-offset:2px}   /* Fokusrahmen nur bei Tastaturbedienung, nicht nach Antippen */
 /* Sprache: jeweils die andere ausblenden */
 html[lang="de"] [data-l="en"],html[lang="en"] [data-l="de"]{display:none!important}
 

@@ -704,3 +704,6 @@ if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol))addEventLis
 // Rechner: einleitende Absätze vor den Eintrag ziehen – sie sind die Einleitung des Unterkapitels und bleiben beim Einklappen sichtbar
 document.querySelectorAll(".xcalc").forEach(x=>{const art=x.closest("article.calc");if(!art)return;
  while(x.firstElementChild&&x.firstElementChild.tagName==="P"&&x.firstElementChild.dataset.l&&!x.firstElementChild.className){const p=x.firstElementChild;p.className="subi";art.before(p)}});   // Rechner: Druckersymbol in der Überschriftszeile links neben dem Pfeil
+
+// Fokusrahmen nur bei Tastaturbedienung: Tab/Pfeiltasten schalten ihn ein, Maus/Finger wieder aus
+addEventListener("keydown",e=>{if(/^(Tab|Arrow|Enter| |Home|End|Page)/.test(e.key))document.body.classList.add("kbd")},true);addEventListener("pointerdown",()=>document.body.classList.remove("kbd"),true);

@@ -656,16 +656,16 @@ function drawWs(chip,opt={}){
   el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js
   // Schaltzeichen wie in den üblichen Bibliotheken (z. B. Worldsemi/SnapMagic): Kasten mit drei LEDs, Anoden gemeinsam an VDD,
   // Kathoden verbunden (zum Treiber im Inneren); DIN links, DOUT rechts, VSS unten
-  const cx=360,cy=118,bw=116,bh=128,bx0=cx-bw/2,by=cy-64,yb=by+22,yk=by+72,yd=by+100,pin=k=>names.indexOf(k)+1,
+  const cx=360,cy=118,bw=104,bh=128,bx0=cx-bw/2,by=cy-64,yb=by+22,yk=by+72,yd=by+100,pin=k=>names.indexOf(k)+1,
     W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:bx0,y:by,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:bx0+6,y:by+13,"text-anchor":"start",class:"et"});
-  const dx=[-32,0,32],vd=pin("VDD");W2([[cx,by],[cx,yb]],vd);W2([[cx+dx[0],yb],[cx+dx[2],yb]],vd);sch.dot(g,cx,yb);
+  const dx=[-28,0,28],vd=pin("VDD");W2([[cx,by],[cx,yb]],vd);W2([[cx+dx[0],yb],[cx+dx[2],yb]],vd);sch.dot(g,cx,yb);
   [["--ld1","R"],["--ld5","G"],["--ld6","B"]].forEach(([v],j)=>{const x=cx+dx[j];diodeSym(g,x,yb,x,yk,"diode",vd,"@k");
     const t=[...g.querySelectorAll(".gate")].pop();t.setAttribute("style",`fill:var(${v})`);g.insertAdjacentHTML("beforeend",ledArr(x,(yb+yk)/2,12,7,90))});
   W2([[cx+dx[0],yk],[cx+dx[2],yk]],"@k");sch.dot(g,cx,yk);
-  W2([[bx0,yd],[214,yd]],pin("DIN"));inl("DIN",bx0+4,yd+3,"start");txt("DIN","Daten ein","Data in",bx0-4,yd-7,"end");
-  W2([[bx0+bw,yd],[W-4,yd]],pin("DOUT"));inl("DOUT",bx0+bw-4,yd+3,"end");txt("DOUT","Daten aus","Data out",W-4,yd-7,"end");
+  W2([[bx0,yd],[bx0-74,yd]],pin("DIN"));inl("DIN",bx0+4,yd+3,"start");txt("DIN","Daten ein","Data in",bx0-4,yd-7,"end");
+  W2([[bx0+bw,yd],[bx0+bw+74,yd]],pin("DOUT"));inl("DOUT",bx0+bw-4,yd+3,"end");txt("DOUT","Daten aus","Data out",bx0+bw+74,yd-7,"end");
   W2([[cx,by],[cx,cy-96]],vd);inl("VDD",cx+4,by+11,"start");txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
   W2([[cx,by+bh],[cx,cy+100]],pin("VSS"));inl("VSS",cx,by+bh-6,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);

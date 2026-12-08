@@ -866,17 +866,22 @@ CHIPS.forEach(c=>{const t=c.tr;if(!t||SIM[c.id])return;const A=Math.abs,lab=(de,
     c.an={VCC:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],U:[0,Math.max(5,v0),0,"V",0,lab("Steuerspannung","Drive voltage")],
       RB:[100,1e6,1e4,"Ω",1,lab("RB (Basis)","RB (base)")],RL:[1,1e5,1e3,"Ω",1,lab("RL (Last)","RL (load)")]};
     const imax=A(t.ic)*1000;c.ao={IB:[0,imax/Math.max(10,t.hfe)*5,"mA",0,lab("IB","IB")],IC:[0,imax,"mA",0,lab("IC","IC")],VCE:[0,vmax,"V",0,lab("UCE","VCE")]};
-    SIM[c.id]={i:["VCC","U","RB","RL"],f:I=>{const ib=Math.max(0,(I.U-A(t.vbe||0.7))/I.RB),ic=Math.max(0,Math.min(t.hfe*ib,(I.VCC-A(t.vsat||0.2))/I.RL,A(t.ic)));
-      return {IB:ib*1000,IC:ic*1000,VCE:I.VCC-ic*I.RL}},
+    // Arbeitspunkt = Schnittpunkt der Arbeitsgeraden IC = (VCC − UCE)/RL mit derselben Kennlinie wie im Diagramm
+    // (IC = min(hFE·IB, IC max) · min(1, UCE/(2·UCE(sat)))), per Bisektion – Punkt und Kurve passen so immer zusammen
+    SIM[c.id]={i:["VCC","U","RB","RL"],f:I=>{const ib=Math.max(0,(I.U-A(t.vbe||0.7))/I.RB),vs=A(t.vsat||0.2),i0=Math.min(t.hfe*ib,A(t.ic)),cur=u=>i0*Math.min(1,u/(2*vs));
+      let a=0,b=Math.max(0,I.VCC);for(let k=0;k<60;k++){const m=(a+b)/2;if(cur(m)<(I.VCC-m)/I.RL)a=m;else b=m}const u=(a+b)/2,ic=Math.max(0,(I.VCC-u)/I.RL);
+      return {IB:ib*1000,IC:ib>0?ic*1000:0,VCE:ib>0?u:I.VCC}},
       // Stromfluss je Anschluss, positiv = in den Transistor hinein (npn: B, C hinein, E heraus; pnp umgekehrt)
       flow:o=>{const s=c.sym==="npn"?1:-1,ib=o.IB||0,ic=o.IC||0;return {B:s*ib,C:s*ic,E:-s*(ib+ic)}},
       // Ausgangskennlinienfeld IC(UCE) für drei Basisströme (vereinfacht: IC = hFE·IB, im Sättigungsbereich linear bis 2·UCE(sat), ohne Early-Effekt),
       // Arbeitsgerade des Lastwiderstands und Arbeitspunkt
       chartTitle:["Ausgangskennlinienfeld IC(UCE)","Output characteristics IC(VCE)"],
       chart:(el,val,out)=>{const ib=(out.IB||0)/1000,icm=A(t.ic),vs=A(t.vsat||0.2),ibn=ib>0?ib:Math.min(icm/t.hfe/2,(val.VCC-0.7)/1e4),xm=Math.max(2,val.VCC*1.1),
-        ym=Math.min(icm,Math.max(t.hfe*ibn*1.6,val.VCC/val.RL*1.1))*1000,cv=f=>{const i=Math.min(t.hfe*ibn*f,icm);return [...Array(41)].map((_,k)=>{const u=xm*k/40;return [u,i*Math.min(1,u/(2*vs))*1000]})};
+        ym=Math.min(icm,Math.max(t.hfe*ibn*1.6,(out.IC||0)/1000*1.5))*1000,cv=f=>{const i=Math.min(t.hfe*ibn*f,icm);return [...Array(41)].map((_,k)=>{const u=xm*k/40;return [u,i*Math.min(1,u/(2*vs))*1000]})};
         plotXY(el,{xr:[0,xm],yr:[0,ym],xl:["UCE in V","VCE in V"],yl:["IC in mA","IC in mA"],id:c.id,
-          curves:[0.5,1,1.5].map(f=>({pts:cv(f),on:f===1,label:[`IB = ${+(ibn*f*1000).toPrecision(2)} mA`.replace(".",","),`IB = ${+(ibn*f*1000).toPrecision(2)} mA`]})),
+          // gesperrt (IB = 0): Kennlinie IB = 0 (auf der Achse) hervorheben, die Beispielkurven blass – Arbeitspunkt liegt dann bei IC = 0
+          curves:[...[0.5,1,1.5].map(f=>({pts:cv(f),on:ib>0&&f===1,label:[`IB = ${+(ibn*f*1000).toPrecision(2)} mA`.replace(".",","),`IB = ${+(ibn*f*1000).toPrecision(2)} mA`]})),
+            ...(ib>0?[]:[{pts:[[0,0],[xm,0]],on:true,label:["IB = 0","IB = 0"]}])],
           load:[[val.VCC,0],[0,val.VCC/val.RL*1000]],pt:[out.VCE,out.IC||0]})}}}
   else if(c.sym==="nmos"||c.sym==="pmos"){const vmax=A(t.vds),v0=Math.min(12,vmax),vg=Math.max(A(t.vgs||10),5);
     c.an={VDD:[0,vmax,v0,"V",0,lab("Versorgung","Supply")],UGS:[0,vg*1.5,0,"V",0,lab("UGS (Betrag)","VGS (magnitude)")],RL:[0.1,1e5,100,"Ω",1,lab("RL (Last)","RL (load)")]};

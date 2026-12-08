@@ -21,7 +21,7 @@ try{const q=/[?&]lang=(de|en)\b/.exec(location.search);if(q)document.documentEle
 <link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
 /* Design nach Siemens iX und den Seiten „ESP32 Oscilloscope Clock“ / „ESP32 Mini CPU“: grauer Akzent, Standard automatisch (hell/dunkel nach System) */
-:root{--flow:#8e8e93;--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--ok:#1e7e34;--okbg:#e9f6ec;--cau:#9a6b00;--caubg:#fff8db;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--lbody:#3f8f5a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--tg-seg:#c77700;--capc:#e8a33d;--film:#b8423a;--elko:#24418f;--elstr:#d5dbe8;--tant:#e2b33c;--dglass:#cfe0e3;--segdim:#3a3a3e;--wsv:#fff6d8;--dcore:#c0532e;--depo:#1d1d1f;--dband:#c9ccd1;--segoff:#9e9e9e;--potb:#2b5fb3;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
+:root{--wsin:#1f3a52;--wsic:#9a9aa0;--wsbd:#b9662f;--flow:#8e8e93;--bg:#f2f2f5;--card:#fff;--card2:#f2f2f5;--fg:#000;--mute:#38383d;--line:#e3e3e8;--hov:#e9e9ee;--acc:#5f6368;--accfg:#fff;--hi:#0a7d44;--warn:#c2410c;--warnbg:#fff3e8;--err:#c62828;--errbg:#fdecec;--ok:#1e7e34;--okbg:#e9f6ec;--cau:#9a6b00;--caubg:#fff8db;--rad:4px;--pf-pwr:#c62828;--pf-ana:#1565c0;--pf-com:#7b1fa2;--pf-ctl:#b45309;--rc0:#111;--rc1:#7a4a22;--rc2:#d32f2f;--rc3:#f57c00;--rc4:#fdd835;--rc5:#2e7d32;--rc6:#1565c0;--rc7:#7b1fa2;--rc8:#9e9e9e;--rc9:#fafafa;--rc10:#c9a227;--rc11:#bdbdbd;--rc12:#f48fb1;--rbody:#e3c99a;--lbody:#3f8f5a;--tg-pwr:#d32f2f;--tg-gnd:#2d2d2d;--tg-ctl:#6fcfd3;--tg-gpio:#8e44ad;--tg-adc:#f39a3d;--tg-uart:#27a35f;--tg-i2c:#3e4f73;--tg-spi:#2f86d1;--tg-int:#f2c200;--tg-nc:#d0d0d0;--tg-oth:#8f8f8f;--tg-seg:#c77700;--capc:#e8a33d;--film:#b8423a;--elko:#24418f;--elstr:#d5dbe8;--tant:#e2b33c;--dglass:#cfe0e3;--segdim:#3a3a3e;--wsv:#fff6d8;--dcore:#c0532e;--depo:#1d1d1f;--dband:#c9ccd1;--segoff:#9e9e9e;--potb:#2b5fb3;--pcb:#1f7a8c;--pcbh:#f2f2f5;--gold:#d4af37;--icb:#1c1c1c;--usbc:#b9bcc2;--ld0:#8e3a4a;--ld1:#ff2d1f;--ld2:#ff7f0f;--ld3:#ffd21a;--ld4:#a6e22e;--ld5:#14d45a;--ld6:#2f6cff;--ld7:#fff3d0;--ld8:#9142ff;--usbd:#6f737a;--smdc:#c69c62;--cer:#efe9dd;--silk:#f4f4f4;--pcbk:#26292e;--tg-lt:#fff;--tg-dk:#111;
  --sans:'Raleway',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--flow:#aeaeb2;--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--ok:#30d158;--okbg:#0d2416;--cau:#ffd60a;--caubg:#2a2405;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}}
 :root[data-theme="dark"]{--flow:#aeaeb2;--bg:#000;--card:#1c1c1e;--card2:#000;--fg:#fff;--mute:#d0d0d6;--line:#2c2c2e;--hov:#2c2c2e;--acc:#a1a1aa;--accfg:#0b0b0d;--hi:#30d158;--warn:#ff9f0a;--warnbg:#2a1b06;--err:#ff6b6b;--errbg:#2a0d0d;--ok:#30d158;--okbg:#0d2416;--cau:#ffd60a;--caubg:#2a2405;--pf-pwr:#ff6b6b;--pf-ana:#64b5f6;--pf-com:#ce93d8;--pf-ctl:#ffb74d;--tg-gnd:#5a5a5a;--pcbh:#000}
@@ -291,7 +291,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 .chipsvg .w.bus{stroke-width:2.6}
 .chipsvg .gate,.chipsvg .eb{fill:var(--card);stroke:var(--fg);stroke-width:calc(1.4px / var(--sc,1))}
 .chipsvg .gbar{fill:none;stroke:var(--fg);stroke-width:1.6}.chipsvg .bandl{fill:var(--mute)}.chipsvg .segf{fill:var(--depo);stroke:var(--mute);stroke-width:.8}.chipsvg .sgs{fill:var(--ld1)}.fdot{fill:none;stroke:var(--flow);stroke-linecap:round;pointer-events:none}@media print{.fdot{display:none!important}}.chipsvg .segled{fill:var(--ld1)}.chipsvg .segled.segoff{fill:var(--card2)!important}.chipsvg .seghit,.chipsvg .seghit.segoff{fill:transparent!important;stroke:none}.chipsvg .sgs.segoff{fill:var(--segdim)!important}.chipsvg .segl2{font:700 7px var(--sans);fill:var(--depo);pointer-events:none}.chipsvg .segpin{cursor:default}
-.wsb{fill:var(--cer);stroke:var(--mute);stroke-width:1}.wsr{fill:var(--silk);stroke:var(--mute);stroke-width:.8}.wsl{fill:var(--wsv);fill-opacity:.9;stroke:var(--mute);stroke-width:.6}.wsp{fill:var(--usbc);opacity:.8}
+.wsb{fill:var(--cer);stroke:var(--mute);stroke-width:1}.wsr{fill:var(--silk);stroke:var(--mute);stroke-width:.8}.wsl{fill:var(--wsv);fill-opacity:.9;stroke:var(--mute);stroke-width:.6}.wsp{fill:var(--usbc);opacity:.8}.wsin{fill:var(--wsin);stroke:var(--mute);stroke-width:.6}.wsgap{fill:none;stroke:var(--silk);stroke-width:3.5}.wsic{fill:var(--wsic);stroke:var(--mute);stroke-width:.5}.wsbd{fill:none;stroke:var(--wsbd);stroke-width:1}
 .rgbl{fill:var(--card);stroke:var(--mute);stroke-width:1.4;fill-opacity:.85}.chipsvg .rgbr{fill:var(--line);stroke:var(--mute);stroke-width:1}
 .chipsvg .eb{stroke-width:1.1}
 .chipsvg .gsym{font-family:var(--sans);font-weight:700;fill:var(--fg)}
@@ -5086,29 +5086,32 @@ function drawWs(chip,opt={}){
     label(g,names[i],c?TX(x+12)+18:TX(x)-18,TY(y+12)+4,c?"start":"end",10,"trl")});
   // Gehäuse 5 × 5 mm (24 px/mm), weiß mit abgeschrägter Ecke, runde Reflektorwanne mit Verguss; darin drei LED-Chips und der Treiber-IC mit Bonddrähten
   el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"wsb"},gp);
-  const mx=x0+s/2,my=y0+s/2;el("circle",{cx:mx,cy:my,r:50,class:"wsr"},gp);el("circle",{cx:mx,cy:my,r:44,class:"wsl"},gp);
-  el("rect",{x:mx-24,y:my-6,width:48,height:30,rx:2,class:"wsp"},gp);   // Leiterrahmen
-  el("rect",{x:mx-10,y:my+2,width:20,height:16,class:"pkb"},gp);   // Treiber-IC
-  [["--ld1",-18],["--ld5",-2],["--ld6",14]].forEach(([v,dx],j)=>{el("rect",{x:mx+dx-4,y:my-26,width:8,height:8,style:`fill:var(${v});stroke:var(--mute);stroke-width:.6`},gp);
-    el("path",{d:`M${mx+dx},${my-18} Q${mx+dx/2},${my-8} ${mx-6+j*6},${my+2}`,class:"rgbw"},gp)});
-  [[-10,6],[10,6],[-10,14],[10,14]].forEach(([ox,oy])=>el("line",{x1:mx+ox,y1:my+oy,x2:mx+ox*2.2,y2:my+oy,class:"rgbw"},gp));
+  // Innenleben wie in den Herstellerbildern: weißer Ring, dunkler Leiterrahmen (vier Eckfelder zu den Pins, Mittelfeld), Treiber-IC grau,
+  // drei kleine LED-Chips, Bonddrähte (Kupfer) vom IC zu den Chips und zu den Eckfeldern
+  const mx=x0+s/2,my=y0+s/2,cid="wsc"+chip.id.replace(/\W/g,"");el("circle",{cx:mx,cy:my,r:50,class:"wsr"},gp);el("circle",{cx:mx,cy:my,r:44,class:"wsin"},gp);
+  gp.insertAdjacentHTML("beforeend",`<defs><clipPath id="${cid}"><circle cx="${mx}" cy="${my}" r="44"/></clipPath></defs>`);
+  const gc=el("g",{"clip-path":`url(#${cid})`},gp);
+  el("path",{d:`M${mx-15},${my-46} V${my-16} H${mx-46} M${mx+15},${my-46} V${my-16} H${mx+46} M${mx-15},${my+46} V${my+16} H${mx-46} M${mx+15},${my+46} V${my+16} H${mx+46}`,class:"wsgap"},gc);
+  el("rect",{x:mx-9,y:my-6,width:18,height:18,rx:1,class:"wsic"},gp);
+  [["--ld1",-9],["--ld5",-2.5],["--ld6",4]].forEach(([v,dx])=>{el("rect",{x:mx+dx,y:my-17,width:5,height:5,style:`fill:var(${v});stroke:var(--mute);stroke-width:.4`},gp);
+    el("path",{d:`M${mx+dx+2.5},${my-12} L${mx+dx/2},${my-5}`,class:"wsbd"},gp)});
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>el("path",{d:`M${mx+a*7},${my+3+b*7} Q${mx+a*18},${my+b*14} ${mx+a*28},${my+b*28}`,class:"wsbd"},gp));
   bi(g,"Draufsicht§Top view",{x:qx,y:TY(y0+s)+26,class:"tabt","text-anchor":"middle"});
   bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:qx,y:TY(y0+s)+40,class:"tabt","text-anchor":"middle"});
-  // Schaltbild wie im Datenblatt (Funktionsbild): drei LEDs mit gemeinsamer Anode an VDD, Kathoden an den Treiber (Konstantstromausgänge),
-  // Treiber mit DIN/DOUT und VSS; Lichtpfeile wie bei den übrigen LEDs
-  const cx=360,cy=118,bw=116,bh=128,bx0=cx-bw/2,by=cy-64,yb=by+22,yd=by+104,pin=k=>names.indexOf(k)+1,
+  // Schaltzeichen wie in den üblichen Bibliotheken (z. B. Worldsemi/SnapMagic): Kasten mit drei LEDs, Anoden gemeinsam an VDD,
+  // Kathoden verbunden (zum Treiber im Inneren); DIN links, DOUT rechts, VSS unten
+  const cx=360,cy=118,bw=116,bh=128,bx0=cx-bw/2,by=cy-64,yb=by+22,yk=by+72,yd=by+100,pin=k=>names.indexOf(k)+1,
     W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:bx0,y:by,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:bx0+6,y:by+13,"text-anchor":"start",class:"et"});
   const dx=[-32,0,32],vd=pin("VDD");W2([[cx,by],[cx,yb]],vd);W2([[cx+dx[0],yb],[cx+dx[2],yb]],vd);sch.dot(g,cx,yb);
-  [["--ld1","R"],["--ld5","G"],["--ld6","B"]].forEach(([v],j)=>{const x=cx+dx[j];diodeSym(g,x,yb,x,by+70,"diode",vd,"@k"+j);
-    const t=[...g.querySelectorAll(".gate")].pop();t.setAttribute("style",`fill:var(${v})`);g.insertAdjacentHTML("beforeend",ledArr(x,(yb+by+70)/2,12,7,90))});
-  el("rect",{x:cx-48,y:by+70,width:96,height:46,class:"eb"},g);
-  bi(g,"Treiber§Driver",{x:cx,y:by+84,"text-anchor":"middle",class:"ep","font-size":9});bi(g,"24 Bit G-R-B§24-bit G-R-B",{x:cx,y:by+95,"text-anchor":"middle",class:"ep","font-size":8});
-  W2([[cx-48,yd],[214,yd]],pin("DIN"));inl("DIN",cx-44,yd+3,"start");txt("DIN","Daten ein","Data in",bx0-4,yd-7,"end");
-  W2([[cx+48,yd],[W-4,yd]],pin("DOUT"));inl("DOUT",cx+44,yd+3,"end");txt("DOUT","Daten aus","Data out",W-4,yd-7,"end");
-  W2([[cx,by],[cx,cy-96]],vd);txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
-  W2([[cx,by+116],[cx,cy+100]],pin("VSS"));inl("VSS",cx,by+113,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
+  [["--ld1","R"],["--ld5","G"],["--ld6","B"]].forEach(([v],j)=>{const x=cx+dx[j];diodeSym(g,x,yb,x,yk,"diode",vd,"@k");
+    const t=[...g.querySelectorAll(".gate")].pop();t.setAttribute("style",`fill:var(${v})`);g.insertAdjacentHTML("beforeend",ledArr(x,(yb+yk)/2,12,7,90))});
+  W2([[cx+dx[0],yk],[cx+dx[2],yk]],"@k");sch.dot(g,cx,yk);
+  W2([[bx0,yd],[214,yd]],pin("DIN"));inl("DIN",bx0+4,yd+3,"start");txt("DIN","Daten ein","Data in",bx0-4,yd-7,"end");
+  W2([[bx0+bw,yd],[W-4,yd]],pin("DOUT"));inl("DOUT",bx0+bw-4,yd+3,"end");txt("DOUT","Daten aus","Data out",W-4,yd-7,"end");
+  W2([[cx,by],[cx,cy-96]],vd);inl("VDD",cx+4,by+11,"start");txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
+  W2([[cx,by+bh],[cx,cy+100]],pin("VSS"));inl("VSS",cx,by+bh-6,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
@@ -7854,7 +7857,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="58b87116e321",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="ea50d03f9117",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

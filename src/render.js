@@ -630,29 +630,32 @@ function drawWs(chip,opt={}){
     label(g,names[i],c?TX(x+12)+18:TX(x)-18,TY(y+12)+4,c?"start":"end",10,"trl")});
   // Gehäuse 5 × 5 mm (24 px/mm), weiß mit abgeschrägter Ecke, runde Reflektorwanne mit Verguss; darin drei LED-Chips und der Treiber-IC mit Bonddrähten
   el("path",{d:`M${x0},${y0} H${x0+s} V${y0+s-12} L${x0+s-12},${y0+s} H${x0} Z`,class:"wsb"},gp);
-  const mx=x0+s/2,my=y0+s/2;el("circle",{cx:mx,cy:my,r:50,class:"wsr"},gp);el("circle",{cx:mx,cy:my,r:44,class:"wsl"},gp);
-  el("rect",{x:mx-24,y:my-6,width:48,height:30,rx:2,class:"wsp"},gp);   // Leiterrahmen
-  el("rect",{x:mx-10,y:my+2,width:20,height:16,class:"pkb"},gp);   // Treiber-IC
-  [["--ld1",-18],["--ld5",-2],["--ld6",14]].forEach(([v,dx],j)=>{el("rect",{x:mx+dx-4,y:my-26,width:8,height:8,style:`fill:var(${v});stroke:var(--mute);stroke-width:.6`},gp);
-    el("path",{d:`M${mx+dx},${my-18} Q${mx+dx/2},${my-8} ${mx-6+j*6},${my+2}`,class:"rgbw"},gp)});
-  [[-10,6],[10,6],[-10,14],[10,14]].forEach(([ox,oy])=>el("line",{x1:mx+ox,y1:my+oy,x2:mx+ox*2.2,y2:my+oy,class:"rgbw"},gp));
+  // Innenleben wie in den Herstellerbildern: weißer Ring, dunkler Leiterrahmen (vier Eckfelder zu den Pins, Mittelfeld), Treiber-IC grau,
+  // drei kleine LED-Chips, Bonddrähte (Kupfer) vom IC zu den Chips und zu den Eckfeldern
+  const mx=x0+s/2,my=y0+s/2,cid="wsc"+chip.id.replace(/\W/g,"");el("circle",{cx:mx,cy:my,r:50,class:"wsr"},gp);el("circle",{cx:mx,cy:my,r:44,class:"wsin"},gp);
+  gp.insertAdjacentHTML("beforeend",`<defs><clipPath id="${cid}"><circle cx="${mx}" cy="${my}" r="44"/></clipPath></defs>`);
+  const gc=el("g",{"clip-path":`url(#${cid})`},gp);
+  el("path",{d:`M${mx-15},${my-46} V${my-16} H${mx-46} M${mx+15},${my-46} V${my-16} H${mx+46} M${mx-15},${my+46} V${my+16} H${mx-46} M${mx+15},${my+46} V${my+16} H${mx+46}`,class:"wsgap"},gc);
+  el("rect",{x:mx-9,y:my-6,width:18,height:18,rx:1,class:"wsic"},gp);
+  [["--ld1",-9],["--ld5",-2.5],["--ld6",4]].forEach(([v,dx])=>{el("rect",{x:mx+dx,y:my-17,width:5,height:5,style:`fill:var(${v});stroke:var(--mute);stroke-width:.4`},gp);
+    el("path",{d:`M${mx+dx+2.5},${my-12} L${mx+dx/2},${my-5}`,class:"wsbd"},gp)});
+  [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>el("path",{d:`M${mx+a*7},${my+3+b*7} Q${mx+a*18},${my+b*14} ${mx+a*28},${my+b*28}`,class:"wsbd"},gp));
   bi(g,"Draufsicht§Top view",{x:qx,y:TY(y0+s)+26,class:"tabt","text-anchor":"middle"});
   bi(g,"Kette: DOUT → DIN der nächsten LED§Chain: DOUT → DIN of the next LED",{x:qx,y:TY(y0+s)+40,class:"tabt","text-anchor":"middle"});
-  // Schaltbild wie im Datenblatt (Funktionsbild): drei LEDs mit gemeinsamer Anode an VDD, Kathoden an den Treiber (Konstantstromausgänge),
-  // Treiber mit DIN/DOUT und VSS; Lichtpfeile wie bei den übrigen LEDs
-  const cx=360,cy=118,bw=116,bh=128,bx0=cx-bw/2,by=cy-64,yb=by+22,yd=by+104,pin=k=>names.indexOf(k)+1,
+  // Schaltzeichen wie in den üblichen Bibliotheken (z. B. Worldsemi/SnapMagic): Kasten mit drei LEDs, Anoden gemeinsam an VDD,
+  // Kathoden verbunden (zum Treiber im Inneren); DIN links, DOUT rechts, VSS unten
+  const cx=360,cy=118,bw=116,bh=128,bx0=cx-bw/2,by=cy-64,yb=by+22,yk=by+72,yd=by+100,pin=k=>names.indexOf(k)+1,
     W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,de,en,x,y,a)=>bi(g,`${pin(k)} ${de}§${pin(k)} ${en}`,{x,y,"text-anchor":a,class:"trn"}),inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
   el("rect",{x:bx0,y:by,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:bx0+6,y:by+13,"text-anchor":"start",class:"et"});
   const dx=[-32,0,32],vd=pin("VDD");W2([[cx,by],[cx,yb]],vd);W2([[cx+dx[0],yb],[cx+dx[2],yb]],vd);sch.dot(g,cx,yb);
-  [["--ld1","R"],["--ld5","G"],["--ld6","B"]].forEach(([v],j)=>{const x=cx+dx[j];diodeSym(g,x,yb,x,by+70,"diode",vd,"@k"+j);
-    const t=[...g.querySelectorAll(".gate")].pop();t.setAttribute("style",`fill:var(${v})`);g.insertAdjacentHTML("beforeend",ledArr(x,(yb+by+70)/2,12,7,90))});
-  el("rect",{x:cx-48,y:by+70,width:96,height:46,class:"eb"},g);
-  bi(g,"Treiber§Driver",{x:cx,y:by+84,"text-anchor":"middle",class:"ep","font-size":9});bi(g,"24 Bit G-R-B§24-bit G-R-B",{x:cx,y:by+95,"text-anchor":"middle",class:"ep","font-size":8});
-  W2([[cx-48,yd],[214,yd]],pin("DIN"));inl("DIN",cx-44,yd+3,"start");txt("DIN","Daten ein","Data in",bx0-4,yd-7,"end");
-  W2([[cx+48,yd],[W-4,yd]],pin("DOUT"));inl("DOUT",cx+44,yd+3,"end");txt("DOUT","Daten aus","Data out",W-4,yd-7,"end");
-  W2([[cx,by],[cx,cy-96]],vd);txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
-  W2([[cx,by+116],[cx,cy+100]],pin("VSS"));inl("VSS",cx,by+113,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
+  [["--ld1","R"],["--ld5","G"],["--ld6","B"]].forEach(([v],j)=>{const x=cx+dx[j];diodeSym(g,x,yb,x,yk,"diode",vd,"@k");
+    const t=[...g.querySelectorAll(".gate")].pop();t.setAttribute("style",`fill:var(${v})`);g.insertAdjacentHTML("beforeend",ledArr(x,(yb+yk)/2,12,7,90))});
+  W2([[cx+dx[0],yk],[cx+dx[2],yk]],"@k");sch.dot(g,cx,yk);
+  W2([[bx0,yd],[214,yd]],pin("DIN"));inl("DIN",bx0+4,yd+3,"start");txt("DIN","Daten ein","Data in",bx0-4,yd-7,"end");
+  W2([[bx0+bw,yd],[W-4,yd]],pin("DOUT"));inl("DOUT",bx0+bw-4,yd+3,"end");txt("DOUT","Daten aus","Data out",W-4,yd-7,"end");
+  W2([[cx,by],[cx,cy-96]],vd);inl("VDD",cx+4,by+11,"start");txt("VDD","Versorgung","Supply",cx+8,cy-86,"start");
+  W2([[cx,by+bh],[cx,cy+100]],pin("VSS"));inl("VSS",cx,by+bh-6,"middle");txt("VSS","Masse","Ground",cx+8,cy+98,"start");
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 

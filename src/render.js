@@ -512,12 +512,12 @@ function drawRgb(chip,opt={}){
   g=g0}
   bi(g,"längstes Bein§longest leg",{x:150,y:178,class:"tabt","text-anchor":"start"});bi(g,"= Kathode§= cathode",{x:150,y:189,class:"tabt","text-anchor":"start"});
   const xk=420,yk=[56,104,152];el("line",{x1:xk,y1:yk[0],x2:xk,y2:200,class:"w","data-n":kk+1},g);
-  ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.6)`,style:"--sc:1.6"},g);
-    el("line",{x1:236,y1:y,x2:330-6*1.6,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.6,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
+  ["R","G","B"].forEach((c,j)=>{const i=names.indexOf(c),y=yk[j],gs=el("g",{transform:`translate(330 ${y}) scale(1.8)`,style:"--sc:1.8"},g);
+    el("line",{x1:236,y1:y,x2:330-6*1.8,y2:y,class:"w","data-n":i+1},g);el("line",{x1:330+6*1.8,y1:y,x2:xk,y2:y,class:"w","data-n":kk+1},g);
     diodeSym(gs,-6,0,6,0,"diode",i+1,kk+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());g.appendChild(gs);   // Diode über den Leitungen, damit das grüne Leitungsende nicht vor dem Dreieck liegt
     {const t=gs.querySelector(".gate");if(t){t.setAttribute("style",`fill:var(--ld${col[c]})`);t.classList.add("rgbd");t.dataset.c=c}}
-    g.insertAdjacentHTML("beforeend",ledArr(330,y,12*1.6,7*1.6));sch.dot(g,xk,y);
-    fcar(g,[[236,y],[330-6*1.6,y]],"I"+c);fcar(g,[[330+6*1.6,y],[xk,y]],"I"+c);
+    g.insertAdjacentHTML("beforeend",ledArr(330,y,12*1.8,7*1.8));sch.dot(g,xk,y);
+    fcar(g,[[236,y],[330-6*1.8,y]],"I"+c);fcar(g,[[330+6*1.8,y],[xk,y]],"I"+c);
     bi(g,`${i+1} ${({R:"Rot",G:"Grün",B:"Blau"})[c]}§${i+1} ${({R:"Red",G:"Green",B:"Blue"})[c]}`,{x:236,y:y-7,"text-anchor":"start",class:"trn"})});
   fcar(g,[[xk,yk[0]],[xk,yk[1]]],"IR");fcar(g,[[xk,yk[1]],[xk,yk[2]]],"IRG");fcar(g,[[xk,yk[2]],[xk,200]],"IK");
   // Kathode an Masse wie im LED-Rechner (die Simulation rechnet so): Massezeichen am Ende der Sammelleitung, Beschriftung links daneben
@@ -913,13 +913,14 @@ function drawReg(chip,opt={}){
   const cx=330,cy=104,pin=k=>names.indexOf(k)+1,W2=(pts,nn)=>el("polyline",{points:pts.map(q=>q.join(",")).join(" "),class:"w","data-n":nn,...(inp(nn-1)?{"data-p":nn}:{})},g);
   const txt=(k,x,y,an)=>{const i=names.indexOf(k);if(i<0)return;const r=role(i);bi(g,`${i+1} ${r[1]}§${i+1} ${r[2]}`,{x,y,"text-anchor":an,class:"trn"})};
   if(names.includes("CATHODE")&&!names.includes("INPUT")&&!names.includes("VIN")){// Shunt-Referenz
-    el("path",{d:`M${cx-16},${cy+14} L${cx+16},${cy+14} L${cx},${cy-12} Z`,class:"gate"},g);
-    el("path",{d:`M${cx-22},${cy-18} L${cx-16},${cy-12} H${cx+16} L${cx+22},${cy-6}`,class:"gbar"},g);
-    W2([[cx,cy-12],[cx,cy-82]],pin("CATHODE"));W2([[cx,cy+14],[cx,cy+82]],pin("ANODE"));
-    fcar(g,[[cx,cy-82],[cx,cy-18]],"IR");fcar(g,[[cx,cy+14],[cx,cy+82]],"IR");   // Querstrom Kathode → Anode
+    // Dreieck im selben Maßstab wie die Diodenzeichen (Länge 21,6, Breite 25,2)
+    el("path",{d:`M${cx-12.6},${cy+10.8} L${cx+12.6},${cy+10.8} L${cx},${cy-10.8} Z`,class:"gate"},g);
+    el("path",{d:`M${cx-17},${cy-15.2} L${cx-12.6},${cy-10.8} H${cx+12.6} L${cx+17},${cy-6.4}`,class:"gbar"},g);
+    W2([[cx,cy-10.8],[cx,cy-82]],pin("CATHODE"));W2([[cx,cy+10.8],[cx,cy+82]],pin("ANODE"));
+    fcar(g,[[cx,cy-82],[cx,cy-16]],"IR");fcar(g,[[cx,cy+10.8],[cx,cy+82]],"IR");   // Querstrom Kathode → Anode
     txt("CATHODE",cx+8,cy-70,"start");txt("ANODE",cx+8,cy+80,"start");
     const rf=["REF","FB","ADJ"].find(k=>names.includes(k))||null;
-    if(rf){W2([[cx-8,cy+2],[cx-110,cy+2]],pin(rf));txt(rf,cx-110,cy-5,"start")}
+    if(rf){W2([[cx-7.5,cy+2],[cx-110,cy+2]],pin(rf));txt(rf,cx-110,cy-5,"start")}
 }
   else if(gen){// Kasten: Titel und Kennwerte oben, Anschlüsse darunter – links Eingänge, rechts Ausgänge und Rückführung, unten Masse und Zeitglied
     const [ti,ins=[],outs=[],sp=[]]=chip.e[0],B=["CT","GND"].filter(k=>names.includes(k)),Rr=[...outs,...ins.filter(k=>/^(CII|FB|FEEDBACK)$/.test(k))],Ll=ins.filter(k=>!B.includes(k)&&!Rr.includes(k));

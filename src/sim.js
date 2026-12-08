@@ -959,21 +959,23 @@ const anSpec=(A,AO,k)=>k in A?{u:A[k][3]||"V",log:!!A[k][4],lab:A[k][5]}:{u:AO[k
 // (Ausgang, Eingang oder Wert aus SIM.flow) entlang der Leitungen; positiver Strom läuft in Punktreihenfolge (data-fs="-1" kehrt um).
 // Punktabstand fest, Geschwindigkeit wächst logarithmisch mit dem Betrag (1 mA ≈ 20, 20 mA ≈ 38, 1 A ≈ 62 px/s), unter 0,1 µA keine Punkte.
 // Bewegt wird nur, was sichtbar ist; bei „Bewegung reduzieren“ stehen die Punkte.
-const FLOW=(()=>{const act=new Set(),red=matchMedia("(prefers-reduced-motion: reduce)");let raf=0,last=0;
+const FLOW=(()=>{const act=new Set(),red=matchMedia("(prefers-reduced-motion: reduce)");let raf=0,last=0,mode="run";   // mode: run | pause | off (Auswahl in der Kopfleiste)
   const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.target._fvis=e.isIntersecting)):null;
   const fit=e=>{const m=e.getCTM(),r=e.ownerSVGElement&&e.ownerSVGElement.getCTM();if(!m||!r)return false;
     e._s=Math.hypot(m.a,m.b)/(Math.hypot(r.a,r.b)||1)||1;e._p=12/e._s;e.style.strokeWidth=(3.2/e._s).toFixed(2);e.style.strokeDasharray=`0.001 ${(e._p-0.001).toFixed(3)}`;return true};
   const tick=t=>{const dt=Math.min(.1,(t-(last||t))/1000);last=t;
     for(const e of act){if(!e.isConnected){act.delete(e);continue}const sv=e.ownerSVGElement;if(sv._fvis===false||document.hidden)continue;
-      if(e._s==null&&!fit(e))continue;e._off=((e._off||0)+e._v/e._s*dt)%e._p;e.style.strokeDashoffset=(-e._off).toFixed(2)}
-    raf=act.size?requestAnimationFrame(tick):0;if(!raf)last=0};
+      if(mode!=="run")continue;if(e._s==null&&!fit(e))continue;e._off=((e._off||0)+e._v/e._s*dt)%e._p;e.style.strokeDashoffset=(-e._off).toFixed(2)}
+    raf=act.size&&mode==="run"?requestAnimationFrame(tick):0;if(!raf)last=0};
   const set=(e,I)=>{const a=Math.abs(+I||0);if(!(a>1e-4)){e.style.display="none";act.delete(e);return}
     e.style.display="";if(e._s==null)fit(e);e._v=Math.sign(I)*Math.min(90,Math.max(6,20+14*Math.log10(a)));
     const sv=e.ownerSVGElement;if(io&&sv&&!sv._fobs){sv._fobs=1;io.observe(sv)}
-    if(red.matches){act.delete(e);return}act.add(e);if(!raf)raf=requestAnimationFrame(tick)};
+    if(red.matches){act.delete(e);return}act.add(e);if(!raf&&mode==="run")raf=requestAnimationFrame(tick)};
   // alle Träger eines Schaltbilds aus einer Wertetabelle setzen
   const all=(svg,fv)=>svg.querySelectorAll(".fdot[data-f]").forEach(e=>set(e,(fv[e.dataset.f]||0)*(+e.dataset.fs||1)));
-  return {set,all}})();
+  // Anzeige steuern: run = Punkte wandern, pause = Punkte stehen, off = keine Punkte
+  const setMode=m=>{mode=m;document.body.classList.toggle("flowoff",m==="off");if(m==="run"&&!raf&&act.size){last=0;raf=requestAnimationFrame(tick)}};
+  return {set,all,setMode}})();
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)

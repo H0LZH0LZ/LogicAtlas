@@ -627,6 +627,9 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
  const y0=Math.min(a.y,b.y),y1=Math.max(a.y+a.height,b.y+b.height),P=16;svg.setAttribute("viewBox",`${vb.x} ${(y0-P).toFixed(1)} ${W} ${(y1-y0+2*P).toFixed(1)}`)}
 {const all=()=>document.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});
  requestAnimationFrame(all);new MutationObserver(()=>requestAnimationFrame(all)).observe(root,{attributes:true,attributeFilter:["lang"]})}
+// Stromfluss in der Kopfleiste: läuft / angehalten / aus (wird pro Gerät gemerkt)
+{const fs=$("flowSel");if(fs){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}fs.value=m;FLOW.setMode(m);
+ fs.addEventListener("change",()=>{FLOW.setMode(fs.value);try{localStorage.setItem(KEY+"flow",fs.value)}catch(e){}})}}
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
 document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
  sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});

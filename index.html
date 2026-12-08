@@ -50,6 +50,7 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 #clkBtn{height:34px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}
 #clkBtn:hover{background:var(--hov)}
 #clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+#flowSel{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);margin-right:6px}body.flowoff .fdot{display:none!important}
 #clkHz{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans)}
 #clkLed{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
 #clkLed.on{background:var(--hi)}
@@ -457,7 +458,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 
 <main>
 <h1><span>LogicAtlas<span class="plus">+</span></span>
- <span id="clkbar" role="group"><i id="clkLed" aria-hidden="true"></i><span class="cl" data-l="de">Takt</span><span class="cl" data-l="en">Clock</span>
+ <span id="clkbar" role="group"><span class="cl" data-l="de">Strom</span><span class="cl" data-l="en">Current</span><select id="flowSel" aria-label="Stromfluss / current flow" title="Stromfluss: läuft, angehalten, aus / current flow: running, paused, off"><option value="run">▶</option><option value="pause">❚❚</option><option value="off">■</option></select><i id="clkLed" aria-hidden="true"></i><span class="cl" data-l="de">Takt</span><span class="cl" data-l="en">Clock</span>
   <button type="button" id="clkBtn" aria-pressed="false"></button>
   <select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></h1>
 
@@ -5006,7 +5007,7 @@ function drawRgb(chip,opt={}){
   fcar(g,[[xk,yk[0]],[xk,yk[1]]],"IR");fcar(g,[[xk,yk[1]],[xk,yk[2]]],"IRG");fcar(g,[[xk,yk[2]],[xk,200]],"IK");
   // Kathode an Masse wie im LED-Rechner (die Simulation rechnet so): Massezeichen am Ende der Sammelleitung, Beschriftung links daneben
   el("path",{d:`M${xk-12},200 h24 M${xk-8},205 h16 M${xk-4},210 h8`,class:"w"},g);
-  bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-18,y:209,"text-anchor":"end",class:"trn"});normTag(g,330,yk[2]+30);
+  bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-18,y:209,"text-anchor":"end",class:"trn"});
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
   return svg}
 
@@ -6875,21 +6876,23 @@ const anSpec=(A,AO,k)=>k in A?{u:A[k][3]||"V",log:!!A[k][4],lab:A[k][5]}:{u:AO[k
 // (Ausgang, Eingang oder Wert aus SIM.flow) entlang der Leitungen; positiver Strom läuft in Punktreihenfolge (data-fs="-1" kehrt um).
 // Punktabstand fest, Geschwindigkeit wächst logarithmisch mit dem Betrag (1 mA ≈ 20, 20 mA ≈ 38, 1 A ≈ 62 px/s), unter 0,1 µA keine Punkte.
 // Bewegt wird nur, was sichtbar ist; bei „Bewegung reduzieren“ stehen die Punkte.
-const FLOW=(()=>{const act=new Set(),red=matchMedia("(prefers-reduced-motion: reduce)");let raf=0,last=0;
+const FLOW=(()=>{const act=new Set(),red=matchMedia("(prefers-reduced-motion: reduce)");let raf=0,last=0,mode="run";   // mode: run | pause | off (Auswahl in der Kopfleiste)
   const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.target._fvis=e.isIntersecting)):null;
   const fit=e=>{const m=e.getCTM(),r=e.ownerSVGElement&&e.ownerSVGElement.getCTM();if(!m||!r)return false;
     e._s=Math.hypot(m.a,m.b)/(Math.hypot(r.a,r.b)||1)||1;e._p=12/e._s;e.style.strokeWidth=(3.2/e._s).toFixed(2);e.style.strokeDasharray=`0.001 ${(e._p-0.001).toFixed(3)}`;return true};
   const tick=t=>{const dt=Math.min(.1,(t-(last||t))/1000);last=t;
     for(const e of act){if(!e.isConnected){act.delete(e);continue}const sv=e.ownerSVGElement;if(sv._fvis===false||document.hidden)continue;
-      if(e._s==null&&!fit(e))continue;e._off=((e._off||0)+e._v/e._s*dt)%e._p;e.style.strokeDashoffset=(-e._off).toFixed(2)}
-    raf=act.size?requestAnimationFrame(tick):0;if(!raf)last=0};
+      if(mode!=="run")continue;if(e._s==null&&!fit(e))continue;e._off=((e._off||0)+e._v/e._s*dt)%e._p;e.style.strokeDashoffset=(-e._off).toFixed(2)}
+    raf=act.size&&mode==="run"?requestAnimationFrame(tick):0;if(!raf)last=0};
   const set=(e,I)=>{const a=Math.abs(+I||0);if(!(a>1e-4)){e.style.display="none";act.delete(e);return}
     e.style.display="";if(e._s==null)fit(e);e._v=Math.sign(I)*Math.min(90,Math.max(6,20+14*Math.log10(a)));
     const sv=e.ownerSVGElement;if(io&&sv&&!sv._fobs){sv._fobs=1;io.observe(sv)}
-    if(red.matches){act.delete(e);return}act.add(e);if(!raf)raf=requestAnimationFrame(tick)};
+    if(red.matches){act.delete(e);return}act.add(e);if(!raf&&mode==="run")raf=requestAnimationFrame(tick)};
   // alle Träger eines Schaltbilds aus einer Wertetabelle setzen
   const all=(svg,fv)=>svg.querySelectorAll(".fdot[data-f]").forEach(e=>set(e,(fv[e.dataset.f]||0)*(+e.dataset.fs||1)));
-  return {set,all}})();
+  // Anzeige steuern: run = Punkte wandern, pause = Punkte stehen, off = keine Punkte
+  const setMode=m=>{mode=m;document.body.classList.toggle("flowoff",m==="off");if(m==="run"&&!raf&&act.size){last=0;raf=requestAnimationFrame(tick)}};
+  return {set,all,setMode}})();
 function makeSim(svg,chip,n,d){
   const names=pinNames(chip),pin={};names.forEach((s,i)=>{if(!(s in pin))pin[s]=i+1});
   const lv=new Array(n+1).fill(0),S={},net={};   // net: innere Leitungen eigener Innenschaltungen (Schlüssel mit „@“)
@@ -7905,7 +7908,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="5d60dcf36542",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="4b47c701675d",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -7974,6 +7977,9 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
  const y0=Math.min(a.y,b.y),y1=Math.max(a.y+a.height,b.y+b.height),P=16;svg.setAttribute("viewBox",`${vb.x} ${(y0-P).toFixed(1)} ${W} ${(y1-y0+2*P).toFixed(1)}`)}
 {const all=()=>document.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});
  requestAnimationFrame(all);new MutationObserver(()=>requestAnimationFrame(all)).observe(root,{attributes:true,attributeFilter:["lang"]})}
+// Stromfluss in der Kopfleiste: läuft / angehalten / aus (wird pro Gerät gemerkt)
+{const fs=$("flowSel");if(fs){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}fs.value=m;FLOW.setMode(m);
+ fs.addEventListener("change",()=>{FLOW.setMode(fs.value);try{localStorage.setItem(KEY+"flow",fs.value)}catch(e){}})}}
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
 document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
  sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});

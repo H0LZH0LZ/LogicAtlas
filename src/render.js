@@ -528,7 +528,7 @@ function drawRgb(chip,opt={}){
   fcar(g,[[xk,yk[0]],[xk,yk[1]]],"IR");fcar(g,[[xk,yk[1]],[xk,yk[2]]],"IRG");fcar(g,[[xk,yk[2]],[xk,200]],"IK");
   // Kathode an Masse wie im LED-Rechner (die Simulation rechnet so): Massezeichen am Ende der Sammelleitung, Beschriftung links daneben
   el("path",{d:`M${xk-12},200 h24 M${xk-8},205 h16 M${xk-4},210 h8`,class:"w"},g);
-  bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-18,y:209,"text-anchor":"end",class:"trn"});normTag(g,330,yk[2]+30);
+  bi(g,`${kk+1} Kathode§${kk+1} Cathode`,{x:xk-18,y:209,"text-anchor":"end",class:"trn"});
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,names.length,SIM[chip.id]);
   return svg}
 

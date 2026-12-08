@@ -50,6 +50,7 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 #clkBtn{height:34px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}
 #clkBtn:hover{background:var(--hov)}
 #clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
+#flowSel{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);margin-right:6px}body.flowoff .fdot{display:none!important}
 #clkHz{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans)}
 #clkLed{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
 #clkLed.on{background:var(--hi)}
@@ -458,7 +459,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 
 <main>
 <h1><span>LogicAtlas<span class="plus">+</span></span>
- <span id="clkbar" role="group"><i id="clkLed" aria-hidden="true"></i><span class="cl" data-l="de">Takt</span><span class="cl" data-l="en">Clock</span>
+ <span id="clkbar" role="group"><span class="cl" data-l="de">Strom</span><span class="cl" data-l="en">Current</span><select id="flowSel" aria-label="Stromfluss / current flow" title="Stromfluss: läuft, angehalten, aus / current flow: running, paused, off"><option value="run">▶</option><option value="pause">❚❚</option><option value="off">■</option></select><i id="clkLed" aria-hidden="true"></i><span class="cl" data-l="de">Takt</span><span class="cl" data-l="en">Clock</span>
   <button type="button" id="clkBtn" aria-pressed="false"></button>
   <select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></h1>
 

@@ -182,6 +182,12 @@ details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)
 .ld-svg .ld-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}
 .ld-svg .ld-lens{stroke:var(--mute);stroke-width:1.2}.ld-svg .ld-rim{fill:var(--line);stroke:var(--mute);stroke-width:1}
 .ld-svg .ld-flat{stroke:var(--card);stroke-width:3}.ld-svg .ld-in{fill:none;stroke:var(--mute);stroke-width:2;opacity:.6}
+.ld-svg .ld-bolt{fill:var(--warn);stroke:var(--err);stroke-width:1.2;stroke-linejoin:round;animation:ldflash .5s steps(2,end) infinite}
+.ld-svg .ld-scorch{fill:var(--fg);opacity:.55}
+.ld-svg .ld-smoke{fill:var(--mute);opacity:0;animation:ldsmoke 1.8s ease-out infinite}.ld-svg .ld-smoke.s2{animation-delay:.6s}.ld-svg .ld-smoke.s3{animation-delay:1.2s}
+@keyframes ldflash{0%{opacity:1}50%{opacity:.25}}@keyframes ldsmoke{0%{opacity:0;transform:translateY(16px) scale(.5)}25%{opacity:.45}100%{opacity:0;transform:translateY(-26px) scale(1.4)}}
+.ld-svg .ld-smoke{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.ld-svg .ld-bolt,.ld-svg .ld-smoke{animation:none}.ld-svg .ld-smoke{opacity:.35}}
 .ld-svg .ld-shine{fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round;opacity:.7}
 .ld-svg .ld-t{font:600 11px var(--sans);fill:var(--fg)}.ld-svg .ld-ts{font:400 10px var(--sans);fill:var(--mute)}
 .ld-svg .ld-w{fill:none;stroke:var(--fg);stroke-width:1.6}.ld-svg .ld-rb{fill:var(--rbody)}.ld-svg .ld-re{fill:none;stroke:var(--fg);stroke-width:1.2}

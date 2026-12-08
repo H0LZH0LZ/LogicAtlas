@@ -393,6 +393,9 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <path class="ld-in" d="M106,128 V92 h6 v-6 M134,128 V100 h-10 l-4,-10 h14 z"/>
    <path class="ld-rim" d="M91,122 h55 v6 h-55 z"/><line class="ld-flat" x1="146" y1="120" x2="146" y2="130"/>
    ${lit?`<path class="ld-shine" d="M103,58 a18,18 0 0 1 12,-16"/>`:""}
+   ${mA>30?/* Überlast (roter Bereich): Blitz über der LED, Rauchwölkchen steigen auf, Kristall verkohlt */`<g class="ld-burn"><path class="ld-scorch" d="M113,92 l7,-4 l7,4 l-3,7 h-8 z"/>
+     <circle class="ld-smoke s1" cx="112" cy="30" r="7"/><circle class="ld-smoke s2" cx="124" cy="26" r="9"/><circle class="ld-smoke s3" cx="118" cy="18" r="6"/>
+     <path class="ld-bolt" d="M150,-4 L136,22 H146 L132,48 L160,14 H149 L160,-4 Z"/></g>`:""}
    <text class="ld-t" x="98" y="160" text-anchor="end">${T("Anode (+)","Anode (+)")}</text><text class="ld-ts" x="98" y="172" text-anchor="end">${T("langes Bein","long leg")}</text>
    <text class="ld-t" x="142" y="150">${T("Kathode (−)","Cathode (−)")}</text><text class="ld-ts" x="142" y="162">${T("kurzes Bein,","short leg,")}</text><text class="ld-ts" x="142" y="174">${T("abgeflachter Rand","flat on the rim")}</text>`;
   // Schaltung: +U – Vorwiderstand – LED – Masse; der Vorwiderstand mit seinen Farbringen (4 Ringe ±5 %, bei drei Ziffern 5 Ringe ±1 %)

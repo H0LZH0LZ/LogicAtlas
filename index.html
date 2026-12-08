@@ -182,6 +182,12 @@ details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)
 .ld-svg .ld-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}
 .ld-svg .ld-lens{stroke:var(--mute);stroke-width:1.2}.ld-svg .ld-rim{fill:var(--line);stroke:var(--mute);stroke-width:1}
 .ld-svg .ld-flat{stroke:var(--card);stroke-width:3}.ld-svg .ld-in{fill:none;stroke:var(--mute);stroke-width:2;opacity:.6}
+.ld-svg .ld-bolt{fill:var(--warn);stroke:var(--err);stroke-width:1.2;stroke-linejoin:round;animation:ldflash .5s steps(2,end) infinite}
+.ld-svg .ld-scorch{fill:var(--fg);opacity:.55}
+.ld-svg .ld-smoke{fill:var(--mute);opacity:0;animation:ldsmoke 1.8s ease-out infinite}.ld-svg .ld-smoke.s2{animation-delay:.6s}.ld-svg .ld-smoke.s3{animation-delay:1.2s}
+@keyframes ldflash{0%{opacity:1}50%{opacity:.25}}@keyframes ldsmoke{0%{opacity:0;transform:translateY(16px) scale(.5)}25%{opacity:.45}100%{opacity:0;transform:translateY(-26px) scale(1.4)}}
+.ld-svg .ld-smoke{transform-box:fill-box;transform-origin:center}
+@media (prefers-reduced-motion:reduce){.ld-svg .ld-bolt,.ld-svg .ld-smoke{animation:none}.ld-svg .ld-smoke{opacity:.35}}
 .ld-svg .ld-shine{fill:none;stroke:var(--card);stroke-width:3;stroke-linecap:round;opacity:.7}
 .ld-svg .ld-t{font:600 11px var(--sans);fill:var(--fg)}.ld-svg .ld-ts{font:400 10px var(--sans);fill:var(--mute)}
 .ld-svg .ld-w{fill:none;stroke:var(--fg);stroke-width:1.6}.ld-svg .ld-rb{fill:var(--rbody)}.ld-svg .ld-re{fill:none;stroke:var(--fg);stroke-width:1.2}
@@ -7719,6 +7725,9 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
    <path class="ld-in" d="M106,128 V92 h6 v-6 M134,128 V100 h-10 l-4,-10 h14 z"/>
    <path class="ld-rim" d="M91,122 h55 v6 h-55 z"/><line class="ld-flat" x1="146" y1="120" x2="146" y2="130"/>
    ${lit?`<path class="ld-shine" d="M103,58 a18,18 0 0 1 12,-16"/>`:""}
+   ${mA>30?/* Überlast (roter Bereich): Blitz über der LED, Rauchwölkchen steigen auf, Kristall verkohlt */`<g class="ld-burn"><path class="ld-scorch" d="M113,92 l7,-4 l7,4 l-3,7 h-8 z"/>
+     <circle class="ld-smoke s1" cx="112" cy="30" r="7"/><circle class="ld-smoke s2" cx="124" cy="26" r="9"/><circle class="ld-smoke s3" cx="118" cy="18" r="6"/>
+     <path class="ld-bolt" d="M150,-4 L136,22 H146 L132,48 L160,14 H149 L160,-4 Z"/></g>`:""}
    <text class="ld-t" x="98" y="160" text-anchor="end">${T("Anode (+)","Anode (+)")}</text><text class="ld-ts" x="98" y="172" text-anchor="end">${T("langes Bein","long leg")}</text>
    <text class="ld-t" x="142" y="150">${T("Kathode (−)","Cathode (−)")}</text><text class="ld-ts" x="142" y="162">${T("kurzes Bein,","short leg,")}</text><text class="ld-ts" x="142" y="174">${T("abgeflachter Rand","flat on the rim")}</text>`;
   // Schaltung: +U – Vorwiderstand – LED – Masse; der Vorwiderstand mit seinen Farbringen (4 Ringe ±5 %, bei drei Ziffern 5 Ringe ±1 %)
@@ -7881,7 +7890,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="07b7f9fa3f7d",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="bbbd14fe7110",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

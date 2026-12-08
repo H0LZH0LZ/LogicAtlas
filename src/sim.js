@@ -957,7 +957,7 @@ const anSpec=(A,AO,k)=>k in A?{u:A[k][3]||"V",log:!!A[k][4],lab:A[k][5]}:{u:AO[k
 const FLOW=(()=>{const act=new Set(),red=matchMedia("(prefers-reduced-motion: reduce)");let raf=0,last=0;
   const io="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>e.target._fvis=e.isIntersecting)):null;
   const fit=e=>{const m=e.getCTM(),r=e.ownerSVGElement&&e.ownerSVGElement.getCTM();if(!m||!r)return false;
-    e._s=Math.hypot(m.a,m.b)/(Math.hypot(r.a,r.b)||1)||1;e._p=12/e._s;e.style.strokeWidth=(3.2/e._s).toFixed(2);e.style.strokeDasharray=`0 ${e._p.toFixed(2)}`;return true};
+    e._s=Math.hypot(m.a,m.b)/(Math.hypot(r.a,r.b)||1)||1;e._p=12/e._s;e.style.strokeWidth=(3.2/e._s).toFixed(2);e.style.strokeDasharray=`0.001 ${(e._p-0.001).toFixed(3)}`;return true};
   const tick=t=>{const dt=Math.min(.1,(t-(last||t))/1000);last=t;
     for(const e of act){if(!e.isConnected){act.delete(e);continue}const sv=e.ownerSVGElement;if(sv._fvis===false||document.hidden)continue;
       if(e._s==null&&!fit(e))continue;e._off=((e._off||0)+e._v/e._s*dt)%e._p;e.style.strokeDashoffset=(-e._off).toFixed(2)}

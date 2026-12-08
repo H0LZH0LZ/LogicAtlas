@@ -143,7 +143,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .xcalc{margin:4px 0 18px}
 details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.cmp-t td,.cmp-t th{padding-right:14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
 .chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
-.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:34px;top:50%;transform:translateY(calc(-50% - 2px));margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}body.printone h3.coll>.prbtn{display:none!important}
+.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:34px;top:50%;transform:translateY(calc(-50% - 2px));margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}.sub.closed>h3.coll>.prbtn{display:none}   /* zugeklappt: kein Druckersymbol */body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
 .prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
 @media print{.ld-glow,.ld-hint,.ld-sw button{visibility:hidden}.ld-glow,.ld-hint{display:none}}   /* Leuchtschein: Safari druckt den Verlauf als volle Scheibe */
@@ -7847,7 +7847,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="a40a48b9fc73",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="6236e020e1f8",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

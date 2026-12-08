@@ -23,10 +23,10 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
   const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
-  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc",["Aufdruck-Rechner","Marking calculator","Kapazität aus dem Aufdruck und umgekehrt","Capacitance from the marking and back"]],
-   "@lcalc":[["Spulen","Inductors"],"lcalc",["Code-Rechner","Code calculator","Induktivität aus SMD-Code oder Farbringen","Inductance from SMD code or colour bands"]],
-   "@rcalc":[["Widerstände","Resistors"],"rcalc",["Farbcode-Rechner","Colour code calculator","Widerstandswert aus den Farbringen und umgekehrt","Resistance from the colour bands and back"]],
-   "@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc",["LED-Rechner","LED calculator","Vorwiderstand, Strom und Kennlinie","Series resistor, current and characteristic"]]};
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc",["Kondensatorrechner","Capacitor calculator","Kapazität aus dem Aufdruck und umgekehrt","Capacitance from the marking and back"]],
+   "@lcalc":[["Spulen","Inductors"],"lcalc",["Spulenrechner","Inductor calculator","Induktivität aus SMD-Code oder Farbringen","Inductance from SMD code or colour bands"]],
+   "@rcalc":[["Widerstände","Resistors"],"rcalc",["Widerstandsrechner","Resistor calculator","Widerstandswert aus den Farbringen und umgekehrt","Resistance from the colour bands and back"]],
+   "@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc",["Leuchtdiodenrechner","LED calculator","Vorwiderstand, Strom und Kennlinie","Series resistor, current and characteristic"]]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;

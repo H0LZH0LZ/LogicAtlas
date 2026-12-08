@@ -218,7 +218,9 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
 .ld-tab td:nth-child(3),.ld-tab td:first-child{white-space:nowrap}.ld-tab th{font-size:12px;color:var(--mute);font-weight:600}.ld-tab tr[data-i]{cursor:pointer}.ld-tab tr.on{background:var(--hov)}
 
 /* abgesetzter Bereich: Bausteine in anderen Bauformen */
-.grp.sep{margin-top:40px;padding-top:22px;border-top:2px dashed color-mix(in srgb,var(--acc) 55%,transparent)}   /* Trennlinie vor Kapitel 7, deutlich sichtbar */
+/* Trennlinien: Bauteil einfach (dünn), Unterkapitel doppelt, Hauptkapitel dreifach */
+.grp+.grp{margin-top:34px;padding-top:26px;background:linear-gradient(var(--acc),var(--acc)) 0 0/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 5px/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 10px/100% 2px no-repeat}
+.grp.sep{margin-top:46px}   /* Trennlinie vor Kapitel 7, deutlich sichtbar */
 #nav a.navsep{margin-top:14px;border-top:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);padding-top:12px;border-radius:0}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px;padding:12px 14px;
  border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);background:var(--card);color:var(--fg);text-decoration:none;font-size:15px;font-weight:700}
@@ -248,7 +250,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 
 /* Ein Chip */
 .chip{padding:18px 0 16px;border-top:1px solid var(--line);scroll-margin-top:calc(env(safe-area-inset-top) + 76px)}
-.doc .sub+.sub{border-top:2px solid var(--line);margin-top:28px}.doc .sub+.sub>h3{margin-top:22px}   /* Trennstrich zwischen den Unterkapiteln */
+.doc .sub+.sub{border-top:5px double color-mix(in srgb,var(--acc) 70%,transparent);margin-top:28px}.doc .sub+.sub>h3{margin-top:22px}   /* Trennstrich zwischen den Unterkapiteln */
 .doc h3+.chip,.subb>.chip:first-child{border-top:0;padding-top:8px}
 .doc h3.coll{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .doc h3.coll{position:relative;padding-right:84px}.doc h3.coll::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}.doc h3.coll:hover::before{background:var(--hov)}

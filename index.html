@@ -218,7 +218,9 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
 .ld-tab td:nth-child(3),.ld-tab td:first-child{white-space:nowrap}.ld-tab th{font-size:12px;color:var(--mute);font-weight:600}.ld-tab tr[data-i]{cursor:pointer}.ld-tab tr.on{background:var(--hov)}
 
 /* abgesetzter Bereich: Bausteine in anderen Bauformen */
-.grp.sep{margin-top:40px;padding-top:22px;border-top:2px dashed color-mix(in srgb,var(--acc) 55%,transparent)}   /* Trennlinie vor Kapitel 7, deutlich sichtbar */
+/* Trennlinien: Bauteil einfach (dünn), Unterkapitel doppelt, Hauptkapitel dreifach */
+.grp+.grp{margin-top:34px;padding-top:26px;background:linear-gradient(var(--acc),var(--acc)) 0 0/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 5px/100% 2px no-repeat,linear-gradient(var(--acc),var(--acc)) 0 10px/100% 2px no-repeat}
+.grp.sep{margin-top:46px}   /* Trennlinie vor Kapitel 7, deutlich sichtbar */
 #nav a.navsep{margin-top:14px;border-top:1.5px dashed color-mix(in srgb,var(--acc) 55%,transparent);padding-top:12px;border-radius:0}
 .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;min-height:76px;padding:12px 14px;
  border:1px solid var(--line);border-left:4px solid var(--acc);border-radius:var(--rad);background:var(--card);color:var(--fg);text-decoration:none;font-size:15px;font-weight:700}
@@ -248,7 +250,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 
 /* Ein Chip */
 .chip{padding:18px 0 16px;border-top:1px solid var(--line);scroll-margin-top:calc(env(safe-area-inset-top) + 76px)}
-.doc .sub+.sub{border-top:2px solid var(--line);margin-top:28px}.doc .sub+.sub>h3{margin-top:22px}   /* Trennstrich zwischen den Unterkapiteln */
+.doc .sub+.sub{border-top:5px double color-mix(in srgb,var(--acc) 70%,transparent);margin-top:28px}.doc .sub+.sub>h3{margin-top:22px}   /* Trennstrich zwischen den Unterkapiteln */
 .doc h3+.chip,.subb>.chip:first-child{border-top:0;padding-top:8px}
 .doc h3.coll{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
 .doc h3.coll{position:relative;padding-right:84px}.doc h3.coll::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}.doc h3.coll:hover::before{background:var(--hov)}
@@ -561,8 +563,8 @@ const SERIES = [
   ide:"Alles rund um die Logik: Widerstände, Kondensatoren und Spulen mit Code-Rechnern, Dioden, LEDs und 7-Segment-Anzeigen, Transistoren, Spannungsreferenzen und -regler – jeweils in der echten Bauform gezeichnet.",
   ien:"Everything around the logic: resistors, capacitors and inductors with code calculators, diodes, LEDs and 7-segment displays, transistors, voltage references and regulators – each drawn in its real package."},
  {id:"brd", n:8, de:"Mikrocontroller-Boards", en:"Microcontroller boards",
-  ide:"Arduino-, ESP8266-, ESP32-, Raspberry-Pi- und STM32-Boards in Draufsicht mit allen Stiftleisten und ihren Pinfunktionen.",
-  ien:"Arduino, ESP8266, ESP32, Raspberry Pi and STM32 boards in top view with all headers and their pin functions."},
+  ide:"Ein Mikrocontroller-Board vereint Mikrocontroller, Spannungsregler, Taktquelle und meist einen USB-Anschluss zum Programmieren auf einer Platine; die Anschlüsse liegen auf Stiftleisten im Rastermaß 2,54 mm. Gezeigt sind Arduino-, ESP8266-, ESP32-, Raspberry-Pi- und STM32-Boards in Draufsicht mit allen Stiftleisten. Jede Funktion eines Pins (z. B. digitaler Ein-/Ausgang, Analogeingang, PWM, UART, I²C, SPI, Versorgung) erscheint als farbiges Kästchen; die Legende unter jedem Bild erklärt die Farben. Achtung bei der Logikspannung: Die meisten Boards arbeiten mit 3,3 V, klassische Arduino-Boards wie Uno und Nano mit 5 V – siehe Pegelwandler.",
+  ien:"A microcontroller board combines the microcontroller, voltage regulator, clock source and usually a USB connector for programming on one PCB; the connections are on pin headers with a 2.54 mm pitch. Shown are Arduino, ESP8266, ESP32, Raspberry Pi and STM32 boards in top view with all headers. Each function of a pin (e.g. digital input/output, analogue input, PWM, UART, I²C, SPI, supply) appears as a coloured box; the legend below each picture explains the colours. Mind the logic voltage: most boards run at 3.3 V, classic Arduino boards such as the Uno and Nano at 5 V – see Level shifters."},
 ];
 const CATS = {
  gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],
@@ -7383,10 +7385,10 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   // Abschnitt 7: Widerstandsrechner am Anfang, LEDs nach den Dioden (eigene Unterabschnitte ohne Chipdaten)
   // Abschnitt 7: „LEDs“ = Rechner plus Bauteile der Gruppe led (eine Unterüberschrift)
   const cm=s.id==="mod",cats=Object.keys(CATS).filter(k=>list.some(c=>c.c===k)&&!(cm&&(k==="led"||k==="seg"))).flatMap(k=>cm&&k==="diode"?[k,"@led"]:[k]);if(cm)cats.splice(0,cats.length,"@rcalc","pot","@ccalc","@lcalc",...cats.filter(k=>k!=="pot"));/* Rechner und LED-Kapitel in „Bauelemente“ */const sub=cats.length>1;
-  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc",["Aufdruck-Rechner","Marking calculator","Kapazität aus dem Aufdruck und umgekehrt","Capacitance from the marking and back"]],
-   "@lcalc":[["Spulen","Inductors"],"lcalc",["Code-Rechner","Code calculator","Induktivität aus SMD-Code oder Farbringen","Inductance from SMD code or colour bands"]],
-   "@rcalc":[["Widerstände","Resistors"],"rcalc",["Farbcode-Rechner","Colour code calculator","Widerstandswert aus den Farbringen und umgekehrt","Resistance from the colour bands and back"]],
-   "@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc",["LED-Rechner","LED calculator","Vorwiderstand, Strom und Kennlinie","Series resistor, current and characteristic"]]};
+  const XS={"@ccalc":[["Kondensatoren","Capacitors"],"ccalc",["Kondensatorrechner","Capacitor calculator","Kapazität aus dem Aufdruck und umgekehrt","Capacitance from the marking and back"]],
+   "@lcalc":[["Spulen","Inductors"],"lcalc",["Spulenrechner","Inductor calculator","Induktivität aus SMD-Code oder Farbringen","Inductance from SMD code or colour bands"]],
+   "@rcalc":[["Widerstände","Resistors"],"rcalc",["Widerstandsrechner","Resistor calculator","Widerstandswert aus den Farbringen und umgekehrt","Resistance from the colour bands and back"]],
+   "@led":[["Leuchtdioden","Light-emitting diodes"],"ledcalc",["Leuchtdiodenrechner","LED calculator","Vorwiderstand, Strom und Kennlinie","Series resistor, current and characteristic"]]};
   // Menü: Unterkapitel zugeklappt, das Kapitel der aktuellen Stelle klappt automatisch auf (spy), der Pfeil klappt von Hand
   const fold=sub,cls=[s.sep?"navsep":"",sub?"navg":""].filter(Boolean).join(" ");
   navH+=`<a href="#kap${s.n}"${cls?` class="${cls}"`:""}><span data-l="de">${esc(s.de.replace(/ \(.*\)$/,""))}</span><span data-l="en">${esc(s.en.replace(/ \(.*\)$/,""))}</span>${sub?`<span class="navc" role="button" tabindex="0" data-g="${s.n}" aria-expanded="${!fold}" aria-label="Unterkapitel"></span>`:""}</a>`;
@@ -7923,7 +7925,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="9fb7023ad793",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="cb111c60f63b",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

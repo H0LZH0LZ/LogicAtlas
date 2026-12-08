@@ -30,8 +30,8 @@ const SERIES = [
   ide:"Alles rund um die Logik: Widerstände, Kondensatoren und Spulen mit Code-Rechnern, Dioden, LEDs und 7-Segment-Anzeigen, Transistoren, Spannungsreferenzen und -regler – jeweils in der echten Bauform gezeichnet.",
   ien:"Everything around the logic: resistors, capacitors and inductors with code calculators, diodes, LEDs and 7-segment displays, transistors, voltage references and regulators – each drawn in its real package."},
  {id:"brd", n:8, de:"Mikrocontroller-Boards", en:"Microcontroller boards",
-  ide:"Arduino-, ESP8266-, ESP32-, Raspberry-Pi- und STM32-Boards in Draufsicht mit allen Stiftleisten und ihren Pinfunktionen.",
-  ien:"Arduino, ESP8266, ESP32, Raspberry Pi and STM32 boards in top view with all headers and their pin functions."},
+  ide:"Ein Mikrocontroller-Board vereint Mikrocontroller, Spannungsregler, Taktquelle und meist einen USB-Anschluss zum Programmieren auf einer Platine; die Anschlüsse liegen auf Stiftleisten im Rastermaß 2,54 mm. Gezeigt sind Arduino-, ESP8266-, ESP32-, Raspberry-Pi- und STM32-Boards in Draufsicht mit allen Stiftleisten. Jede Funktion eines Pins (z. B. digitaler Ein-/Ausgang, Analogeingang, PWM, UART, I²C, SPI, Versorgung) erscheint als farbiges Kästchen; die Legende unter jedem Bild erklärt die Farben. Achtung bei der Logikspannung: Die meisten Boards arbeiten mit 3,3 V, klassische Arduino-Boards wie Uno und Nano mit 5 V – siehe Pegelwandler.",
+  ien:"A microcontroller board combines the microcontroller, voltage regulator, clock source and usually a USB connector for programming on one PCB; the connections are on pin headers with a 2.54 mm pitch. Shown are Arduino, ESP8266, ESP32, Raspberry Pi and STM32 boards in top view with all headers. Each function of a pin (e.g. digital input/output, analogue input, PWM, UART, I²C, SPI, supply) appears as a coloured box; the legend below each picture explains the colours. Mind the logic voltage: most boards run at 3.3 V, classic Arduino boards such as the Uno and Nano at 5 V – see Level shifters."},
 ];
 const CATS = {
  gate:["Gatter","Gates"], ff:["Flipflops und Latches","Flip-flops and latches"], mono:["Monoflops","Monostables"],

@@ -50,11 +50,9 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 #clkBtn{height:34px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}
 #clkBtn:hover{background:var(--hov)}
 #clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-#flowSel{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);margin-right:6px}body.flowoff .fdot{display:none!important}
+#flowBtn{height:34px;min-width:40px;padding:0 10px;margin-right:6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}#flowBtn:hover{background:var(--hov)}#clkbar .clt{transition:color .08s}#clkbar.tick .clt{color:var(--hi)}body.flowoff .fdot{display:none!important}
 #clkHz{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans)}
-#clkLed{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
-#clkLed.on{background:var(--hi)}
-@media (max-width:420px){#clkbar .cl{display:none}#clkbar{gap:6px}}
+@media (max-width:420px){#clkbar .cl,#flowBtn .fw{display:none}#clkbar{gap:6px}#clkbar.tick #clkBtn{box-shadow:0 0 0 2px var(--hi)}}   /* Handy: nur Zeichen, Takt leuchtet am Knopf */
 #prog{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:3px;z-index:36;background:var(--acc);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 
 /* Abschnitte: fette Überschrift, Inhalt als Karte, aufklappbar */
@@ -143,13 +141,13 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .dbox{max-width:420px;margin:10px auto 0}.dbox svg[data-xk]{cursor:ew-resize}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
 details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.cmp-t td,.cmp-t th{padding-right:14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
-.chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
-.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:34px;top:50%;transform:translateY(calc(-50% - 2px));margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}h3.coll>.chall{position:absolute;right:34px;top:50%;transform:translateY(calc(-50% - 2px));width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-h3.coll:has(>.chall){position:relative}h3.coll:has(>.prbtn)>.chall{right:72px}h3.coll>.chall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;transform:rotate(180deg)}
+.chh{display:flex;align-items:center;gap:8px}.chh>.prbtn{width:32px;height:32px}.chh>.prbtn svg{width:18px;height:18px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
+.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}h3.coll>.chall{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+h3.coll:has(>.chall){position:relative}h3.coll:has(>.chall)>.prbtn{right:80px}h3.coll>.chall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;transform:rotate(180deg)}
 .sub.allshut>h3.coll>.chall svg{transform:none}.sub.closed>h3.coll>.chall{display:none}h3.coll>.chall:hover{color:var(--fg);background:var(--hov)}
-.chh{cursor:pointer}.chf{flex:none;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.chh{cursor:pointer}.chf{flex:none;width:32px;height:32px;padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .chf::after{content:"";width:7px;height:7px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(-135deg) translate(-2px,-2px);transition:transform .2s}
-article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.chh){display:none!important}article.chip.shut>.chh{margin-bottom:0}
+article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.chh){display:none!important}.xcalc.shut{display:none!important}.chf:hover{background:var(--hov)}article.chip.shut>.chh{margin-bottom:0}
 @media print{.chf,.chall{display:none!important}}.sub.closed>h3.coll>.prbtn{display:none}   /* zugeklappt: kein Druckersymbol */body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
 .prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
@@ -249,7 +247,8 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .doc .sub+.sub{border-top:2px solid var(--line);margin-top:28px}.doc .sub+.sub>h3{margin-top:22px}   /* Trennstrich zwischen den Unterkapiteln */
 .doc h3+.chip,.subb>.chip:first-child{border-top:0;padding-top:8px}
 .doc h3.coll{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-.doc h3.coll::after{content:"";flex:none;width:7px;height:7px;margin:0 12px 3px 0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
+.doc h3.coll{position:relative;padding-right:120px}.doc h3.coll::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}.doc h3.coll:hover::before{background:var(--hov)}
+.doc h3.coll::after{content:"";position:absolute;right:12px;top:calc(50% - 5px);width:7px;height:7px;margin:0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
 .sub.closed>h3.coll::after{transform:rotate(45deg)}
 .sub.closed>.subb{display:none}
 .chip.flash{animation:flash 1.6s ease-out}
@@ -466,7 +465,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 
 <main>
 <h1><span>LogicAtlas<span class="plus">+</span></span>
- <span id="clkbar" role="group"><span class="cl" data-l="de">Strom</span><span class="cl" data-l="en">Current</span><select id="flowSel" aria-label="Stromfluss / current flow" title="Stromfluss: läuft, angehalten, aus / current flow: running, paused, off"><option value="run">▶</option><option value="pause">❚❚</option><option value="off">■</option></select><i id="clkLed" aria-hidden="true"></i><span class="cl" data-l="de">Takt</span><span class="cl" data-l="en">Clock</span>
+ <span id="clkbar" role="group"><span class="cl" data-l="de">Strom</span><span class="cl" data-l="en">Current</span><button type="button" id="flowBtn" class="hbtn"></button><span class="cl clt" data-l="de">Takt</span><span class="cl clt" data-l="en">Clock</span>
   <button type="button" id="clkBtn" aria-pressed="false"></button>
   <select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></h1>
 

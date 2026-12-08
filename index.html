@@ -50,11 +50,9 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 #clkBtn{height:34px;min-width:40px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}
 #clkBtn:hover{background:var(--hov)}
 #clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg);border-color:var(--acc)}
-#flowSel{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);margin-right:6px}body.flowoff .fdot{display:none!important}
+#flowBtn{height:34px;min-width:40px;padding:0 10px;margin-right:6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans);cursor:pointer}#flowBtn:hover{background:var(--hov)}#clkbar .clt{transition:color .08s}#clkbar.tick .clt{color:var(--hi)}body.flowoff .fdot{display:none!important}
 #clkHz{height:34px;padding:0 6px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);font:600 13px var(--sans)}
-#clkLed{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
-#clkLed.on{background:var(--hi)}
-@media (max-width:420px){#clkbar .cl{display:none}#clkbar{gap:6px}}
+@media (max-width:420px){#clkbar .cl,#flowBtn .fw{display:none}#clkbar{gap:6px}#clkbar.tick #clkBtn{box-shadow:0 0 0 2px var(--hi)}}   /* Handy: nur Zeichen, Takt leuchtet am Knopf */
 #prog{position:fixed;top:env(safe-area-inset-top);left:0;right:0;height:3px;z-index:36;background:var(--acc);transform:scaleX(0);transform-origin:0 0;pointer-events:none}
 
 /* Abschnitte: fette Überschrift, Inhalt als Karte, aufklappbar */
@@ -143,13 +141,13 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .dbox{max-width:420px;margin:10px auto 0}.dbox svg[data-xk]{cursor:ew-resize}.ld-svg .dcrv{stroke:var(--fg)}
 .xcalc{margin:4px 0 18px}
 details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.cmp-t td,.cmp-t th{padding-right:14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
-.chh{display:flex;align-items:center;gap:12px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
-.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:34px;top:50%;transform:translateY(calc(-50% - 2px));margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}h3.coll>.chall{position:absolute;right:34px;top:50%;transform:translateY(calc(-50% - 2px));width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-h3.coll:has(>.chall){position:relative}h3.coll:has(>.prbtn)>.chall{right:72px}h3.coll>.chall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;transform:rotate(180deg)}
+.chh{display:flex;align-items:center;gap:8px}.chh>.prbtn{width:32px;height:32px}.chh>.prbtn svg{width:18px;height:18px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
+.xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}h3.coll>.chall{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+h3.coll:has(>.chall){position:relative}h3.coll:has(>.chall)>.prbtn{right:80px}h3.coll>.chall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;transform:rotate(180deg)}
 .sub.allshut>h3.coll>.chall svg{transform:none}.sub.closed>h3.coll>.chall{display:none}h3.coll>.chall:hover{color:var(--fg);background:var(--hov)}
-.chh{cursor:pointer}.chf{flex:none;width:32px;height:32px;padding:0;border:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+.chh{cursor:pointer}.chf{flex:none;width:32px;height:32px;padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .chf::after{content:"";width:7px;height:7px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(-135deg) translate(-2px,-2px);transition:transform .2s}
-article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.chh){display:none!important}article.chip.shut>.chh{margin-bottom:0}
+article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.chh){display:none!important}.xcalc.shut{display:none!important}.chf:hover{background:var(--hov)}article.chip.shut>.chh{margin-bottom:0}
 @media print{.chf,.chall{display:none!important}}.sub.closed>h3.coll>.prbtn{display:none}   /* zugeklappt: kein Druckersymbol */body.printone h3.coll>.prbtn{display:none!important}
 .prbtn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer}
 .prbtn:hover{color:var(--fg);background:var(--hov)}.prbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
@@ -249,7 +247,8 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .doc .sub+.sub{border-top:2px solid var(--line);margin-top:28px}.doc .sub+.sub>h3{margin-top:22px}   /* Trennstrich zwischen den Unterkapiteln */
 .doc h3+.chip,.subb>.chip:first-child{border-top:0;padding-top:8px}
 .doc h3.coll{display:flex;align-items:center;justify-content:space-between;cursor:pointer;user-select:none;-webkit-tap-highlight-color:transparent}
-.doc h3.coll::after{content:"";flex:none;width:7px;height:7px;margin:0 12px 3px 0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
+.doc h3.coll{position:relative;padding-right:120px}.doc h3.coll::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}.doc h3.coll:hover::before{background:var(--hov)}
+.doc h3.coll::after{content:"";position:absolute;right:12px;top:calc(50% - 5px);width:7px;height:7px;margin:0;border:solid var(--acc);border-width:0 2px 2px 0;transition:transform .2s;transform:rotate(-135deg) translate(-2px,-2px)}
 .sub.closed>h3.coll::after{transform:rotate(45deg)}
 .sub.closed>.subb{display:none}
 .chip.flash{animation:flash 1.6s ease-out}
@@ -465,7 +464,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 
 <main>
 <h1><span>LogicAtlas<span class="plus">+</span></span>
- <span id="clkbar" role="group"><span class="cl" data-l="de">Strom</span><span class="cl" data-l="en">Current</span><select id="flowSel" aria-label="Stromfluss / current flow" title="Stromfluss: läuft, angehalten, aus / current flow: running, paused, off"><option value="run">▶</option><option value="pause">❚❚</option><option value="off">■</option></select><i id="clkLed" aria-hidden="true"></i><span class="cl" data-l="de">Takt</span><span class="cl" data-l="en">Clock</span>
+ <span id="clkbar" role="group"><span class="cl" data-l="de">Strom</span><span class="cl" data-l="en">Current</span><button type="button" id="flowBtn" class="hbtn"></button><span class="cl clt" data-l="de">Takt</span><span class="cl clt" data-l="en">Clock</span>
   <button type="button" id="clkBtn" aria-pressed="false"></button>
   <select id="clkHz"><option value="0.5">0,5 Hz</option><option value="1" selected>1 Hz</option><option value="2">2 Hz</option><option value="5">5 Hz</option><option value="10">10 Hz</option></select></span></h1>
 
@@ -7557,15 +7556,16 @@ document.addEventListener('click',()=>setTimeout(spy,350));
 // Sprache und Darstellung (im Browser gemerkt)
 const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']};
 // Globaler Takt: schaltet alle Takteingänge der bedienbaren Schaltbilder im gewählten Rhythmus um
-{let timer=null,lvl=0;const btn=$('clkBtn'),hz=$('clkHz'),led=$('clkLed');
+{let timer=null,lvl=0;const btn=$('clkBtn'),hz=$('clkHz'),bar=$('clkbar');
  try{const v=localStorage.getItem(KEY+'clkHz');if(v&&[...hz.options].some(o=>o.value===v))hz.value=v}catch(x){}
- const tick=()=>{lvl^=1;led.classList.toggle('on',!!lvl);
+ const tick=()=>{lvl^=1;bar.classList.toggle('tick',!!lvl);   // „Takt“ leuchtet im Takt grün
+
    document.querySelectorAll('svg.live').forEach(s=>{if(s._clk)s._clk.forEach(p=>s._set(p,lvl))})};
  const start=()=>{clearInterval(timer);timer=setInterval(tick,500/+hz.value)};
  window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.textContent=on?(en?'■ Stop':'■ Stopp'):'▶ Start';btn.setAttribute('aria-pressed',String(on));
    btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
    [...hz.options].forEach(o=>o.textContent=(en?o.value:o.value.replace('.',','))+' Hz')};
- btn.onclick=()=>{if(timer){clearInterval(timer);timer=null}else{start();tick()}clkLabel()};
+ btn.onclick=()=>{if(timer){clearInterval(timer);timer=null;bar.classList.remove('tick')}else{start();tick()}clkLabel()};
  hz.onchange=()=>{try{localStorage.setItem(KEY+'clkHz',hz.value)}catch(x){}if(timer)start()};
  clkLabel()}
 function langTexts(){const en=root.lang==='en';window.clkLabel&&clkLabel();[...$('sTheme').options].forEach((o,i)=>o.textContent=THEME[en?'en':'de'][i]);
@@ -7598,7 +7598,7 @@ function findChips(q){q=norm(q.trim());if(!q)return [];
  const words=q.split(/\s+/),score=e=>{let sc=0;for(const w of words){const wn=w.replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74");
    if(wn.length>1&&e.id.startsWith(wn))sc+=3;else if(e.t.includes(w))sc+=2;else if(e.x.includes(w))sc+=1;else return 0}return sc};
  return SIDX.map(e=>[e,score(e)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0].c)}
-function goChip(c){const a=$('c-'+cid(c));a&&shut(a,false);openFor(a);$('q').blur();
+function goChip(c){const a=$('c-'+cid(c));a&&shut(a,false);a&&a.closest(".sub")?.querySelector(".xcalc.shut")&&0;openFor(a);$('q').blur();
  requestAnimationFrame(()=>{a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');history.replaceState(null,'','#c-'+cid(c));setTimeout(spy,600)})}
 $('find').onsubmit=e=>{e.preventDefault();const q=$('q').value,list=findChips(q),m=$('findmsg'),r=$('findres');r.innerHTML="";
@@ -7916,7 +7916,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="b67971be0ec3",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="e84613e07c90",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -7986,11 +7986,15 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
 {const all=()=>document.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});
  requestAnimationFrame(all);new MutationObserver(()=>requestAnimationFrame(all)).observe(root,{attributes:true,attributeFilter:["lang"]})}
 // Stromfluss in der Kopfleiste: läuft / angehalten / aus (wird pro Gerät gemerkt)
-{const fs=$("flowSel");if(fs){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}fs.value=m;FLOW.setMode(m);
- fs.addEventListener("change",()=>{FLOW.setMode(fs.value);try{localStorage.setItem(KEY+"flow",fs.value)}catch(e){}})}}
+// ein Knopf, jeder Klick schaltet weiter: läuft → angehalten → aus → läuft
+{const fb=$("flowBtn");if(fb){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}
+ const L={run:["▶ Läuft","▶ Running","Stromfluss anhalten","Pause current flow"],pause:["❚❚ Pause","❚❚ Paused","Stromfluss ausblenden","Hide current flow"],off:["■ Aus","■ Off","Stromfluss starten","Start current flow"]};
+ const show=()=>{const en=root.lang==="en",l=L[m];const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=t.slice(0,i)+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
+ FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
+ fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}
 // Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin
 function shut(a,on){a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on))}
-document.addEventListener("click",e=>{const ca=e.target.closest(".chall");if(ca){e.stopPropagation();const u=ca.closest(".sub"),cs=[...u.querySelectorAll("article.chip")],on=cs.some(a=>!a.classList.contains("shut"));
+document.addEventListener("click",e=>{const ca=e.target.closest(".chall");if(ca){e.stopPropagation();const u=ca.closest(".sub"),cs=[...u.querySelectorAll("article.chip,.xcalc")],on=cs.some(a=>!a.classList.contains("shut"));   // Rechner (z. B. LED) zählt mit
    cs.forEach(a=>shut(a,on));u.classList.toggle("allshut",on);if(u.classList.contains("closed"))openSub(u,true);return}
  const h=e.target.closest("article.chip>.chh");if(!h||e.target.closest(".prbtn,a,.clink"))return;const a=h.parentNode;shut(a,!a.classList.contains("shut"))});
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader

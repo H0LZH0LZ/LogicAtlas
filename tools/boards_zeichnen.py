@@ -326,12 +326,12 @@ def wanne(s, xs, ys, label):   # Wannenstecker 2 × 5 (mm-Mitten der Stifte)
     s.rect((x0-0.6)*MM, ((y0+y1)/2-2.2)*MM, 0.8*MM, 4.4*MM, "#2A2A29")
     s.text((x0+x1)/2*MM, (y0-1.0)*MM, label, 2.8)
 # Stifte (mm) in der Reihenfolge von p: J3 1–13, J3 14–25, EXT 1–10, ISP 1–10, Klemmen J6–J10, J1, J5 1–9
-j3a = [(99.6, 22.2+i*2.77) for i in range(13)]; j3b = [(96.8, 23.6+i*2.77) for i in range(12)]
+j3a = [(100.0, 22.2+i*2.77) for i in range(13)]; j3b = [(97.2, 23.6+i*2.77) for i in range(12)]
 ext = [(88.0 if i % 2 == 0 else 90.54, 7.6+(i//2)*2.54) for i in range(10)]
 isp = [(79.4 if i % 2 == 0 else 76.86, 31.4-(i//2)*2.54) for i in range(10)]
 klm = [(37.9+i*5.0, 71.6) for i in range(10)]
 j1 = [(4.2, 10.3), (4.2, 15.3)]
-j5 = [(11.2, 59.2-i*2.77) for i in range(5)]+[(13.9, 57.8-i*2.77) for i in range(4)]
+j5 = [(7.8, 59.2-i*2.77) for i in range(5)]+[(10.6, 57.8-i*2.77) for i in range(4)]
 # Platine bestücken
 for i in range(4): axial(s, 15.0, 4.0+i*3.6, 6.0, "#3A3A3A")   # Gleichrichterdioden D1, D2, D4, D5
 elko(s, 26.0, 9.6, 4.0); to220(s, 36.7, 4.6); to220(s, 53.0, 4.6); s.circ(67.8*MM, 4.2*MM, 1.6*MM, "#E53935", "#B71C1C", 0.5)
@@ -344,14 +344,28 @@ for yy in (36.5, 42.0): s.rect(49.3*MM, (yy-2.3)*MM, 11*MM, 4.6*MM, "#C9C9C9", 2
 # RJ45 (ragt links über), Sub-D 9 links, Sub-D 25 rechts
 s.rect(-4.0*MM, 18.7*MM, 25.6*MM, 17.8*MM, "#C9C9C9", 0.6, "#8C8C8C", 0.5); s.rect(-4.0*MM, 22.0*MM, 9.0*MM, 11.0*MM, "#4A4A4A", 0.4)
 s.rect(1.0*MM, 19.6*MM, 2.4*MM, 1.8*MM, "#F2C14E", 0.3); s.rect(1.0*MM, 33.6*MM, 2.4*MM, 1.8*MM, "#7BC67B", 0.3)
-s.rect(-2.0*MM, 41.0*MM, 3.0*MM, 25.0*MM, "#BFBFBF", 0.6, "#8C8C8C", 0.4); s.rect(1.0*MM, 38.0*MM, 9.0*MM, 31.0*MM, "#BFBFBF", 0.6, "#8C8C8C", 0.4)
-s.rect(2.0*MM, 45.5*MM, 7.0*MM, 16.5*MM, "#2A2A29", 1.2); hole(s, *M(5.5, 40.5), 1.3*MM); hole(s, *M(5.5, 66.5), 1.3*MM)
-s.rect(101.5*MM, 15.0*MM, 9.0*MM, 48.0*MM, "#BFBFBF", 0.6, "#8C8C8C", 0.4); s.rect(107.0*MM, 19.0*MM, 3.0*MM, 40.0*MM, "#BFBFBF", 0.6, "#8C8C8C", 0.4)
-s.rect(102.5*MM, 20.5*MM, 6.0*MM, 37.0*MM, "#2A2A29", 1.2); hole(s, *M(105.5, 17.5), 1.3*MM); hole(s, *M(105.5, 60.5), 1.3*MM)
+def dsub(s, xf, yc, flange, shroud, body, mount, right):   # Sub-D-Winkelstecker von oben: Blechflansch an der Kante, Steckteil außerhalb,
+    d = 1 if right else -1                                  # Kunststoffkörper und Befestigungswinkel auf der Platine, Lötstifte dahinter
+    sx = xf+d*0.6
+    s.rect(min(sx, sx+d*5.8)*MM, (yc-shroud)*MM, 5.8*MM, 2*shroud*MM, "#D0D0D0", 0.8, "#8C8C8C", 0.4)
+    s.path(f"M{f((sx+d*1.2)*MM)},{f((yc-shroud+1.2)*MM)}V{f((yc+shroud-1.2)*MM)}", stroke="#A8A8A8", sw=0.6)
+    for o in (-1, 1): s.rect(min(xf-d*0.6, xf-d*7.0)*MM, (yc+o*mount-2.6)*MM, 6.4*MM, 5.2*MM, "#BFBFBF", 0.4, "#8C8C8C", 0.3); hole(s, *M(xf-d*3.8, yc+o*mount), 1.1*MM)
+    s.rect(min(xf-d*0.6, xf-d*6.6)*MM, (yc-body)*MM, 6.0*MM, 2*body*MM, "#2A2A29", 0.6)
+    s.rect((xf-0.6)*MM, (yc-flange)*MM, 1.2*MM, 2*flange*MM, "#B5B5B5", 0.3, "#8C8C8C", 0.3)
+dsub(s, 0.0, 53.7, 15.4, 8.5, 9.2, 12.5, False); dsub(s, 108.0, 38.8, 26.5, 19.2, 20.4, 23.5, True)
 for x, y in j3a+j3b+j5: s.circ(x*MM, y*MM, 0.9*MM, "#9A916C"); s.circ(x*MM, y*MM, 0.45*MM, "#5A5A5A")
 wanne(s, [x for x, _ in ext], [y for _, y in ext], "EXT."); wanne(s, [x for x, _ in isp], [y for _, y in isp], "ISP")
 for x, y in ext+isp: hdr(s, x*MM, y*MM)
-s.text(87.0*MM, 5.2*MM, "1", 2.2, anchor="end"); s.text(81.6*MM, 32.4*MM, "1", 2.2, anchor="start")
+# Pinnummern (Bestückungsdruck): neben jedem Stift, Zählung wie in der Pinbelegung
+def num(x, y, t, a): s.text(x*MM, (y+0.55)*MM, t, 3.0, anchor=a)
+for i, (x, y) in enumerate(j3a): num(x+1.3, y, str(i+1), "start")
+for i, (x, y) in enumerate(j3b): num(x-1.3, y, str(i+14), "end")
+for i, (x, y) in enumerate(j5[:5]): num(x-1.3, y, str(i+1), "end")
+for i, (x, y) in enumerate(j5[5:]): num(x+1.3, y, str(i+6), "start")
+for i, (x, y) in enumerate(ext): num(x-1.4, y, str(i+1), "end") if i % 2 == 0 else num(x+1.4, y, str(i+1), "start")
+for i, (x, y) in enumerate(isp): num(x+1.4, y, str(i+1), "start") if i % 2 == 0 else num(x-1.4, y, str(i+1), "end")
+for i, (x, y) in enumerate(klm): num(x, y+3.0, str(i+1), "middle")
+for i, (x, y) in enumerate(j1): num(x+3.4, y, str(i+1), "start")
 term(s, 37.9, 71.6, 10); term(s, 4.2, 10.3, 2, True)
 for x in (47.5, 57.5, 67.5, 77.5): s.path(f"M{f(x*MM)},{f(68.2*MM)}v{f(7.0*MM)}", stroke="#1F4F84", sw=0.8)
 for i, t in enumerate(["5V", "GND", "ADC4", "ADC3", "5V", "GND", "ADC2", "ADC1", "GND", "AREF"]): s.text((37.9+i*5.0)*MM, 67.0*MM, t, 1.9)
@@ -363,9 +377,12 @@ for k in range(3): hdr(s, (87.9+k*2.54)*MM, 31.0*MM)
 s.text(90.4*MM, 27.6*MM, "J11", 2.2); s.text(86.6*MM, 35.0*MM, "prog", 1.6, anchor="start"); s.text(94.4*MM, 35.0*MM, "normal", 1.6, anchor="end")
 s.text(93.2*MM, 50.0*MM, "AVR-NET-IO", 3.4, rot=-90); s.text(104.0*MM, 66.5*MM, "J3", 2.6); s.text(5.5*MM, 37.2*MM, "J5", 2.6); s.text(9.0*MM, 7.0*MM, "J1", 2.2)
 s.text(67.8*MM, 8.0*MM, "NETZ", 1.8); s.text(10.0*MM, 21.5*MM, "J2", 2.2)
-put("AVR-NET-IO", s, w, h, [M(x, y) for x, y in j3a+j3b+ext+isp+klm+j1+j5], k=2.0,
+o = 6.5   # Rand für Steckteile, die über die Platine ragen (Sub-D links und rechts)
+s2 = S(); s2.g(f"translate({f(o*MM)} 0)", s)
+put("AVR-NET-IO", s2, w+2*o*MM, h, [M(x+o, y) for x, y in j3a+j3b+ext+isp+klm+j1+j5], k=2.0,
     side=["R"]*25+["R"]*10+["T"]*10+["B"]*10+["L"]*2+["L"]*9)
 OUT["AVR-NET-IO"]["nolab"] = list(range(35, 45))   # ISP: Stifte stehen hintereinander – Belegung nur in der Tabelle
+OUT["AVR-NET-IO"]["edge"] = 1   # Hinweislinien erst ab dem Bildrand (nicht über Stecker und Bauteile)
 
 p = pathlib.Path(__file__).resolve().parent.parent / "src" / "fzx.js"
 p.write_text("// Erzeugt von tools/boards_zeichnen.py – nicht von Hand bearbeiten.\n// Eigene Board-Zeichnungen im Stil der Fritzing-Grafiken (keine Logos).\nObject.assign(FZ," + json.dumps(OUT, ensure_ascii=False, separators=(",", ":")) + ");\n")

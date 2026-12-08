@@ -175,7 +175,7 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
  html[lang="de"] body.printone .sub:has(.xcalc.printme)>h3[data-l="de"],html[lang="en"] body.printone .sub:has(.xcalc.printme)>h3[data-l="en"]{display:block!important;border-left:0;padding-left:0;margin:0 0 8px!important;font-size:18px}
  body.printone .sub:has(.printme)>h3::after{display:none!important}
  body.printone .printme,body.printone .printme *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
- body.printone .printme .pinwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px}body.printone .printme .pinwrap>table:only-child{grid-column:1/-1}body.printone .printme table.pins{width:100%!important;margin:0 0 10px}
+ body.printone .printme .pinwrap{display:grid!important;grid-template-columns:1fr 1fr;gap:0 16px;align-items:start}body.printone .printme .pinwrap>table:only-child{grid-column:1/-1}body.printone .printme table.pins{width:100%!important;margin:0 0 10px}
  body.printone .printme details>summary{display:block!important;width:auto!important;min-width:0!important;border:0!important;background:none!important;padding:0!important;margin:16px 0 0!important;min-height:0!important;line-height:1.3;font-weight:600;font-size:15px}
  body.printone .printme details>.tw{margin:2px 0 0!important}body.printone .printme details table.pins caption{padding-top:0!important}
  body.printone .printme details>summary::before{display:none!important}
@@ -299,7 +299,7 @@ kbd{font:600 12px var(--sans);border:1px solid var(--line);border-bottom-width:2
 .ldd[open]>summary::before,.chip details[open] summary::before{transform:rotate(45deg) translate(-2px,-2px)}
 .ldd>summary:hover,.chip summary:hover{background:var(--hov)}
 a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t{width:auto;min-width:min(100%,360px)}.fam-t tr.cur td{font-weight:700;background:var(--hov)}details.fam{margin-bottom:8px}
-.pinwrap{display:grid;grid-template-columns:1fr;gap:8px 20px}
+.pinwrap{display:grid;grid-template-columns:1fr;gap:8px 20px;align-items:start}   /* Tabellen nicht auf gleiche Höhe strecken */
 @media (min-width:600px){.pinwrap{grid-template-columns:1fr 1fr}}
 .pins{border-collapse:collapse;width:100%}
 .pins caption{text-align:left;font:600 12px var(--sans);color:var(--mute);padding:4px 8px}
@@ -520,6 +520,7 @@ h2.coll::before,.doc h3.coll::before{display:none!important}
 <section class="tiles">
  <a class="row" href="https://github.com/H0LZH0LZ/LogicAtlas" target="_blank" rel="noopener"><span>GitHub<span class="note"><span data-l="de">Quelltext und Änderungsverlauf der Seite</span><span data-l="en">Source code and change history of the site</span></span></span><span>↗</span></a>
  <a class="row" href="https://everycircuit.com/gallery" target="_blank" rel="noopener"><span>EveryCircuit<span class="note"><span data-l="de">Schaltungen im Browser simulieren – Vorbild für die Simulation</span><span data-l="en">Simulate circuits in the browser – the model for the simulation</span></span></span><span>↗</span></a>
+ <a class="row" href="https://fritzing.org" target="_blank" rel="noopener"><span>Fritzing<span class="note"><span data-l="de">Schaltungen auf Steckbrett, Schaltplan und Platine entwerfen – Quelle der meisten Board-Grafiken</span><span data-l="en">Design circuits on breadboard, schematic and PCB – source of most board drawings</span></span></span><span>↗</span></a>
  <a class="row" href="https://www.youtube.com/playlist?list=PLvOlSehNtuHv268f0mW5m1t_hq_RVGRSA" target="_blank" rel="noopener"><span>EEVblog Jellybean Components<span class="note"><span data-l="de">Videoreihe über bewährte Standardbauteile – Anregung für die Auswahl</span><span data-l="en">Video series on tried-and-tested standard parts – inspiration for the selection</span></span></span><span>↗</span></a>
 </section>
 <section class="doc">

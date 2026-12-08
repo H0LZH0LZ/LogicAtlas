@@ -50,7 +50,7 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 .hgrp{display:flex;align-items:center;gap:2px;height:36px;box-sizing:border-box;padding:0 2px 0 8px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}
 .hgrp .cl{color:var(--mute);margin:0 4px 0 2px;transition:color .08s}.hico{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .08s}
 #flowBtn,#clkBtn,#clkHz{height:30px;width:84px;box-sizing:border-box;padding:0 8px;border:0;border-radius:calc(var(--rad) - 2px);background:var(--card);color:var(--fg);font:600 13px var(--sans);cursor:pointer;text-align:center}
-#clkHz{text-align:left}#flowBtn:hover,#clkBtn:hover{background:var(--hov)}#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
+#clkHz{text-align:left;width:auto!important;min-width:84px;padding-right:22px!important}#flowBtn:hover,#clkBtn:hover{background:var(--hov)}#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
 #clkbar.tick .hclk .cl{color:var(--hi)}#clkbar.tick .hclk .hico{stroke:var(--hi)}
 @media (max-width:760px){#clkbar .cl,#clkbar .fw{display:none}#flowBtn,#clkBtn{width:40px;padding:0}#clkHz{width:70px}}   /* schmal: nur Symbole */@media (max-width:330px){#clkHz{width:44px}}@media (max-width:370px){h1{padding-right:6px!important;padding-left:calc(env(safe-area-inset-left) + 60px)!important}h1>span:first-child{font-size:13px}.hgrp{padding-left:4px;gap:0}#clkbar{padding-left:4px;gap:3px}.hico{width:14px;height:14px}#flowBtn,#clkBtn{width:30px}#clkHz{width:50px;font-size:12px}}
 @media (max-width:400px){.hgrp{padding-left:6px}#clkbar{gap:4px;padding-left:6px}.hico{width:16px;height:16px}#flowBtn,#clkBtn{width:34px}#clkHz{width:58px;padding:0 2px}}
@@ -62,7 +62,7 @@ h2.coll{cursor:pointer;justify-content:space-between;user-select:none;-webkit-ta
 /* Hauptkapitel wie die Unterkapitel, eine Stufe größer: Balken links, Pfeil im Kasten rechts */
 h2.coll{position:relative;font-size:24px;padding-left:14px;padding-right:44px;border-left:5px solid var(--acc)}
 h2.coll::before{content:"";position:absolute;right:0;top:50%;transform:translateY(-50%);width:32px;height:32px;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}h2.coll:hover::before{background:var(--hov)}
-h2.coll::after{content:"";position:absolute;right:6px;top:calc(50% - 10px);width:20px;height:20px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l6 4.5L18 3M6 9.5l6 4.5 6-4.5M6 16l6 4.5 6-4.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 3l6 4.5L18 3M6 9.5l6 4.5 6-4.5M6 16l6 4.5 6-4.5'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s;transform:rotate(180deg)}   /* Hauptkapitel: Dreifachpfeil */
+h2.coll::after{content:"";position:absolute;right:6px;top:calc(50% - 10px);width:20px;height:20px;background:var(--acc);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 9l7 7 7-7'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .2s;transform:rotate(180deg)}   /* Hauptkapitel: kräftiger Pfeil */
 .grp.closed>h2.coll::after{transform:none}.grp>.doc>p.lead{color:var(--fg);font-size:15px;line-height:1.55}
 .grp.closed>section{display:none}
 section{background:var(--card);border:1px solid var(--line);border-radius:var(--rad);margin:0 0 20px;padding:6px 16px}
@@ -159,7 +159,7 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
 @media print{body.printone #menuBtn,body.printone #nav,body.printone #shade,body.printone #prog,body.printone h1{display:none!important}
  body.printone main *:not(:has(.printme)):not(.printme):not(.printme *){display:none!important}
  body.printone .printme .prbtn,body.printone .printme .anpanel,body.printone .printme .hint,body.printone .printme .nosim{display:none!important}
- body.printone .printme .fig svg{max-height:72mm;width:auto!important;max-width:100%;margin:0 auto}body.printone .printme table.pins tr{break-inside:avoid}
+ body.printone main{max-width:none!important;width:auto!important}body.printone .printme .fig svg{max-height:100mm;width:auto!important;max-width:100%;margin:0 auto}body.printone .printme>p,body.printone .printme .use,body.printone .printme .see{font-size:11.5pt!important;line-height:1.45}body.printone .printme .cid{font-size:22pt!important}body.printone .printme .ct{font-size:13pt!important}body.printone .printme table.pins tr{break-inside:avoid}
  body.printone,body.printone main,body.printone :has(.printme),body.printone .printme{border:0!important;box-shadow:none!important;padding:0!important;margin:0!important;background:none!important;min-height:0!important;height:auto!important}
  body.printone .printme .fig{margin:8px 0!important}body.printone footer{display:none!important}
  html[lang="de"] body.printone .sub:has(.xcalc.printme)>h3[data-l="de"],html[lang="en"] body.printone .sub:has(.xcalc.printme)>h3[data-l="en"]{display:block!important;border-left:0;padding-left:0;margin:0 0 8px!important;font-size:18px}
@@ -170,7 +170,7 @@ article.chip.shut .chf::after{transform:rotate(45deg)}article.chip.shut>:not(.ch
  body.printone .printme details>.tw{margin:2px 0 0!important}body.printone .printme details table.pins caption{padding-top:0!important}
  body.printone .printme details>summary::before{display:none!important}
  body.printone .printme.pbreak details.fam,body.printone .printme.pbreak details.fam~details:has(.pinwrap){break-before:auto}body.printone .printme.pbreak .use+details,body.printone .printme.pbreak .use+details.fam{break-before:page}body.printone .printme.pbreak details:has(.pinwrap)>summary{margin-top:0!important}body.printone .printme.pbreak .fig svg{max-height:135mm}
- body.printone .printme table.pins{font-size:9.5px;line-height:1.25}body.printone .printme table.pins td,body.printone .printme table.pins th{padding:1.5px 5px!important;font-size:9.5px!important;line-height:1.25!important}
+ body.printone .printme table.pins{font-size:10.5px;line-height:1.3}body.printone .printme table.pins td,body.printone .printme table.pins th{padding:2px 6px!important;font-size:10.5px!important;line-height:1.3!important}
  body.printone .printme table.pins caption{font-size:10px;padding:2px 0}body.printone .printme .tg{font-size:8px;padding:0 3px;line-height:1.3}body.printone .printme.pbreak .pinwrap{gap:0 12px}
  @page{margin:14mm}}
 

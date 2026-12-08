@@ -713,7 +713,7 @@ function drawSeg(chip,opt={}){
   order.forEach((k,j)=>{fcar(g,[[j===7?xe:xs(j+1),ya],[xs(j),ya]],"b"+j);
     fcar(g,[[xs(j),ya],[xs(j),yl-hl]],"s"+k);fcar(g,[[xs(j),yl+hl],[xs(j),yc]],"s"+k)});
   order.forEach((k,j)=>{if(j)sch.dot(g,xs(j),ya)});   // Abzweigpunkte zuletzt (über den Leitungen); links ist eine Ecke
-  normTag(g,xs(0)-6,22,"start");
+  // keine Normangabe: bei acht gleichen LEDs ist sie überflüssig (Norm steht bei den Einzelschaltzeichen)
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 

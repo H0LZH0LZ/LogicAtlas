@@ -112,7 +112,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .rc-chip:focus{outline:2px solid var(--acc);outline-offset:1px;cursor:text}
 .rc-chip.lt{color:var(--rc9)}.rc-chip.dk{color:var(--rc0)}
 .rc-cell .rn{font-size:11px;color:var(--mute);text-align:center;line-height:1.25}
-.rc-lab{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}
+.rc-lab{display:block;font-size:13px;color:var(--mute);margin:10px 0 4px}.rc-f2{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:0 16px;align-items:start}.rc-sel{display:block;width:100%;box-sizing:border-box;height:48px;font:inherit;font-size:17px;padding:0 10px;border:1px solid var(--line);border-radius:var(--rad);background:var(--card);color:var(--fg)}@media(max-width:520px){.rc-f2{grid-template-columns:1fr}}   /* Wert und Normreihe nebeneinander */
 .rc-in{display:grid;grid-template-columns:1fr auto;border:1px solid var(--line);border-radius:var(--rad);overflow:hidden;background:var(--card)}
 .rc-val{min-width:0;font:inherit;font-size:17px;padding:10px 12px;border:0;background:none;color:var(--fg)}
 .rc-unit{font:inherit;font-size:16px;padding:0 10px;border:0;border-left:1px solid var(--line);background:var(--card2);color:var(--fg)}
@@ -7574,10 +7574,10 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
  R.innerHTML=`<p data-l="de">Ringe am Widerstand oder an ihrem Wertefeld nach oben oder unten wischen (am Rechner: Mausrad oder Pfeiltasten), ins Wertefeld tippen und eine Zahl eingeben – oder unten den Gesamtwert. Farben, Ziffern, Multiplikatoren, Toleranzen und Temperaturkoeffizienten nach IEC 60062; bei drei Ringen gilt ±20 %.</p>
   <p data-l="en">Swipe a ring up or down on the resistor or on its value box (on a computer: mouse wheel or arrow keys), tap a value box and type a number – or enter the total value below. Colours, digits, multipliers, tolerances and temperature coefficients per IEC 60062; three rings mean ±20 %.</p>
   <div class="rc-tabs" role="tablist">${[3,4,5,6].map(k=>`<button type="button" role="tab" data-n="${k}">${k} ${two("Ringe","rings")}</button>`).join("")}</div>
-  <div class="rc-ser"><label for="rcSer">${two("Normreihe","E series")}</label><select id="rcSer"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}" data-de="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)" data-en="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)"></option>`).join("")}</select></div>
   <div class="rc-wrap"><div class="pic-row"><svg class="rc-svg" viewBox="0 4 460 112" role="img" aria-label="Widerstand / resistor"></svg>${symSVG("res")}</div><div class="rc-chips"></div></div>
-  <label class="rc-lab"><span data-l="de">Widerstandswert</span><span data-l="en">Resistance</span></label>
-  <div class="rc-in"><input class="rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="rc-unit" aria-label="Einheit / unit">${UNITS.slice().reverse().map(([d,u])=>`<option value="${d}">${u}</option>`).join("")}</select></div>
+  <div class="rc-f2"><div><label class="rc-lab"><span data-l="de">Widerstandswert</span><span data-l="en">Resistance</span></label>
+  <div class="rc-in"><input class="rc-val" type="text" inputmode="decimal" autocomplete="off" aria-label="Wert / value"><select class="rc-unit" aria-label="Einheit / unit">${UNITS.slice().reverse().map(([d,u])=>`<option value="${d}">${u}</option>`).join("")}</select></div></div>
+  <div><label class="rc-lab" for="rcSer">${two("Normreihe","E series")}</label><select id="rcSer" class="rc-sel"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}" data-de="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)" data-en="${k} (±${{E6:20,E12:10,E24:5,E48:2,E96:1}[k]} %)"></option>`).join("")}</select></div></div>
   <div class="rc-res"></div>`;
  const sel=R.querySelector("#rcSer"),svg=R.querySelector("svg"),chips=R.querySelector(".rc-chips"),res=R.querySelector(".rc-res"),inp=R.querySelector(".rc-val"),uni=R.querySelector(".rc-unit");
  const value=()=>{const d=LAY[n].filter(k=>k.startsWith("dig")).map(k=>C[st[k]][2]).join("");return +d*C[st.mul][3]};
@@ -7847,7 +7847,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="37305885b7ca",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="a40a48b9fc73",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

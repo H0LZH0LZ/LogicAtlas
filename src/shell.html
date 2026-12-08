@@ -443,7 +443,7 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 #nav .navc{margin-left:auto;flex:none;width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--rad);cursor:pointer}
 #nav .navc::before{content:"";width:7px;height:7px;border-right:2px solid var(--mute);border-bottom:2px solid var(--mute);transform:rotate(-45deg);transition:transform .15s}
 #nav .navc[aria-expanded="true"]::before{transform:rotate(45deg)}
-#nav .navc:hover{background:var(--card2)}
+#nav .navc:hover::before{border-color:var(--fg)}
 #nav a:hover,#nav a.cur{background:var(--hov)}#nav a.cur{color:var(--acc)}
 #nav .navopt{margin:0 12px 10px}
 #nav .navopt+h3{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
@@ -466,6 +466,14 @@ a.clink{color:inherit;text-decoration:underline;text-underline-offset:2px}.fam-t
 /* Fußzeile */
 footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;padding:8px 16px calc(24px + env(safe-area-inset-bottom))}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+
+/* Symbolknöpfe (Auf-/Zuklappen, Drucken) ohne Kasten: nur das Zeichen, beim Überfahren dunkler */
+h2.coll::before,.doc h3.coll::before{display:none!important}
+#allBtn,h3.coll>.chall,.chf,.prbtn{border:0!important;background:transparent!important;box-shadow:none!important}
+#allBtn:hover,h3.coll>.chall:hover,.chf:hover,.prbtn:hover{background:transparent!important;color:var(--fg)}
+.chf:hover::after,h2.coll:hover::after,.doc h3.coll:hover::after{border-color:var(--fg)}h2.coll:hover::after{background:var(--fg)}
+
 </style>
 </head>
 <body>

@@ -50,7 +50,7 @@ h1>span{white-space:nowrap;font-size:clamp(13px,4.4vw,17px)}
 .hgrp{display:flex;align-items:center;gap:0;height:36px;box-sizing:border-box;padding:0 2px 0 0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2)}
 .hgrp .cl{color:var(--mute);margin:0 8px 0 0;transition:color .08s}.hico{width:18px;height:18px;flex:none;fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:stroke .08s}
 #flowBtn,#clkBtn,#clkHz{height:30px;width:84px;box-sizing:border-box;padding:0 8px;border:0;border-radius:calc(var(--rad) - 2px);background:var(--card);color:var(--fg);font:600 13px var(--sans);cursor:pointer;text-align:center}
-#clkHz{text-align:left;width:auto!important;min-width:84px;padding-right:22px!important}#flowBtn:hover,#clkBtn:hover{background:var(--hov)}#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
+#flowBtn,#clkBtn{display:inline-flex;align-items:center;justify-content:center;gap:6px}.bi{width:12px;height:12px;flex:none;fill:currentColor}#clkHz{text-align:left;width:auto!important;min-width:84px;padding-right:22px!important}#flowBtn:hover,#clkBtn:hover{background:var(--hov)}#clkBtn[aria-pressed="true"]{background:var(--acc);color:var(--accfg)}
 #clkbar.tick .hclk .cl{color:var(--hi)}#clkbar.tick .hclk .hico{stroke:var(--hi)}
 @media (max-width:760px){#clkbar .cl,#clkbar .fw{display:none}#flowBtn,#clkBtn{width:40px;padding:0}#clkHz{width:70px}}   /* schmal: nur Symbole */.hico{margin:0 7px 0 8px}@media (max-width:400px){.hico{margin:0 5px 0 6px}}.hzw{position:relative;display:inline-flex}
 #toTop{position:fixed;right:calc(env(safe-area-inset-right) + 16px);bottom:calc(env(safe-area-inset-bottom) + 16px);z-index:20;width:44px;height:44px;padding:0;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--fg);box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .2s}
@@ -7427,6 +7427,7 @@ function pinFunc(c){
     const parts=toks.map(one).filter(Boolean);
     if(parts.length)return add([parts.map(p=>p[0]).join("; "),parts.map(p=>p[1]).join("; ")]);
     return [isOut[i]?"Ausgang":"Eingang",isOut[i]?"Output":"Input"]})}
+const ICO={"▶":'<svg class="bi" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>',"❚❚":'<svg class="bi" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.3 1.5h2.6v9H2.3zM7.1 1.5h2.6v9H7.1z"/></svg>',"■":'<svg class="bi" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.8 1.8h8.4v8.4H1.8z"/></svg>'};   // Knopfsymbole gleich groß
 const PRB=`<button type="button" class="prbtn" title="Drucken / Print" aria-label="Drucken / Print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg></button>`;   // Druckersymbol (Bauteil-Steckbrief bzw. Rechner)
 // ───────────── Seite aufbauen und bedienen ─────────────
 const $=id=>document.getElementById(id),root=document.documentElement;
@@ -7656,7 +7657,7 @@ const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']}
 
    document.querySelectorAll('svg.live').forEach(s=>{if(s._clk)s._clk.forEach(p=>s._set(p,lvl))})};
  const start=()=>{clearInterval(timer);timer=setInterval(tick,500/+hz.value)};
- window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.innerHTML=on?`■<span class="fw"> ${en?'Stop':'Stopp'}</span>`:'▶<span class="fw"> Start</span>';btn.setAttribute('aria-pressed',String(on));
+ window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.innerHTML=on?`${ICO['■']}<span class="fw"> ${en?'Stop':'Stopp'}</span>`:`${ICO['▶']}<span class="fw"> Start</span>`;btn.setAttribute('aria-pressed',String(on));
    btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));btn.title=btn.getAttribute('aria-label');hz.title=en?'Clock frequency':'Taktfrequenz';hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
    [...hz.options].forEach(o=>o.textContent=(en?o.value:o.value.replace('.',','))+' Hz')};
  btn.onclick=()=>{if(timer){clearInterval(timer);timer=null;bar.classList.remove('tick')}else{start();tick()}clkLabel()};
@@ -8010,7 +8011,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="623ac1a6c4f5",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="7c80e4cfe01e",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -8086,7 +8087,7 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
 // ein Knopf, jeder Klick schaltet weiter: läuft → angehalten → aus → läuft
 {const fb=$("flowBtn");if(fb){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}
  const L={run:["▶ Läuft","▶ Running","Stromfluss anhalten","Pause current flow"],pause:["❚❚ Pause","❚❚ Paused","Stromfluss ausblenden","Hide current flow"],off:["■ Aus","■ Off","Stromfluss starten","Start current flow"]};
- const show=()=>{const en=root.lang==="en",l=L[m];const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=t.slice(0,i)+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
+ const show=()=>{const en=root.lang==="en",l=L[m];const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=ICO[t.slice(0,i)]+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
  FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}
 // Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin

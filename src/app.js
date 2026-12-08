@@ -1,3 +1,4 @@
+const ICO={"▶":'<svg class="bi" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.2v9.6L10.6 6z"/></svg>',"❚❚":'<svg class="bi" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.3 1.5h2.6v9H2.3zM7.1 1.5h2.6v9H7.1z"/></svg>',"■":'<svg class="bi" viewBox="0 0 12 12" aria-hidden="true"><path d="M1.8 1.8h8.4v8.4H1.8z"/></svg>'};   // Knopfsymbole gleich groß
 const PRB=`<button type="button" class="prbtn" title="Drucken / Print" aria-label="Drucken / Print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H5a2 2 0 0 1-2-2v-4a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v4a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/></svg></button>`;   // Druckersymbol (Bauteil-Steckbrief bzw. Rechner)
 // ───────────── Seite aufbauen und bedienen ─────────────
 const $=id=>document.getElementById(id),root=document.documentElement;
@@ -227,7 +228,7 @@ const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']}
 
    document.querySelectorAll('svg.live').forEach(s=>{if(s._clk)s._clk.forEach(p=>s._set(p,lvl))})};
  const start=()=>{clearInterval(timer);timer=setInterval(tick,500/+hz.value)};
- window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.innerHTML=on?`■<span class="fw"> ${en?'Stop':'Stopp'}</span>`:'▶<span class="fw"> Start</span>';btn.setAttribute('aria-pressed',String(on));
+ window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.innerHTML=on?`${ICO['■']}<span class="fw"> ${en?'Stop':'Stopp'}</span>`:`${ICO['▶']}<span class="fw"> Start</span>`;btn.setAttribute('aria-pressed',String(on));
    btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));btn.title=btn.getAttribute('aria-label');hz.title=en?'Clock frequency':'Taktfrequenz';hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
    [...hz.options].forEach(o=>o.textContent=(en?o.value:o.value.replace('.',','))+' Hz')};
  btn.onclick=()=>{if(timer){clearInterval(timer);timer=null;bar.classList.remove('tick')}else{start();tick()}clkLabel()};
@@ -657,7 +658,7 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
 // ein Knopf, jeder Klick schaltet weiter: läuft → angehalten → aus → läuft
 {const fb=$("flowBtn");if(fb){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}
  const L={run:["▶ Läuft","▶ Running","Stromfluss anhalten","Pause current flow"],pause:["❚❚ Pause","❚❚ Paused","Stromfluss ausblenden","Hide current flow"],off:["■ Aus","■ Off","Stromfluss starten","Start current flow"]};
- const show=()=>{const en=root.lang==="en",l=L[m];const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=t.slice(0,i)+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
+ const show=()=>{const en=root.lang==="en",l=L[m];const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=ICO[t.slice(0,i)]+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
  FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}
 // Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin

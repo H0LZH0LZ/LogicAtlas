@@ -7390,10 +7390,10 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${esc(en)}</a>`;
-    const CA=true?`<button type="button" class="chall" title="Alle Bauteile ein-/ausklappen / Collapse all parts" aria-label="Alle Bauteile ein-/ausklappen / Collapse all parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button>`:"";
-    body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}${CA}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}${CA}</h3><div class="subb">`}
+    const CA=true?`<button type="button" class="chall" title="Alle Einträge ein-/ausklappen / Expand or collapse all entries" aria-label="Alle Einträge ein-/ausklappen / Expand or collapse all entries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button>`:"";
+    body+=`<div class="sub allshut"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}${CA}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}${CA}</h3><div class="subb">`}
    if(typeof SUBI!=="undefined"&&SUBI[k])body+=`<p class="subi" data-l="de">${esc(SUBI[k][0])}</p><p class="subi" data-l="en">${esc(SUBI[k][1])}</p>`;   // Einleitung des Unterkapitels
-   if(XS[k]){const T=XS[k][2];body+=`<article class="chip calc" id="calc-${XS[k][1]}"><div class="chh"><div><div class="chd"><span class="cid">${two(T[0],T[1])}</span></div>${two(T[2],T[3],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="true" title="Ein-/Ausklappen / Collapse" aria-label="Ein-/Ausklappen / Collapse"></button></div><div class="xcalc" id="${XS[k][1]}"></div></article>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
+   if(XS[k]){const T=XS[k][2];body+=`<article class="chip calc shut" id="calc-${XS[k][1]}"><div class="chh"><div><div class="chd"><span class="cid">${two(T[0],T[1])}</span></div>${two(T[2],T[3],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="false" title="Ein-/ausklappen / Expand or collapse" aria-label="Ein-/ausklappen / Expand or collapse"></button></div><div class="xcalc" id="${XS[k][1]}"></div></article>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
    if(sub)body+=`</div></div>`});
   secH+=`<div class="grp${s.sep?" sep":""}"><h2 id="kap${s.n}" class="coll" role="button" tabindex="0" aria-expanded="true"><span data-l="de">${esc(s.de)}</span><span data-l="en">${esc(s.en)}</span></h2><section class="doc">${body}</section></div>`}
  $("nav").querySelector('a[href="#links-h"]').insertAdjacentHTML("afterend",navH);
@@ -7429,8 +7429,8 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
   :side(L,`Linke Seite, Pin 1–${half}`,`Left side, pins 1–${half}`)+side(Rr,`Rechte Seite, Pin ${n}–${half+1}`,`Right side, pins ${n}–${half+1}`);
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
- return `<article class="chip" id="c-${esc(cid(c))}"><div class="chh"><div><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
- ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="true" title="Ein-/Ausklappen / Collapse" aria-label="Ein-/Ausklappen / Collapse"></button></div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
+ return `<article class="chip shut" id="c-${esc(cid(c))}"><div class="chh"><div><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
+ ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="false" title="Ein-/ausklappen / Expand or collapse" aria-label="Ein-/ausklappen / Expand or collapse"></button></div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
@@ -7530,7 +7530,7 @@ document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parent
 function openSub(u,o){u.classList.toggle('closed',!o);u.querySelectorAll(':scope>h3.coll').forEach(h=>h.setAttribute('aria-expanded',String(o)))}
 document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=e=>{if(e&&e.target.closest('.prbtn,.chall'))return;openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
-const openFor=t=>{const g=t&&t.closest('.grp');if(g&&g.classList.contains('closed'))openSec(g,true);
+const openFor=t=>{const ac=t&&t.closest&&t.closest('article.chip');if(ac&&ac.classList.contains('shut'))shut(ac,false);const g=t&&t.closest('.grp');if(g&&g.classList.contains('closed'))openSec(g,true);
  const u=t&&t.closest('.sub');if(u&&u.classList.contains('closed'))openSub(u,true)};
 document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>openFor(document.querySelector(a.getAttribute('href')))));
 {const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t){openFor(t);requestAnimationFrame(()=>t.scrollIntoView())}}
@@ -7567,7 +7567,7 @@ const THEME={de:['Automatisch','Hell','Dunkel'],en:['Automatic','Light','Dark']}
    document.querySelectorAll('svg.live').forEach(s=>{if(s._clk)s._clk.forEach(p=>s._set(p,lvl))})};
  const start=()=>{clearInterval(timer);timer=setInterval(tick,500/+hz.value)};
  window.clkLabel=()=>{const on=!!timer,en=root.lang==='en';btn.innerHTML=on?`■<span class="fw"> ${en?'Stop':'Stopp'}</span>`:'▶<span class="fw"> Start</span>';btn.setAttribute('aria-pressed',String(on));
-   btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
+   btn.setAttribute('aria-label',en?(on?'Stop clock':'Start clock'):(on?'Takt anhalten':'Takt starten'));btn.title=btn.getAttribute('aria-label');hz.title=en?'Clock frequency':'Taktfrequenz';hz.setAttribute('aria-label',en?'Clock frequency':'Taktfrequenz');
    [...hz.options].forEach(o=>o.textContent=(en?o.value:o.value.replace('.',','))+' Hz')};
  btn.onclick=()=>{if(timer){clearInterval(timer);timer=null;bar.classList.remove('tick')}else{start();tick()}clkLabel()};
  hz.onchange=()=>{try{localStorage.setItem(KEY+'clkHz',hz.value)}catch(x){}if(timer)start()};
@@ -7920,7 +7920,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="3c2dc18fd185",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="d4eeb0415b23",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -8000,10 +8000,22 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
  FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}
 // Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin
-function shut(a,on){a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on))}
+function shut(a,on){a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on));
+ // beim Aufklappen: Bilder neu ausrichten (im zugeklappten Zustand lassen sie sich nicht messen) und Rechner neu zeichnen lassen
+ if(!on)requestAnimationFrame(()=>{a.querySelectorAll("svg.chipsvg").forEach(s=>{if(s.querySelector(".split")||s._gl)balance2(s)});dispatchEvent(new Event("resize"))});
+ const u=a.closest(".sub");if(u)u.classList.toggle("allshut",[...u.querySelectorAll("article.chip")].every(x=>x.classList.contains("shut")))}
 document.addEventListener("click",e=>{const ca=e.target.closest(".chall");if(ca){e.stopPropagation();const u=ca.closest(".sub"),cs=[...u.querySelectorAll("article.chip")],on=cs.some(a=>!a.classList.contains("shut"));   // Rechner (z. B. LED) zählt mit
    cs.forEach(a=>shut(a,on));u.classList.toggle("allshut",on);if(u.classList.contains("closed"))openSub(u,true);return}
  const h=e.target.closest("article.chip>.chh");if(!h||e.target.closest(".prbtn,a,.clink"))return;const a=h.parentNode;shut(a,!a.classList.contains("shut"))});
+// Tooltips nur in der eingestellten Sprache: Texte der Form „deutsch / english“ werden aufgeteilt; Knöpfe ohne title bekommen ihn aus aria-label,
+// Kapitel- und Unterkapitelköpfe einen eigenen
+document.querySelectorAll("h2.coll,.sub>h3.coll").forEach(h=>{if(!h.title)h.title="Kapitel ein-/ausklappen / Collapse or expand section"});
+function biAttrs(){const en=root.lang==="en";
+ document.querySelectorAll("button:not([title])[aria-label],select:not([title])[aria-label]").forEach(e=>{if(!/^(clkBtn|flowBtn)$/.test(e.id))e.title=e.getAttribute("aria-label")});
+ document.querySelectorAll("[title*=' / '],[aria-label*=' / '],[data-tt]").forEach(e=>{
+ for(const a of ["title","aria-label"]){const k=a==="title"?"ttt":"tta";let v=e.dataset[k];if(!v){v=e.getAttribute(a);if(!v||!v.includes(" / "))continue;e.dataset[k]=v;e.dataset.tt=1}
+  const [de,en2]=v.split(" / ");e.setAttribute(a,en?en2:de)}})}
+biAttrs();new MutationObserver(()=>setTimeout(biAttrs)).observe(root,{attributes:true,attributeFilter:["lang"]});
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
 document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
  sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});

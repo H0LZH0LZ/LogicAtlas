@@ -34,7 +34,7 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${esc(en)}</a>`;
-    const CA=true?`<button type="button" class="chall" title="Alle Einträge ein-/ausklappen / Expand or collapse all entries" aria-label="Alle Einträge ein-/ausklappen / Expand or collapse all entries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button>`:"";
+    const CA=true?`<button type="button" class="chall" title="Alle Einträge ein-/ausklappen / Expand or collapse all entries" aria-label="Alle Einträge ein-/ausklappen / Expand or collapse all entries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5l8 7.5 8-7.5M4 11.5l8 7.5 8-7.5"/></svg></button>`:"";
     body+=`<div class="sub allshut"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}${CA}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}${CA}</h3><div class="subb">`}
    if(typeof SUBI!=="undefined"&&SUBI[k])body+=`<p class="subi" data-l="de">${esc(SUBI[k][0])}</p><p class="subi" data-l="en">${esc(SUBI[k][1])}</p>`;   // Einleitung des Unterkapitels
    if(XS[k]){const T=XS[k][2];body+=`<article class="chip calc shut" id="calc-${XS[k][1]}"><div class="chh"><div><div class="chd"><span class="cid">${two(T[0],T[1])}</span></div>${two(T[2],T[3],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="false" title="Ein-/ausklappen / Expand or collapse" aria-label="Ein-/ausklappen / Expand or collapse"></button></div><div class="xcalc" id="${XS[k][1]}"></div></article>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
@@ -182,8 +182,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const grps=()=>[...document.querySelectorAll('.grp')].filter(g=>g.firstElementChild.classList.contains('coll')&&g.firstElementChild.id!=='projekt-h');   // „Projekt“ bleibt beim Alle-Einklappen offen
 function openSec(g,o){g.classList.toggle('closed',!o);g.firstElementChild.setAttribute('aria-expanded',String(o));allLabel()}
 function allLabel(){const b=$('allBtn'),open=grps().every(g=>!g.classList.contains('closed'));b.dataset.open=open?'1':'';
- b.innerHTML=(open?'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 8 8l4.5 4.5M3.5 7.5 8 3l4.5 4.5"/></svg><span class="tx"><span data-l="de">Alle einklappen</span><span data-l="en">Collapse all</span></span>'
-  :'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 8 8l4.5-4.5M3.5 8.5 8 13l4.5-4.5"/></svg><span class="tx"><span data-l="de">Alle aufklappen</span><span data-l="en">Expand all</span></span>');
+ b.innerHTML=(open?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l8-7.5 8 7.5M4 12.5l8-7.5 8 7.5"/></svg><span class="tx"><span data-l="de">Alle einklappen</span><span data-l="en">Collapse all</span></span>'
+  :'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5l8 7.5 8-7.5M4 11.5l8 7.5 8-7.5"/></svg><span class="tx"><span data-l="de">Alle aufklappen</span><span data-l="en">Expand all</span></span>');
  b.title=root.lang==='en'?(open?'Collapse all':'Expand all'):(open?'Alle einklappen':'Alle aufklappen')}
 $('allBtn').onclick=e=>{e.stopPropagation();const o=!$('allBtn').dataset.open;grps().forEach(g=>openSec(g,o));if(o)document.querySelectorAll('.sub.closed').forEach(u=>openSub(u,true));spy()};
 document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
@@ -665,7 +665,7 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
 // Stromfluss in der Kopfleiste: läuft / angehalten / aus (wird pro Gerät gemerkt)
 // ein Knopf, jeder Klick schaltet weiter: läuft → angehalten → aus → läuft
 {const fb=$("flowBtn");if(fb){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}
- const L={run:["▶ Läuft","▶ Running","Stromfluss anhalten","Pause current flow"],pause:["❚❚ Pause","❚❚ Paused","Stromfluss ausblenden","Hide current flow"],off:["■ Aus","■ Off","Stromfluss starten","Start current flow"]};
+ const L={run:["❚❚ Pause","❚❚ Pause","Stromfluss anhalten","Pause current flow"],pause:["■ Stopp","■ Stop","Stromfluss ausblenden","Hide current flow"],off:["▶ Start","▶ Start","Stromfluss starten","Start current flow"]};
  const show=()=>{const en=root.lang==="en",l=L[m];document.getElementById("clkbar").dataset.flow=m;const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=ICO[t.slice(0,i)]+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
  FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}

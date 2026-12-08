@@ -157,7 +157,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 .cmp-t td:last-child{white-space:normal;min-width:12em}details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)}.cmp-t td,.cmp-t th{padding-right:14px}.cmp-t th{cursor:pointer;white-space:nowrap}.cmp-t th[data-dir="1"]::after{content:" ▲"}.cmp-t th[data-dir="-1"]::after{content:" ▼"}.cmp-t td{white-space:nowrap}
 .chh{display:flex;align-items:center;gap:8px}.chh>.prbtn{width:32px;height:32px}.chh>.prbtn svg{width:18px;height:18px}.chh>div{flex:1;min-width:0}.chh{margin-bottom:10px}.chh .ct{margin-bottom:0!important}.reloadmsg b,.reloadmsg span{display:block;white-space:nowrap}.reloadmsg b{font-size:16px;margin-bottom:2px}.reloadmsg{text-align:center;position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:9999;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:var(--rad);box-shadow:0 8px 30px rgba(0,0,0,.25);padding:16px 22px;font-size:15px}
 .xcalc{position:relative}.xcalc>.prbtn{float:right;margin:0 0 6px 12px}.doc h3.coll:has(>.prbtn){position:relative}h3.coll>.prbtn{position:absolute;right:40px;top:50%;transform:translateY(-50%);margin:0;width:32px;height:32px}   /* Druckersymbol ohne Einfluss auf die Zeilenhöhe, 10 px Abstand zum Pfeil */h3.coll>.prbtn svg{width:18px;height:18px}h3.coll>.chall{position:absolute;right:40px;top:50%;transform:translateY(-50%);width:32px;height:32px;padding:0;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--mute);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
-h3.coll:has(>.chall){position:relative}h3.coll:has(>.chall)>.prbtn{right:80px}.doc h3.coll:has(>.chall)::before,.doc h3.coll:has(>.chall)::after{display:none}h3.coll>.chall{right:0!important}.doc h3.coll:has(>.chall){padding-right:44px}   /* Unterkapitel mit Einträgen: nur der Doppelpfeil */h3.coll>.chall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;transform:rotate(180deg)}
+h3.coll:has(>.chall){position:relative}h3.coll:has(>.chall)>.prbtn{right:80px}.doc h3.coll:has(>.chall)::before,.doc h3.coll:has(>.chall)::after{display:none}h3.coll>.chall{right:0!important}.doc h3.coll:has(>.chall){padding-right:44px}   /* Unterkapitel mit Einträgen: nur der Doppelpfeil */h3.coll>.chall svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s;transform:rotate(180deg)}
 .sub.allshut>h3.coll>.chall svg{transform:none}.sub.closed>h3.coll>.chall{display:none}h3.coll>.chall:hover{color:var(--fg);background:var(--hov)}
 .chh{cursor:pointer}.chf{flex:none;width:32px;height:32px;padding:0;box-sizing:border-box;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .chf::after{content:"";width:7px;height:7px;border:solid var(--acc);border-width:0 2px 2px 0;transform:rotate(-135deg) translate(-2px,-2px);transition:transform .2s}
@@ -470,7 +470,7 @@ footer.copy{text-align:center;font-size:12px;color:var(--mute);opacity:.7;paddin
 
 /* Symbolknöpfe (Auf-/Zuklappen, Drucken) ohne Kasten: nur das Zeichen, beim Überfahren dunkler */
 h2.coll::before,.doc h3.coll::before{display:none!important}
-#allBtn,h3.coll>.chall,.chf,.prbtn{border:0!important;background:transparent!important;box-shadow:none!important}
+#allBtn,h3.coll>.chall,.chf,.prbtn{border:0!important;background:transparent!important;box-shadow:none!important}h3.coll>.chall{color:var(--acc)}#allBtn .ic{width:18px!important;height:18px!important;stroke-width:2.6}   /* Doppelpfeile so breit wie die einfachen Pfeile */
 #allBtn:hover,h3.coll>.chall:hover,.chf:hover,.prbtn:hover{background:transparent!important;color:var(--fg)}
 .chf:hover::after,h2.coll:hover::after,.doc h3.coll:hover::after{border-color:var(--fg)}h2.coll:hover::after{background:var(--fg)}
 
@@ -7493,7 +7493,7 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${esc(en)}</a>`;
-    const CA=true?`<button type="button" class="chall" title="Alle Einträge ein-/ausklappen / Expand or collapse all entries" aria-label="Alle Einträge ein-/ausklappen / Expand or collapse all entries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button>`:"";
+    const CA=true?`<button type="button" class="chall" title="Alle Einträge ein-/ausklappen / Expand or collapse all entries" aria-label="Alle Einträge ein-/ausklappen / Expand or collapse all entries"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5l8 7.5 8-7.5M4 11.5l8 7.5 8-7.5"/></svg></button>`:"";
     body+=`<div class="sub allshut"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}${CA}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}${CA}</h3><div class="subb">`}
    if(typeof SUBI!=="undefined"&&SUBI[k])body+=`<p class="subi" data-l="de">${esc(SUBI[k][0])}</p><p class="subi" data-l="en">${esc(SUBI[k][1])}</p>`;   // Einleitung des Unterkapitels
    if(XS[k]){const T=XS[k][2];body+=`<article class="chip calc shut" id="calc-${XS[k][1]}"><div class="chh"><div><div class="chd"><span class="cid">${two(T[0],T[1])}</span></div>${two(T[2],T[3],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="false" title="Ein-/ausklappen / Expand or collapse" aria-label="Ein-/ausklappen / Expand or collapse"></button></div><div class="xcalc" id="${XS[k][1]}"></div></article>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
@@ -7641,8 +7641,8 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)});
 const grps=()=>[...document.querySelectorAll('.grp')].filter(g=>g.firstElementChild.classList.contains('coll')&&g.firstElementChild.id!=='projekt-h');   // „Projekt“ bleibt beim Alle-Einklappen offen
 function openSec(g,o){g.classList.toggle('closed',!o);g.firstElementChild.setAttribute('aria-expanded',String(o));allLabel()}
 function allLabel(){const b=$('allBtn'),open=grps().every(g=>!g.classList.contains('closed'));b.dataset.open=open?'1':'';
- b.innerHTML=(open?'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 12.5 8 8l4.5 4.5M3.5 7.5 8 3l4.5 4.5"/></svg><span class="tx"><span data-l="de">Alle einklappen</span><span data-l="en">Collapse all</span></span>'
-  :'<svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 3.5 8 8l4.5-4.5M3.5 8.5 8 13l4.5-4.5"/></svg><span class="tx"><span data-l="de">Alle aufklappen</span><span data-l="en">Expand all</span></span>');
+ b.innerHTML=(open?'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5l8-7.5 8 7.5M4 12.5l8-7.5 8 7.5"/></svg><span class="tx"><span data-l="de">Alle einklappen</span><span data-l="en">Collapse all</span></span>'
+  :'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5l8 7.5 8-7.5M4 11.5l8 7.5 8-7.5"/></svg><span class="tx"><span data-l="de">Alle aufklappen</span><span data-l="en">Expand all</span></span>');
  b.title=root.lang==='en'?(open?'Collapse all':'Expand all'):(open?'Alle einklappen':'Alle aufklappen')}
 $('allBtn').onclick=e=>{e.stopPropagation();const o=!$('allBtn').dataset.open;grps().forEach(g=>openSec(g,o));if(o)document.querySelectorAll('.sub.closed').forEach(u=>openSub(u,true));spy()};
 document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
@@ -8041,7 +8041,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="31e6de76e210",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
+{const BUILD="17ebc9accbfd",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
@@ -8124,7 +8124,7 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
 // Stromfluss in der Kopfleiste: läuft / angehalten / aus (wird pro Gerät gemerkt)
 // ein Knopf, jeder Klick schaltet weiter: läuft → angehalten → aus → läuft
 {const fb=$("flowBtn");if(fb){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}
- const L={run:["▶ Läuft","▶ Running","Stromfluss anhalten","Pause current flow"],pause:["❚❚ Pause","❚❚ Paused","Stromfluss ausblenden","Hide current flow"],off:["■ Aus","■ Off","Stromfluss starten","Start current flow"]};
+ const L={run:["❚❚ Pause","❚❚ Pause","Stromfluss anhalten","Pause current flow"],pause:["■ Stopp","■ Stop","Stromfluss ausblenden","Hide current flow"],off:["▶ Start","▶ Start","Stromfluss starten","Start current flow"]};
  const show=()=>{const en=root.lang==="en",l=L[m];document.getElementById("clkbar").dataset.flow=m;const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=ICO[t.slice(0,i)]+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
  FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}

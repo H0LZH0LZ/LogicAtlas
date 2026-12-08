@@ -505,10 +505,13 @@ function drawRgb(chip,opt={}){
   {const g0=g;g=gb;
   el("path",{d:"M82,118 V50 A28,28 0 0 1 138,50 V118 Z",class:"rgbl"},g);el("rect",{x:77,y:112,width:66,height:7,class:"rgbr"},g);
   const xa=i=>xs[i],kx=xa(kk);
-  xs.forEach((x,i)=>{if(i!==kk)el("line",{x1:x,y1:112,x2:x,y2:84,class:"rgbi"},g)});   // Anodenpfosten
-  el("line",{x1:kx,y1:112,x2:kx,y2:80,class:"rgbi"},g);el("path",{d:`M${kx-12},72 H${kx+12} L${kx+8},80 H${kx-8} Z`,class:"rgbc"},g);   // Kathodenträger mit Wanne
-  ["R","G","B"].forEach((c,j)=>{const x=kx-8+j*6,i=names.indexOf(c);el("rect",{x:x-2,y:68.5,width:4,height:3.5,style:`fill:var(--ld${col[c]})`},g);
-    el("path",{d:`M${x},68.5 Q${(x+xa(i))/2},${58-j*3} ${xa(i)},84`,class:"rgbw"},g)});
+  // wie im Foto: Kathodenpfosten weitet sich oben zu einem breiten Träger (Amboss) mit flacher Oberseite, darauf die drei Chips;
+  // Anodenpfosten schmal und unterschiedlich hoch, Bonddrähte von den Chips zu den Pfostenenden
+  const top=74,wl=93,wr=123,ph={R:78,G:96,B:86};
+  xs.forEach((x,i)=>{if(i!==kk)el("line",{x1:x,y1:112,x2:x,y2:ph[names[i][0]]||90,class:"rgbi"},g)});   // Anodenpfosten
+  el("path",{d:`M${kx-2.5},112 V100 L${wl},${top} H${wr} L${kx+2.5},100 V112 Z`,class:"rgbc"},g);   // Kathode mit Amboss
+  ["R","G","B"].forEach((c,j)=>{const x=wl+7+j*8,i=names.indexOf(c),px=xa(i),py=ph[c];el("rect",{x:x-2.5,y:top-4,width:5,height:4,style:`fill:var(--ld${col[c]});stroke:var(--mute);stroke-width:.4`},g);
+    el("path",{d:`M${x},${top-4} Q${(x+px)/2},${Math.min(top,py)-14} ${px},${py}`,class:"rgbw"},g)});
   g=g0}
   bi(g,"längstes Bein§longest leg",{x:150,y:178,class:"tabt","text-anchor":"start"});bi(g,"= Kathode§= cathode",{x:150,y:189,class:"tabt","text-anchor":"start"});
   el("g",{class:"split"},g);   // ab hier rechte Hälfte (Schaltzeichen), siehe balance2 in app.js

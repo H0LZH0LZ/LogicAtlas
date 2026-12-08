@@ -8017,11 +8017,14 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="f23e538d03d6",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="6c72e387c9ea",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
- const save=()=>{try{sessionStorage.setItem(RKEY,JSON.stringify({a:anchor(),y:scroller().scrollTop}))}catch(e){}};
+ // gemerkt für dieses Tab (sessionStorage): Lesestelle, aufgeklappte Einträge, zugeklappte Kapitel – bei jedem Neuladen, nicht dauerhaft
+ const save=()=>{try{sessionStorage.setItem(RKEY,JSON.stringify({a:anchor(),y:scroller().scrollTop,
+   open:[...document.querySelectorAll("article.chip:not(.shut)")].map(e=>e.id),closed:[...document.querySelectorAll(".grp.closed>h2[id],.sub.closed>h3[id][data-l=de]")].map(e=>e.id)}))}catch(e){}};
+ if("scrollRestoration" in history)history.scrollRestoration="manual";addEventListener("pagehide",save);addEventListener("beforeunload",save);
  // Neu laden mit ?v=…, damit weder Browser noch Zwischenspeicher die alte Seite liefern. Kommt trotzdem noch die alte Fassung
  // (Verteilung im Netz noch nicht fertig), wird nach 90 s erneut versucht, höchstens dreimal je Version; danach ein Hinweis zum Antippen.
  const msg=(de,en,btn)=>{document.querySelector(".reloadmsg")?.remove();const t=document.createElement("div");t.className="reloadmsg";t.setAttribute("role","status");
@@ -8034,8 +8037,11 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
      if(Date.now()-a.t<90000)return;a.n++;a.t=Date.now();sessionStorage.setItem(RKEY+"v",JSON.stringify(a));go(v)}catch(e){}};
  // Position nach dem Neuladen wiederherstellen (Abschnitte dorthin aufklappen)
  try{const st=JSON.parse(sessionStorage.getItem(RKEY)||"null");sessionStorage.removeItem(RKEY);
-   if(st){const go=()=>{const t=st.a&&document.getElementById(st.a.id);if(t){openFor(t);const se=scroller();se.scrollTop+=t.getBoundingClientRect().top-st.a.off}else scroller().scrollTop=st.y};
-     go();requestAnimationFrame(go);setTimeout(go,300)}}catch(e){}
+   if(st){window._restored=true;   // Lesestelle hat Vorrang vor dem Anker in der Adresse
+     (st.closed||[]).forEach(id=>{const h=document.getElementById(id);if(!h)return;const g=h.parentNode;if(g.classList.contains("grp"))openSec(g,false);else if(g.classList.contains("sub"))openSub(g,false)});
+     (st.open||[]).forEach(id=>{const a=document.getElementById(id);if(a)shut(a,false)});
+     const go=()=>{const t=st.a&&document.getElementById(st.a.id);if(t){openFor(t);const se=scroller();se.scrollTop+=t.getBoundingClientRect().top-st.a.off}else scroller().scrollTop=st.y};
+     go();requestAnimationFrame(go);setTimeout(go,150);setTimeout(go,500)}}catch(e){}
  setTimeout(check,3000);setInterval(check,60000);document.addEventListener("visibilitychange",()=>{if(!document.hidden)check()});addEventListener("focus",check);
  addEventListener("pageshow",e=>{if(e.persisted)check()});addEventListener("online",check)}   // Safari: Seite aus dem Rückwärts-Speicher, wieder online
 // Querverweise (Gegenstück, Baureihe) springen wie die Suche zum Bauteil
@@ -8116,7 +8122,7 @@ biAttrs();new MutationObserver(()=>setTimeout(biAttrs)).observe(root,{attributes
 // Direktlinks (#c-7400, #kap7-3 …): Ziel aufklappen und hinspringen, auch bei späterem Wechsel des Ankers
 function goHash(){const id=decodeURIComponent(location.hash.slice(1));if(!id)return;const t=document.getElementById(id);if(!t)return;
  openFor(t);const a=t.closest("article.chip");if(a)shut(a,false);requestAnimationFrame(()=>t.scrollIntoView())}
-setTimeout(goHash,50);addEventListener("hashchange",goHash);
+setTimeout(()=>{if(!window._restored)goHash()},50);addEventListener("hashchange",goHash);
 // Knopf „nach oben“, erscheint nach etwa zwei Bildschirmhöhen
 {const b=document.createElement("button");b.type="button";b.id="toTop";b.title="Nach oben / Back to top";b.setAttribute("aria-label",b.title);
  b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>';document.body.append(b);

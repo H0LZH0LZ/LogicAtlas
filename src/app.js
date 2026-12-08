@@ -30,7 +30,8 @@ const noSimWhy=c=>c.nosim?c.nosim:c.c==="mono"?["Das Zeitverhalten hängt von de
   let body=`<p class="lead" data-l="de">${esc(s.ide)}</p><p class="lead" data-l="en">${esc(s.ien)}</p>`;
   cats.forEach((k,i)=>{const id=`kap${s.n}-${i+1}`,[de,en]=XS[k]?XS[k][0]:CATS[k];
    if(sub){const sc=`subnav g${s.n}${fold?" fold":""}`;navH+=`<a class="${sc}" href="#${id}" data-l="de">${esc(de)}</a><a class="${sc}" href="#${id}-en" data-l="en">${esc(en)}</a>`;
-    body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}</h3><div class="subb">`}
+    const hasChips=XS[k]?!!{"@led":1}[k]:true,CA=hasChips?`<button type="button" class="chall" title="Alle Bauteile ein-/ausklappen / Collapse all parts" aria-label="Alle Bauteile ein-/ausklappen / Collapse all parts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 6l5 5 5-5M7 13l5 5 5-5"/></svg></button>`:"";
+    body+=`<div class="sub"><h3 id="${id}" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="de">${esc(de)}${CA}</h3><h3 id="${id}-en" class="coll" role="button" tabindex="0" aria-expanded="true" data-l="en">${esc(en)}${CA}</h3><div class="subb">`}
    if(typeof SUBI!=="undefined"&&SUBI[k])body+=`<p class="subi" data-l="de">${esc(SUBI[k][0])}</p><p class="subi" data-l="en">${esc(SUBI[k][1])}</p>`;   // Einleitung des Unterkapitels
    if(XS[k]){body+=`<div class="xcalc" id="${XS[k][1]}"></div>`;const xk={"@led":["led","seg"]}[k];if(xk)for(const g of xk)for(const c of list.filter(c=>c.c===g))body+=chipHTML(c)}   /* Leuchtdioden: LED-Rechner, LEDs, 7-Segment-Anzeigen */else{for(const c of list.filter(c=>c.c===k))body+=chipHTML(c);body+=cmpHTML(k,list)}   /* Vergleichstabelle am Ende des Unterkapitels */
    if(sub)body+=`</div></div>`});
@@ -69,7 +70,7 @@ function chipHTML(c){const nm=pinNames(c),n=nm.length,fn=pinFunc(c),tagged=!!c.h
  const live=isLive(c),clk=!!SIM[c.id]&&!SIM[c.id].gate&&clockPins(c,SIM[c.id]).length>0;
  const nosim=live?"":`<div class="nosim" role="note"><span class="ico" aria-hidden="true">!</span><div><b>${two("Keine Simulation","No simulation")}</b> ${two(...noSimWhy(c))}</div></div>`;
  return `<article class="chip" id="c-${esc(cid(c))}"><div class="chh"><div><div class="chd"><span class="cid">${esc(c.id)}</span><span class="pk">${esc(c.pk||"DIP-"+n)}</span></div>
- ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}</div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
+ ${two(c.t[0],c.t[1],"p","ct")}</div>${PRB}<button type="button" class="chf" aria-expanded="true" title="Ein-/Ausklappen / Collapse" aria-label="Ein-/Ausklappen / Collapse"></button></div><div class="fig" data-chip="${esc(c.id)}">${live?(c.an?two("Eingangsspannungen an den Balken unten ziehen (Pin antippen springt zum Balken), digitale Eingänge antippen – die Leitungsfarbe zeigt die Spannung","Drag the input bars below to set voltages (tap a pin to jump to its bar), tap digital inputs – the wire colour shows the voltage","p","hint")
    :two("Eingänge antippen zum Umschalten"+(clk?" – Takt reagiert auf die Flanke":""),"Tap the inputs to toggle"+(clk?" – clocks react to edges":""),"p","hint")):""}</div>${nosim}
  ${two(c.d[0],c.d[1],"p")}<p class="use"><b>${two("Einsatz:","Typical use:")}</b> ${two(c.u[0],c.u[1])}</p>
  ${pairHTML(c)}${seeHTML(c)}${famHTML(c)}<details><summary>${two("Pinbelegung","Pinout")}</summary><div class="tw pinwrap">${pins}</div></details></article>`}
@@ -167,7 +168,7 @@ document.querySelectorAll('h2.coll').forEach(h=>{h.onclick=()=>{openSec(h.parent
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
 // Unterabschnitte (Funktionsgruppen) ebenso, beide Sprachüberschriften schalten denselben Bereich
 function openSub(u,o){u.classList.toggle('closed',!o);u.querySelectorAll(':scope>h3.coll').forEach(h=>h.setAttribute('aria-expanded',String(o)))}
-document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=e=>{if(e&&e.target.closest('.prbtn'))return;openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
+document.querySelectorAll('.sub>h3.coll').forEach(h=>{h.onclick=e=>{if(e&&e.target.closest('.prbtn,.chall'))return;openSub(h.parentNode,h.parentNode.classList.contains('closed'));spy()};
  h.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();h.onclick()}}});
 const openFor=t=>{const g=t&&t.closest('.grp');if(g&&g.classList.contains('closed'))openSec(g,true);
  const u=t&&t.closest('.sub');if(u&&u.classList.contains('closed'))openSub(u,true)};
@@ -240,7 +241,7 @@ function findChips(q){q=norm(q.trim());if(!q)return [];
  const words=q.split(/\s+/),score=e=>{let sc=0;for(const w of words){const wn=w.replace(/^74(ls|hct|hc|als|act|ac|lvc|f)/,"74");
    if(wn.length>1&&e.id.startsWith(wn))sc+=3;else if(e.t.includes(w))sc+=2;else if(e.x.includes(w))sc+=1;else return 0}return sc};
  return SIDX.map(e=>[e,score(e)]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).map(x=>x[0].c)}
-function goChip(c){const a=$('c-'+cid(c));openFor(a);$('q').blur();
+function goChip(c){const a=$('c-'+cid(c));a&&shut(a,false);openFor(a);$('q').blur();
  requestAnimationFrame(()=>{a.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'});
   a.classList.remove('flash');void a.offsetWidth;a.classList.add('flash');history.replaceState(null,'','#c-'+cid(c));setTimeout(spy,600)})}
 $('find').onsubmit=e=>{e.preventDefault();const q=$('q').value,list=findChips(q),m=$('findmsg'),r=$('findres');r.innerHTML="";
@@ -368,7 +369,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
   <div class="ld-ctl"><label><span>${two("Versorgungsspannung","Supply voltage")}</span><b class="ld-uv"></b><input type="range" class="ld-u" min="0" max="12" step="0.1"></label>
    <label><span>${two("Vorwiderstand","Series resistor")}</span><b class="ld-rv"></b><input type="range" class="ld-r" min="0" max="${RS.length-1}" step="1"></label></div>
   <div class="ld-msg"></div>
-  <details class="ldd ldk" open><summary>${two("Kennlinienfeld","Characteristic curves")}</summary><div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></details>
+  <details class="ldd ldk"><summary>${two("Kennlinienfeld","Characteristic curves")}</summary><div class="ld-pane"><svg class="ld-svg ld-iv" viewBox="0 0 300 230" role="img" aria-label="Kennlinie / I-V curve"></svg></div></details>
   </div>
   <details class="ldd"><summary>${two("Vorwiderstand berechnen","Calculate the series resistor")}</summary>
   <div class="ld-rec"><label class="ld-sl"><span>${two("Normreihe","E series")}</span><select class="ld-ser"><option value="" data-de="keine E-Reihe" data-en="no E series"></option>${Object.keys(ES).map(k=>`<option value="${k}"${k==="E12"?" selected":""}>${k}</option>`).join("")}</select></label><label><span>${two("Gewünschter Strom","Desired current")}</span><b class="ld-iv2"></b><input type="range" class="ld-i" min="1" max="30" step="1"></label><div class="ld-rr"></div></div></details>
@@ -592,12 +593,12 @@ const PR_MAX=13,prRows=a=>{const t=[...a.querySelectorAll(".pinwrap table")].map
 // Druckansicht je Bauteil: nur dieser Artikel mit Bild, Beschreibung und Pinbelegung (aufgeklappt)
 document.addEventListener("click",e=>{const b=e.target.closest(".prbtn");if(!b)return;const a=b.closest("article.chip,.xcalc")||b.closest(".sub")?.querySelector(".xcalc");
  const op=[...a.querySelectorAll("details")].map(d=>[d,d.open]);if(a.matches("article.chip"))a.querySelectorAll("details:not(.anpanel)").forEach(d=>d.open=true);
- a.classList.add("printme");document.body.classList.add("printone");
+ const wasShut=a.classList.contains("shut");if(wasShut)shut(a,false);a.classList.add("printme");document.body.classList.add("printone");
  // lange Pinbelegung (mehr als 11 Zeilen je Tabelle) auf eine eigene Seite, damit sie nicht über den Seitenumbruch läuft
  a.classList.toggle("pbreak",prRows(a)>PR_MAX);
  // Stelle merken: Beim Drucken ist nur dieser Teil sichtbar, die Seite springt sonst nach oben (iPad/Safari meldet afterprint nicht immer)
  const y=scrollY;let fin=false;
- const done=()=>{if(fin)return;fin=true;a.classList.remove("printme","pbreak");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);
+ const done=()=>{if(fin)return;fin=true;if(wasShut)shut(a,true);a.classList.remove("printme","pbreak");document.body.classList.remove("printone");op.forEach(([d,o])=>d.open=o);
   removeEventListener("afterprint",done);removeEventListener("pointerdown",done);requestAnimationFrame(()=>scrollTo(0,y));setTimeout(()=>scrollTo(0,y),300)};
  addEventListener("afterprint",done);window.print();
  // Rückfall nur über Antippen der Seite: Safari erzeugt die Vorschau verzögert und neu (Ausrichtung, Papier), Fokus- und
@@ -630,6 +631,11 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
 // Stromfluss in der Kopfleiste: läuft / angehalten / aus (wird pro Gerät gemerkt)
 {const fs=$("flowSel");if(fs){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}fs.value=m;FLOW.setMode(m);
  fs.addEventListener("change",()=>{FLOW.setMode(fs.value);try{localStorage.setItem(KEY+"flow",fs.value)}catch(e){}})}}
+// Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin
+function shut(a,on){a.classList.toggle("shut",on);const b=a.querySelector(".chf");if(b)b.setAttribute("aria-expanded",String(!on))}
+document.addEventListener("click",e=>{const ca=e.target.closest(".chall");if(ca){e.stopPropagation();const u=ca.closest(".sub"),cs=[...u.querySelectorAll("article.chip")],on=cs.some(a=>!a.classList.contains("shut"));
+   cs.forEach(a=>shut(a,on));u.classList.toggle("allshut",on);if(u.classList.contains("closed"))openSub(u,true);return}
+ const h=e.target.closest("article.chip>.chh");if(!h||e.target.closest(".prbtn,a,.clink"))return;const a=h.parentNode;shut(a,!a.classList.contains("shut"))});
 // Barrierefreiheit: Schaltbilder mit Beschreibung für Screenreader
 document.querySelectorAll(".fig[data-chip] svg").forEach(sv=>{const c=CHIPS.find(x=>x.id===sv.closest(".fig").dataset.chip);if(!c)return;
  sv.setAttribute("aria-label",(root.lang==="en"?`${c.id}: ${c.t[1]} – package with pin numbers and schematic`:`${c.id}: ${c.t[0]} – Gehäuse mit Pinnummern und Schaltbild`))});

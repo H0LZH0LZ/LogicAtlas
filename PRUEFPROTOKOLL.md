@@ -564,3 +564,8 @@ Alle Pinbilder (und Block-/Logikbilder) als Bild gerendert und angesehen; Text u
 - **8088** – Intel 231456-006 (08/1990): Table 1 (Text) + Pinbild und Blockbild S. 1 angesehen; Maximum-Modus-Namen in der Pinfunktion.
 - **68000** – Motorola M68000 User's Manual (9. Auflage): Table 3-4 (Text) + Pinbild DIP-64 Fig. 11-1 und Signalgruppen Fig. 3-1 angesehen (kein internes Blockbild).
 - Reihenfolge nach Leistung bzw. Strom/Speicher in: Prozessoren, Mikrocontroller, Spannungsregler, MOSFETs, Operationsverstärker, Leistungs- und Anzeigetreiber, Speicher, Analog-Sonstige (Verstärker), Arduino-Boards. Logikbausteine bleiben nach Nummer, Transistoren und Dioden waren schon aufsteigend.
+
+## 2026-12-08 – USBasp, ATmega16/32-Minimum-Board, AVR-NET-IO detaillierter
+- **USBasp** (neu, AVR-Boards) – Thomas Fischl, usbasp.2011-05-28 (circuit/USBasp_schematics.pdf, 400 dpi angesehen; Readme, Firmware usbasp.h/isp.h): ISP 1 MOSI, 2 VCC (JP1), 3 frei, 4 TXD, 5 RST, 6 RXD, 7 SCK, 8 GND, 9 MISO, 10 GND. Nachbau „USBASP V2.0“ (ht-deko.com, Fotos und Pinbild): gleiche Belegung, JP1 dreipolig 5 V/3,3 V, AMS1117-3.3. Zeichnung nach Fotos des Nachbaus. `v` nach dem Original-Schaltplan.
+- **ATmega16/32 Minimum-Board** (neu, Muster, kein `v`) – keine Herstellerunterlagen; Händlertexte (roboter-bausatz.de RBS10491, electronicscomp, robu.in) und Produktfotos. PA0–PA7 und PC7–PC0 nach Fotos; Reihenfolge PB/PD und ISP-Belegung angenommen (in Tabelle und Beschreibung vermerkt).
+- **AVR-NET-IO**: Widerstände mit Farbringen nach Stückliste (R1 270 Ω, R2 470 Ω, R3/R6/R7 220 Ω, R4 2,2 kΩ, R5 3,3 kΩ, R8–R11 51 Ω, R12/R13 10 kΩ), Spulen L1/L2 10 µH, Dioden mit Kathodenring, Kondensatoren und Quarze mit Wert.

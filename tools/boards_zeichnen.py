@@ -332,15 +332,50 @@ isp = [(79.4 if i % 2 == 0 else 76.86, 31.4-(i//2)*2.54) for i in range(10)]
 klm = [(37.9+i*5.0, 71.6) for i in range(10)]
 j1 = [(4.2, 10.3), (4.2, 15.3)]
 j5 = [(7.8, 59.2-i*2.77) for i in range(5)]+[(10.6, 57.8-i*2.77) for i in range(4)]
-# Platine bestücken
-for i in range(4): axial(s, 15.0, 4.0+i*3.6, 6.0, "#3A3A3A")   # Gleichrichterdioden D1, D2, D4, D5
-elko(s, 26.0, 9.6, 4.0); to220(s, 36.7, 4.6); to220(s, 53.0, 4.6); s.circ(67.8*MM, 4.2*MM, 1.6*MM, "#E53935", "#B71C1C", 0.5)
-for i in range(4): axial(s, 50.0, 9.0+i*3.6, 6.0, "#D8C29D")   # R1–R5, L1, L2
-for i in range(2): axial(s, 66.0, 16.0+i*3.6, 7.0, "#8FB3D9")
-for i in range(3): axial(s, 24.0+i*3.4, 21.5, 5.0, "#D8C29D", True); axial(s, 24.0+i*3.4, 34.0, 5.0, "#D8C29D", True)
-elko(s, 39.0, 15.0, 2.6); elko(s, 37.0, 40.0, 2.6); elko(s, 30.0, 45.0, 2.4); elko(s, 30.0, 52.0, 2.4); elko(s, 30.0, 59.0, 2.4); elko(s, 18.0, 67.0, 2.4)
+# Platine bestücken (Lagen nach Bestückungsplan, Werte nach Stückliste)
+RC = {"sw": "#1A1A1A", "br": "#7B3F00", "rt": "#D32F2F", "or": "#F57C00", "ge": "#FBC02D", "gn": "#2E7D32", "bl": "#1565C0", "vi": "#7B1FA2",
+      "gr": "#9E9E9E", "ws": "#FFFFFF", "au": "#C9A227", "ag": "#C0C0C0"}
+def rbands(s, x, y, ringe, vert=False, l=6.4, body="#D8C29D"):   # bedrahteter Widerstand / Spule mit Farbringen (mm)
+    axial(s, x, y, l, body, vert)
+    n = len(ringe); xs = [-l/2+1.0+k*(l-2.6)/max(1, n-2) for k in range(n-1)]+[l/2-1.1]   # letzter Ring (Toleranz) abgesetzt
+    for k, c in enumerate(ringe):
+        o = xs[k]
+        if vert: s.rect((x-1.2)*MM, (y+o-0.35)*MM, 2.4*MM, 0.7*MM, RC[c])
+        else: s.rect((x+o-0.35)*MM, (y-1.2)*MM, 0.7*MM, 2.4*MM, RC[c])
+def diode(s, x, y, l=5.2, body="#1A1A1A", ring="#C0C0C0", kat=1, vert=False):   # Diode mit Kathodenring (kat = +1 rechts/unten, −1 links/oben)
+    axial(s, x, y, l, body, vert); o = kat*(l/2-0.9)
+    if vert: s.rect((x-1.2)*MM, (y+o-0.4)*MM, 2.4*MM, 0.8*MM, ring)
+    else: s.rect((x+o-0.4)*MM, (y-1.2)*MM, 0.8*MM, 2.4*MM, ring)
+def kerko(s, x, y, txt, rot=0):   # Keramik-Scheibenkondensator, Raster 5 mm
+    t = S(); t.path(f"M{f((x-2.5)*MM)},{f(y*MM)}h{f(5*MM)}", stroke="#AAAAAA", sw=1.0)
+    t.rect((x-1.9)*MM, (y-1.3)*MM, 3.8*MM, 2.6*MM, "#E3A84A", 1.2*MM); t.text(x*MM, (y+0.55)*MM, txt, 1.9, "#5A3A10")
+    s.g(f"rotate({rot} {f(x*MM)} {f(y*MM)})", t)
+def elko2(s, x, y, r, txt):   # Elko von oben: blauer Becher, Minus-Streifen, Wert
+    s.circ(x*MM, y*MM, r*MM, "#1E3F8A", "#AAAAAA", 0.5)
+    s.path(f"M{f((x+r*0.55)*MM)},{f((y-r*0.83)*MM)}A{f(r*MM)},{f(r*MM)} 0 0 1 {f((x+r*0.55)*MM)},{f((y+r*0.83)*MM)}Z", "#C9D3EE")
+    s.text((x-r*0.15)*MM, (y+0.6)*MM, txt, 2.0 if r > 3 else 1.6, "#E8ECF7")
+def quarz(s, x, y, txt):   # HC-49-Quarz liegend
+    s.rect((x-5.5)*MM, (y-2.3)*MM, 11*MM, 4.6*MM, "#C9C9C9", 2.3*MM, "#8C8C8C", 0.5); s.text(x*MM, (y+0.6)*MM, txt, 2.0, "#5A5A5A")
+for k, yy in enumerate([3.5, 7.6, 11.6, 15.2]): diode(s, 15.1, yy, 5.4, kat=-1 if k % 2 else 1)   # D1, D2, D4, D5: 1N4936 (Brückengleichrichter)
+diode(s, 69.8, 8.6, 5.4, kat=-1)   # D3
+elko2(s, 26.6, 8.6, 4.0, "470µ"); elko2(s, 37.7, 13.7, 2.6, "100µ")
+to220(s, 36.7, 4.6); s.text(36.7*MM, 5.6*MM, "7805", 2.0, "#8C8C8C"); to220(s, 53.0, 4.6); s.text(53.0*MM, 5.6*MM, "LM317", 2.0, "#8C8C8C")
+s.circ(67.8*MM, 4.2*MM, 1.6*MM, "#E53935", "#B71C1C", 0.5)
+rbands(s, 48.2, 8.6, ["rt", "vi", "br", "au"]); rbands(s, 48.2, 12.7, ["ge", "vi", "br", "au"])          # R1 270 Ω, R2 470 Ω
+rbands(s, 48.2, 16.2, ["rt", "rt", "rt", "au"]); rbands(s, 48.2, 19.8, ["or", "or", "rt", "au"])          # R4 2,2 kΩ, R5 3,3 kΩ
+rbands(s, 68.8, 12.7, ["rt", "rt", "br", "au"])                                                           # R3 220 Ω
+rbands(s, 63.3, 16.2, ["br", "sw", "sw", "ag"], body="#7FA7D9"); rbands(s, 63.3, 19.8, ["br", "sw", "sw", "ag"], body="#7FA7D9")   # L1, L2 10 µH
+for xx in (26.6, 30.2): rbands(s, xx, 22.8, ["rt", "rt", "br", "au"], True)                               # R6, R7 220 Ω
+rbands(s, 23.6, 22.8, ["gn", "br", "sw", "au", "au"], True, body="#8FB3D9")                                 # R8 51 Ω
+for xx in (23.6, 26.6, 30.2): rbands(s, xx, 34.4, ["gn", "br", "sw", "au", "au"], True, body="#8FB3D9")   # R9–R11 51 Ω
+rbands(s, 75.9, 36.5, ["br", "sw", "or", "au"]); rbands(s, 75.9, 42.0, ["br", "sw", "or", "au"])          # R12, R13 10 kΩ
+for (xx, yy, t) in [(58.3, 8.6, "104"), (58.3, 12.7, "104"), (37.2, 8.6, "104"), (35.2, 19.8, "103"), (65.3, 36.5, "22"), (65.3, 42.0, "22"),
+                    (46.7, 36.5, "22"), (46.7, 42.0, "22"), (35.2, 36.5, "103"), (65.3, 39.3, "104")]: kerko(s, xx, yy, t)
+elko2(s, 34.7, 41.5, 2.4, "10µ")
+for yy in (47.1, 54.2, 61.3): elko2(s, 28.1, yy, 2.4, "10µ")
+elko2(s, 17.6, 67.4, 2.4, "10µ")
 dip(s, 52.8, 26.4, 28, label="ENC28J60"); dip(s, 59.1, 53.9, 40, label="ATmega32"); dip(s, 17.8, 51.2, 16, True, "MAX232")
-for yy in (36.5, 42.0): s.rect(49.3*MM, (yy-2.3)*MM, 11*MM, 4.6*MM, "#C9C9C9", 2.3*MM, "#8C8C8C", 0.5)
+quarz(s, 54.8, 36.5, "25.000"); quarz(s, 54.8, 42.0, "16.000")
 # RJ45 (ragt links über), Sub-D 9 links, Sub-D 25 rechts
 s.rect(-4.0*MM, 18.7*MM, 25.6*MM, 17.8*MM, "#C9C9C9", 0.6, "#8C8C8C", 0.5); s.rect(-4.0*MM, 22.0*MM, 9.0*MM, 11.0*MM, "#4A4A4A", 0.4)
 s.rect(1.0*MM, 19.6*MM, 2.4*MM, 1.8*MM, "#F2C14E", 0.3); s.rect(1.0*MM, 33.6*MM, 2.4*MM, 1.8*MM, "#7BC67B", 0.3)
@@ -383,6 +418,71 @@ put("AVR-NET-IO", s2, w+2*o*MM, h, [M(x+o, y) for x, y in j3a+j3b+ext+isp+klm+j1
     side=["R"]*25+["R"]*10+["T"]*10+["B"]*10+["L"]*2+["L"]*9)
 OUT["AVR-NET-IO"]["nolab"] = list(range(35, 45))   # ISP: Stifte stehen hintereinander – Belegung nur in der Tabelle
 OUT["AVR-NET-IO"]["edge"] = 1   # Hinweislinien erst ab dem Bildrand (nicht über Stecker und Bauteile)
+
+# ── USBasp-Programmer (Nachbau „USBASP V2.0“, etwa 18 × 44 mm Platine): USB-A-Stecker oben, 2×5-Wannenstecker unten.
+#    Schaltung nach Thomas Fischl (usbasp.2011-05-28), Stecker 1 MOSI … 10 GND. Stifte: ungerade Reihe außen.
+w, h = 18*MM, 44*MM; top = 12*MM
+s = S(); usba_plug(s, w/2, top); s.rect(0, top, w, h, "#1F5FA8", 1.2)
+isp = [(w/2+((i//2)-2)*7.2, top+h-(3.4 if i % 2 == 0 else 6.0)*MM) for i in range(10)]
+s.rect(w/2-20.0, top+h-12.0*MM, 40.0, 11.2*MM, "#2A2A29", 0.6); s.rect(w/2-18.0, top+h-11.2*MM, 36.0, 9.6*MM, "#3A3A3A", 0.4)
+s.rect(w/2-6.0, top+h-0.8*MM, 12.0, 0.8*MM, "#2A2A29")
+for x, y in isp: hdr(s, x, y)
+for i, (x, y) in enumerate(isp):
+    if i in (0, 1, 8, 9): s.text(x+(4.2 if i % 2 == 0 else 4.2), y+(5.0 if i % 2 == 0 else -2.6), str(i+1), 2.4, anchor="middle")
+qfn(s, w/2-3.4*MM, top+16*MM, 7.0*MM, 0, "ATMEGA8A", 1.5)
+s.rect(w/2+2.6*MM, top+10.5*MM, 4.4*MM, 11*MM, "#C9C9C9", 2.2*MM, "#8C8C8C", 0.5); s.text(w/2+4.8*MM, top+16.0*MM, "12.000", 1.9, "#5A5A5A", rot=-90)
+led(s, w/2-5.5*MM, top+22.5*MM, "#E53935", 0); led(s, w/2-5.5*MM, top+25.5*MM, "#43A047", 0)
+s.text(w/2-7.6*MM, top+23.0*MM, "R", 2.0, anchor="end"); s.text(w/2-7.6*MM, top+26.0*MM, "G", 2.0, anchor="end")
+for (a, b, r) in [(w/2-1.5*MM, top+4.5*MM, 0), (w/2+1.5*MM, top+4.5*MM, 0), (w/2-1.6*MM, top+22.5*MM, 0), (w/2-1.6*MM, top+25.5*MM, 0)]: res(s, a, b, r)
+cap(s, w/2-5.0*MM, top+4.5*MM, 90); cap(s, w/2+5.6*MM, top+4.5*MM, 90)
+for k in range(2): hdr(s, w/2-6.0*MM+k*7.2, top+8.5*MM)                            # JP3 (Slow SCK)
+s.text(w/2-4.7*MM, top+6.9*MM, "JP3", 1.8)
+for k in range(3): hdr(s, w/2-5.4*MM+k*7.2, top+29.2*MM)                           # JP1 5V/3.3V
+s.text(w/2-5.4*MM, top+27.4*MM, "5V", 1.7); s.text(w/2-0.3*MM, top+27.4*MM, "3.3V", 1.7); s.text(w/2-3.0*MM, top+31.9*MM, "JP1", 1.7)
+for k in range(2): hdr(s, w/2+3.4*MM+k*7.2, top+29.2*MM)                            # JP2 Self-Prog
+s.text(w/2+4.7*MM, top+27.4*MM, "JP2", 1.7)
+s.text(w/2, top+9.6*MM, "USBASP", 2.4)
+put("USBasp", s, w, h+top, isp, k=2.6, side=["B"]*10)
+OUT["USBasp"]["edge"] = 1
+
+# ── ATmega16/32-Minimum-Board (Silkscreen „YL-3“, Verkäuferangabe 90 × 40 mm; MUSTER: keine Herstellerunterlagen).
+#    Hochformat: Hohlbuchse und Schalter oben, ISP-Wannenstecker unten; rechts PA0–PA7 und PC7–PC0 (laut Fotos),
+#    links PB und PD (Reihenfolge der Ziffern auf Fotos nicht lesbar, hier nach DIP angenommen), oben links VCC/GND 2×4.
+w, h = 40*MM, 90*MM
+s = S(); s.rect(0, 0, w, h, "#1F5FA8", 1.6)
+for a, b in [(3.2, 3.2), (36.8, 3.2), (3.2, 86.8), (36.8, 86.8)]: s.circ(a*MM, b*MM, 2.4*MM, "#C9A227", "#8C6D1A", 0.5); s.circ(a*MM, b*MM, 1.2*MM, "#E7D08A")
+pa = [(36.5, 22.0+k*2.54) for k in range(8)]; pc = [(36.5, 46.0+k*2.54) for k in range(8)]
+pb = [(3.5, 22.0+k*2.54) for k in range(8)]; pd = [(3.5, 46.0+k*2.54) for k in range(8)]
+pw = [(3.5 if i % 2 == 0 else 6.04, 7.0+(i//2)*2.54) for i in range(8)]
+isp2 = [(15.0+(i//2)*2.54, 86.0-(0 if i % 2 == 0 else 2.54)) for i in range(10)]
+# Nullkraftsockel (Textool) mit Hebel
+s.rect(11.0*MM, 17.0*MM, 18.0*MM, 56.0*MM, "#3FA796", 1.0, "#2C7D70", 0.5)
+for k in range(20):
+    for xx in (13.0, 27.0): s.rect((xx-0.9)*MM, (20.0+k*2.54-0.5)*MM, 1.8*MM, 1.0*MM, "#2C7D70", 0.3)
+s.rect(19.0*MM, 30.0*MM, 2.0*MM, 26.0*MM, "#35907F", 0.6); s.text(20.0*MM, 45.0*MM, "TEXTOOL", 2.2, "#2C7D70", rot=-90)
+s.rect(31.6*MM, 9.0*MM, 1.4*MM, 9.0*MM, "#BDBDBD", 0.4); s.circ(32.3*MM, 8.4*MM, 1.4*MM, "#3FA796")
+# Hohlbuchse, Schalter, LEDs, Reset, Quarz
+s.rect(20.5*MM, -2.0*MM, 9.0*MM, 13.0*MM, "#1A1A1A", 0.8); s.circ(25.0*MM, 2.0*MM, 2.2*MM, "#333333", "#777777", 0.5)
+s.rect(12.5*MM, 1.5*MM, 7.0*MM, 5.0*MM, "#F2F2F2", 0.4, "#AAAAAA", 0.4); s.rect(13.5*MM, 2.5*MM, 3.0*MM, 3.0*MM, "#3B82F6", 0.3)
+led(s, 14.0*MM, 9.5*MM, "#E53935", 0); led(s, 14.0*MM, 12.5*MM, "#E53935", 0); s.text(11.6*MM, 10.0*MM, "D1", 1.9, anchor="end"); s.text(11.6*MM, 13.0*MM, "D2", 1.9, anchor="end")
+for yy in (9.5, 12.5): res(s, 18.0*MM, yy*MM, 0)
+s.rect(31.0*MM, 79.0*MM, 6.0*MM, 6.0*MM, "#DDDDDD", 0.5, "#AAAAAA"); s.circ(34.0*MM, 82.0*MM, 1.6*MM, "#D32F2F"); s.text(34.0*MM, 77.6*MM, "K1", 1.9)
+s.rect(7.0*MM, 34.0*MM, 3.6*MM, 10.0*MM, "#C9C9C9", 1.8*MM, "#8C8C8C", 0.5); s.text(8.8*MM, 39.0*MM, "8.000", 1.8, "#5A5A5A", rot=-90)
+cap(s, 8.8*MM, 31.5*MM, 0); cap(s, 8.8*MM, 46.5*MM, 0); res(s, 31.5*MM, 75.5*MM, 0); cap(s, 26.0*MM, 78.0*MM, 90)
+s.text(33.0*MM, 69.0*MM, "C3", 1.6)
+# Stiftleisten, ISP-Wannenstecker
+for x, y in pa+pc+pb+pd+pw: hdr(s, x*MM, y*MM)
+for (lst, xx, a, nm) in [(pa, 34.6, "end", [f"PA{k}" for k in range(8)]), (pc, 34.6, "end", [f"PC{7-k}" for k in range(8)]),
+                         (pb, 5.4, "start", [f"PB{k}" for k in range(8)]), (pd, 5.4, "start", [f"PD{k}" for k in range(8)])]:
+    for (x, y), t in zip(lst, nm): s.text(xx*MM, (y+0.6)*MM, t, 2.0, anchor=a)
+s.text(3.5*MM, 4.6*MM, "VCC", 1.7); s.text(6.04*MM, 4.6*MM, "GND", 1.7)
+xs = [x for x, _ in isp2]; s.rect((min(xs)-2.6)*MM, 80.6*MM, (max(xs)-min(xs)+5.2)*MM, 8.6*MM, "#2A2A29", 0.6); s.rect((min(xs)-1.8)*MM, 81.4*MM, (max(xs)-min(xs)+3.6)*MM, 7.0*MM, "#3A3A3A", 0.4)
+for x, y in isp2: hdr(s, x*MM, y*MM)
+s.text((min(xs)-3.4)*MM, 86.6*MM, "1", 2.0, anchor="end"); s.text(20.0*MM, 79.6*MM, "ISP", 2.2)
+s.text(24.0*MM, 15.0*MM, "YL-3", 2.0)
+put("ATmega16/32 Minimum-Board", s, w, h, [M(x, y) for x, y in pa+pc+pb+pd+pw+isp2], k=2.6,
+    side=["R"]*16+["L"]*16+["L"]*8+["B"]*10)
+OUT["ATmega16/32 Minimum-Board"]["edge"] = 1
 
 p = pathlib.Path(__file__).resolve().parent.parent / "src" / "fzx.js"
 p.write_text("// Erzeugt von tools/boards_zeichnen.py – nicht von Hand bearbeiten.\n// Eigene Board-Zeichnungen im Stil der Fritzing-Grafiken (keine Logos).\nObject.assign(FZ," + json.dumps(OUT, ensure_ascii=False, separators=(",", ":")) + ");\n")

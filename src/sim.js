@@ -1087,7 +1087,7 @@ def("RGB-LED",{i:["U","R","G","B"],flow:o=>({IRG:(o.IR||0)+(o.IG||0),IK:(o.IR||0
     svg.querySelectorAll(".rgbd").forEach(t=>{const v=c(t.dataset.c);t.style.fillOpacity=v>0?(0.2+0.8*Math.sqrt(v)).toFixed(2):"0"});// Anschlüsse in Grüntönen wie Analogwerte: Mittelwert der PWM-Spannung = Tastgrad · U (bezogen auf 5,5 V), Kathode 0 V
     svg.querySelectorAll("[data-n]").forEach(e=>{const k=["R","K","G","B"][+e.dataset.n-1];if(!k)return;e.style.setProperty("--lv",k!=="K"?(val[k]/100*val.U/5.5).toFixed(3):"0");e.classList.add("an")});
     {const gl=svg.querySelector(".rgbglow");if(gl){const col=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"transparent",br=Math.sqrt(m);
-      gl.setAttribute("r",(34+56*br).toFixed(0));const s0=svg.querySelector(".rgbgs0"),s1=svg.querySelector(".rgbgs1");s0.style.stopColor=col;s1.style.stopColor=col;s0.style.stopOpacity=(.9*br).toFixed(2);s1.style.stopOpacity=(.35*br).toFixed(2)}}
+      gl.setAttribute("r",((34+56*br)*56/48).toFixed(0));/* im Verhältnis zur Linse wie beim LED-Rechner (Linse 56 statt 48 breit) */const s0=svg.querySelector(".rgbgs0"),s1=svg.querySelector(".rgbgs1");s0.style.stopColor=col;s1.style.stopColor=col;s0.style.stopOpacity=(.9*br).toFixed(2);s1.style.stopOpacity=(.35*br).toFixed(2)}}
     if(!body)return;
     body.style.fill=m>0?`rgb(${Math.round(255*r/m)},${Math.round(255*g/m)},${Math.round(255*b/m)})`:"";body.style.fillOpacity=m>0?(0.2+0.45*Math.sqrt(m)).toFixed(2):""   /* klares Gehäuse: Innenleben bleibt sichtbar */}});
 

@@ -495,9 +495,9 @@ function drawRgb(chip,opt={}){
   const col={R:1,G:5,B:6},xs=[89,103,117,131],kk=names.findIndex(n=>/^K/.test(n));
   // Beinchen mit Nummer und ausgeschriebenem Namen (senkrecht, von oben nach unten lesbar)
   // Gehäuse 1,2-fach um die Unterkante (y 118) vergrößert; Beinchen darunter mit Nummer und farbigem Kurzbuchstaben (waagrecht)
-  const SC=.85,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
+  const SC=.7,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
   // Drähte 0,5 mm (≈ 7 px), deutlich länger als der Körper; die gemeinsame Kathode ist das längste Bein
-  xs.forEach((x,i)=>{const X=sx(x),y2=i===kk?186:176;el("line",{x1:X,y1:124,x2:X,y2,class:"leg","data-n":i+1,style:"stroke-width:4.5;stroke-linecap:butt",...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
+  xs.forEach((x,i)=>{const X=sx(x),y2=i===kk?186:176;el("line",{x1:X,y1:124,x2:X,y2,class:"leg","data-n":i+1,style:"stroke-width:3.5;stroke-linecap:butt",...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
     el("text",{x:X,y:202,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     const t=el("text",{x:X,y:215,"text-anchor":"middle",class:"trl"},g);t.textContent=names[i][0];if(LC[names[i][0]])t.setAttribute("style",`fill:var(${LC[names[i][0]]})`)});
   // 5-mm-Gehäuse in den Proportionen des Originals (Ø 5 mm, Höhe ≈ 8,6 mm, Kragen 5,8 mm), darin das Innenleben:

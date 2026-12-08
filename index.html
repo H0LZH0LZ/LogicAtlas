@@ -126,7 +126,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:var(--
 /* Kondensator-Rechner */
 .sym{margin:0}.sym svg{display:block;width:100%;height:auto}
 .cc-wrap{margin:10px 0 0}.cc-wrap .cc-f{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:16px;margin-top:12px}.cc-svg{flex:0 1 200px;min-width:0}.cc-sym{display:block}
-.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym,.pic-row>.cc-sym{flex:0 1 230px;margin:0}   /* Schaltzeichen in allen Rechnern gleich groß */.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:0 1 420px;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 250px;min-width:0;margin:0}   /* LED-Bild und Schaltzeichen etwa gleich groß */
+.pic-row{display:flex;align-items:center;justify-content:space-around;gap:12px;background:var(--card2);border:1px solid var(--line);border-radius:var(--rad);padding:12px 10px}.pic-row>.sym,.pic-row>.cc-sym{flex:0 1 230px;margin:0}   /* Schaltzeichen in allen Rechnern gleich groß */.cc-sym>.sym{margin:0;flex:1}.pic-row>.rc-svg{flex:0 1 420px;min-width:0;width:auto}.pic-row>.ld-pic{flex:0 1 300px;min-width:0;margin:0}   /* LED-Bild und Schaltzeichen etwa gleich groß */
 
 .cc-svg{width:100%;height:auto;display:block}.cc-svg .cc-body{fill:var(--capc);stroke:var(--mute);stroke-width:1.4}.cc-svg .cc-hl{fill:var(--card);opacity:.25}
 .cc-svg .cc-leg{stroke:var(--usbc);stroke-width:4;stroke-linecap:round}.cc-svg .cc-txt{font:700 22px var(--sans);fill:var(--fg)}.cc-svg .cc-bead{stroke:var(--mute);stroke-width:1.2;opacity:.6}
@@ -172,7 +172,7 @@ details.cmp{margin:18px 0 14px;padding-top:14px;border-top:1px solid var(--line)
 .ld-cols i{margin:0}
 .ld-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;align-items:start}
 .ld-pane{border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);padding:8px}.ld-pane .pic-row{background:none;border:0;padding:4px 0}   /* ganzer Kasten grau wie die Bauteilbilder */
-.ld-svg{display:block;width:100%;height:auto}.ld-sch{max-width:440px;margin:0 auto}.ld-pic{max-width:250px;margin:0 auto;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.ld-svg{display:block;width:100%;height:auto}.ld-sch{max-width:440px;margin:0 auto}.ld-pic{max-width:300px;margin:0 auto;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .ld-pic:focus{outline:2px solid var(--acc);outline-offset:2px;border-radius:var(--rad)}
 .ld-sw{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:6px;margin:2px 0 0}
 .ld-sw button{height:40px;font:inherit;font-size:22px;line-height:1;border:1px solid var(--line);border-radius:var(--rad);background:var(--card2);color:var(--fg);cursor:pointer}
@@ -4973,9 +4973,9 @@ function drawRgb(chip,opt={}){
   const col={R:1,G:5,B:6},xs=[89,103,117,131],kk=names.findIndex(n=>/^K/.test(n));
   // Beinchen mit Nummer und ausgeschriebenem Namen (senkrecht, von oben nach unten lesbar)
   // Gehäuse 1,2-fach um die Unterkante (y 118) vergrößert; Beinchen darunter mit Nummer und farbigem Kurzbuchstaben (waagrecht)
-  const SC=.85,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
+  const SC=.7,sx=x=>110+(x-110)*SC,gb=el("g",{transform:`translate(110 124) scale(${SC}) translate(-110 -118)`},g),LC={R:"--ld1",G:"--ld5",B:"--ld6"};
   // Drähte 0,5 mm (≈ 7 px), deutlich länger als der Körper; die gemeinsame Kathode ist das längste Bein
-  xs.forEach((x,i)=>{const X=sx(x),y2=i===kk?186:176;el("line",{x1:X,y1:124,x2:X,y2,class:"leg","data-n":i+1,style:"stroke-width:4.5;stroke-linecap:butt",...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
+  xs.forEach((x,i)=>{const X=sx(x),y2=i===kk?186:176;el("line",{x1:X,y1:124,x2:X,y2,class:"leg","data-n":i+1,style:"stroke-width:3.5;stroke-linecap:butt",...(names[i] in (chip.an||{})?{"data-p":i+1}:{})},g);
     el("text",{x:X,y:202,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
     const t=el("text",{x:X,y:215,"text-anchor":"middle",class:"trl"},g);t.textContent=names[i][0];if(LC[names[i][0]])t.setAttribute("style",`fill:var(${LC[names[i][0]]})`)});
   // 5-mm-Gehäuse in den Proportionen des Originals (Ø 5 mm, Höhe ≈ 8,6 mm, Kragen 5,8 mm), darin das Innenleben:
@@ -7890,7 +7890,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="bbbd14fe7110",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
+{const BUILD="a787963f0e32",RKEY=KEY+"restore",hdr=()=>document.querySelector("header")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

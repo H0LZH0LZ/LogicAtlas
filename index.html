@@ -4078,12 +4078,49 @@ const CHIPS = [
  t:["8-Bit-Mikrocontroller","8-bit microcontroller"],
  d:["Intels Mikrocontroller von 1980 mit vier Ports, Timern und UART. Die Architektur wird bis heute in Varianten gefertigt.","Intel's microcontroller of 1980 with four ports, timers and a UART. The architecture is still made in many variants."],
  u:["Industriesteuerungen, Tastaturen, Lehrsysteme.","Industrial controllers, keyboards, training systems."]},
+{id:"ATmega8A",b:{d:"2026-12-08",s:"block"},v:{n:"Microchip ATmega8A (DS40001974B)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/ATmega8A-Data-Sheet-DS40001974B.pdf",d:"2026-12-08"},s:"cpu",c:"mcu",
+ p:"PC6 ~RESET|PD0 RXD|PD1 TXD|PD2 INT0|PD3 INT1|PD4 XCK T0|VCC|GND|PB6 XTAL1|PB7 XTAL2|PD5 T1|PD6 AIN0|PD7 AIN1|PB0 ICP1|PB1 OC1A|PB2 ~SS OC1B|PB3 MOSI OC2|PB4 MISO|PB5 SCK|AVCC|AREF|GND|PC0 ADC0|PC1 ADC1|PC2 ADC2|PC3 ADC3|PC4 ADC4 SDA|PC5 ADC5 SCL",
+ e:MCU(["AVR CPU",["XTAL1","XTAL2","~RESET"],[]],["FLASH 8 KB",[],[]],["SRAM 1 KB",[],[]],["EEPROM 512 B",[],[]],["ADC 10 BIT",["AREF"],[]],["USART SPI TWI",[],[]],["PORTS",[],["PB","PC","PD"]]),
+ f:{9:"Port B, Bit 6 (Ein-/Ausgang); Quarzanschluss 1; Uhrenquarz Timer 2 (TOSC1)§Port B, bit 6 (I/O); crystal 1; timer 2 crystal (TOSC1)",10:"Port B, Bit 7 (Ein-/Ausgang); Quarzanschluss 2; Uhrenquarz Timer 2 (TOSC2)§Port B, bit 7 (I/O); crystal 2; timer 2 crystal (TOSC2)",
+    16:"Port B, Bit 2 (Ein-/Ausgang); SPI-Slave-Auswahl (low-aktiv); PWM-Ausgang OC1B§Port B, bit 2 (I/O); SPI slave select (active low); PWM output OC1B",17:"Port B, Bit 3 (Ein-/Ausgang); SPI MOSI; PWM-Ausgang OC2§Port B, bit 3 (I/O); SPI MOSI; PWM output OC2"},
+ t:["8-Bit-AVR-Mikrocontroller, 8 KB Flash (28 Pins)","8-bit AVR microcontroller, 8 KB flash (28 pins)"],
+ d:["Der Klassiker vor dem ATmega328P, mit derselben Lage von Versorgung, Quarz, Reset und Ports: 8 KB Flash, 1 KB SRAM, 512 Byte EEPROM, 23 I/O-Pins, USART, SPI, I²C, drei Timer und ein 10-Bit-ADC (im DIP sechs Kanäle); 2,7–5,5 V, bis 16 MHz. Gegenüber dem 328P hat er nur drei PWM-Kanäle statt sechs und keine Pin-Change-Interrupts.","The classic before the ATmega328P, with the same positions for supply, crystal, reset and ports: 8 KB flash, 1 KB SRAM, 512 bytes EEPROM, 23 I/O pins, USART, SPI, I²C, three timers and a 10-bit ADC (six channels in DIP); 2.7–5.5 V, up to 16 MHz. Compared with the 328P it has only three PWM channels instead of six and no pin-change interrupts."],
+ u:["Ältere Arduino-Boards (NG), Bausätze und Lernschaltungen, einfache Steuerungen.","Older Arduino boards (NG), kits and teaching circuits, simple controllers."]},
 {id:"ATmega328P",b:{d:"2026-12-03",s:"block"},v:{n:"Microchip ATmega48A/…/328/P (DS40002061B)",q:"https://ww1.microchip.com/downloads/aemDocuments/documents/MCU08/ProductDocuments/DataSheets/ATmega48A-PA-88A-PA-168A-PA-328-P-DS-DS40002061B.pdf",d:"2026-12-03"},s:"cpu",c:"mcu",p:"PC6 ~RESET|PD0 RXD|PD1 TXD|PD2 INT0|PD3 INT1 OC2B|PD4 XCK T0|VCC|GND|PB6 XTAL1|PB7 XTAL2|PD5 OC0B T1|PD6 OC0A AIN0|PD7 AIN1|PB0 ICP1 CLKO|PB1 OC1A|PB2 ~SS OC1B|PB3 MOSI OC2A|PB4 MISO|PB5 SCK|AVCC|AREF|GND|PC0 ADC0|PC1 ADC1|PC2 ADC2|PC3 ADC3|PC4 ADC4 SDA|PC5 ADC5 SCL",
  e:MCU(["AVR CPU",["XTAL1","XTAL2","~RESET"],[]],["FLASH 32 KB",[],[]],["SRAM 2 KB",[],[]],["EEPROM 1 KB",[],[]],["ADC 10 BIT",["AREF"],[]],["USART SPI TWI",[],[]],["PORTS",[],["PB","PC","PD"]]),
  f:{9:"Port B, Bit 6 (Ein-/Ausgang); Quarzanschluss 1; Uhrenquarz Timer 2 (TOSC1)§Port B, bit 6 (I/O); crystal 1; timer 2 crystal (TOSC1)",10:"Port B, Bit 7 (Ein-/Ausgang); Quarzanschluss 2; Uhrenquarz Timer 2 (TOSC2)§Port B, bit 7 (I/O); crystal 2; timer 2 crystal (TOSC2)",16:"Port B, Bit 2 (Ein-/Ausgang); SPI-Slave-Auswahl (low-aktiv); PWM-Ausgang OC1B§Port B, bit 2 (I/O); SPI slave select (active low); PWM output OC1B"},
  t:["8-Bit-AVR-Mikrocontroller","8-bit AVR microcontroller"],
  d:["Der Chip des Arduino Uno: 32 KB Flash, 2 KB RAM, ADC, UART, SPI und I²C im schmalen 28-Pin-Gehäuse.","The chip of the Arduino Uno: 32 KB flash, 2 KB RAM, ADC, UART, SPI and I²C in a narrow 28-pin package."],
  u:["Arduino-Projekte, eigenständige Schaltungen ohne Board.","Arduino projects, standalone circuits without a board."]},
+{id:"ATmega16A",b:{d:"2026-12-08",s:"block"},v:{n:"Atmel ATmega16A (Atmel-8154C, 07/2014)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/Atmel-8154-8-bit-AVR-ATmega16A_Datasheet.pdf",d:"2026-12-08"},s:"cpu",c:"mcu",p:"PB0 XCK T0|PB1 T1|PB2 INT2 AIN0|PB3 OC0 AIN1|PB4 ~SS|PB5 MOSI|PB6 MISO|PB7 SCK|~RESET|VCC|GND|XTAL2|XTAL1|PD0 RXD|PD1 TXD|PD2 INT0|PD3 INT1|PD4 OC1B|PD5 OC1A|PD6 ICP1|PD7 OC2|PC0 SCL|PC1 SDA|PC2 TCK|PC3 TMS|PC4 TDO|PC5 TDI|PC6 TOSC1|PC7 TOSC2|AVCC|GND|AREF|PA7 ADC7|PA6 ADC6|PA5 ADC5|PA4 ADC4|PA3 ADC3|PA2 ADC2|PA1 ADC1|PA0 ADC0",
+ e:MCU(["AVR CPU",["XTAL1","XTAL2","~RESET"],[]],["FLASH 16 KB",[],[]],["SRAM 1 KB",[],[]],["EEPROM 512 B",[],[]],["ADC 10 BIT",["AREF"],[]],["USART SPI TWI JTAG",[],[]],["PORTS",[],["PA","PB","PC","PD"]]),
+ f:{1:"Port B, Bit 0 (Ein-/Ausgang); Takt USART (XCK); Zählereingang Timer 0§Port B, bit 0 (I/O); USART clock (XCK); timer 0 counter input",
+  2:"Port B, Bit 1 (Ein-/Ausgang); Zählereingang Timer 1§Port B, bit 1 (I/O); timer 1 counter input",
+  3:"Port B, Bit 2 (Ein-/Ausgang); externer Interrupt INT2; Komparatoreingang + (AIN0)§Port B, bit 2 (I/O); external interrupt INT2; comparator positive input (AIN0)",
+  4:"Port B, Bit 3 (Ein-/Ausgang); PWM-Ausgang OC0; Komparatoreingang − (AIN1)§Port B, bit 3 (I/O); PWM output OC0; comparator negative input (AIN1)",
+  5:"Port B, Bit 4 (Ein-/Ausgang); SPI-Slave-Auswahl (low-aktiv)§Port B, bit 4 (I/O); SPI slave select (active low)",
+  6:"Port B, Bit 5 (Ein-/Ausgang); SPI MOSI§Port B, bit 5 (I/O); SPI MOSI",
+  7:"Port B, Bit 6 (Ein-/Ausgang); SPI MISO§Port B, bit 6 (I/O); SPI MISO",
+  8:"Port B, Bit 7 (Ein-/Ausgang); SPI-Takt SCK§Port B, bit 7 (I/O); SPI clock SCK",
+  9:"Rücksetzen (low-aktiv)§Reset (active low)",10:"Versorgung digital (2,7–5,5 V)§Digital supply (2.7–5.5 V)",11:"Masse§Ground",
+  12:"Quarzanschluss 2 (Ausgang des Oszillatorverstärkers)§Crystal 2 (oscillator amplifier output)",13:"Quarzanschluss 1 / externer Takteingang§Crystal 1 / external clock input",
+  14:"Port D, Bit 0 (Ein-/Ausgang); Empfangsdaten USART (RXD)§Port D, bit 0 (I/O); USART receive data (RXD)",
+  15:"Port D, Bit 1 (Ein-/Ausgang); Sendedaten USART (TXD)§Port D, bit 1 (I/O); USART transmit data (TXD)",
+  16:"Port D, Bit 2 (Ein-/Ausgang); externer Interrupt INT0§Port D, bit 2 (I/O); external interrupt INT0",
+  17:"Port D, Bit 3 (Ein-/Ausgang); externer Interrupt INT1§Port D, bit 3 (I/O); external interrupt INT1",
+  18:"Port D, Bit 4 (Ein-/Ausgang); PWM-Ausgang OC1B§Port D, bit 4 (I/O); PWM output OC1B",
+  19:"Port D, Bit 5 (Ein-/Ausgang); PWM-Ausgang OC1A§Port D, bit 5 (I/O); PWM output OC1A",
+  20:"Port D, Bit 6 (Ein-/Ausgang); Input Capture Timer 1 (ICP1)§Port D, bit 6 (I/O); timer 1 input capture (ICP1)",
+  21:"Port D, Bit 7 (Ein-/Ausgang); PWM-Ausgang OC2§Port D, bit 7 (I/O); PWM output OC2",
+  22:"Port C, Bit 0 (Ein-/Ausgang); I²C-Takt SCL§Port C, bit 0 (I/O); I²C clock SCL",23:"Port C, Bit 1 (Ein-/Ausgang); I²C-Daten SDA§Port C, bit 1 (I/O); I²C data SDA",
+  24:"Port C, Bit 2 (Ein-/Ausgang); JTAG-Takt TCK§Port C, bit 2 (I/O); JTAG clock TCK",25:"Port C, Bit 3 (Ein-/Ausgang); JTAG-Modusauswahl TMS§Port C, bit 3 (I/O); JTAG mode select TMS",
+  26:"Port C, Bit 4 (Ein-/Ausgang); JTAG-Datenausgang TDO§Port C, bit 4 (I/O); JTAG data out TDO",27:"Port C, Bit 5 (Ein-/Ausgang); JTAG-Dateneingang TDI§Port C, bit 5 (I/O); JTAG data in TDI",
+  28:"Port C, Bit 6 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC1)§Port C, bit 6 (I/O); timer 2 crystal (TOSC1)",29:"Port C, Bit 7 (Ein-/Ausgang); Uhrenquarz Timer 2 (TOSC2)§Port C, bit 7 (I/O); timer 2 crystal (TOSC2)",
+  30:"Versorgung für Port A und ADC§Supply for port A and the ADC",31:"Masse§Ground",32:"Referenzspannung des ADC§ADC reference voltage",
+  ...Object.fromEntries([0,1,2,3,4,5,6,7].map(k=>[40-k,`Port A, Bit ${k} (Ein-/Ausgang); Analogeingang ADC${k}§Port A, bit ${k} (I/O); analogue input ADC${k}`]))},
+ t:["8-Bit-AVR-Mikrocontroller, 16 KB Flash (40 Pins)","8-bit AVR microcontroller, 16 KB flash (40 pins)"],
+ d:["Der kleine Bruder des ATmega32 mit derselben Pinbelegung: 16 KB Flash, 1 KB SRAM, 512 Byte EEPROM, 32 I/O-Pins, USART, SPI, I²C, JTAG, drei Timer und ein 10-Bit-ADC mit acht Kanälen; 2,7–5,5 V, bis 16 MHz.","The little brother of the ATmega32 with the same pinout: 16 KB flash, 1 KB SRAM, 512 bytes EEPROM, 32 I/O pins, USART, SPI, I²C, JTAG, three timers and an 8-channel 10-bit ADC; 2.7–5.5 V, up to 16 MHz."],
+ u:["AVR-Lernboards (Minimum-System-Boards mit Nullkraftsockel), Steuerungen mit vielen Ein- und Ausgängen.","AVR learning boards (minimum system boards with a ZIF socket), controllers with many inputs and outputs."]},
 {id:"ATmega32",b:{d:"2026-12-08",s:"block"},v:{n:"Atmel ATmega32/L (2503Q–AVR–02/11)",q:"https://ww1.microchip.com/downloads/en/DeviceDoc/doc2503.pdf",d:"2026-12-08"},s:"cpu",c:"mcu",p:"PB0 XCK T0|PB1 T1|PB2 INT2 AIN0|PB3 OC0 AIN1|PB4 ~SS|PB5 MOSI|PB6 MISO|PB7 SCK|~RESET|VCC|GND|XTAL2|XTAL1|PD0 RXD|PD1 TXD|PD2 INT0|PD3 INT1|PD4 OC1B|PD5 OC1A|PD6 ICP1|PD7 OC2|PC0 SCL|PC1 SDA|PC2 TCK|PC3 TMS|PC4 TDO|PC5 TDI|PC6 TOSC1|PC7 TOSC2|AVCC|GND|AREF|PA7 ADC7|PA6 ADC6|PA5 ADC5|PA4 ADC4|PA3 ADC3|PA2 ADC2|PA1 ADC1|PA0 ADC0",
  e:MCU(["AVR CPU",["XTAL1","XTAL2","~RESET"],[]],["FLASH 32 KB",[],[]],["SRAM 2 KB",[],[]],["EEPROM 1 KB",[],[]],["ADC 10 BIT",["AREF"],[]],["USART SPI TWI JTAG",[],[]],["PORTS",[],["PA","PB","PC","PD"]]),
  f:{1:"Port B, Bit 0 (Ein-/Ausgang); Takt USART (XCK); Zählereingang Timer 0§Port B, bit 0 (I/O); USART clock (XCK); timer 0 counter input",
@@ -4951,6 +4988,7 @@ Object.assign(SEE,{"7400":["7402","7404","7408"],"7402":["7400","7432"],"7404":[
  ["TDA2030A","LM386"],["PAM8403","LM386"],["ICL7107","ADC0804"],["ICL7107","LM3914"],["PCA9685","MAX7219"],["TM1637","MAX7219"],["A4988","DRV8833"],["A4988","L298N"],
  ["IR2110","L298N"],["INA219","ADS1115"],["ADC0804","MCP3008"],["6821","6522"],["6821","8255"],["6850","8251"],["8251","8255"],["TP4056","MCP1700"]].forEach(([a,b])=>{for(const [x,y] of [[a,b],[b,a]]){SEE[x]=SEE[x]||[];if(!SEE[x].includes(y))SEE[x].push(y)}});
 [["AVR-NET-IO","ATmega32"],["AVR-NET-IO","ENC28J60"],["ENC28J60","MCP2515"],["ATmega32","ATmega328P"],["AVR-NET-IO","Arduino Uno"]].forEach(([a,b])=>{for(const [x,y] of [[a,b],[b,a]]){SEE[x]=SEE[x]||[];if(!SEE[x].includes(y))SEE[x].push(y)}});
+[["ATmega8A","ATmega328P"],["ATmega16A","ATmega32"],["ATmega16A","ATmega644PA"]].forEach(([a,b])=>{for(const [x,y] of [[a,b],[b,a]]){SEE[x]=SEE[x]||[];if(!SEE[x].includes(y))SEE[x].push(y)}});
 // gleiche Funktion in der anderen Logikreihe, aber andere Pinbelegung (Hinweis „Siehe auch“ in beide Richtungen)
 [["7400","4011"],["7402","4001"],["7408","4081"],["7432","4071"],["7486","4070"],["7414","40106"]].forEach(([a,b])=>{for(const [x,y] of [[a,b],[b,a]]){SEE[x]=SEE[x]||[];if(!SEE[x].includes(y))SEE[x].push(y)}});
 for(const k in SEE)SEE[k]=SEE[k].filter(x=>CHIPS.some(c=>c.id===x));
@@ -8470,7 +8508,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="cab42aea4755",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
+{const BUILD="72329ebeaf3b",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};

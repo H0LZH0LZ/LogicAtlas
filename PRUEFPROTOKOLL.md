@@ -554,3 +554,5 @@ Alle Pinbilder (und Block-/Logikbilder) als Bild gerendert und angesehen; Text u
 - **ATmega32** – Atmel 2503Q (doc2503.pdf): Pin Descriptions (Text) + Pinbild PDIP S. 2, Blockbild S. 3 angesehen.
 - **ATmega644PA** – Microchip DS40002070B: Pin Descriptions (Text) + Pinbild PDIP S. 11, Blockbild S. 14 angesehen; Timer 3 (T3, ICP3, OC3A/B) nur beim 1284/1284P.
 - **ENC28J60** – Microchip DS39662E: Tabelle 1-1 (Text) + Pinbild S. 1, Blockbild S. 3 angesehen.
+- **ATmega16A** (neu) – Atmel-8154C (07/2014): Pinbild PDIP S. 3 + Merkmalsliste (Text) angesehen; Pinbelegung gleich ATmega32. 16 KB Flash, 1 KB SRAM, 512 B EEPROM, 2,7–5,5 V, 0–16 MHz.
+- **ATmega8A** (neu) – Microchip DS40001974B: Pinbild PDIP S. 9 (Bild und Textebene) + Merkmalsliste angesehen. 8 KB Flash, 1 KB SRAM, 512 B EEPROM, 3 PWM-Kanäle, 6 ADC-Kanäle im DIP, 2,7–5,5 V, 0–16 MHz.

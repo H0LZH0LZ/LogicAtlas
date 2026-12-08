@@ -658,7 +658,7 @@ function balance2(svg){const g=svg.firstElementChild;if(!g)return;let gl=svg._gl
 // ein Knopf, jeder Klick schaltet weiter: läuft → angehalten → aus → läuft
 {const fb=$("flowBtn");if(fb){let m="run";try{m=localStorage.getItem(KEY+"flow")||"run"}catch(e){}
  const L={run:["▶ Läuft","▶ Running","Stromfluss anhalten","Pause current flow"],pause:["❚❚ Pause","❚❚ Paused","Stromfluss ausblenden","Hide current flow"],off:["■ Aus","■ Off","Stromfluss starten","Start current flow"]};
- const show=()=>{const en=root.lang==="en",l=L[m];const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=ICO[t.slice(0,i)]+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
+ const show=()=>{const en=root.lang==="en",l=L[m];document.getElementById("clkbar").dataset.flow=m;const t=en?l[1]:l[0],i=t.indexOf(" ");fb.innerHTML=ICO[t.slice(0,i)]+`<span class="fw">${t.slice(i)}</span>`;fb.title=en?l[3]:l[2];fb.setAttribute("aria-label",fb.title)};
  FLOW.setMode(m);show();new MutationObserver(show).observe(root,{attributes:true,attributeFilter:["lang"]});
  fb.onclick=()=>{m={run:"pause",pause:"off",off:"run"}[m];FLOW.setMode(m);show();try{localStorage.setItem(KEY+"flow",m)}catch(e){}}}}
 // Bauteile einzeln ein-/ausklappen (Pfeil rechts im Kopf oder Tipp auf den Kopf); Doppelpfeil im Unterkapitel klappt alle Bauteile darin

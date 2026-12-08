@@ -556,3 +556,11 @@ Alle Pinbilder (und Block-/Logikbilder) als Bild gerendert und angesehen; Text u
 - **ENC28J60** – Microchip DS39662E: Tabelle 1-1 (Text) + Pinbild S. 1, Blockbild S. 3 angesehen.
 - **ATmega16A** (neu) – Atmel-8154C (07/2014): Pinbild PDIP S. 3 + Merkmalsliste (Text) angesehen; Pinbelegung gleich ATmega32. 16 KB Flash, 1 KB SRAM, 512 B EEPROM, 2,7–5,5 V, 0–16 MHz.
 - **ATmega8A** (neu) – Microchip DS40001974B: Pinbild PDIP S. 9 (Bild und Textebene) + Merkmalsliste angesehen. 8 KB Flash, 1 KB SRAM, 512 B EEPROM, 3 PWM-Kanäle, 6 ADC-Kanäle im DIP, 2,7–5,5 V, 0–16 MHz.
+
+## 2026-12-08 – Prozessoren 8085, 6809, W65C02S, 8088, 68000; Sortierung nach Leistung
+- **8085** – Intel 8085AH (231718-001, 09/1987), Scan: Pinbild und Pin-Beschreibung (Table 1) als Bild angesehen, Blockbild Fig. 1.
+- **6809** – Motorola MC6809 (DS9845-R2) im Rochester-Datenblattpaket: Pinbild, Pin-Beschreibungen und Blockbild Fig. 2 als Bild angesehen.
+- **W65C02S** – WDC Datasheet 08.04.2022: Table 3-2 (Text) + Pinbild PDIP Fig. 3-1, Blockbild Fig. 2-1 angesehen. Pinnamen mit Endung B wie im Datenblatt (low-aktiv).
+- **8088** – Intel 231456-006 (08/1990): Table 1 (Text) + Pinbild und Blockbild S. 1 angesehen; Maximum-Modus-Namen in der Pinfunktion.
+- **68000** – Motorola M68000 User's Manual (9. Auflage): Table 3-4 (Text) + Pinbild DIP-64 Fig. 11-1 und Signalgruppen Fig. 3-1 angesehen (kein internes Blockbild).
+- Reihenfolge nach Leistung bzw. Strom/Speicher in: Prozessoren, Mikrocontroller, Spannungsregler, MOSFETs, Operationsverstärker, Leistungs- und Anzeigetreiber, Speicher, Analog-Sonstige (Verstärker), Arduino-Boards. Logikbausteine bleiben nach Nummer, Transistoren und Dioden waren schon aufsteigend.

@@ -899,10 +899,11 @@ const REG_ROLE={INPUT:["IN","Eingang","Input"],VIN:["IN","Eingang","Input"],OUTP
   CATHODE:["K","Kathode","Cathode"],ADJ:["ADJ","Abgleich","Adjust"],FB:["FB","Rückführung","Feedback"],ANODE:["A","Anode","Anode"],REF:["REF","Referenz","Reference"],NC:["NC","nicht belegt","not connected"],
   TEMP:["TEMP","Temperatur","Temperature"],TRIM:["TRIM","Abgleich","Trim"],
   VCC:["VCC","Versorgung","Supply"],IPK:["IPK","Strommessung","Current sense"],DRC:["DRC","Treiber","Driver"],CT:["CT","Zeitglied","Timing"],
-  CII:["CII","Rückführung","Feedback"],SWC:["SWC","Schalter C","Switch C"],SWE:["SWE","Schalter E","Switch E"]};
+  CII:["CII","Rückführung","Feedback"],SWC:["SWC","Schalter C","Switch C"],SWE:["SWE","Schalter E","Switch E"],
+  BAT:["BAT","Akku","Battery"],PROG:["PROG","Ladestrom","Charge current"],CE:["CE","Freigabe","Enable"],"~CHRG":["~CHRG","Lädt","Charging"],"~STDBY":["~STDBY","Voll","Full"]};
 function drawReg(chip,opt={}){
   // ohne IN/OUT bzw. CATHODE (z. B. MC34063A): allgemeiner Kasten nach dem Block e[0], dafür breiter
-  const names=pinNames(chip),n=names.length,pk=chip.pk,gen=!names.some(k=>/^(INPUT|VIN|CATHODE)$/.test(k)),W=gen?520:460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const names=pinNames(chip),n=names.length,pk=chip.pk==="SOP-8"?"SOIC-8":chip.pk,gen=!names.some(k=>/^(INPUT|VIN|CATHODE)$/.test(k)),W=gen?520:460,Hh=236,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
   const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,role=i=>REG_ROLE[names[i]]||[names[i],names[i],names[i]];
   const name=(x,y,sz=11)=>{const t=chip.id;el("text",{x,y,"text-anchor":"middle",class:"pkt","font-size":sz},g).textContent=t};
   // Gehäuse
@@ -943,7 +944,7 @@ function drawReg(chip,opt={}){
 }
   else if(gen){// Kasten: Titel und Kennwerte oben, Anschlüsse darunter – links Eingänge, rechts Ausgänge und Rückführung, unten Masse und Zeitglied
     const [ti,ins=[],outs=[],sp=[]]=chip.e[0],B=["CT","GND"].filter(k=>names.includes(k)),Rr=[...outs,...ins.filter(k=>/^(CII|FB|FEEDBACK)$/.test(k))],Ll=ins.filter(k=>!B.includes(k)&&!Rr.includes(k));
-    const cx2=360,bw=110,bh=140,by=cy-66,xl=184,xr=W-4,ys=j=>by+62+j*22,inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
+    const cx2=360,bw=110,bh=140,by=cy-66,xl=184,xr=W-4,four=Math.max(Ll.length,Rr.length)>3,ys=j=>by+(four?58:62)+j*(four?20:22),   /* vier Zeilen: enger, damit unten Platz für Masse/Zeitglied bleibt */inl=(t,x,y,a)=>label(g,t,x,y,a,9,"ep");
     el("rect",{x:cx2-bw/2,y:by,width:bw,height:bh,class:"eb"},g);bi(g,chip.id,{x:cx2,y:by+14,"text-anchor":"middle",class:"et"});
     sp.forEach((t,j)=>bi(g,t,{x:cx2,y:by+27+j*10,"text-anchor":"middle",class:"ep","font-size":7.5}));
     Ll.forEach((k,j)=>{W2([[cx2-bw/2,ys(j)],[xl,ys(j)]],pin(k));inl(k,cx2-bw/2+5,ys(j)+3,"start");txt(k,xl,ys(j)-7,"start")});
@@ -1228,7 +1229,7 @@ function drawChip(chip,opt={}){
   if(/^(ntc|ptc|ldr|rtd)$/.test(chip.sym||""))return drawVar(chip,opt);
   if(/^(diode|schottky|zener)$/.test(chip.sym||"")&&/^(DO-|SMA|SOT-23$)/.test(chip.pk||""))return drawDiode(chip,opt);
   if(/^(DO-|SMA)/.test(chip.pk||""))return drawAxial(chip,opt);
-  if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8)$/.test(chip.pk||""))return drawReg(chip,opt);
+  if((chip.c==="vreg"||chip.c==="vref")&&/^(TO-220|TO-220-5|TO-92|SOT-223|SOT-23|DIP-8|SOIC-8|SOP-8)$/.test(chip.pk||""))return drawReg(chip,opt);
   if(/^SOT-23(-\d)?$/.test(chip.pk||""))return drawSot(chip,opt);
   if(chip.pk==="TO-3")return drawTO3(chip,opt);
   if(chip.sym&&TR_ROLE[chip.sym]&&/^SOIC/.test(chip.pk||"")&&!DRAW[chip.id])DRAW[chip.id]=mosSO8(chip);

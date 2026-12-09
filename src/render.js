@@ -345,21 +345,26 @@ sch.mono=(g,x,y1,w,y2,{one=true,trig,ports=[]})=>{el("rect",{x,y:y1,width:w,heig
 // 74423 wie „logic diagrams (positive logic) 'LS423“ im TI-Datenblatt SN74LS423 (SDLS175): je Hälfte
 // A über Treiber mit negiertem Eingang, UND mit B → dynamischer Triggereingang des nachtriggerbaren Monoflops,
 // CLR̄ negiert an R, Ausgänge Q und Q̄ (negiert), Anschlüsse RX/CX und CX
-DRAW["74423"]=Object.assign((g,x0,x1,yRow)=>{
+// 74123 wie „logic diagram (positive logic) (each multivibrator) '123, '130, 'LS123“ im TI-Datenblatt SN74LS123 (SDLS043):
+// wie 74423, CLR̄ zusätzlich (Abzweigpunkt) als dritter Eingang an das UND – steigende CLR̄-Flanke löst bei A̅ = L, B = H aus
+const MONO_AB=(clrTrig)=>(g,x0,x1,yRow)=>{
   const Y=yRow,w=sch.w,G=sch.gate;
   // u = Hälfte, s = 1 (Eingänge links, Zeilen 0–3) bzw. −1 (Eingänge rechts, Zeilen 7–4)
   for(const [u,s] of [[1,1],[2,-1]]){const E=s>0?x0:x1,X=d=>E+s*d,r=k=>Y(s>0?k:7-k);
     const pA=s>0?1:9,pB=s>0?2:10,pR=s>0?3:11,pQn=s>0?4:12,pQ=s>0?13:5,pC=s>0?14:6,pRC=s>0?15:7;
     const bf=G(g,"buf",X(32),[r(0)],{w:20,dir:s,inv:[r(0)]});w(g,[[E,r(0)],[X(27),r(0)]],pA);
-    const an=G(g,"and",X(66),[r(0),r(1)],{dir:s});w(g,[[bf.x,r(0)],[X(66),r(0)]],"@a"+u);w(g,[[E,r(1)],[X(66),r(1)]],pB);
+    const y3=r(1)+Math.sign(r(2)-r(1))*16,an=G(g,"and",X(66),clrTrig?[r(0),r(1),y3]:[r(0),r(1)],{dir:s});
+    w(g,[[bf.x,r(0)],[X(66),r(0)]],"@a"+u);w(g,[[E,r(1)],[X(66),r(1)]],pB);
+    if(clrTrig){w(g,[[X(48),r(2)],[X(48),y3],[X(66),y3]],pR);sch.dot(g,X(48),r(2))}
     // beide Monoflops genau übereinander, mittig im Gehäuse
     const bw=80,m=(x1-x0-bw)/2,bx=x0+m,ne=s>0?bx:bx+bw,fe=s>0?bx+bw:bx,top=Math.min(r(0),r(3))-10,bot=Math.max(r(0),r(3))+10,near=s>0?"L":"R",far=s>0?"R":"L";
     w(g,[[an.x,an.y],[ne,an.y]],"@t"+u);
     sch.mono(g,bx,top,bw,bot,{one:false,trig:{y:an.y,side:near},ports:[{y:r(2),side:near,txt:"R",neg:1},{y:r(3),side:near,txt:"~Q",neg:1},
       {y:r(1),side:far,txt:"RX/CX"},{y:r(2),side:far,txt:"CX"},{y:r(3),side:far,txt:"Q"}]});
     w(g,[[E,r(2)],[ne-s*5,r(2)]],pR);w(g,[[E,r(3)],[ne-s*5,r(3)]],pQn);
-    const F=s>0?x1:x0;for(const [k,p] of [[1,pRC],[2,pC],[3,pQ]])w(g,[[fe,r(k)],[F,r(k)]],p)}},
-  {P:44,extra:0,bw:310});
+    const F=s>0?x1:x0;for(const [k,p] of [[1,pRC],[2,pC],[3,pQ]])w(g,[[fe,r(k)],[F,r(k)]],p)}};
+DRAW["74423"]=Object.assign(MONO_AB(false),{P:44,extra:0,bw:310});
+DRAW["74123"]=Object.assign(MONO_AB(true),{P:44,extra:0,bw:310});
 
 // ── Optokoppler wie das Anschlussbild im Datenblatt (Sharp PC817 „Internal Connection Diagram“, Vishay 4N35, Vishay 6N137)
 // LED senkrecht: Anode oben, Kathode unten (Dreieck nach unten, Strich); n = Netze oben/unten

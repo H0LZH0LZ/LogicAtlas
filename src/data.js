@@ -349,8 +349,12 @@ const CHIPS = [
  t:["Monoflop","Monostable multivibrator"],
  d:["Erzeugt bei einer Triggerflanke einen Impuls fester Länge, die ein RC-Glied bestimmt. Der B-Eingang hat einen Schmitt-Trigger.","Produces a pulse of fixed length, set by an RC network, on a trigger edge. Input B has a Schmitt trigger."],
  u:["Impulsverlängerung, Verzögerung, Entprellen.","Pulse stretching, delays, debouncing."]},
-{id:"74123",v:{n:"Texas Instruments SN74LS123 (SDLS043)",q:"https://www.ti.com/lit/gpn/sn74ls123",d:"2026-12-03"},k:{s:81,d:"2026-12-02"},s:"ttl",c:"mono",p:"~1A|1B|~1CLR|~1Q|2Q|2CEXT|2REXT/CEXT|GND|~2A|2B|~2CLR|~2Q|1Q|1CEXT|1REXT/CEXT|VCC",
+{id:"74123",b:{d:"2026-12-09",s:"draw"},v:{n:"Texas Instruments SN74LS123 (SDLS043)",q:"https://www.ti.com/lit/gpn/sn74ls123",d:"2026-12-03"},k:{s:81,d:"2026-12-02"},s:"ttl",c:"mono",p:"~1A|1B|~1CLR|~1Q|2Q|2CEXT|2REXT/CEXT|GND|~2A|2B|~2CLR|~2Q|1Q|1CEXT|1REXT/CEXT|VCC",
  e:[["MONOFLOP",["~1A","1B","~1CLR","1CEXT","1REXT/CEXT"],["1Q","~1Q"]],["MONOFLOP",["~2A","2B","~2CLR","2CEXT","2REXT/CEXT"],["2Q","~2Q"]]],
+ f:{1:"Triggereingang, fallende Flanke§Trigger input, falling edge",9:"Triggereingang, fallende Flanke§Trigger input, falling edge",
+  2:"Triggereingang, steigende Flanke (LS123 mit Schmitt-Hysterese)§Trigger input, rising edge (LS123 with Schmitt hysteresis)",10:"Triggereingang, steigende Flanke (LS123 mit Schmitt-Hysterese)§Trigger input, rising edge (LS123 with Schmitt hysteresis)",
+  3:"Löschen (low-aktiv), beendet den Impuls; steigende Flanke löst bei A̅ = L, B = H aus§Clear (active low), ends the pulse; rising edge triggers with A̅ = L, B = H",11:"Löschen (low-aktiv), beendet den Impuls; steigende Flanke löst bei A̅ = L, B = H aus§Clear (active low), ends the pulse; rising edge triggers with A̅ = L, B = H",
+  14:"Zeitkondensator§Timing capacitor",6:"Zeitkondensator§Timing capacitor",15:"Zeitwiderstand und -kondensator§Timing resistor and capacitor",7:"Zeitwiderstand und -kondensator§Timing resistor and capacitor"},
  t:["2 nachtriggerbare Monoflops","Dual retriggerable monostable"],
  d:["Zwei Monoflops, die sich während des Impulses erneut triggern lassen – damit eignen sie sich zur Ausfallerkennung.","Two monostables that can be retriggered during the pulse – useful for detecting missing signals."],
  u:["Watchdog-Schaltungen, Impulsformung.","Watchdog circuits, pulse shaping."]},
@@ -1433,6 +1437,12 @@ const CHIPS = [
  t:["4 NAND-Gatter, Open Collector, Hochspannung","Quad 2-input NAND, high-voltage open collector"],
  d:["Vier NAND-Gatter mit offenen Kollektor-Ausgängen, die bis 15 V vertragen; VCC bleibt bei 5 V. Pinbelegung wie beim 7400.","Four NAND gates with open-collector outputs rated up to 15 V; VCC stays at 5 V. Same pinout as the 7400."],
  u:["Ansteuerung von MOS-Logik und 12-V-Schaltungen aus TTL.","Driving MOS logic and 12 V circuits from TTL."]},
+{id:"7433",b:{d:"2026-12-09",s:"block"},v:{n:"Texas Instruments SN7433, SN74LS33 (SDLS101)",q:"https://www.ti.com/lit/gpn/sn74ls33",d:"2026-12-09"},s:"ttl",c:"gate",p:"1Y|1A|1B|2Y|2A|2B|GND|3A|3B|3Y|4A|4B|4Y|VCC",
+ g:[["nor",[2,3],1,{oc:true}],["nor",[5,6],4,{oc:true}],["nor",[8,9],10,{oc:true}],["nor",[11,12],13,{oc:true}]],
+ t:["4 NOR-Puffer, Open Collector","Quad 2-input NOR buffer, open collector"],
+ d:["Vier NOR-Puffer mit offenen Kollektor-Ausgängen für hohe Lastströme: Low-Ausgangsstrom bis 48 mA (7433) bzw. 24 mA (74LS33), Ausgang bis 5,5 V. Die Ausgänge brauchen Pull-up-Widerstände und lassen sich zusammenschalten (Wired-AND). Pinbelegung wie beim 7402 (Ausgang vorn).",
+    "Four NOR buffers with open-collector outputs for high load currents: low-level output current up to 48 mA (7433) or 24 mA (74LS33), outputs rated to 5.5 V. The outputs need pull-up resistors and can be tied together (wired AND). Same pinout as the 7402 (output first)."],
+ u:["Busleitungen mit Wired-AND, Lampen-, LED- und Relaistreiber, Pegelanpassung.","Wired-AND bus lines, lamp, LED and relay drivers, level matching."]},
 {id:"7437",b:{d:"2026-12-03",s:"block"},v:{n:"Texas Instruments SN74LS37 (SDLS103)",q:"https://www.ti.com/lit/gpn/sn74ls37",d:"2026-12-03"},s:"ttl",c:"gate",p:Q2,g:Q2G("nand"),
  t:["4 NAND-Puffer, je 2 Eingänge","Quad 2-input NAND buffer"],
  d:["Vier NAND-Gatter mit verstärkten Gegentakt-Ausgängen für hohe Lasten (große Ausgangsströme). Pinbelegung wie beim 7400.","Four NAND gates with buffered totem-pole outputs for heavy loads (high output currents). Same pinout as the 7400."],
@@ -2751,6 +2761,22 @@ const CHIPS = [
     "PNP complement of the 2N2222, shown as the plastic PN2907A in TO-92: VCEO −60 V, IC −600 mA, 625 mW, hFE 100–300 at −150 mA, VCE(sat) at most −0.4 V at −150 mA, fT ≥ 200 MHz. Pinout E-B-C like the PN2222A. The original 2N2907A comes in the TO-18 metal can."],
  u:["High-Side-Schalter für Relais und Lampen bis einige hundert mA, Gegentakt-Treiber mit 2N2222.","High-side switches for relays and lamps up to a few hundred mA, push-pull drivers with the 2N2222."],
  f:{1:"Emitter§Emitter",2:"Basis§Base",3:"Kollektor§Collector"}},
+{id:"BC337",v:{n:"onsemi BC337, BC337-25, BC337-40 (BC337/D Rev. 8)",q:"https://www.farnell.com/datasheets/1789499.pdf",d:"2026-12-09"},s:"mod",c:"bjt",pk:"TO-92",sym:"npn",
+ p:"C|B|E",
+ tr:{hfe:250,vbe:0.75,vsat:0.1,ic:0.8,vce:45,pd:0.625},   // hFE 100–630 @100 mA (Gruppe -25: 160–400, kein typ., Mitte angenommen); VBE(on) ≈ 0,75 V und VCE(sat) ≈ 0,1 V @100 mA aus Bild 5; IC 800 mA; PD 625 mW
+ t:["NPN-Transistor 800 mA","NPN transistor 800 mA"],
+ d:["NPN-Transistor im TO-92 für mittlere Ströme: VCEO 45 V, IC 800 mA, 625 mW. hFE bei 100 mA: BC337 100–630, BC337-25 160–400, BC337-40 250–630; VCE(sat) höchstens 0,7 V bei 500 mA, fT typ. 210 MHz. Pinfolge C-B-E wie beim BC547, PNP-Gegenstück BC327.",
+    "NPN transistor in TO-92 for medium currents: VCEO 45 V, IC 800 mA, 625 mW. hFE at 100 mA: BC337 100–630, BC337-25 160–400, BC337-40 250–630; VCE(sat) at most 0.7 V at 500 mA, fT typ. 210 MHz. Pinout C-B-E like the BC547, PNP complement BC327."],
+ u:["Relais, Summer, kleine Motoren und LED-Streifen an Logikpins schalten, NF-Treiber- und Endstufen kleiner Leistung.","Switching relays, buzzers, small motors and LED strips from logic pins, low-power audio driver and output stages."],
+ f:{1:"Kollektor§Collector",2:"Basis§Base",3:"Emitter§Emitter"}},
+{id:"BC327",v:{n:"onsemi BC327 (BC327-FCS/D Rev. 2)",q:"https://www.onsemi.com/download/data-sheet/pdf/bc327-d.pdf",d:"2026-12-09"},s:"mod",c:"bjt",pk:"TO-92",sym:"pnp",
+ p:"C|B|E",
+ tr:{hfe:250,vbe:0.75,vsat:0.1,ic:0.8,vce:45,pd:0.625},   // Beträge: hFE 100–630 @−100 mA (Gruppe 25: 160–400, kein typ., Mitte angenommen); VBE ≈ 0,75 V @−100 mA (Bild 6), VCE(sat) ≈ 0,1 V @−100 mA (Bild 4); IC −800 mA; PD 625 mW
+ t:["PNP-Transistor 800 mA","PNP transistor 800 mA"],
+ d:["PNP-Gegenstück zum BC337 im TO-92: VCEO −45 V, IC −800 mA, 625 mW. hFE bei −100 mA: Gruppe 16 100–250, 25 160–400, 40 250–630; VCE(sat) höchstens −0,7 V bei −500 mA, fT typ. 100 MHz. Pinfolge C-B-E.",
+    "PNP complement of the BC337 in TO-92: VCEO −45 V, IC −800 mA, 625 mW. hFE at −100 mA: group 16 100–250, 25 160–400, 40 250–630; VCE(sat) at most −0.7 V at −500 mA, fT typ. 100 MHz. Pinout C-B-E."],
+ u:["High-Side-Schalter bis einige hundert mA, Gegentakt-Endstufen mit BC337, NF-Treiberstufen.","High-side switches up to a few hundred mA, push-pull output stages with the BC337, audio driver stages."],
+ f:{1:"Kollektor§Collector",2:"Basis§Base",3:"Emitter§Emitter"}},
 {id:"SS8050",v:{n:"onsemi SS8050 (SS8050/D Rev. 2)",q:"https://www.onsemi.com/download/data-sheet/pdf/ss8050-d.pdf",d:"2026-12-03"},s:"mod",c:"bjt",pk:"TO-92",sym:"npn",
  p:"E|B|C",
  tr:{hfe:180,vbe:0.65,vsat:0.3,ic:1.5,vce:25,pd:1},
@@ -2875,6 +2901,14 @@ const CHIPS = [
     "Small N-channel MOSFET in TO-92: 60 V, 200 mA (500 mA pulsed), 350 mW, RDS(on) at most 5 Ω at VGS = 10 V and 6 Ω at 4.5 V, VGS(th) 0.8–3 V, gate rated ±20 V. Input capacitance at most 60 pF, switching times up to 10 ns. Pinout S-G-D (flat side facing you) – unlike most bipolar transistors. SMD version: 2N7002 (SOT-23)."],
  u:["Pegelwandler (z. B. I²C 3,3 V ↔ 5 V), LEDs und kleine Relais an Logikpins schalten, Analogschalter.","Level shifters (e.g. I²C 3.3 V ↔ 5 V), switching LEDs and small relays from logic pins, analogue switches."],
  f:{1:"Source§Source",2:"Gate§Gate",3:"Drain§Drain"}},
+{id:"BS170",v:{n:"onsemi BS170 (BS170/D Rev. 7)",q:"https://www.onsemi.com/download/data-sheet/pdf/bs170-d.pdf",d:"2026-12-09"},s:"mod",c:"fet",pk:"TO-92",sym:"nmos",
+ p:"D|G|S",
+ tr:{vth:2,rds:1.8,vgs:10,id:0.5,vds:60,pd:0.35},   // VGS(th) 0,8–3,0 V, typ. 2,0 V; RDS(on) typ. 1,8 Ω, max 5 Ω @10 V/200 mA; ID 0,5 A; PD 350 mW
+ t:["N-Kanal-Kleinsignal-MOSFET 60 V, 500 mA","N-channel small-signal MOSFET 60 V, 500 mA"],
+ d:["N-Kanal-MOSFET im TO-92: 60 V, 500 mA, 350 mW, RDS(on) typ. 1,8 Ω (max. 5 Ω) bei VGS = 10 V, VGS(th) 0,8–3 V (typ. 2 V), Gate bis ±20 V. Eingangskapazität höchstens 60 pF, Ein- und Ausschaltzeit typ. 4 ns. Achtung: Pinfolge D-G-S – genau umgekehrt wie beim 2N7000 (S-G-D).",
+    "N-channel MOSFET in TO-92: 60 V, 500 mA, 350 mW, RDS(on) typ. 1.8 Ω (max. 5 Ω) at VGS = 10 V, VGS(th) 0.8–3 V (typ. 2 V), gate rated ±20 V. Input capacitance at most 60 pF, turn-on and turn-off time typ. 4 ns. Note: pinout D-G-S – the reverse of the 2N7000 (S-G-D)."],
+ u:["LEDs, Relais und kleine Lasten an Logikpins schalten, Pegelwandler, schnelle Schalter.","Switching LEDs, relays and small loads from logic pins, level shifters, fast switches."],
+ f:{1:"Drain§Drain",2:"Gate§Gate",3:"Source§Source"}},
 {id:"IRLML2502",v:{n:"International Rectifier/Infineon IRLML2502PbF-1 (2014-10-28)",q:"https://docs.rs-online.com/0e13/0900766b81603b9f.pdf",d:"2026-12-03"},s:"mod",c:"fet",pk:"SOT-23",sym:"nmos",
  p:"G|S|D",
  tr:{vth:0.9,rds:0.035,vgs:4.5,id:4.2,vds:20,pd:1.25},
@@ -3176,6 +3210,15 @@ const CHIPS = [
  d:["Schottkydiode im SMD-Gehäuse SMA (DO-214AC): 1 A Dauerstrom, 40 A Stoßstrom, Durchlassspannung etwa 0,45 V typ. (max. 0,5 V) bei 1 A. Die Reihe SS12 bis SS16 hat 20, 30, 40, 50 und 60 V Sperrspannung (SS15/SS16: max. 0,75 V); sehr verbreitet ist die SS14 mit 40 V als SMD-Gegenstück zur 1N5819. Aufdruck S2 bis S6, der Strich markiert die Kathode.",
     "Schottky diode in the SMA (DO-214AC) SMD package: 1 A continuous, 40 A surge, forward voltage about 0.45 V typ. (max. 0.5 V) at 1 A. The SS12 to SS16 series covers 20, 30, 40, 50 and 60 V reverse voltage (SS15/SS16: max. 0.75 V); the 40 V SS14 is very common as the SMD counterpart of the 1N5819. Marking S2 to S6, the bar marks the cathode."],
  u:["Verpolschutz und Versorgungs-ODER auf SMD-Platinen (z. B. USB-Boards), Freilaufdiode in kleinen Schaltreglern.","Reverse-polarity protection and supply OR-ing on SMD boards (e.g. USB boards), catch diode in small switching regulators."]},
+{id:"1N5822",s:"mod",c:"diode",pk:"DO-201AD",sym:"schottky",
+ v:{n:"Vishay 1N5820, 1N5821, 1N5822 (Dok. 88526, Rev. 05-Apr-2019)",q:"https://www.vishay.com/docs/88526/1n5820.pdf",d:"2026-12-09"},
+ p:"A|K",
+ tr:{vf:0.525,if:3,ifmax:3,vr:40,trr:0},   // VF max 0,525 V @3 A (kein typ. in der Tabelle); Schottky: keine Sperrverzögerung angegeben
+ f:{1:"Anode§Anode",2:"Kathode (Ring)§Cathode (band)"},
+ t:["Schottky-Gleichrichter 3 A, 40 V","3 A, 40 V Schottky rectifier"],
+ d:["Schottkydiode im Gehäuse DO-201AD: 3 A Dauerstrom, 80 A Stoßstrom, Durchlassspannung höchstens 0,525 V bei 3 A (0,95 V bei 9,4 A). Die Reihe unterscheidet sich in der Sperrspannung: 1N5820 20 V, 1N5821 30 V, 1N5822 40 V. Sperrstrom bis 2 mA bei 25 °C, Sperrschicht bis 125 °C. Der Ring markiert die Kathode. Der große Bruder des 1N5819.",
+    "Schottky diode in a DO-201AD package: 3 A continuous, 80 A surge, forward voltage at most 0.525 V at 3 A (0.95 V at 9.4 A). The series differs in reverse voltage: 1N5820 20 V, 1N5821 30 V, 1N5822 40 V. Leakage up to 2 mA at 25 °C, junction up to 125 °C. The band marks the cathode. The big brother of the 1N5819."],
+ u:["Freilaufdiode in Schaltreglern bis 3 A (z. B. LM2596), Verpolschutz mit wenig Verlust, ODER-Verknüpfung von Versorgungen.","Catch diode in switching regulators up to 3 A (e.g. LM2596), low-loss reverse-polarity protection, OR-ing supplies."]},
 {id:"BZX55C5V1",s:"mod",c:"diode",pk:"DO-35",sym:"zener",
  v:{n:"Vishay BZX55-Series (Dok. 85604, Rev. 2.0, 07-Nov-2024)",q:"https://www.vishay.com/docs/85604/bzx55.pdf",d:"2026-12-03"},
  p:"A|K",
@@ -4473,7 +4516,7 @@ const CHIPS = [
 ];
 
 // Baureihen (einklappbare Tabelle unter der Beschreibung), Werte aus den Herstellerdatenblättern der Reihe
-const FAM={"1N4007":{"h":[["Typ","Type"],["U_RRM (Sperrspannung)","V_RRM (reverse voltage)"]],"r":[["1N4001","50 V"],["1N4002","100 V"],["1N4003","200 V"],["1N4004","400 V"],["1N4005","600 V"],["1N4006","800 V"],["1N4007","1000 V"]],"n":["Alle 1 A Dauerstrom im Gehäuse DO-41, sonst gleiche Daten.","All rated 1 A in DO-41, otherwise identical."]},
+const FAM={"1N5822":{"h":[["Typ","Type"],["U_RRM (Sperrspannung)","V_RRM (reverse voltage)"],["U_F max. bei 3 A","V_F max. at 3 A"]],"r":[["1N5820","20 V",["0,475 V","0.475 V"]],["1N5821","30 V",["0,500 V","0.500 V"]],["1N5822","40 V",["0,525 V","0.525 V"]]],"n":["Alle 3 A Dauerstrom, 80 A Stoßstrom im Gehäuse DO-201AD (Vishay 88526).","All rated 3 A continuous, 80 A surge in DO-201AD (Vishay 88526)."]},"1N4007":{"h":[["Typ","Type"],["U_RRM (Sperrspannung)","V_RRM (reverse voltage)"]],"r":[["1N4001","50 V"],["1N4002","100 V"],["1N4003","200 V"],["1N4004","400 V"],["1N4005","600 V"],["1N4006","800 V"],["1N4007","1000 V"]],"n":["Alle 1 A Dauerstrom im Gehäuse DO-41, sonst gleiche Daten.","All rated 1 A in DO-41, otherwise identical."]},
 "1N5408":{"h":[["Typ","Type"],["U_RRM (Sperrspannung)","V_RRM (reverse voltage)"]],"r":[["1N5400","50 V"],["1N5401","100 V"],["1N5402","200 V"],["1N5403","300 V"],["1N5404","400 V"],["1N5405","500 V"],["1N5406","600 V"],["1N5407","800 V"],["1N5408","1000 V"]],"n":["Alle 3 A Dauerstrom im Gehäuse DO-201AD.","All rated 3 A in DO-201AD."]},
 "1N5819":{"h":[["Typ","Type"],["U_RRM","V_RRM"],["U_F max. bei 1 A","V_F max at 1 A"]],"r":[["1N5817","20 V",["0,45 V","0.45 V"]],["1N5818","30 V",["0,55 V","0.55 V"]],["1N5819","40 V",["0,60 V","0.60 V"]]],"n":["Schottky, 1 A, DO-41.","Schottky, 1 A, DO-41."]},
 "SS12":{"h":[["Typ","Type"],["U_RRM (Sperrspannung)","V_RRM (reverse voltage)"]],"r":[["SS12","20 V"],["SS13","30 V"],["SS14","40 V"],["SS15","50 V"],["SS16","60 V"]],"n":["Schottky, 1 A, SMA.","Schottky, 1 A, SMA."]},
@@ -4491,12 +4534,12 @@ const FAM={"1N4007":{"h":[["Typ","Type"],["U_RRM (Sperrspannung)","V_RRM (revers
 "TIP120":{"h":[["NPN-Darlington","NPN Darlington"],["U_CEO","V_CEO"],["PNP-Gegenstück","PNP complement"]],"r":[["TIP120","60 V","TIP125"],["TIP121","80 V","TIP126"],["TIP122","100 V","TIP127"]],"n":["5 A, TO-220.","5 A, TO-220."]}};
 
 // Gegenstück NPN↔PNP bzw. N↔P-Kanal: [Typ, 0 = Komplementärtyp laut Datenblatt | 1 = gängige Paarung]; Link, wenn der Typ im Atlas steht
-const PAIR={"BC547":["BC557",0],"2N3904":["2N3906",0],"2N3906":["2N3904",0],"2N2222":["2N2907",1],"SS8050":["SS8550",0],"SS8550":["SS8050",0],"FMMT617":["FMMT717",0],"FMMT717":["FMMT617",0],"FZT458":["FZT558",0],"FZT558":["FZT458",0],"BD139":["BD140",0],"BD140":["BD139",0],"TIP120":["TIP125",0],"TIP125":["TIP120",0],"BC557":["BC547",0],"2N2907":["2N2222",1],"2N3055":["MJ2955",0],"MJ2955":["2N3055",0],"2N7000":["BS250",1],"2N7002":["BSS84",1],"BSS84":["2N7002",1],"AO3400A":["AO3401",1],"AO3401":["AO3400A",1],"IRLML2502":["IRLML6401",1],"IRLML6401":["IRLML2502",1],"AO4410":["AO4407A",1],"AO4407A":["AO4410",1],"IRLZ44N":["IRF4905",1],"IRF4905":["IRLZ44N",1],"IRF510":["IRF9510",1]};
+const PAIR={"BC547":["BC557",0],"BC337":["BC327",0],"BC327":["BC337",0],"BS170":["BS250",1],"2N3904":["2N3906",0],"2N3906":["2N3904",0],"2N2222":["2N2907",1],"SS8050":["SS8550",0],"SS8550":["SS8050",0],"FMMT617":["FMMT717",0],"FMMT717":["FMMT617",0],"FZT458":["FZT558",0],"FZT558":["FZT458",0],"BD139":["BD140",0],"BD140":["BD139",0],"TIP120":["TIP125",0],"TIP125":["TIP120",0],"BC557":["BC547",0],"2N2907":["2N2222",1],"2N3055":["MJ2955",0],"MJ2955":["2N3055",0],"2N7000":["BS250",1],"2N7002":["BSS84",1],"BSS84":["2N7002",1],"AO3400A":["AO3401",1],"AO3401":["AO3400A",1],"IRLML2502":["IRLML6401",1],"IRLML6401":["IRLML2502",1],"AO4410":["AO4407A",1],"AO4407A":["AO4410",1],"IRLZ44N":["IRF4905",1],"IRF4905":["IRLZ44N",1],"IRF510":["IRF9510",1]};
 FAM.BC557=FAM.BC547;FAM.TIP125=FAM.TIP120;FAM.BD140=FAM.BD139;
 // Siehe auch: verwandte Bauteile (gleiche Funktion im anderen Gehäuse, Gegenpol, Alternativen)
-const SEE={"7805":["7905","LM317","78L05","AMS1117"],"7905":["7805","LM317"],"LM317":["7805","AMS1117"],"78L05":["7805"],"AMS1117":["LM317","7805"],
- "1N4148":["BAV99"],"BAV99":["1N4148"],"1N5819":["SS12","BAT54"],"SS12":["1N5819"],"BAT54":["1N5819"],"1N4007":["1N5408"],"1N5408":["1N4007"],
- "BZX55C5V1":["1N4733A"],"1N4733A":["BZX55C5V1"],"2N7000":["2N7002","AO3400A"],"2N7002":["2N7000"],"IRLZ44N":["IRF510","AO4410"],"IRF510":["IRLZ44N"],
+const SEE={"BS170":["2N7000","2N7002"],"BC337":["BC547","SS8050"],"BC327":["BC557","SS8550"],"1N5822":["1N5819","1N5408"],"7433":["7402","7438"],"7805":["7905","LM317","78L05","AMS1117"],"7905":["7805","LM317"],"LM317":["7805","AMS1117"],"78L05":["7805"],"AMS1117":["LM317","7805"],
+ "1N4148":["BAV99"],"BAV99":["1N4148"],"1N5819":["SS12","BAT54","1N5822"],"SS12":["1N5819"],"BAT54":["1N5819"],"1N4007":["1N5408"],"1N5408":["1N4007"],
+ "BZX55C5V1":["1N4733A"],"1N4733A":["BZX55C5V1"],"2N7000":["2N7002","AO3400A","BS170"],"2N7002":["2N7000"],"IRLZ44N":["IRF510","AO4410"],"IRF510":["IRLZ44N"],
  "BC547":["2N3904","SS8050"],"2N3904":["BC547","2N2222"],"2N2222":["2N3904","SS8050"],"SS8050":["2N2222"],"TIP120":["ULN2003","IRLZ44N"],
  "555":["ICM7555"],"ICM7555":["555"],"74595":["TPIC6B595","74HC4094"],"TPIC6B595":["74595"],"ULN2003":["ULN2803","TIP120"],"ULN2803":["ULN2003"],
  "PT100":["PT1000","KTY81-210"],"PT1000":["PT100","KTY81-210"],"KTY81-210":["PT1000","NTCLE100E3103"],"NTCLE100E3103":["KTY81-210","PT1000"]};

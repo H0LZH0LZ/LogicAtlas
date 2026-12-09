@@ -282,6 +282,60 @@ for i, (x, y) in enumerate(pins):   # Bestückungsdruck: Pinnummern innen neben 
     if y < h-17.5*MM: s.text(x+(3.0 if x < w/2 else -3.0), y+0.8, str(i+1 if i < 15 else 45-i), 2.2, anchor="start" if x < w/2 else "end")
 put("Arduino Nano 33 IoT", s, w, h, pins)
 
+# ── Waveshare ESP32-S2-LCD-0.96 (21 × 54 mm nach Maßbild ESP32-S2-Pico-details-size): Vorderseite mit Display, USB-C oben,
+#    40 Lötpunkte mit Halbbohrung wie beim Pico (Reihenabstand 17,78 mm, erster Pin 1,41 mm unter der Kante), Pin 1–20 links,
+#    21–40 rechts von unten nach oben; Tasten BOOT und RESET unter der Buchse, Display 13,5 mm breit mit Flexkabel oben; ohne Logo
+o = 1.65*MM
+w, h = 21*MM, 54*MM+o
+s = S(); usbc(s, w/2, 0); s.rect(0, o, w, h-o, "#1E4493", 1.6)
+xl, xr = 1.61*MM, w-1.61*MM; ys = [o+1.41*MM+2.54*MM*i for i in range(20)]
+pins = [(xl, y) for y in ys]+[(xr, ys[19-i]) for i in range(20)]
+for x, y in pins:
+    e = 0 if x < w/2 else w
+    s.rect(min(e, x)-(0.3 if e else 0), y-0.85*MM, abs(x-e)+0.3, 1.7*MM, "#C9A227"); s.circ(e, y, 0.5*MM, "#FFFFFF"); hole(s, x, y, 0.5*MM)
+for bx, t in ((w/2-3.6*MM, "BOOT"), (w/2+3.6*MM, "RESET")):
+    button(s, bx, o+8.9*MM, 3.4*MM, 3.4*MM); s.text(bx, o+6.6*MM, t, 1.9)
+s.rect(w/2-4.0*MM, o+11.2*MM, 8.0*MM, 2.2*MM, "#C9822E", 0.6)   # Flexkabel des Displays
+s.rect(3.75*MM, o+12.8*MM, 13.5*MM, 29.0*MM, "#1A1A1A", 1.2); s.rect(4.25*MM, o+14.0*MM, 12.5*MM, 26.4*MM, "#2E3440", 0.8)
+s.path(f"M{f(4.6*MM)},{f(o+24*MM)}L{f(11.5*MM)},{f(o+14.4*MM)}H{f(14.0*MM)}L{f(4.6*MM)},{f(o+29*MM)}z", "#FFFFFF", extra=' fill-opacity="0.06"')
+for i, t in enumerate(["0.96\u2033 IPS", "160×80", "ST7735"]): s.text(w/2, o+25.0*MM+(i-1)*4.2, t, 2.8, "#8C8C8C")
+s.text(w/2, o+50.6*MM, "ESP32-S2-LCD-0.96", 3.4, bold=True)
+put("ESP32-S2-LCD-0.96", s, w, h, pins)
+
+# ── LILYGO T-Display-S3 (Rückseite = Bestückungsseite wie im Pinbild image/T-DISPLAY-S3.jpg und auf der Platine, USB-C unten):
+#    Maße aus dem Pinbild (Raster 2,54 mm als Maßstab): etwa 25,4 × 60,4 mm, Reihen 22,86 mm, erster Pin 8,8 mm unter der Oberkante.
+#    Links P2 (3V, 1, 2, 3, 10–13, NC, NC, G, +5V), rechts P1 (G, G, 43, 44, 18, 17, 21, 16, NC, G, G, 3V) – Bestückungsdruck wie auf der Platine
+o = 1.6*MM
+w, hb = 25.4*MM, 60.4*MM
+h = hb+o
+s = S(); t = S(); usbc(t, w/2, h-24.0); s.g(f"rotate(180 {f(w/2)} {f(h-12.0)})", t)   # Buchse sitzt vorn, von hinten nur der Überstand
+s.rect(0, 0, w, hb, "#1E1E1E", 2.0*MM)
+s.circ(4.4*MM, 4.4*MM, 2.2*MM, "none", "#E6E6E6", 0.5); s.text(7.4*MM, 5.4*MM, "XX2", 2.6, "#E6E6E6", anchor="start")
+s.circ(21.4*MM, 4.2*MM, 1.5*MM, "#C9A227"); s.circ(21.4*MM, 4.2*MM, 0.9*MM, "#FFFFFF")
+xl, xr = 1.27*MM, 24.13*MM; ys = [8.8*MM+2.54*MM*i for i in range(12)]
+pins = [(xl, y) for y in ys]+[(xr, y) for y in ys]
+for x, y in pins: hole(s, x, y, 1.3)
+for y, t in zip(ys, ["3V", "1", "2", "3", "10", "11", "12", "13", "NC", "NC", "G", "+5V"]): s.text(xl+3.4, y+0.9, t, 2.4, anchor="start")
+for y, t in zip(ys, ["G", "G", "43", "44", "18", "17", "21", "16", "NC", "G", "G", "3V"]): s.text(xr-3.4, y+0.9, t, 2.4, anchor="end")
+s.text(2.6*MM, 39.6*MM, "P2", 2.2, anchor="start"); s.text(w-2.6*MM, 39.6*MM, "P1", 2.2, anchor="end")
+for x in (7.6, 10.0, 12.2): s.rect(x*MM, 7.6*MM, 1.9*MM, 3.0*MM, "#B5B0A2", 0.4, "#8C8C8C", 0.3)   # große Kondensatoren (1206)
+s.rect(19.0*MM, 8.4*MM, 3.0*MM, 3.0*MM, "#E8E8E8", 0.3); s.circ(20.5*MM, 9.9*MM, 0.9*MM, "#C9A227"); s.circ(20.5*MM, 9.9*MM, 0.35*MM, "#E8E8E8")   # IPEX
+qfn(s, 12.2*MM, 17.6*MM, 7.0*MM, 0, "ESP32-S3R8", 2.0); xtal(s, 19.6*MM, 16.8*MM, 3.2*MM, 2.5*MM)
+soic(s, 12.2*MM, 33.4*MM, 3.9*MM, 4.9*MM, "16MB", vert=False); qfn(s, 17.6*MM, 28.2*MM, 2.0*MM)
+s.text(7.4*MM, 31.0*MM, "T-Display-S3", 2.2, "#E6E6E6", rot=-90)
+for (a_, b_, r_, c_) in [(7.6, 20.4, 0, 1), (7.6, 24.0, 0, 0), (17.6, 22.8, 90, 1), (18.8, 13.0, 0, 0), (12.0, 26.0, 0, 1), (17.4, 37.0, 0, 0),
+                         (7.0, 41.0, 0, 1), (11.0, 41.0, 0, 1), (15.0, 44.0, 90, 0), (18.6, 44.0, 0, 1), (8.0, 47.0, 0, 0), (12.6, 47.6, 0, 1), (16.6, 48.0, 90, 1)]:
+    (cap if c_ else res)(s, a_*MM, b_*MM, r_)
+s.rect(5.4*MM, 42.6*MM, 3.2*MM, 3.2*MM, "#333333", 0.3)   # Laderegler
+s.rect(w-0.4*MM, 47.0*MM, 1.4*MM, 3.4*MM, "#DDDDDD", 0.6, "#AAAAAA", 0.4); s.rect(w-2.8*MM, 46.6*MM, 2.4*MM, 4.2*MM, "#CFCFCF", 0.4, "#AAAAAA", 0.3)
+s.text(w-3.4*MM, 45.4*MM, "RST", 2.0, anchor="end")
+for (x0, n, lab) in ((10.4*MM, 2, None), (16.4*MM, 4, "G 3V 43 44")):   # Akkustecker und vierpoliger Stecker (JST 1,25 mm), Öffnung nach unten
+    ww = (n+1)*1.25*MM
+    s.rect(x0, 54.0*MM, ww, 4.0*MM, "#EDE8DC", 0.4, "#BDB6A6", 0.3); s.rect(x0+0.6*MM, 54.0*MM, ww-1.2*MM, 1.4*MM, "#D8D2C2")
+    for k in range(n): s.rect(x0+(k+1)*1.25*MM-0.25*MM, 56.0*MM, 0.5*MM, 1.4*MM, "#9A916C")
+    if lab: s.text(x0+ww/2, 53.0*MM, lab, 1.7, "#E6E6E6")
+put("LILYGO T-Display-S3", s, w, h, pins)
+
 lcdboard("ESP32-C6-LCD-1.47", "C", "ESP32-C6")
 lcdboard("ESP32-S3-LCD-1.47", "A", "ESP32-S3")
 

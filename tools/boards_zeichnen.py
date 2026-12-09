@@ -402,7 +402,8 @@ for i, (x, y) in enumerate(isp): num(x+1.4, y, str(i+1), "start") if i % 2 == 0 
 for i, (x, y) in enumerate(klm): num(x, y+3.0, str(i+1), "middle")
 for i, (x, y) in enumerate(j1): num(x+3.4, y, str(i+1), "start")
 term(s, 37.9, 71.6, 10); term(s, 4.2, 10.3, 2, True)
-for x in (47.5, 57.5, 67.5, 77.5): s.path(f"M{f(x*MM)},{f(68.2*MM)}v{f(7.0*MM)}", stroke="#1F4F84", sw=0.8)
+# Fugen zwischen den zweipoligen Klemmen J6–J10: mittig zwischen Klemme 2/3, 4/5, 6/7, 8/9, nur innerhalb des Blocks
+for x in (45.4, 55.4, 65.4, 75.4): s.path(f"M{f(x*MM)},{f(68.6*MM)}v{f(6.0*MM)}", stroke="#1F4F84", sw=0.8)
 for i, t in enumerate(["5V", "GND", "ADC4", "ADC3", "5V", "GND", "ADC2", "ADC1", "GND", "AREF"]): s.text((37.9+i*5.0)*MM, 67.0*MM, t, 1.9)
 for i, t in enumerate(["J6", "J7", "J8", "J9", "J10"]): s.text((35.6+i*10.0)*MM, 65.2*MM, t, 1.9, anchor="start")
 for k in range(3): hdr(s, 89.4*MM, (67.4+k*2.54)*MM)
@@ -460,15 +461,23 @@ s.rect(11.0*MM, 17.0*MM, 18.0*MM, 56.0*MM, "#3FA796", 1.0, "#2C7D70", 0.5)
 for k in range(20):
     for xx in (13.0, 27.0): s.rect((xx-0.9)*MM, (20.0+k*2.54-0.5)*MM, 1.8*MM, 1.0*MM, "#2C7D70", 0.3)
 s.rect(19.0*MM, 30.0*MM, 2.0*MM, 26.0*MM, "#35907F", 0.6); s.text(20.0*MM, 45.0*MM, "TEXTOOL", 2.2, "#2C7D70", rot=-90)
-s.rect(31.6*MM, 9.0*MM, 1.4*MM, 9.0*MM, "#BDBDBD", 0.4); s.circ(32.3*MM, 8.4*MM, 1.4*MM, "#3FA796")
+# Hebel: Lagerbock an der oberen rechten Sockelecke (gehört zum Sockelgehäuse), Hebel steht nach oben, Griffkugel am Ende
+s.rect(11.0*MM, 15.0*MM, 20.8*MM, 5.0*MM, "#3FA796", 1.0, "#2C7D70", 0.5); s.rect(11.5*MM, 19.4*MM, 17.0*MM, 0.4*MM, "#3FA796")
+s.rect(13.0*MM, 16.6*MM, 14.0*MM, 0.6*MM, "#35907F", 0.3); s.circ(30.2*MM, 17.5*MM, 1.1*MM, "#2C7D70")
+s.rect(29.5*MM, 8.4*MM, 1.4*MM, 9.0*MM, "#BDBDBD", 0.4, "#8C8C8C", 0.3); s.circ(30.2*MM, 7.8*MM, 1.4*MM, "#3FA796", "#2C7D70", 0.4)
 # Hohlbuchse, Schalter, LEDs, Reset, Quarz
-s.rect(20.5*MM, -2.0*MM, 9.0*MM, 13.0*MM, "#1A1A1A", 0.8); s.circ(25.0*MM, 2.0*MM, 2.2*MM, "#333333", "#777777", 0.5)
+# Hohlbuchse 5,5/2,1 mm in Draufsicht: Gehäuse mit Steckseite an der oberen Kante (1 mm Überstand), vorn der runde Kragen
+# (von oben als Band mit Glanzlinien), dahinter das kantige Gehäuse mit Rippen
+s.rect(19.6*MM, -1.0*MM, 8.4*MM, 14.0*MM, "#1A1A1A", 0.8, "#000000", 0.4)
+s.rect(20.2*MM, -1.0*MM, 7.2*MM, 4.6*MM, "#2E2E2E", 1.4)
+for yy in (0.2, 1.2, 2.2): s.rect(20.8*MM, yy*MM, 6.0*MM, 0.25*MM, "#4A4A4A")
+for yy in (7.0, 8.6, 10.2): s.rect(20.6*MM, yy*MM, 6.4*MM, 0.3*MM, "#2A2A2A")
 s.rect(12.5*MM, 1.5*MM, 7.0*MM, 5.0*MM, "#F2F2F2", 0.4, "#AAAAAA", 0.4); s.rect(13.5*MM, 2.5*MM, 3.0*MM, 3.0*MM, "#3B82F6", 0.3)
 led(s, 14.0*MM, 9.5*MM, "#E53935", 0); led(s, 14.0*MM, 12.5*MM, "#E53935", 0); s.text(11.6*MM, 10.0*MM, "D1", 1.9, anchor="end"); s.text(11.6*MM, 13.0*MM, "D2", 1.9, anchor="end")
 for yy in (9.5, 12.5): res(s, 18.0*MM, yy*MM, 0)
-s.rect(31.0*MM, 79.0*MM, 6.0*MM, 6.0*MM, "#DDDDDD", 0.5, "#AAAAAA"); s.circ(34.0*MM, 82.0*MM, 1.6*MM, "#D32F2F"); s.text(34.0*MM, 77.6*MM, "K1", 1.9)
+s.rect(29.5*MM, 74.5*MM, 6.0*MM, 6.0*MM, "#DDDDDD", 0.5, "#AAAAAA"); s.circ(32.5*MM, 77.5*MM, 1.6*MM, "#D32F2F"); s.text(32.5*MM, 73.4*MM, "K1", 1.9)
 s.rect(7.0*MM, 34.0*MM, 3.6*MM, 10.0*MM, "#C9C9C9", 1.8*MM, "#8C8C8C", 0.5); s.text(8.8*MM, 39.0*MM, "8.000", 1.8, "#5A5A5A", rot=-90)
-cap(s, 8.8*MM, 31.5*MM, 0); cap(s, 8.8*MM, 46.5*MM, 0); res(s, 31.5*MM, 75.5*MM, 0); cap(s, 26.0*MM, 78.0*MM, 90)
+cap(s, 8.8*MM, 31.5*MM, 0); cap(s, 8.8*MM, 46.5*MM, 0); res(s, 37.2*MM, 77.5*MM, 90); cap(s, 26.0*MM, 78.0*MM, 90)
 s.text(33.0*MM, 69.0*MM, "C3", 1.6)
 # Stiftleisten, ISP-Wannenstecker
 for x, y in pa+pc+pb+pd+pw: hdr(s, x*MM, y*MM)

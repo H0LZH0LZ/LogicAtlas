@@ -726,6 +726,52 @@ function drawSeg(chip,opt={}){
   if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
   return svg}
 
+// ── 16-Segment-Anzeige (Kingbright PSA05-11EWA): links die Front wie im Datenblatt (Gehäuse 16 × 25 mm, Ziffer 12,7 mm hoch, um 10°
+//    geneigt, Segmente A/B oben, C/D rechts, E/F unten, G/H links, K/M/N oben innen, U/P Mitte, T/S/R unten innen, Dezimalpunkt),
+//    Pins 1–9 links von oben, 18–10 rechts von oben (Draufsicht); rechts das Schaltbild: 17 LEDs an der gemeinsamen Anode,
+//    A–K oberhalb, M–DP unterhalb der Anodenleitung (Kathoden nach außen). data-seg wie bei der 7-Segment-Anzeige.
+const SEG16=["A","B","C","D","E","F","G","H","K","M","N","P","R","S","T","U","DP"];
+function drawSeg16(chip,opt={}){
+  const names=pinNames(chip),n=names.length,W=560,Hh=250,svg=el("svg",{viewBox:`0 0 ${W} ${Hh}`,class:"chipsvg",role:"img"}),g=el("g",{},svg);
+  const io=simInputs(chip),an=chip.an||{},inp=i=>io.has(i+1)||names[i] in an,lab=k=>k==="CA"?"CA":k==="DP"?"dp":k;
+  const S=7.5,bw=16*S,bh=25*S,cx=110,cy=125,x0=cx-bw/2,y0=cy-bh/2,py=j=>cy+(j-4)*2.54*S;
+  for(let j=0;j<9;j++)[[j,x0-8,-1],[17-j,x0+bw,1]].forEach(([i,x,d])=>{
+    el("rect",{x,y:py(j)-2.5,width:8,height:5,class:"pin dlead segpin","data-n":i+1,...(inp(i)?{"data-p":i+1}:{})},g);
+    const xn=d<0?x-4:x+12;el("text",{x:xn,y:py(j)+3.5,"text-anchor":d<0?"end":"start",class:"pnum"},g).textContent=i+1;
+    el("text",{x:xn+d*20,y:py(j)+3.5,"text-anchor":d<0?"end":"start",class:"trl"},g).textContent=lab(names[i])});
+  el("rect",{x:x0,y:y0,width:bw,height:bh,rx:2,class:"segf"},g);
+  const h=12.7*S,w=7.6*S,t=1.1*S,t2=t/2,q=1.4,gd=el("g",{transform:`translate(${cx-w/2+8} ${cy-h/2-4}) skewX(-10)`},g),P=a=>a.map(p=>p.map(v=>v.toFixed(1)).join(",")).join(" ");
+  const hz=(x1,x2,y,k)=>`<polygon data-seg="${k}" class="sgs" points="${P([[x1+q,y],[x1+t2+q,y-t2],[x2-t2-q,y-t2],[x2-q,y],[x2-t2-q,y+t2],[x1+t2+q,y+t2]])}"/>`;
+  const vt=(x,y1,y2,k)=>`<polygon data-seg="${k}" class="sgs" points="${P([[x,y1+q],[x+t2,y1+t2+q],[x+t2,y2-t2-q],[x,y2-q],[x-t2,y2-t2-q],[x-t2,y1+t2+q]])}"/>`;
+  const dg=(a,b,k)=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L],nn=[-u[1]*t*.27,u[0]*t*.27];
+    return `<polygon data-seg="${k}" class="sgs" points="${P([[a[0]+nn[0],a[1]+nn[1]],[b[0]+nn[0],b[1]+nn[1]],[b[0]-nn[0],b[1]-nn[1]],[a[0]-nn[0],a[1]-nn[1]]])}"/>`};
+  const m=w/2,hm=h/2,ix=t*1.25,iy=t*1.15,cx2=t2*1.7,cy2=t2*1.6;
+  const L=(k,x,y)=>`<text class="segl2" x="${x.toFixed(1)}" y="${(y+2.5).toFixed(1)}" text-anchor="middle">${k}</text>`;
+  gd.innerHTML=hz(t2,m,0,"A")+hz(m,w-t2,0,"B")+vt(w-t2,0,hm,"C")+vt(w-t2,hm,h,"D")+hz(m,w-t2,h,"E")+hz(t2,m,h,"F")+vt(t2,hm,h,"G")+vt(t2,0,hm,"H")+
+    dg([ix,iy],[m-cx2,hm-cy2],"K")+vt(m,0,hm,"M")+dg([w-ix,iy],[m+cx2,hm-cy2],"N")+hz(m,w-t2,hm,"P")+dg([w-ix,h-iy],[m+cx2,hm+cy2],"R")+
+    vt(m,hm,h,"S")+dg([ix,h-iy],[m-cx2,hm+cy2],"T")+hz(t2,m,hm,"U")+`<circle data-seg="DP" class="sgs" cx="${(w+t*1.1).toFixed(1)}" cy="${(h+t*.2).toFixed(1)}" r="${(t2+1).toFixed(1)}"/>`+
+    L("A",m/2+t2/2,0)+L("B",m+m/2-t2/2,0)+L("C",w-t2,hm/2)+L("D",w-t2,hm*1.5)+L("E",m+m/2-t2/2,h)+L("F",m/2+t2/2,h)+L("G",t2,hm*1.5)+L("H",t2,hm/2)+
+    L("M",m,hm/2)+L("S",m,hm*1.5)+L("K",(ix+m-cx2)/2,(iy+hm-cy2)/2)+L("N",(w-ix+m+cx2)/2,(iy+hm-cy2)/2)+L("T",(ix+m-cx2)/2,(h-iy+hm+cy2)/2)+L("R",(w-ix+m+cx2)/2,(h-iy+hm+cy2)/2)+L("U",m/2+t2/2,hm)+L("P",m+m/2-t2/2,hm);
+  el("g",{class:"split"},g);
+  // Schaltbild: Anodenleitung waagrecht, A–K nach oben (Kathode oben), M–DP nach unten (Kathode unten)
+  const up=SEG16.slice(0,9),dn=SEG16.slice(9),xs=j=>270+j*33,ya=125,ca=names.indexOf("CA")+1,xe=xs(8)+12;
+  el("polyline",{points:`${xs(0)},${ya} ${xe},${ya}`,class:"w","data-n":ca,fill:"none","stroke-linejoin":"miter","stroke-linecap":"square"},g);
+  {const tt=el("text",{x:xe+6,y:ya+4,"text-anchor":"start",class:"pnum bbx"},g);tt.textContent=ca+" ";const n2=el("tspan",{class:"trl"},tt);n2.textContent="CA"}
+  const led=(k,x,dir)=>{const i=names.indexOf(k),yl=ya+dir*46,yc=ya+dir*82,hl=6,gs=el("g",{transform:`translate(${x} ${yl})${dir<0?" rotate(180)":""}`},g);
+    el("line",{x1:x,y1:ya,x2:x,y2:yl-dir*hl,class:"w","data-n":ca},g);el("line",{x1:x,y1:yl+dir*hl,x2:x,y2:yc,class:"w","data-n":i+1},g);
+    diodeSym(gs,0,-6,0,6,"diode",ca,i+1);gs.querySelectorAll("polyline.w").forEach(e=>e.remove());g.appendChild(gs);
+    const tri=gs.querySelector(".gate");if(tri){tri.setAttribute("data-seg",k);tri.classList.add("segled")}
+    el("rect",{x:x-14,y:yl-14,width:34,height:28,class:"seghit","data-seg":k},g);
+    g.insertAdjacentHTML("beforeend",ledArr(x,yl,12,7,90));
+    const yn=dir>0?yc+14:yc-17;el("text",{x,y:yn,"text-anchor":"middle",class:"pnum"},g).textContent=i+1;
+    el("text",{x,y:dir>0?yn+13:yn-13,"text-anchor":"middle",class:"trl"},g).textContent=lab(k);
+    fcar(g,[[x,ya],[x,yl-dir*hl]],"s"+k);fcar(g,[[x,yl+dir*hl],[x,yc]],"s"+k)};
+  up.forEach((k,j)=>led(k,xs(j),-1));dn.forEach((k,j)=>led(k,xs(j),1));
+  for(let j=0;j<9;j++)fcar(g,[[j===8?xe:xs(j+1),ya],[xs(j),ya]],"b"+j);
+  for(let j=1;j<9;j++)sch.dot(g,xs(j),ya);
+  if(opt.interactive!==false&&SIM[chip.id])makeSim(svg,chip,n,SIM[chip.id]);
+  return svg}
+
 // ── Dioden wie die Transistoren: links das Gehäuse (axial mit Kathodenring, SMA bzw. SOT-23) mit Beinchen, Nummer und Kurzname,
 //    rechts das Schaltzeichen mit Leitungen und Beschriftung „Pin Name“ (BAV99: zwei Dioden in Reihe mit Mittelanschluss)
 const DIODE_ROLE=n=>/^A/.test(n)?["Anode","Anode"]:/^K\d?A/.test(n)?["Mitte (K1/A2)","Centre (K1/A2)"]:/^K/.test(n)?["Kathode","Cathode"]:["nicht belegt","not connected"];
@@ -1228,7 +1274,7 @@ function drawBoard(chip){
 
 // ── Chip zeichnen; gibt das SVG zurück
 function drawChip(chip,opt={}){
-  if(chip.c==="seg")return drawSeg(chip,opt);
+  if(chip.c==="seg")return pinNames(chip).length===18?drawSeg16(chip,opt):drawSeg(chip,opt);
   if(chip.hd)return drawBoard(chip);
   if(chip.sym&&TR_ROLE[chip.sym])return drawTransistor(chip,opt);
   if(chip.sym==="rgb")return drawRgb(chip,opt);

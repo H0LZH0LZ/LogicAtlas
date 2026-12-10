@@ -1126,6 +1126,24 @@ def("SA56-11",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=SEG[z]||"",o={CA:5};
     const P="E|D|CA|C|DP|B|A|CA|F|G".split("|");svg.querySelectorAll("[data-n]").forEach(e=>{const k=P[+e.dataset.n-1];if(!k)return;
       e.style.setProperty("--lv",k==="CA"||!lit[k]?"1":"0");e.classList.add("an");e.classList.remove("hi")})}})}
 
+// 16-Segment-Anzeige mit gemeinsamer Anode (PSA05-11EWA): Zeichen 0–9 und A–Z (Nr. 0–35) in einer 16-Segment-Schrift
+// (Segmentnamen wie bei Kingbright: A/B oben, C/D rechts, E/F unten, G/H links, K/M/N oben innen, U/P Mitte, T/S/R unten innen);
+// Segment leuchtet bei Kathode 0 V, Antippen schaltet einzeln um (bis zum nächsten Zeichen)
+{const F16=["ABCDEFGHNT","CDN","ABCPUGFE","ABCDEFP","HUPCD","ABHUPDEF","ABHGFEDUP","ABCD","ABCDEFGHUP","ABCDEFHUP",
+  "ABCDGHUP","ABCDEFMSP","ABHGFE","ABCDEFMS","ABHGFEU","ABHGU","ABHGFEDP","HGCDUP","ABMSFE","CDEFG","HGUNR","HGFE","HGCDKN","HGCDKR",
+  "ABCDEFGH","ABCHGUP","ABCDEFGHR","ABCHGUPR","ABHUPDEF","ABMS","HGFEDC","HGTN","HGCDTR","KNTR","KNS","ABNTFE"];
+ const O=["A","B","C","D","E","F","G","H","K","M","N","P","R","S","T","U","DP"];
+ const PIN="A|M|K|H|U|S|T|G|F|E|CA|DP|D|R|P|C|N|B".split("|");
+ def("PSA05-11EWA",{i:["Z","P"],f:I=>{const z=Math.round(I.Z),on=F16[z]||"",o={CA:5};O.forEach(k=>{if(k!=="DP")o[k]=on.includes(k)?0:5});o.DP=Math.round(I.P)?0:5;return o},
+  paint:(svg,val,out)=>{const z=Math.round(val.Z);if(svg._z!==z){svg._z=z;svg._tog={}}svg._pv=[val,out];
+    if(!svg._segInit){svg._segInit=1;svg.querySelectorAll("[data-seg]").forEach(e=>{e.style.cursor="pointer";
+      e.addEventListener("click",ev=>{ev.stopPropagation();const k=e.dataset.seg;svg._tog[k]=!svg._tog[k];SIM["PSA05-11EWA"].paint(svg,...svg._pv)})})}
+    const lit={};svg.querySelectorAll("[data-seg]").forEach(e=>{const k=e.dataset.seg;lit[k]=(out[k]===0)!==!!svg._tog[k];e.classList.toggle("segoff",!lit[k])});
+    // Stromfluss: je leuchtendem Segment 10 mA; Abschnitt j der Anodenleitung trägt die Spalten 0…j (oben A–K, unten M–DP)
+    {const fv={};let sum=0;O.forEach(k=>fv["s"+k]=lit[k]?10:0);for(let j=0;j<9;j++){sum+=fv["s"+O[j]]+(j<8?fv["s"+O[9+j]]:0);fv["b"+j]=sum}fv.CA=sum;FLOW.all(svg,fv)}
+    svg.querySelectorAll("[data-n]").forEach(e=>{const k=PIN[+e.dataset.n-1];if(!k)return;
+      e.style.setProperty("--lv",k==="CA"||!lit[k]?"1":"0");e.classList.add("an");e.classList.remove("hi")})}})}
+
 // Potentiometer/Trimmer: Bahn RT zwischen 1 (CCW, Masse) und 3 (CW, U), Schleifer bei Stellung W (0–100 %), Last RL am Schleifer gegen Masse:
 // U2 = U · (Ra ∥ RL)/(Rb + Ra ∥ RL) mit Ra = W·RT, Rb = (1−W)·RT; Verlustleistung P = U · I; der Schleiferpfeil folgt der Stellung
 def("PTV09A 3362P 3296W",{i:["U","W","RT","RL"],f:I=>{const a=I.W/100,ra=a*I.RT,rb=(1-a)*I.RT,rp=ra>0?ra*I.RL/(ra+I.RL):0,u2=I.U*rp/(rb+rp||1e-9),i=I.U/(rb+rp||1e-9);

@@ -326,6 +326,27 @@ for bx, tx in ((3.2*MM, "BOOT"), (w-3.2*MM, "IO14")):
     button(s, bx, 57.6*MM, 4.6*MM, 3.4*MM); s.text(bx, 55.2*MM, tx, 1.7, "#E6E6E6")
 put("LILYGO T-Display-S3", s, w, h, pins)
 
+# ── Waveshare ESP32-S3-Touch-LCD-1.69, Vorderseite (Maßbild ESP32-S3-Touch-LCD-1.69_Dim): Glas 41,13 × 33,13 mm, aktive Fläche
+#    32,634 × 27,972 mm (links 3,1 mm, oben 2,2 mm Rand), Platine 37,12 × 29,83 mm mittig darunter. Die elf Lötpunkte liegen auf der
+#    Rückseite 1,84 mm vom linken Platinenrand (Pinbild details-5), von vorn also rechts unter dem Rahmen (gestrichelt); Abstand und
+#    Lage der Punkte aus dem Maßbild abgemessen (erster 5,8 mm unter der Platinenoberkante, Teilung ≈ 2,07 mm). Tasten an der Oberkante
+#    (von vorn PWR, BOOT, RST), USB-C unten mittig. Ohne Logo.
+gw, gh, ox, oy = 41.13*MM, 33.13*MM, 2.0*MM, 1.65*MM
+top, bot = 1.2*MM, 3.0*MM   # Platz für Tasten oben und USB-C unten
+w, h = gw, gh+top+bot
+s = S()
+for bx in (11.3, 20.7, 28.7): s.rect((bx-1.5)*MM, 0, 3.0*MM, top+1.0*MM, "#CFCFCF", 0.4, "#9A9A9A", 0.3)
+t = S(); usbc(t, w/2, h-20.0); s.g(f"rotate(180 {f(w/2)} {f(h-10.0)})", t)
+s.rect(0, top, gw, gh, "#0B0B0B", 5.0*MM, "#2A2A2A", 0.5)
+s.rect(3.1*MM, top+2.2*MM, 32.634*MM, 27.972*MM, "#2E3440", 3.4*MM)
+s.path(f"M{f(3.6*MM)},{f(top+14*MM)}L{f(16*MM)},{f(top+2.6*MM)}H{f(22*MM)}L{f(3.6*MM)},{f(top+20*MM)}z", "#FFFFFF", extra=' fill-opacity="0.06"')
+for i, tx in enumerate(["1.69″ Touch", "240×280", "ST7789V2"]): s.text(3.1*MM+32.634*MM/2, top+16.2*MM+(i-1)*4.4, tx, 2.9, "#8C8C8C")
+for bx, tx in ((11.3, "PWR"), (20.7, "BOOT"), (28.7, "RST")): s.text(bx*MM, top+1.5*MM, tx, 1.8, "#BDBDBD")
+px = ox+37.12*MM-1.84*MM; ys = [top+oy+5.8*MM+2.07*MM*i for i in range(11)]
+pins = [(px, y) for y in ys]
+for x, y in pins: s.add(f'<circle cx="{f(x)}" cy="{f(y)}" r="{f(1.9)}" fill="none" stroke="#9A9A9A" stroke-width="0.4" stroke-dasharray="0.9 0.7"/>')
+put("ESP32-S3-Touch-LCD-1.69", s, w, h, pins, side=["R"]*11)
+
 lcdboard("ESP32-C6-LCD-1.47", "C", "ESP32-C6")
 lcdboard("ESP32-S3-LCD-1.47", "A", "ESP32-S3")
 

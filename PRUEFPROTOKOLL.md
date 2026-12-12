@@ -591,3 +591,7 @@ Alle Pinbilder (und Block-/Logikbilder) als Bild gerendert und angesehen; Text u
 - Neuer Zeichner `drawSeg16` (render.js): Front mit 16 Segmenten nach Kingbright-Zeichnung (12,7 mm, 10° geneigt), Pinreihen 1–9 links und 18–10 rechts; Schaltbild mit 17 LEDs an der gemeinsamen Anode (A–K oben, M–DP unten). Simulation (sim.js): Zeichen 0–9 und A–Z, Segmente antippbar, Stromfluss je Segment 10 mA.
 - Korrektur **SA56-11**: Die Pinbelegungstabelle nummerierte die obere Reihe 1–5 statt 6–10 (Feld `hd` ohne Pinnummern) – jetzt [1,5] und [6,10].
 - Test: `schaltbild_check.py` DE/EN 0/0, Headless-Chrome ohne Konsolenfehler, Schrift für 0, 1, 8, A, M, X, Z geprüft, Screenshots DE/EN angesehen.
+
+## 2026-12-12 – DAC-Ausgänge an den Boards (Hinweis des Nutzers)
+- Alle Boards und Mikrocontroller auf DAC geprüft: ESP32-DevKitC und LILYGO T-Display (GPIO25/26) sowie Arduino Nano 33 IoT (A0 DAC0) waren schon markiert; ESP32-S3/C3/C5/C6, RP2040, STM32F103C8, AVR und ESP8266 haben keinen DAC.
+- **ESP32-S2-LCD-0.96**: Kästchen DAC1 an GP17 (Pin 12) ergänzt, Pinfunktion und Beschreibung präzisiert (DAC_2 = GPIO18 steuert das Display). Quelle: Espressif ESP32-S2 Series Datasheet (Pin-Tabelle: GPIO17 DAC_1/ADC2_CH6, GPIO18 DAC_2/ADC2_CH7, „Two 8-bit DACs“); dabei die ADC1-/ADC2-Kanäle aller Pins des Boards gegengeprüft – stimmen.

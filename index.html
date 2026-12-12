@@ -4848,28 +4848,6 @@ const CHIPS = [
  d:["Kleines Board mit USB-C und ESP32-C6FH4 (RISC-V bis 160 MHz plus Niedrigenergie-Kern, WLAN 6, Bluetooth LE, Zigbee/Thread), 4 MB Flash im Chip, Keramikantenne, 3,3-V-Regler ME6217 und den Tasten BOOT (GPIO9) und RESET. Fest belegt sind das LCD 1,47″ 172×320 mit ST7789 (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, Hintergrundlicht GPIO22), die RGB-LED WS2812B an GPIO8 und der microSD-Halter im SPI-Modus (MOSI/SCLK gemeinsam mit dem LCD an GPIO6/7, MISO GPIO5, CS GPIO4). GPIO4/5 teilt sich die Leiste mit der SD-Karte, GPIO12/13 mit USB.",
     "Small board with USB-C and ESP32-C6FH4 (RISC-V up to 160 MHz plus a low-power core, Wi-Fi 6, Bluetooth LE, Zigbee/Thread), 4 MB in-package flash, ceramic antenna, ME6217 3.3 V regulator and BOOT (GPIO9) and RESET buttons. Hard-wired are the 1.47″ 172×320 ST7789 LCD (SPI: MOSI GPIO6, SCLK GPIO7, CS GPIO14, DC GPIO15, RST GPIO21, backlight GPIO22), the WS2812B RGB LED on GPIO8 and the microSD socket in SPI mode (MOSI/SCLK shared with the LCD on GPIO6/7, MISO GPIO5, CS GPIO4). GPIO4/5 are shared with the SD card, GPIO12/13 with USB."],
  u:["Kleine Anzeigen und Bedienoberflächen (LVGL), WLAN-6-/BLE-/Zigbee-Sensoren mit Statusanzeige.","Small displays and user interfaces (LVGL), Wi-Fi 6/BLE/Zigbee sensors with a status display."]},
-{id:"ESP32-C5-WIFI6-KIT",s:"brd",c:"esp32",pk:"Board",pcb:"k",mcu:"ESP32-C5-WROOM-1",usb:"B",
- v:{n:"Waveshare ESP32-C5-WIFI6-KIT (Pinbild und Maßzeichnung, docs.waveshare.com)",q:"https://docs.waveshare.com/ESP32-C5-WIFI6-KIT",d:"2026-12-03"},
- p:"3V3|~RST|GPIO2 MTMS ADC1_CH1|GPIO3 MTDI ADC1_CH2|GPIO0 XTAL_32K_P|GPIO1 XTAL_32K_N ADC1_CH0|GPIO6 ADC1_CH5 FSPICLK|GPIO7 FSPID|GPIO8|GPIO9|GPIO10 FSPICS0|GPIO26|GPIO25|5V|GND|VBAT"
-  +"|GND|GPIO11 TX|GPIO12 RX|GPIO24|GPIO23|GPIO15|GPIO27|GPIO4 MTCK ADC1_CH3 FSPIHD|GPIO5 MTDO ADC1_CH4 FSPIWP|NC|GPIO28|GND|GPIO14 USB_D+|GPIO13 USB_D-|GND|VBAT",
- hd:[["L",16,"Linke Lötreihe (USB unten)§Left row (USB at the bottom)"],["R",16,"Rechte Lötreihe (USB unten)§Right row (USB at the bottom)"]],
- f:{1:"3,3 V vom Regler§3.3 V from the regulator",2:"Reset (Chip-Enable), Taste RST§Reset (chip enable), RST button",
-    3:"GPIO2, JTAG MTMS, ADC1 Kanal 1, LP-GPIO2, LP-I²C SDA, FSPIQ§GPIO2, JTAG MTMS, ADC1 channel 1, LP-GPIO2, LP-I²C SDA, FSPIQ",
-    4:"GPIO3, JTAG MTDI, ADC1 Kanal 2, LP-GPIO3, LP-I²C SCL§GPIO3, JTAG MTDI, ADC1 channel 2, LP-GPIO3, LP-I²C SCL",
-    5:"GPIO0, Uhrenquarz 32 kHz (P), LP-GPIO0§GPIO0, 32 kHz crystal (P), LP-GPIO0",6:"GPIO1, Uhrenquarz 32 kHz (N), ADC1 Kanal 0, LP-GPIO1§GPIO1, 32 kHz crystal (N), ADC1 channel 0, LP-GPIO1",
-    7:"GPIO6, ADC1 Kanal 5, FSPI-Takt, LP-GPIO6§GPIO6, ADC1 channel 5, FSPI clock, LP-GPIO6",8:"GPIO7, FSPID, SDIO DATA1§GPIO7, FSPID, SDIO DATA1",
-    9:"GPIO8, SDIO DATA0§GPIO8, SDIO DATA0",10:"GPIO9, SDIO CLK§GPIO9, SDIO CLK",11:"GPIO10, FSPICS0, SDIO CMD§GPIO10, FSPICS0, SDIO CMD",
-    12:"GPIO26§GPIO26",13:"GPIO25§GPIO25",14:"5 V von USB bzw. Versorgungseingang§5 V from USB or supply input",15:"Masse§Ground",16:"Akkuspannung (3,7-V-Li-Akku am MX1,25-Anschluss)§Battery voltage (3.7 V Li battery on the MX1.25 connector)",
-    17:"Masse§Ground",18:"GPIO11, UART0 TX (am USB-Seriell-Wandler)§GPIO11, UART0 TX (to the USB-serial bridge)",19:"GPIO12, UART0 RX§GPIO12, UART0 RX",
-    20:"GPIO24§GPIO24",21:"GPIO23§GPIO23",22:"GPIO15 (Aufdruck N/15)§GPIO15 (marked N/15)",23:"GPIO27, auch RGB-LED auf dem Board§GPIO27, also the on-board RGB LED",
-    24:"GPIO4, JTAG MTCK, ADC1 Kanal 3, LP-UART RXD, FSPIHD§GPIO4, JTAG MTCK, ADC1 channel 3, LP-UART RXD, FSPIHD",
-    25:"GPIO5, JTAG MTDO, ADC1 Kanal 4, LP-UART TXD, FSPIWP§GPIO5, JTAG MTDO, ADC1 channel 4, LP-UART TXD, FSPIWP",
-    26:"Nicht belegt§Not connected",27:"GPIO28§GPIO28",28:"Masse§Ground",29:"GPIO14, USB D+ (USB-Buchse), SDIO DATA2§GPIO14, USB D+ (USB port), SDIO DATA2",
-    30:"GPIO13, USB D− (USB-Buchse), SDIO DATA3§GPIO13, USB D− (USB port), SDIO DATA3",31:"Masse§Ground",32:"Akkuspannung§Battery voltage"},
- t:["ESP32-C5-Board mit WLAN 6 im 2,4- und 5-GHz-Band","ESP32-C5 board with dual-band Wi-Fi 6"],
- d:["Entwicklungsboard von Waveshare (61,4 × 25,4 mm) mit dem Modul ESP32-C5-WROOM-1: RISC-V-Kern bis 240 MHz, WLAN 6 im 2,4- und 5-GHz-Band, Bluetooth LE und IEEE 802.15.4 (Zigbee, Thread), 384 KB SRAM, 8 MB PSRAM, 16 oder 32 MB Flash. Zwei USB-C-Buchsen (direkt am Chip und über einen USB-Seriell-Wandler), Ladeschaltung mit MX1,25-Anschluss für einen 3,7-V-Akku, RGB-LED an GPIO27, Tasten RST und BOOT.",
-    "Waveshare development board (61.4 × 25.4 mm) with the ESP32-C5-WROOM-1 module: RISC-V core up to 240 MHz, dual-band Wi-Fi 6 (2.4 and 5 GHz), Bluetooth LE and IEEE 802.15.4 (Zigbee, Thread), 384 KB SRAM, 8 MB PSRAM, 16 or 32 MB flash. Two USB-C ports (direct to the chip and via a USB-serial bridge), charger with an MX1.25 connector for a 3.7 V battery, RGB LED on GPIO27, RST and BOOT buttons."],
- u:["WLAN-Geräte im 5-GHz-Band, Matter/Thread-Knoten, batteriebetriebene Sensoren.","Wi-Fi devices on 5 GHz, Matter/Thread nodes, battery-powered sensors."]},
 {id:"ESP32-S2-LCD-0.96",mm:[21,54],usbt:"C",btn:["BOOT","RESET"],s:"brd",c:"esp32",pk:"Board",mcu:"ESP32-S2FH4",usb:"T",lcd:"0,96″ 160×80",
  v:{n:"Waveshare ESP32-S2-LCD-0.96 (Schaltplan ESP32-S2-LCD-096_Sch, Leiste P1 und Netzliste, Bestückungsdruck S. 3, Maßbild S. 4) + Pinout-Bild ESP32-S2-Pico-details-9-2",q:"https://files.waveshare.com/upload/b/be/ESP32-S2-LCD-096_Sch.pdf",d:"2026-12-09"},
  p:"GP2 TX1|GP3 RX1|GND|GP4|GP5|GP43 TX0|GP44 RX0|GND|GP14 SDA1|GP15 SCL1|GP16|GP17 DAC1|GND|GP10 SCK1|GP11 MOSI1|GP12 MISO1|GP13 CS1|GND|GP34|GP35"
@@ -4896,6 +4874,28 @@ const CHIPS = [
  d:["Board im Format des Raspberry Pi Pico (21 × 54 mm, 40 Lötpunkte mit Halbbohrung) mit ESP32-S2FH4 (Einkern-Xtensa LX7 bis 240 MHz, WLAN, kein Bluetooth, 4 MB Flash im Chip) und 8 MB PSRAM. USB-C geht direkt an den Chip (GPIO19/20, kein USB-Seriell-Wandler); dazu Keramikantenne, Buck-Boost-Wandler TPS63000 für 3,3 V und Akkulader ETA6096 mit Anschluss MX1,25 auf der Rückseite. Fest belegt: LCD 0,96″ 160×80 IPS mit ST7735 über SPI (CS GPIO9, SCLK GPIO10, MOSI GPIO11, DC GPIO18, RST GPIO21, Hintergrundlicht GPIO45) – GPIO10 und GPIO11 liegen zugleich an Pin 14 und 15. Von den beiden DAC-Ausgängen ist nur DAC_1 (GPIO17, Pin 12) herausgeführt, DAC_2 (GPIO18) steuert das Display. Tasten BOOT (GPIO0) und RESET.",
     "Board in the Raspberry Pi Pico format (21 × 54 mm, 40 castellated pads) with ESP32-S2FH4 (single-core Xtensa LX7 up to 240 MHz, Wi-Fi, no Bluetooth, 4 MB in-package flash) and 8 MB PSRAM. USB-C goes directly to the chip (GPIO19/20, no USB-serial converter); also a ceramic antenna, TPS63000 buck-boost converter for 3.3 V and ETA6096 battery charger with an MX1.25 connector on the back. Hard-wired: 0.96″ 160×80 IPS LCD with ST7735 via SPI (CS GPIO9, SCLK GPIO10, MOSI GPIO11, DC GPIO18, RST GPIO21, backlight GPIO45) – GPIO10 and GPIO11 also appear on pins 14 and 15. Of the two DAC outputs only DAC_1 (GPIO17, pin 12) is brought out; DAC_2 (GPIO18) drives the display. BOOT (GPIO0) and RESET buttons."],
  u:["Kleine Statusanzeigen mit WLAN, USB-Geräte (HID, Massenspeicher) dank nativem USB, Ersatz für den Pico in Projekten mit Display.","Small Wi-Fi status displays, USB devices (HID, mass storage) thanks to native USB, drop-in for the Pico in projects with a display."]},
+{id:"ESP32-C5-WIFI6-KIT",s:"brd",c:"esp32",pk:"Board",pcb:"k",mcu:"ESP32-C5-WROOM-1",usb:"B",
+ v:{n:"Waveshare ESP32-C5-WIFI6-KIT (Pinbild und Maßzeichnung, docs.waveshare.com)",q:"https://docs.waveshare.com/ESP32-C5-WIFI6-KIT",d:"2026-12-03"},
+ p:"3V3|~RST|GPIO2 MTMS ADC1_CH1|GPIO3 MTDI ADC1_CH2|GPIO0 XTAL_32K_P|GPIO1 XTAL_32K_N ADC1_CH0|GPIO6 ADC1_CH5 FSPICLK|GPIO7 FSPID|GPIO8|GPIO9|GPIO10 FSPICS0|GPIO26|GPIO25|5V|GND|VBAT"
+  +"|GND|GPIO11 TX|GPIO12 RX|GPIO24|GPIO23|GPIO15|GPIO27|GPIO4 MTCK ADC1_CH3 FSPIHD|GPIO5 MTDO ADC1_CH4 FSPIWP|NC|GPIO28|GND|GPIO14 USB_D+|GPIO13 USB_D-|GND|VBAT",
+ hd:[["L",16,"Linke Lötreihe (USB unten)§Left row (USB at the bottom)"],["R",16,"Rechte Lötreihe (USB unten)§Right row (USB at the bottom)"]],
+ f:{1:"3,3 V vom Regler§3.3 V from the regulator",2:"Reset (Chip-Enable), Taste RST§Reset (chip enable), RST button",
+    3:"GPIO2, JTAG MTMS, ADC1 Kanal 1, LP-GPIO2, LP-I²C SDA, FSPIQ§GPIO2, JTAG MTMS, ADC1 channel 1, LP-GPIO2, LP-I²C SDA, FSPIQ",
+    4:"GPIO3, JTAG MTDI, ADC1 Kanal 2, LP-GPIO3, LP-I²C SCL§GPIO3, JTAG MTDI, ADC1 channel 2, LP-GPIO3, LP-I²C SCL",
+    5:"GPIO0, Uhrenquarz 32 kHz (P), LP-GPIO0§GPIO0, 32 kHz crystal (P), LP-GPIO0",6:"GPIO1, Uhrenquarz 32 kHz (N), ADC1 Kanal 0, LP-GPIO1§GPIO1, 32 kHz crystal (N), ADC1 channel 0, LP-GPIO1",
+    7:"GPIO6, ADC1 Kanal 5, FSPI-Takt, LP-GPIO6§GPIO6, ADC1 channel 5, FSPI clock, LP-GPIO6",8:"GPIO7, FSPID, SDIO DATA1§GPIO7, FSPID, SDIO DATA1",
+    9:"GPIO8, SDIO DATA0§GPIO8, SDIO DATA0",10:"GPIO9, SDIO CLK§GPIO9, SDIO CLK",11:"GPIO10, FSPICS0, SDIO CMD§GPIO10, FSPICS0, SDIO CMD",
+    12:"GPIO26§GPIO26",13:"GPIO25§GPIO25",14:"5 V von USB bzw. Versorgungseingang§5 V from USB or supply input",15:"Masse§Ground",16:"Akkuspannung (3,7-V-Li-Akku am MX1,25-Anschluss)§Battery voltage (3.7 V Li battery on the MX1.25 connector)",
+    17:"Masse§Ground",18:"GPIO11, UART0 TX (am USB-Seriell-Wandler)§GPIO11, UART0 TX (to the USB-serial bridge)",19:"GPIO12, UART0 RX§GPIO12, UART0 RX",
+    20:"GPIO24§GPIO24",21:"GPIO23§GPIO23",22:"GPIO15 (Aufdruck N/15)§GPIO15 (marked N/15)",23:"GPIO27, auch RGB-LED auf dem Board§GPIO27, also the on-board RGB LED",
+    24:"GPIO4, JTAG MTCK, ADC1 Kanal 3, LP-UART RXD, FSPIHD§GPIO4, JTAG MTCK, ADC1 channel 3, LP-UART RXD, FSPIHD",
+    25:"GPIO5, JTAG MTDO, ADC1 Kanal 4, LP-UART TXD, FSPIWP§GPIO5, JTAG MTDO, ADC1 channel 4, LP-UART TXD, FSPIWP",
+    26:"Nicht belegt§Not connected",27:"GPIO28§GPIO28",28:"Masse§Ground",29:"GPIO14, USB D+ (USB-Buchse), SDIO DATA2§GPIO14, USB D+ (USB port), SDIO DATA2",
+    30:"GPIO13, USB D− (USB-Buchse), SDIO DATA3§GPIO13, USB D− (USB port), SDIO DATA3",31:"Masse§Ground",32:"Akkuspannung§Battery voltage"},
+ t:["ESP32-C5-Board mit WLAN 6 im 2,4- und 5-GHz-Band","ESP32-C5 board with dual-band Wi-Fi 6"],
+ d:["Entwicklungsboard von Waveshare (61,4 × 25,4 mm) mit dem Modul ESP32-C5-WROOM-1: RISC-V-Kern bis 240 MHz, WLAN 6 im 2,4- und 5-GHz-Band, Bluetooth LE und IEEE 802.15.4 (Zigbee, Thread), 384 KB SRAM, 8 MB PSRAM, 16 oder 32 MB Flash. Zwei USB-C-Buchsen (direkt am Chip und über einen USB-Seriell-Wandler), Ladeschaltung mit MX1,25-Anschluss für einen 3,7-V-Akku, RGB-LED an GPIO27, Tasten RST und BOOT.",
+    "Waveshare development board (61.4 × 25.4 mm) with the ESP32-C5-WROOM-1 module: RISC-V core up to 240 MHz, dual-band Wi-Fi 6 (2.4 and 5 GHz), Bluetooth LE and IEEE 802.15.4 (Zigbee, Thread), 384 KB SRAM, 8 MB PSRAM, 16 or 32 MB flash. Two USB-C ports (direct to the chip and via a USB-serial bridge), charger with an MX1.25 connector for a 3.7 V battery, RGB LED on GPIO27, RST and BOOT buttons."],
+ u:["WLAN-Geräte im 5-GHz-Band, Matter/Thread-Knoten, batteriebetriebene Sensoren.","Wi-Fi devices on 5 GHz, Matter/Thread nodes, battery-powered sensors."]},
 {id:"ESP32-DevKitC",mm:[27.9,54.4],usbt:"micro",btn:["EN","BOOT"],can:1,pcb:"k",s:"brd",c:"esp32",pk:"Board",mcu:"ESP32-WROOM-32E",usb:"L",ant:"R",
  v:{n:"Espressif ESP32-DevKitC V4 User Guide (esp-dev-kits, Header Block J2/J3)",q:"https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32/esp32-devkitc/user_guide.html",d:"2026-12-03"},
  p:"5V|CMD GPIO11|D3 GPIO10|D2 GPIO9|GPIO13|GND|GPIO12 MTDI|GPIO14|GPIO27|GPIO26 DAC2|GPIO25 DAC1|GPIO33|GPIO32|GPIO35|GPIO34|VN GPIO39|VP GPIO36|EN|3V3"
@@ -8801,7 +8801,7 @@ const snap=(v,list,k=0)=>{if(!(v>0))return v;const d=list[0]>=100?100:10;let e=M
 // ───────────── Neue Version automatisch laden: build.py schreibt den Inhalts-Hash in BUILD und in version.json. Die Seite fragt
 // regelmäßig (und beim Zurückkehren in den Tab) nach; ist eine neue Version online, merkt sie sich die Leseposition (oberstes sichtbares
 // Element mit id und dessen Abstand), lädt neu und springt nach dem Laden wieder an dieselbe Stelle.
-{const BUILD="e618dd2713f1",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
+{const BUILD="428bc384813c",RKEY=KEY+"restore",hdr=()=>document.querySelector("h1")?.getBoundingClientRect().bottom||0;
  const anchor=()=>{const lim=hdr()+4;let best=null;
    for(const e of document.querySelectorAll("article.chip[id],h2[id],h3[id],.xcalc[id],.grp[id]")){if(!e.offsetParent)continue;const r=e.getBoundingClientRect();
      if(r.bottom>lim){best={id:e.id,off:r.top};break}}return best};
